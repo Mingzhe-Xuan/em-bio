@@ -16,4 +16,15 @@ export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export OPENBLAS_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export NUMEXPR_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-exec .venv/bin/python "$@"
+task_source_commit=$(git rev-parse HEAD)
+task_started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+task_finish() {
+  task_exit=$?
+  printf '{"job_id":"%s","source_commit":"%s","exit_code":%d,"started_at":"%s","finished_at":"%s"}\n' \
+    "$SLURM_JOB_ID" "$task_source_commit" "$task_exit" "$task_started_at" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+    > "logs/job-$SLURM_JOB_ID-status.json.tmp"
+  mv "logs/job-$SLURM_JOB_ID-status.json.tmp" "logs/job-$SLURM_JOB_ID-status.json"
+  exit "$task_exit"
+}
+trap task_finish EXIT
+.venv/bin/python "$@"

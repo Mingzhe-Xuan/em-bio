@@ -32,6 +32,8 @@ so a discovered favorable case is not presented as an unselected universal win.
 
 ## Statistical comparators
 
+- Zero-dose empirical distribution as a no-change control; a result tied with
+  this baseline does not demonstrate meaningful perturbation prediction.
 - Nearest measured dose's empirical distribution.
 - A convex mixture of adjacent empirical dose distributions on the same
   log-encoded dose axis, retaining observed heterogeneity.

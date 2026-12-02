@@ -15,14 +15,16 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def curl_chunk(url, start, end, total):
+def curl_chunk(url, start, end, total, limit_rate=None):
     with tempfile.TemporaryDirectory(prefix="emfm-range-") as directory:
         header = Path(directory) / "headers"
         body = Path(directory) / "body"
-        result = subprocess.run(
-            ["curl", "--fail", "--silent", "--show-error", "--location", "--max-time", "180",
-             "--range", f"{start}-{end}", "--dump-header", str(header), "--output", str(body),
-             "--write-out", "%{http_code}", url], check=True, stdout=subprocess.PIPE)
+        command = ["curl", "--fail", "--silent", "--show-error", "--location", "--max-time", "180",
+                   "--range", f"{start}-{end}", "--dump-header", str(header), "--output", str(body),
+                   "--write-out", "%{http_code}"]
+        if limit_rate is not None:
+            command += ["--limit-rate", limit_rate]
+        result = subprocess.run(command + [url], check=True, stdout=subprocess.PIPE)
         text = header.read_text(encoding="latin-1")
         ranges = re.findall(r"^content-range:\s*bytes\s+(\d+)-(\d+)/(\d+)\s*$", text, re.I | re.M)
         if result.stdout.strip() != b"206" or not ranges or tuple(map(int, ranges[-1])) != (start, end, total):

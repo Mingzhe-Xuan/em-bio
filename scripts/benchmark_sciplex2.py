@@ -38,6 +38,8 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("pilot_%Y%m%dT%H%M%SZ"))
     args = parser.parse_args()
+    if any(dose <= 0 for dose in args.doses):
+        parser.error("Hold out positive doses; zero-dose cells are reserved for calibration controls")
     if not os.environ.get("SLURM_JOB_ID"):
         parser.error("Real-data benchmark must run through the Slurm entry point")
     if Path(args.run_id).name != args.run_id:
@@ -88,14 +90,17 @@ def main():
                      "task": "extrapolation" if dose > train_doses.max() or dose < train_doses.min() else "interpolation"}
             np.savez_compressed(output / f"split_{drug}_{dose:g}.npz", train_indices=train, test_indices=test,
                                 feature_indices=representation.feature_indices_)
-            specifications = [("empirical_nearest", None), ("empirical_adjacent_mixture", None)]
+            specifications = [("control_empirical", None), ("empirical_nearest", None),
+                              ("empirical_adjacent_mixture", None)]
             specifications += [(f"mixture_em_k{k}", k) for k in args.components]
             if args.include_direct:
                 specifications += [(f"mixture_direct_k{k}", k) for k in args.components]
             for name, component_count in specifications:
                 before = time.perf_counter()
                 if component_count is None:
-                    model = EmpiricalDose(interpolate=(name == "empirical_adjacent_mixture")).fit(train_doses, train_target)
+                    keep = train_doses == 0 if name == "control_empirical" else np.ones(len(train_doses), dtype=bool)
+                    model = EmpiricalDose(interpolate=(name == "empirical_adjacent_mixture")).fit(
+                        train_doses[keep], train_target[keep])
                 else:
                     estimator = DoseMixtureDirect if name.startswith("mixture_direct") else DoseMixtureEM
                     candidates = [estimator(components=component_count, degree=2, max_iter=args.max_iter,
