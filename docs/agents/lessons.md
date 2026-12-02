@@ -9,3 +9,5 @@
 - Windows PowerShell 向 ssh.exe 传入包含 shell 引号的多行命令参数，可能使空字符串参数丢失。远端管理脚本应以字面量 here-string 经 stdin 发送给 bash -s，避免远端变量为空时变成不同命令；不要通过放宽门禁来修复传输错误。
 - PowerShell 管道还可能在多行字符串末尾补 CRLF，令远端最后一个命令的参数带 CR。最终采用 Python subprocess 的 input=明确 UTF-8/LF 字节传输，保留引号并消除末行 CR；不要用多轮相同 SSH 命令盲试。
 - 服务器系统 Python 可能没有 ensurepip；任务 venv 使用 --without-pip 创建后，可从经 PyPI 摘要验证的纯 Python pip wheel 引导安装，避免申请系统 apt 或污染其他项目。SOCKS 代理需要先在该 venv 安装 PySocks，随后再联网安装其他 wheels。
+- PyPI 的 urls 列表没有兼容性排序保证，PySocks 1.7.1 的第一个 wheel 是 py27。引导安装必须按解释器兼容标签选择，不能取第一个 bdist_wheel；本任务仅选择明确的 py3-none-any 纯 Python 引导包，并加入回归测试。
+- 本地已有名为 scripts 的第三方包，不能假定仓库脚本目录可通过同名 namespace package 导入。针对独立脚本的测试使用明确的仓库文件路径加载，避免依赖未安装的命名空间或误导入其他代码。此问题在环境准备连续失败检查中记录；不降低测试要求。
