@@ -17,3 +17,11 @@
 首次创建发现系统缺少 ensurepip。修正方案使用 `python3 -m venv --without-pip .venv`，从 PyPI 下载并验证 pip 25.1.1 与 PySocks 1.7.1 的纯 Python wheels，再以 wheel 的 zipimport 路径执行 pip，离线安装 pip/PySocks 到本任务环境。随后按原方案安装固定二进制依赖。该方案不使用 sudo、apt，也不修改系统 Python；实现记录在 scripts/bootstrap_cpu_env.sh。
 
 实际安装已成功：Python 3.10.12、NumPy 1.26.4、SciPy 1.15.3、h5py 3.13.0、scikit-learn 1.6.1，及 pip 25.1.1、PySocks 1.7.1、setuptools 75.8.2、wheel 0.45.1。完整 freeze 在服务器本任务 logs/environment-cpu-freeze.txt。任务代码以 editable 形式安装。后续更新将 pip 缓存固定在任务 cache/pip，并在离线 Slurm 入口清除登录节点回环代理变量，避免假定计算节点可访问该代理。
+
+硬件实测：Slurm GPU 探测 2778 报告 NVIDIA GeForce RTX 5090、32607 MiB 显存、驱动 580.178.04。尚未安装／验证支持该 GPU 的 Torch CUDA 环境；硬件可用不代表 foundation-model 基线已跑通。
+
+## 待本地开发例外的环境准备
+
+本地完整数据和源文件已存在；只准备依赖与 CLI，不在获准前运行真实数据训练。计划以已有 F:\Anaconda\python.exe（3.12）创建任务专用 `.venv-local-cpu`，uv 缓存位于本项目 cache/uv-local；安装与服务器相同的 configs/requirements-cpu.txt 固定科学计算版本及本项目 editable 包，不改动共享 Anaconda。获准后的开发命令最多使用 2 个 BLAS/OMP 线程，明确标为 local-development，正式 GPU 比较仍走 Slurm。
+
+实际准备完成：`.venv-local-cpu` 的 Python 3.12.7 与 NumPy 1.26.4、SciPy 1.15.3、h5py 3.13.0、scikit-learn 1.6.1 已核对，21 项测试通过；没有进行真实数据训练。uv 管理的该环境无需安装 pip，使用 importlib.metadata 核对包版本。

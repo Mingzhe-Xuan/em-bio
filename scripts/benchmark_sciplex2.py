@@ -3,11 +3,18 @@
 import argparse
 import json
 import os
-import resource
+import platform
 import subprocess
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from importlib.metadata import version
+
+try:
+    import resource
+except ImportError:
+    resource = None
 
 import h5py
 import numpy as np
@@ -35,12 +42,14 @@ def main():
     parser.add_argument("--initializations", type=int, default=2)
     parser.add_argument("--max-iter", type=int, default=100)
     parser.add_argument("--include-direct", action="store_true")
+    parser.add_argument("--allow-local-development", action="store_true",
+                        help="Explicit development-only exception; project policy requires user authorization")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("pilot_%Y%m%dT%H%M%SZ"))
     args = parser.parse_args()
     if any(dose <= 0 for dose in args.doses):
         parser.error("Hold out positive doses; zero-dose cells are reserved for calibration controls")
-    if not os.environ.get("SLURM_JOB_ID"):
+    if not os.environ.get("SLURM_JOB_ID") and not args.allow_local_development:
         parser.error("Real-data benchmark must run through the Slurm entry point")
     if Path(args.run_id).name != args.run_id:
         parser.error("run-id must be a directory name")
@@ -48,7 +57,10 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     config = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
-    config.update(commit=commit, slurm_job=os.environ["SLURM_JOB_ID"],
+    config.update(commit=commit, slurm_job=os.environ.get("SLURM_JOB_ID"),
+                  execution="slurm" if os.environ.get("SLURM_JOB_ID") else "local-development",
+                  platform=platform.platform(), python=sys.version,
+                  packages={name: version(name) for name in ["numpy", "scipy", "h5py", "scikit-learn"]},
                   threads=os.environ.get("OMP_NUM_THREADS"), stage="exploratory-no-FM-comparison")
     (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     records, identity_summary = recover_metadata(args.data, args.manifest)
@@ -120,7 +132,8 @@ def main():
                           "projected_sw1_mc_std": float(np.std(distances)),
                           "mean_rmse_latent": rmse(test_target.mean(axis=0), mean),
                           "mean_rmse_selected_genes": rmse(test_features.mean(axis=0), representation.inverse(mean)),
-                          "process_peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+                          "process_peak_rss_kib": (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+                                                   if resource is not None and sys.platform.startswith("linux") else None)}
                 if component_count is not None:
                     result.update(iterations=model.iterations_, rejected_iteration=model.rejected_iteration_)
                 all_results.append(result)

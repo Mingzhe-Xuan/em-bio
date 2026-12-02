@@ -11,6 +11,9 @@
 /.venv-*/
 /评分准则/
 __pycache__/
+*.egg-info/
+/build/
+/dist/
 *.py[cod]
 *.h5ad
 *.h5
