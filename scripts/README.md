@@ -13,3 +13,9 @@ management operations under the project instructions.
 reachable from the branch to be published. It rejects tracked generated
 artifacts and every blob at or above 10 MiB; a new ignore rule does not remove
 an already committed blob from history.
+
+`bootstrap_cpu_env.sh` creates only this task's venv, verifies bootstrap wheels,
+and installs pinned binary dependencies without requiring system ensurepip.
+`slurm_cpu.sh` executes Python entry points under the scheduler. The exploratory
+`benchmark_sciplex2.py` compares empirical distributions and EM mixtures on
+whole-dose holdouts; it labels results as statistical baselines without FM claims.

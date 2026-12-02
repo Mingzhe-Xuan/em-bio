@@ -13,3 +13,5 @@
 预先记录的创建方案：`python3 -m venv /home/xmz/projects/em-bio/.venv`，仅作用于本任务。先在该环境中离线安装经 PyPI 公布摘要核对的 PySocks 1.7.1 wheel，再通过显式回环 SOCKS 代理安装 `configs/requirements-cpu.txt` 的二进制 wheels；不从源码编译。固定版本为 NumPy 1.26.4、SciPy 1.15.3、h5py 3.13.0、scikit-learn 1.6.1，另安装本地项目的 editable 包。安装后 freeze 到忽略目录，记录实际版本。当前不安装 GPU/Torch，不复用或修改其他项目环境。
 
 配置／安装属于轻量操作，训练、预处理、评测和明显编译负载必须通过 Slurm。服务器约 49 GiB 可用磁盘，compute 节点 48 CPU，其中检查时 16 个空闲；未修改其他任务。
+
+首次创建发现系统缺少 ensurepip。修正方案使用 `python3 -m venv --without-pip .venv`，从 PyPI 下载并验证 pip 25.1.1 与 PySocks 1.7.1 的纯 Python wheels，再以 wheel 的 zipimport 路径执行 pip，离线安装 pip/PySocks 到本任务环境。随后按原方案安装固定二进制依赖。该方案不使用 sudo、apt，也不修改系统 Python；实现记录在 scripts/bootstrap_cpu_env.sh。

@@ -8,3 +8,4 @@
 - 发布检查必须扫描将推送分支的完整可达历史，而不只是当前暂存差异。初始化提交已经包含 138 MiB H5AD 时，新增 .gitignore 不能使其从历史消失。远端为空的情况下，可保留完整本地备份分支，创建不含生成物的干净根提交，再普通推送；不强推、不删除磁盘数据。
 - Windows PowerShell 向 ssh.exe 传入包含 shell 引号的多行命令参数，可能使空字符串参数丢失。远端管理脚本应以字面量 here-string 经 stdin 发送给 bash -s，避免远端变量为空时变成不同命令；不要通过放宽门禁来修复传输错误。
 - PowerShell 管道还可能在多行字符串末尾补 CRLF，令远端最后一个命令的参数带 CR。最终采用 Python subprocess 的 input=明确 UTF-8/LF 字节传输，保留引号并消除末行 CR；不要用多轮相同 SSH 命令盲试。
+- 服务器系统 Python 可能没有 ensurepip；任务 venv 使用 --without-pip 创建后，可从经 PyPI 摘要验证的纯 Python pip wheel 引导安装，避免申请系统 apt 或污染其他项目。SOCKS 代理需要先在该 venv 安装 PySocks，随后再联网安装其他 wheels。

@@ -44,4 +44,18 @@
 
 - 使用 Python subprocess 以明确的 UTF-8/LF 字节传输管理脚本，避免 PowerShell 原生 stdin 的末行 CR。复用当前代理，先健康检查，再在已确认仓库 pull。
 - pull 后只检查可用 Python/uv、任务目录磁盘和 Slurm 节点资源摘要；不安装环境、不提交计算、不查看其他任务详情。
+- 结果：UTF-8/LF 字节传输成功；仓库 pull 无变化。系统仅查到 python3，磁盘可用 49 GiB，node42 为 mixed 状态、16 CPU 空闲。未申请或占用 GPU。
+
+## 2026-12-03 02:38 +08:00：独立 CPU 环境、数据下载与首批 Slurm 检查（预先记录）
+
+- 新工作连接先检查代理并在 /home/xmz/projects/em-bio pull。
+- 按 env.md 方案创建本任务 .venv；只安装固定二进制 wheels 和本项目 editable 包，不修改系统或其他项目环境。先用公开 PyPI 摘要核对 PySocks wheel，以支持明确的 SOCKS 代理。
+- 在本任务 data/sciplex2/raw 与 sources 下载公开 H5AD 和固定版本源文件，校验文件字节数及已知本地标识摘要；不在登录节点做矩阵预处理或训练。
+- 通过 Slurm 提交 Python 3.10 环境测试作业；仅在该作业成功后运行身份审计作业。日志写入本任务 logs/，不触碰用户其他作业。
+- 结果：pull 成功；系统缺少 ensurepip，venv 创建在安装 pip 前停止，没有安装依赖、下载矩阵或提交作业。任务 .venv 仅含部分解释器文件。
+
+## 2026-12-03 02:43 +08:00：独立环境 wheel 引导、资源下载和 CPU 作业（预先记录）
+
+- 先健康检查并 pull；按更新后的 env.md 执行已提交的 bootstrap_cpu_env.sh，复用同一代理，不修改系统环境。
+- 随后下载固定数据与源文件并核对摘要；使用 Slurm 提交环境测试和依赖其成功的身份审计。若准备成功，再通过单独记录的作业提交运行真实数据统计比较。
 - 结果：待执行。

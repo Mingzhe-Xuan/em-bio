@@ -1,0 +1,117 @@
+"""Exploratory held-out-dose benchmark; real-data compute requires Slurm."""
+
+import argparse
+import json
+import os
+import resource
+import subprocess
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import h5py
+import numpy as np
+from scipy.sparse import csr_matrix
+
+from emfm.data.preprocessing import TrainingRepresentation
+from emfm.data.sciplex2 import read_observations, recover_metadata
+from emfm.data.splits import dose_holdout
+from emfm.evaluation.distributions import rmse, sliced_wasserstein
+from emfm.models.empirical import EmpiricalDose
+from emfm.models.mixture_regression import DoseMixtureEM
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("data/sciplex2/raw/srivatsan_2020_sciplex2.h5ad"))
+    parser.add_argument("--manifest", type=Path, default=Path("data/sciplex2/sources/hashSampleSheet.txt"))
+    parser.add_argument("--drugs", nargs="+", choices=["Dex", "Nutlin", "SAHA", "BMS"], default=["Dex"])
+    parser.add_argument("--doses", nargs="+", type=float, default=[1., 10.])
+    parser.add_argument("--training-plate", choices=["A", "B"])
+    parser.add_argument("--genes", type=int, default=1000)
+    parser.add_argument("--dimensions", type=int, default=10)
+    parser.add_argument("--components", nargs="+", type=int, default=[1, 2, 3])
+    parser.add_argument("--initializations", type=int, default=2)
+    parser.add_argument("--max-iter", type=int, default=100)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("pilot_%Y%m%dT%H%M%SZ"))
+    args = parser.parse_args()
+    if not os.environ.get("SLURM_JOB_ID"):
+        parser.error("Real-data benchmark must run through the Slurm entry point")
+    if Path(args.run_id).name != args.run_id:
+        parser.error("run-id must be a directory name")
+    output = Path("runs/sciplex2") / args.run_id
+    output.mkdir(parents=True, exist_ok=False)
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    config = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
+    config.update(commit=commit, slurm_job=os.environ["SLURM_JOB_ID"],
+                  threads=os.environ.get("OMP_NUM_THREADS"), stage="exploratory-no-FM-comparison")
+    (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
+    records, identity_summary = recover_metadata(args.data, args.manifest)
+    observations = read_observations(args.data)
+    assert [r["cell_id"] for r in records] == [r["cell_id"] for r in observations]
+    for record, observation in zip(records, observations, strict=True):
+        record["accepted"] = bool(record["accepted"] and observation["ncounts"] >= 500
+                                  and observation["ngenes"] >= 500 and observation["percent_mito"] <= 20)
+    with h5py.File(args.data, "r") as handle:
+        group = handle["X"]
+        counts = csr_matrix((group["data"][()], group["indices"][()], group["indptr"][()]),
+                            shape=tuple(group.attrs["shape"]))
+    summary = {"hash_qc_cells": identity_summary["accepted_cells_hash_qc_only"],
+               "hash_and_rna_qc_cells": sum(r["accepted"] for r in records),
+               "rna_qc": {"min_counts": 500, "min_genes": 500, "max_percent_mito": 20}}
+    (output / "cohort.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    all_results = []
+    for drug in args.drugs:
+        for dose in args.doses:
+            train, test = dose_holdout(records, drug, dose, args.training_plate)
+            before = time.perf_counter()
+            representation = TrainingRepresentation(args.genes, args.dimensions, args.seed).fit(counts[train])
+            train_target = representation.transform(counts[train])
+            test_target = representation.transform(counts[test])
+            test_features = representation.features(counts[test])
+            preprocess_seconds = time.perf_counter() - before
+            train_doses = np.asarray([records[i]["dose_encoded"] for i in train])
+            split = {"drug": drug, "dose_encoded": dose, "train_cells": len(train), "test_cells": len(test),
+                     "training_plate": args.training_plate, "preprocess_seconds": preprocess_seconds,
+                     "genes": len(representation.feature_indices_), "dimensions": train_target.shape[1],
+                     "task": "extrapolation" if dose > train_doses.max() or dose < train_doses.min() else "interpolation"}
+            np.savez_compressed(output / f"split_{drug}_{dose:g}.npz", train_indices=train, test_indices=test,
+                                feature_indices=representation.feature_indices_)
+            specifications = [("empirical_nearest", None), ("empirical_adjacent_mixture", None)]
+            specifications += [(f"mixture_em_k{k}", k) for k in args.components]
+            for name, component_count in specifications:
+                before = time.perf_counter()
+                if component_count is None:
+                    model = EmpiricalDose(interpolate=(name == "empirical_adjacent_mixture")).fit(train_doses, train_target)
+                else:
+                    candidates = [DoseMixtureEM(components=component_count, degree=2, max_iter=args.max_iter,
+                                               seed=args.seed + start).fit(train_doses, train_target)
+                                  for start in range(args.initializations)]
+                    model = max(candidates, key=lambda candidate: candidate.objective_history_[-1])
+                fit_seconds = time.perf_counter() - before
+                before = time.perf_counter()
+                mean = model.mean([dose])[0]
+                samples = [model.sample(dose, min(512, max(128, len(test))), seed=args.seed + seed)
+                           for seed in range(3)]
+                predict_seconds = time.perf_counter() - before
+                distances = [sliced_wasserstein(test_target, sample, seed=args.seed) for sample in samples]
+                result = {**split, "model": name, "fit_seconds_all_initializations": fit_seconds,
+                          "predict_seconds_three_draws": predict_seconds,
+                          "projected_sw1_mean": float(np.mean(distances)),
+                          "projected_sw1_mc_std": float(np.std(distances)),
+                          "mean_rmse_latent": rmse(test_target.mean(axis=0), mean),
+                          "mean_rmse_selected_genes": rmse(test_features.mean(axis=0), representation.inverse(mean)),
+                          "process_peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+                if component_count is not None:
+                    result.update(iterations=model.iterations_, rejected_iteration=model.rejected_iteration_)
+                all_results.append(result)
+                with (output / "metrics.jsonl").open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps(result, allow_nan=False) + "\n")
+                print(json.dumps(result, allow_nan=False), flush=True)
+    (output / "completed.json").write_text(json.dumps({"cases": len(all_results), "commit": commit,
+                                                       "scope": "Exploratory statistical baselines only; no FM claim."}, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
