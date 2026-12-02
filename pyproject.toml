@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emfm-research"
+version = "0.1.0"
+description = "Auditable statistical versus pretrained-model comparisons in biology"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "h5py>=3.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

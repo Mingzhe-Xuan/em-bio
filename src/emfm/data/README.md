@@ -1,0 +1,28 @@
+# Data identity and experimental units
+
+`sciplex2.py` reads observation metadata directly from H5AD and reconstructs
+identity using the original authors' versioned sample sheet and analysis rules.
+No expression model is fitted by this module.
+
+Input: a harmonized H5AD and the original `hashSampleSheet.txt`.
+Output: one record per cell, preserving its observation identifier, explicit
+acceptance/exclusion reasons, encoded dose, solvent, culture plate, original
+replicate label, and culture-unit identifier.
+
+The original authors define vehicle as dose zero, Dex solvent as ethanol and
+the other solvents as DMSO. Their replicate label is derived cyclically from
+well columns. Plate plus replicate is an experimental stratum; its existence
+does not prove six independent biological replicates. No cross-solvent control
+pooling is performed here.
+
+Hash QC follows the primary analysis: ratio > 10, demultiplexing q < 0.01,
+and hash UMIs > 30. These conditions are separate from any later RNA QC.
+Unknown or malformed sample identities fail closed, including the original
+manifest's `SAHA_100_E09` anomaly. The anomaly is reported, not silently fixed.
+
+Dose is an encoded within-drug level. Physical units and the external CTG
+table's relation to RNA samples must be verified before cross-drug physical
+dose comparisons or claims about viability.
+
+Source: `cole-trapnell-lab/sci-plex`, commit
+`079639c50811dd43a206a779ab2f0199a147c98f`, files under `small_screen/`.

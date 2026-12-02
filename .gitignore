@@ -1,0 +1,27 @@
+# Generated research inputs and outputs.
+/tmp/
+/data/
+/models/
+/runs/
+/results/
+/logs/
+/cache/
+/.cache/
+/.venv/
+/.venv-*/
+/评分准则/
+__pycache__/
+*.py[cod]
+*.h5ad
+*.h5
+*.h5mu
+*.rds
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.log
+*.out
+*.err
+.env
+.env.*

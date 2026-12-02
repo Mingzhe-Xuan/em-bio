@@ -1,0 +1,15 @@
+# Research entry points
+
+`fetch_sciplex2_sources.py` downloads small primary-source files and records
+their URLs, commit, byte lengths, and locally observed SHA-256 hashes. It does
+not download or execute arbitrary repository scripts. Files are research
+inputs under the ignored `data/sciplex2/sources/` directory.
+
+Remote training, inference, preprocessing and evaluation entry points must be
+submitted through Slurm. Downloads and short metadata diagnostics are light
+management operations under the project instructions.
+
+`check_publish_history.py` checks both the current tree and all history
+reachable from the branch to be published. It rejects tracked generated
+artifacts and every blob at or above 10 MiB; a new ignore rule does not remove
+an already committed blob from history.
