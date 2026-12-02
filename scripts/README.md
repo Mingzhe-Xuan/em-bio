@@ -19,3 +19,7 @@ and installs pinned binary dependencies without requiring system ensurepip.
 `slurm_cpu.sh` executes Python entry points under the scheduler. The exploratory
 `benchmark_sciplex2.py` compares empirical distributions and EM mixtures on
 whole-dose holdouts; it labels results as statistical baselines without FM claims.
+
+`download_sciplex2.py` requests verified HTTP ranges and resumes its `.partial`
+prefix after an interruption. Only a full reference-hash match creates the final
+H5AD. It uses the explicit task proxy through curl when run on the login node.

@@ -1,0 +1,63 @@
+"""Bounded HTTP range downloads with resumable prefixes and final validation."""
+
+import hashlib
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(2**20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def curl_chunk(url, start, end, total):
+    with tempfile.TemporaryDirectory(prefix="emfm-range-") as directory:
+        header = Path(directory) / "headers"
+        body = Path(directory) / "body"
+        result = subprocess.run(
+            ["curl", "--fail", "--silent", "--show-error", "--location", "--max-time", "180",
+             "--range", f"{start}-{end}", "--dump-header", str(header), "--output", str(body),
+             "--write-out", "%{http_code}", url], check=True, stdout=subprocess.PIPE)
+        text = header.read_text(encoding="latin-1")
+        ranges = re.findall(r"^content-range:\s*bytes\s+(\d+)-(\d+)/(\d+)\s*$", text, re.I | re.M)
+        if result.stdout.strip() != b"206" or not ranges or tuple(map(int, ranges[-1])) != (start, end, total):
+            raise ValueError("Server did not return the exact requested HTTP range")
+        payload = body.read_bytes()
+        if len(payload) != end - start + 1:
+            raise ValueError("Truncated HTTP range body")
+        return payload
+
+
+def download_file(url, output, expected_size, expected_sha256, chunk_bytes=4 * 2**20,
+                  fetch=curl_chunk, progress=print):
+    output = Path(output)
+    if expected_size < 1 or chunk_bytes < 1:
+        raise ValueError("Sizes must be positive")
+    if output.exists():
+        if output.stat().st_size == expected_size and sha256_file(output) == expected_sha256:
+            return output
+        raise ValueError("Existing final file failed validation; refusing to overwrite")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    partial = output.with_suffix(output.suffix + ".partial")
+    offset = partial.stat().st_size if partial.exists() else 0
+    if offset > expected_size:
+        raise ValueError("Existing prefix exceeds the expected file size")
+    while offset < expected_size:
+        end = min(offset + chunk_bytes, expected_size) - 1
+        payload = fetch(url, offset, end, expected_size)
+        if len(payload) != end - offset + 1:
+            raise ValueError("Incorrect chunk length; prefix has not been changed")
+        with partial.open("ab") as handle:
+            handle.write(payload)
+        offset += len(payload)
+        progress(f"verified_range_bytes={offset}/{expected_size}")
+    if sha256_file(partial) != expected_sha256:
+        raise ValueError("Completed prefix failed whole-file SHA-256; final file not created")
+    partial.replace(output)
+    progress(f"validated_file={output}")
+    return output
