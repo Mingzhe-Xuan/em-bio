@@ -8,4 +8,8 @@
 
 ## 服务器环境
 
-尚未创建。创建前必须先记录 `python -m venv` 的任务专用路径和安装方案；创建后记录 Python、依赖和 CUDA 构建版本。配置／安装属于轻量操作，训练、预处理、评测和明显编译负载必须通过 Slurm。
+已确认系统 Python 3.10.12。统计核心所用 Python 特性支持 3.10，因此把包的最低版本说明调整为 3.10；若未来某个 FM 要求更高版本，为它另设环境，不降低该模型要求。
+
+预先记录的创建方案：`python3 -m venv /home/xmz/projects/em-bio/.venv`，仅作用于本任务。先在该环境中离线安装经 PyPI 公布摘要核对的 PySocks 1.7.1 wheel，再通过显式回环 SOCKS 代理安装 `configs/requirements-cpu.txt` 的二进制 wheels；不从源码编译。固定版本为 NumPy 1.26.4、SciPy 1.15.3、h5py 3.13.0、scikit-learn 1.6.1，另安装本地项目的 editable 包。安装后 freeze 到忽略目录，记录实际版本。当前不安装 GPU/Torch，不复用或修改其他项目环境。
+
+配置／安装属于轻量操作，训练、预处理、评测和明显编译负载必须通过 Slurm。服务器约 49 GiB 可用磁盘，compute 节点 48 CPU，其中检查时 16 个空闲；未修改其他任务。

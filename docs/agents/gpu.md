@@ -26,3 +26,22 @@
 - 下一连接使用 ClearAllForwardings，并先检查代理 HTTPS 健康；仅搜索本任务的常见仓库目录及核对 remote。找到匹配仓库后先 pull，未找到则在专用 ~/projects/em-bio 中 clone 已确认 remote，不覆盖其他路径。
 - 门禁通过后，仅检查 sinfo/squeue、Python 与 sbatch 路径、磁盘及仓库提交号等轻量状态，不直接在登录节点训练、推理或预处理。
 - 结果：待执行。
+
+## 2026-12-03 02:27 +08:00：首次任务仓库同步和 Slurm 资源检查（预先记录）
+
+- 发布已完成：远端 main 为干净源码历史，本地旧历史保存在 archive/main-before-clean-publish-20261203，数据文件仍在磁盘。
+- 专用代理 session 70947 已重新轮询，当前仍运行。新工作连接关闭自身转发，先做 HTTPS 健康检查，随后仅检查本任务候选路径的 Git remote；匹配则 pull，否则 clone 到 ~/projects/em-bio。
+- 同步成功后检查 sinfo、squeue、Python/sbatch 路径、磁盘空间和提交号；这些均为轻量管理操作。不在登录节点运行训练、推理或批量数据处理。
+- 结果：工作连接的代理 HTTPS 返回 200，但 Windows 原生命令参数传递丢失了远端脚本中空字符串的引号，导致 git -C 的空参数被吞掉，出现 cannot change to pull；尚未成功检查／同步任务仓库，也未执行集群资源检查或计算。
+
+## 2026-12-03 02:29 +08:00：修正脚本传输后重试仓库同步（预先记录）
+
+- 目的与权限同前次：健康检查、明确任务仓库 clone/pull、轻量资源检查。
+- 改用字面量脚本通过标准输入发送给 ssh 的 bash -s，保留 shell 引号；使用同一专用代理，不重启、不结束其他连接。
+- 结果：仓库已成功 clone 到 /home/xmz/projects/em-bio，提交 22ebe1d；Python 为 3.10.12，sbatch 可用，compute 分区可用、节点 48 CPU、约 252 GiB 内存和 1 GPU。仅查看了作业状态，未操作其他任务。PowerShell 最后添加的 CR 导致末尾 df 参数带 CR，磁盘检查未成功；其余资源信息已取得。
+
+## 2026-12-03 02:32 +08:00：环境路径、磁盘与本任务资源预检（预先记录）
+
+- 使用 Python subprocess 以明确的 UTF-8/LF 字节传输管理脚本，避免 PowerShell 原生 stdin 的末行 CR。复用当前代理，先健康检查，再在已确认仓库 pull。
+- pull 后只检查可用 Python/uv、任务目录磁盘和 Slurm 节点资源摘要；不安装环境、不提交计算、不查看其他任务详情。
+- 结果：待执行。

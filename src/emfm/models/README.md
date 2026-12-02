@@ -1,0 +1,18 @@
+# Conditional distribution models
+
+`mixture_regression.py` implements a finite mixture of dose regressions with
+diagonal component covariance and dose-dependent softmax gating. It uses exact
+responsibilities, weighted least squares, constrained variance updates, and a
+numerical gating update accepted only when its objective improves. The model
+records the penalized observed likelihood and rejects decreasing iterations.
+This is a generalized EM implementation, not a claim of global optimality.
+
+Input: encoded nonnegative doses and a fixed continuous target representation.
+Output: conditional means, log densities and samples in that same target space.
+The dose-design scale is fitted using training doses only. Components are
+statistical approximations, not validated cell types or biological mechanisms.
+
+Setting one component provides a unimodal regression baseline. Model selection,
+representation fitting, experimental splitting and timing belong to the
+benchmark protocol, not this model. Synthetic tests check numerical behavior;
+they cannot establish scientific superiority.
