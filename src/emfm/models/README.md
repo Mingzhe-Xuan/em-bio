@@ -16,3 +16,8 @@ Setting one component provides a unimodal regression baseline. Model selection,
 representation fitting, experimental splitting and timing belong to the
 benchmark protocol, not this model. Synthetic tests check numerical behavior;
 they cannot establish scientific superiority.
+
+`direct_regression.py` is a matched L-BFGS-B control for the same mixture family,
+initialization, gate penalty and variance constraint. Its observed-likelihood
+gradient is checked against finite differences. It may outperform EM; the
+comparison is intended to separate optimizer and modeling contributions.

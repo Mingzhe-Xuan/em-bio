@@ -26,3 +26,8 @@ dose comparisons or claims about viability.
 
 Source: `cole-trapnell-lab/sci-plex`, commit
 `079639c50811dd43a206a779ab2f0199a147c98f`, files under `small_screen/`.
+
+`splits.py` holds out whole drug-dose conditions, optionally across plates.
+`preprocessing.py` learns variable-gene selection and PCA from training counts
+only. Library-size normalization uses each input cell's own observed count sum.
+No preprocessing is fitted on validation/test cells.

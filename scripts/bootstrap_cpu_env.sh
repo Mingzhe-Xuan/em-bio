@@ -5,6 +5,7 @@ test -f configs/requirements-cpu.txt
 test -f pyproject.toml
 : "${ALL_PROXY:?Explicit task proxy is required}"
 mkdir -p cache/bootstrap logs
+export PIP_CACHE_DIR="$PWD/cache/pip"
 python3 -m venv --without-pip .venv
 for task_package in PySocks/1.7.1 pip/25.1.1; do
   task_name=${task_package%/*}

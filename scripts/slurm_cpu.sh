@@ -10,6 +10,7 @@
 set -euo pipefail
 test -n "${SLURM_JOB_ID:-}"
 cd "${SLURM_SUBMIT_DIR:?}"
+unset ALL_PROXY HTTP_PROXY HTTPS_PROXY all_proxy http_proxy https_proxy
 export PYTHONPATH="$PWD/src"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export OPENBLAS_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"

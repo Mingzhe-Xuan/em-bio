@@ -18,6 +18,7 @@ from emfm.data.sciplex2 import read_observations, recover_metadata
 from emfm.data.splits import dose_holdout
 from emfm.evaluation.distributions import rmse, sliced_wasserstein
 from emfm.models.empirical import EmpiricalDose
+from emfm.models.direct_regression import DoseMixtureDirect
 from emfm.models.mixture_regression import DoseMixtureEM
 
 
@@ -33,6 +34,7 @@ def main():
     parser.add_argument("--components", nargs="+", type=int, default=[1, 2, 3])
     parser.add_argument("--initializations", type=int, default=2)
     parser.add_argument("--max-iter", type=int, default=100)
+    parser.add_argument("--include-direct", action="store_true")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("pilot_%Y%m%dT%H%M%SZ"))
     args = parser.parse_args()
@@ -57,9 +59,17 @@ def main():
         group = handle["X"]
         counts = csr_matrix((group["data"][()], group["indices"][()], group["indptr"][()]),
                             shape=tuple(group.attrs["shape"]))
+    if not np.isfinite(counts.data).all() or np.any(counts.data < 0):
+        raise ValueError("Raw count matrix contains nonfinite or negative entries")
+    if not np.allclose(counts.data, np.rint(counts.data), rtol=0, atol=1e-6):
+        raise ValueError("This benchmark requires raw integer UMI counts, not pre-normalized values")
+    row_totals = np.asarray(counts.sum(axis=1)).ravel()
+    annotated_totals = np.asarray([observation["ncounts"] for observation in observations])
     summary = {"hash_qc_cells": identity_summary["accepted_cells_hash_qc_only"],
                "hash_and_rna_qc_cells": sum(r["accepted"] for r in records),
-               "rna_qc": {"min_counts": 500, "min_genes": 500, "max_percent_mito": 20}}
+               "rna_qc": {"min_counts": 500, "min_genes": 500, "max_percent_mito": 20},
+               "raw_integer_counts_verified": True,
+               "matrix_row_sums_match_ncounts": bool(np.allclose(row_totals, annotated_totals))}
     (output / "cohort.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     all_results = []
     for drug in args.drugs:
@@ -80,13 +90,16 @@ def main():
                                 feature_indices=representation.feature_indices_)
             specifications = [("empirical_nearest", None), ("empirical_adjacent_mixture", None)]
             specifications += [(f"mixture_em_k{k}", k) for k in args.components]
+            if args.include_direct:
+                specifications += [(f"mixture_direct_k{k}", k) for k in args.components]
             for name, component_count in specifications:
                 before = time.perf_counter()
                 if component_count is None:
                     model = EmpiricalDose(interpolate=(name == "empirical_adjacent_mixture")).fit(train_doses, train_target)
                 else:
-                    candidates = [DoseMixtureEM(components=component_count, degree=2, max_iter=args.max_iter,
-                                               seed=args.seed + start).fit(train_doses, train_target)
+                    estimator = DoseMixtureDirect if name.startswith("mixture_direct") else DoseMixtureEM
+                    candidates = [estimator(components=component_count, degree=2, max_iter=args.max_iter,
+                                            seed=args.seed + start).fit(train_doses, train_target)
                                   for start in range(args.initializations)]
                     model = max(candidates, key=lambda candidate: candidate.objective_history_[-1])
                 fit_seconds = time.perf_counter() - before
