@@ -29,3 +29,29 @@ cannot be loaded unchanged. Frozen SE plus a newly trained ST is a different
 pipeline from an unchanged pretrained ST. State's bundled scGPT-chemical path
 uses `argmax` on perturbation vectors and cannot use these continuous covariates
 without a model change. See [the capability audit](../../../docs/research/baselines.md).
+
+## Gene ordering
+
+`GeneAlignment` builds an explicit one-to-one plan from source columns to a
+model's ordered vocabulary. It accepts dense arrays and SciPy sparse matrices,
+preserving cell order and values. Missing genes raise by default. Optional
+zero-padding must be requested explicitly and is listed in `report()`.
+
+```python
+from emfm.adapters import GeneAlignment
+
+alignment = GeneAlignment(
+    source_genes=["AARS", "TSPAN6"], target_genes=["TSPAN6", "AARS1"],
+    source_for_target={"AARS1": "AARS"})  # requires external identity evidence
+aligned = alignment.apply([[2, 7]])  # [[7, 2]]
+```
+
+The helper does not invent aliases, strip suffixes, aggregate columns, or
+normalize expression. Explicit mappings must have their own provenance and
+cannot reuse a source column or override an exact name match. Validate aliases
+against a frozen annotation release, then retain the mapping and `report()`
+inside the run artifacts. Do not treat an unmatched name as proof that the gene
+was biologically unmeasured. See [the metadata audit](../../../docs/research/data-audit.md).
+
+Each encoder must still follow its documented expression preprocessing. A
+correct gene-order plan alone does not validate an embedding or prediction.

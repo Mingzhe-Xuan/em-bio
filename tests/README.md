@@ -13,3 +13,8 @@ Condition-adapter tests additionally protect train-only dose scaling and
 explicit label coverage: an unrepresented query may not silently become a
 control prediction. They do not execute a foundation model or validate its
 scientific accuracy.
+
+Gene-alignment fixtures verify model column order, preserved cell rows and
+values, sparse/dense consistency, explicit missing-gene padding, and rejection
+of ambiguous or reused source mappings. They validate an interface contract;
+gene-annotation proposals and scientific outcomes need separate evidence.
