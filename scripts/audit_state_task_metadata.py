@@ -6,11 +6,14 @@ import os
 import numbers
 from pathlib import Path
 import pickle
+import subprocess
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, default=Path("models/state-st-se-metadata"))
+    parser.add_argument('--terms', nargs='+', default=[
+        'dexameth', 'nutlin', 'vorinostat', 'saha', 'bms345541', 'bms-345541', 'dmso', 'ethanol'])
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
         parser.error("Published task metadata inspection requires Slurm")
@@ -27,7 +30,7 @@ def main():
     if not isinstance(conditions, dict) or not conditions:
         raise ValueError("Expected a published perturbation mapping")
     widths, indices, candidates = set(), [], []
-    terms = ("dexameth", "nutlin", "vorinostat", "saha", "bms345541", "bms-345541", "dmso", "ethanol")
+    terms = tuple(term.casefold() for term in args.terms)
     for label, vector in conditions.items():
         if not isinstance(label, str) or not isinstance(vector, torch.Tensor) or vector.ndim != 1:
             raise ValueError("Unexpected condition label/vector representation")
@@ -56,7 +59,12 @@ def main():
         else:
             summaries[key] = {"type": type(value).__name__, "length": len(value),
                               "first_five": [str(x) for x in list(value)[:5]]}
-    result = {"job_id": os.environ["SLURM_JOB_ID"], "repository": manifest["repository"],
+    commit = os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(
+        ['git', 'rev-parse', 'HEAD'], text=True).strip()
+    result = {"job_id": os.environ["SLURM_JOB_ID"], 'commit': commit,
+              'search_terms': list(terms),
+              'asset_manifest_sha256': sha256_file('configs/state-st-se-metadata-assets.json'),
+              "repository": manifest["repository"],
               "revision": manifest["revision"], "condition_count": len(conditions),
               "condition_widths": sorted(widths), "candidate_labels_not_yet_identity_mappings": candidates,
               "variable_metadata": summaries,
