@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-def load_condition_map(path: Path):
+def load_publisher_metadata(path: Path):
     """Read an integrity-checked map without allowing arbitrary pickle globals.
 
     The caller must verify the pinned publisher digest before using this reader.
@@ -32,7 +32,13 @@ def load_condition_map(path: Path):
         type(np.dtype("U1")),
     ]
     with torch.serialization.safe_globals(primitives):
-        mapping = torch.load(path, map_location="cpu", weights_only=True)
+        return torch.load(path, map_location="cpu", weights_only=True)
+
+
+def load_condition_map(path: Path):
+    import torch
+
+    mapping = load_publisher_metadata(path)
     if not isinstance(mapping, dict) or not mapping:
         raise ValueError("Expected a nonempty condition mapping")
     if any(not isinstance(key, str) or not isinstance(value, torch.Tensor)

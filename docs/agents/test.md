@@ -422,3 +422,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-03T23:54:50+08:00：实际元数据CLI help/terms、无Slurm exit2、编译/diff通过，未新增或改变数值模型；v9全部20记录SHA、四独立exit/commit/预测源匹配通过。第一折主/次终点及成本由已验收小JSON逐值重算，与报告表一致；生成物仍忽略，AGENTS没有改动。
 
 - 2026-12-04T00:05:16+08:00：末次纯记录验收：v10七文件源/目标全SHA、2919/2920独立exit/commit一致；两个完整embedding NPZ大小/SHA完全相同，Panobinostat三剂量精确候选标签存在。所有新相对Markdown链接、diff和AGENTS不变检查通过；仅更新研究/过程文档，无新增数值代码测试要求。
+
+## 2026-12-04T00:09:54+08:00：严格元数据reader与发布batch标签库存
+
+实现前计划：抽取已有weights-only字符串键加载器，条件map仍必须tensor值；单独允许审计已摘要固定的batch map中类型和值形状，不自动映射。微型检查NumPy1/2字符串键及safe-globals恢复不变、非字符串/空/未知全局拒绝，integer值只对通用审计reader合法、对条件图仍拒绝。审计CLI按cell-line词串输出候选和维度，不据标签推断对应1344行。既有6项Torch元数据测试和新增reader测试后发布；真实发布数据只Slurm。
+
+- 2026-12-04T00:14:15+08:00：实际7项Torch元数据微验OK（16.140秒），包括两NumPy路径safe-globals恢复、未知全局及条件图非tensor拒绝、新通用reader不放宽条件契约。CLI/全编译/diff通过；真实发布cell-type map尚需Slurm验收，不能从数值1344推断映射。

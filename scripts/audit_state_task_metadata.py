@@ -7,6 +7,7 @@ import numbers
 from pathlib import Path
 import pickle
 import subprocess
+from collections import Counter
 
 
 def main():
@@ -14,11 +15,12 @@ def main():
     parser.add_argument("--model-dir", type=Path, default=Path("models/state-st-se-metadata"))
     parser.add_argument('--terms', nargs='+', default=[
         'dexameth', 'nutlin', 'vorinostat', 'saha', 'bms345541', 'bms-345541', 'dmso', 'ethanol'])
+    parser.add_argument('--cell-line-terms', nargs='+', default=['a549', 'mcf7', 'mcf-7', 'k562', 'k-562'])
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
         parser.error("Published task metadata inspection requires Slurm")
     import torch
-    from emfm.adapters.state_metadata import load_condition_map
+    from emfm.adapters.state_metadata import load_condition_map, load_publisher_metadata
     from emfm.data.download import sha256_file
 
     manifest = json.loads(Path("configs/state-st-se-metadata-assets.json").read_text())
@@ -43,6 +45,24 @@ def main():
             candidates.append({"label": label, "onehot_index": index})
     if widths != {1138} or len(indices) != len(set(indices)):
         raise ValueError("Condition map differs from checkpoint dimensions or reuses indices")
+    cell_map = load_publisher_metadata(args.model_dir / 'cell_type_onehot_map.torch')
+    if not isinstance(cell_map, dict) or not cell_map:
+        raise ValueError('Published cell type metadata must be a nonempty dictionary')
+    cell_candidates = []
+    for label, value in cell_map.items():
+        if any(term.casefold() in str(label).casefold() for term in args.cell_line_terms):
+            item = {'label': str(label), 'key_type': type(label).__name__, 'value_type': type(value).__name__}
+            if isinstance(value, torch.Tensor):
+                item.update(shape=list(value.shape), finite=bool(torch.isfinite(value).all()))
+                if value.ndim == 1 and torch.isfinite(value).all() and torch.count_nonzero(value) == 1 and value.sum() == 1:
+                    item['onehot_index'] = int(value.argmax())
+            elif isinstance(value, numbers.Integral):
+                item['integer_value'] = int(value)
+            cell_candidates.append(item)
+    cell_summary = {'entries': len(cell_map),
+                    'key_type_counts': dict(Counter(type(k).__name__ for k in cell_map)),
+                    'value_type_counts': dict(Counter(type(v).__name__ for v in cell_map.values())),
+                    'candidate_labels_not_yet_batch_row_mappings': cell_candidates}
     # This is the fixed author's metadata, after the complete publisher hash gate above.
     with (args.model_dir / "var_dims.pkl").open("rb") as handle:
         dimensions = pickle.load(handle)
@@ -68,6 +88,7 @@ def main():
               "revision": manifest["revision"], "condition_count": len(conditions),
               "condition_widths": sorted(widths), "candidate_labels_not_yet_identity_mappings": candidates,
               "variable_metadata": summaries,
+              'cell_type_metadata': cell_summary,
               "scope": "Published metadata audit only; chemical identity/dose units and output order need verification"}
     Path(f"logs/state-task-metadata-{os.environ['SLURM_JOB_ID']}.json").write_text(
         json.dumps(result, indent=2), encoding="utf-8")

@@ -59,6 +59,16 @@ class StateMetadataTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     load_condition_map(path)
 
+    def test_generic_publisher_reader_does_not_weaken_condition_tensor_contract(self):
+        from emfm.adapters.state_metadata import load_condition_map, load_publisher_metadata
+
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'cell-map.pt'
+            self.torch.save({'A549': 4, 'MCF7': 7}, path)
+            self.assertEqual(load_publisher_metadata(path), {'A549': 4, 'MCF7': 7})
+            with self.assertRaisesRegex(ValueError, 'tensor values'):
+                load_condition_map(path)
+
     def test_exact_chemical_prior_keeps_control_and_positive_identity(self):
         from emfm.adapters.state_metadata import dexamethasone_condition_prior
 

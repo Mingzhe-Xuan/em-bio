@@ -61,6 +61,11 @@ map with `weights_only=True`. It allows only the NumPy scalar/dtype primitives
 needed for string keys under NumPy 1.x/2.x paths, refuses unrelated globals, and
 requires string labels and tensor values. It does not replace the caller's
 full-file integrity or logical one-hot-vector checks.
+The shared `load_publisher_metadata` uses the same narrow weights-only/global
+allowlist for other already hash-verified publisher files. Its generic return
+value must be inspected separately; it does not relax the condition-map schema.
+The published configuration uses `batch_col: sample` and `cell_type_key:
+cell_name`; matching a cell-type label does not establish a batch-embedding row.
 
 `load_dexamethasone_prior` checks the fixed ST condition map's full-file hash and
 uses only the exact audited Dexamethasone and generic control labels. Its output

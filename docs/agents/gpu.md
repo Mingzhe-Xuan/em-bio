@@ -438,3 +438,5 @@
 - 2026-12-03T23:54:50+08:00：本元数据库存单元发布后，新管理先复用83106端到端健康/pull最新HEAD，核对共同输入2919活跃/成功以及同名receipt/日志去重。排1GPU/1CPU/4GiB/5分钟元数据库存（afterok2919，零训练，terms含panobinostat/lbh589/vorinostat/saha/ruxolitinib/incb018424/alisertib/mln8237/jq1/dmso）。GPU单卡串行，读取已固定publisher哈希及weights-only条件图；字符串匹配仅候选，不能自动采用盐型/立体/车辆/剂量别名。未知提交状态先读不重提。
 
 - 2026-12-04T00:00:53+08:00：收到共同输入缓存2919实际0，23925×2058/19056输入基因；其embedding NPZ SHA与全人类输入缓存完全相同，不能再把词表输入差异当作已证明的原因。药物候选库存2920已提。下一仅只读先健康/pull87d6c09，确认2920实际退出与labels；同连接SFTP取2919四记录/状态和2920状态/输出/receipt到v10，全SHA后采用。不取大embedding数组，不自动采用候选药物标签或改变主终点。
+
+- 2026-12-04T00:14:15+08:00：本轮reader/库存单元发布后，一次管理先复用83106端到端健康/pull并核对发布HEAD；核实新receipt/精确job name不存在后，排原发布metadata cell-type库存1GPU/1CPU/4GiB/5分钟，原始资产全SHA与weights-only不变，--terms panobinostat dmso --cell-line-terms a549 mcf7 mcf-7 k562 k-562。只读取候选类型/维度，不自动映射sample batch；保持单卡，不重启健康代理。
