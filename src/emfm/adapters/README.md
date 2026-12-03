@@ -56,6 +56,12 @@ was biologically unmeasured. See [the metadata audit](../../../docs/research/dat
 Each encoder must still follow its documented expression preprocessing. A
 correct gene-order plan alone does not validate an embedding or prediction.
 
+`state_metadata.load_condition_map` reads a publisher-digest-verified condition
+map with `weights_only=True`. It allows only the NumPy scalar/dtype primitives
+needed for string keys under NumPy 1.x/2.x paths, refuses unrelated globals, and
+requires string labels and tensor values. It does not replace the caller's
+full-file integrity or logical one-hot-vector checks.
+
 `resolve_gene_symbols` reads either an explicitly named `gene_symbol` index or
 an explicit symbol column. It preserves order and refuses conflicting sources,
 duplicates, empty names, and an undeclared index. This covers H5AD files whose

@@ -104,3 +104,15 @@ data, never outer target RNA. New head definitions, all validation curves and
 training/search/artifact timings are retained. `--integration-smoke` labels a
 short pipeline check. `evaluate_state_dose.py` runs final metrics separately in
 the CPU environment and refuses these smoke outputs as model comparisons.
+
+`benchmark_nested_statistics.py` uses the same nested payloads while skipping
+all embedding arrays. It selects mixture size/model family only on inner dose 5,
+then refits on outer training rows before opening outer evaluation targets.
+It retains all validation candidates, empirical controls and a direct-optimizer
+comparison at the polynomial EM's selected component count. Run it in CPU Slurm;
+search, fit and prediction/evaluation costs are recorded separately.
+
+`audit_state_task_metadata.py` verifies all publisher-pinned metadata digests
+before reading perturbation labels and variable dimensions. NumPy string keys
+use a narrowly scoped weights-only reader; candidate label matches are reported
+as leads, not verified chemical/dose identity mappings.

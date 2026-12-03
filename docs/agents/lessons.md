@@ -22,3 +22,7 @@
 
 - 2026-12-03：原生 SE 类初始化时 pe_embedding=None，但发布 safetensors 含该冻结表。须按官方外部注入接口在严格加载前注册，并核对字典行次序／值；不能用 strict=False 或加载后覆盖来隐藏契约错误。实际 kernel 成功与完整模型加载成功是两项不同证据。
 - 2026-12-03：Vlab 断开本地代理后，服务器仍可能保留回环监听。此次仅在本地无 SSH、句柄明确退出、用户 sshd 的唯一旧 PID／启动时间与任务代理窗口吻合后，按 AGENTS.md 精确结束该子进程并确认端口释放。不能把这一案例推广成结束所有 sshd 的理由；一次性管理连接以程序检查健康／pull／去重门禁，可减少长交互连接中断造成的提交状态不明。
+
+- 2026-12-03：发布 Torch 元数据可能以 `numpy.str_` 为键，其 pickle 路径随 NumPy 1/2 改变，完整摘要正确也会被 weights-only 默认拒绝。显式检查静态全局列表并仅在局部上下文许可 scalar／dtype 与动态字符串 dtype 类；保留 weights-only，不以 `weights_only=False` 回避契约。静态列表不包含运行中构造的 dtype 类，需合成往返检查。参照官方 [PyTorch serialization](https://docs.pytorch.org/docs/2.7/notes/serialization.html)。
+
+- Slurm 的已结束任务可能很快从控制器缓存清除，squeue -j 历史ID会非零退出。在 set -e 的管理脚本里这会中止后续独立操作。查当前队列用当前用户／精确作业名，终态优先核对本任务持久退出及完成文件；缺少历史队列项不能证明成功或失败。

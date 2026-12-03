@@ -15,6 +15,7 @@ def main():
     if not os.environ.get("SLURM_JOB_ID"):
         parser.error("Published task metadata inspection requires Slurm")
     import torch
+    from emfm.adapters.state_metadata import load_condition_map
     from emfm.data.download import sha256_file
 
     manifest = json.loads(Path("configs/state-st-se-metadata-assets.json").read_text())
@@ -22,7 +23,7 @@ def main():
         path = args.model_dir / asset["filename"]
         if path.stat().st_size != asset["size"] or sha256_file(path) != asset["sha256"]:
             raise ValueError("Task metadata failed pinned publisher integrity")
-    conditions = torch.load(args.model_dir / "pert_onehot_map.pt", map_location="cpu", weights_only=True)
+    conditions = load_condition_map(args.model_dir / "pert_onehot_map.pt")
     if not isinstance(conditions, dict) or not conditions:
         raise ValueError("Expected a published perturbation mapping")
     widths, indices, candidates = set(), [], []
