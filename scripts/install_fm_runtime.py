@@ -15,6 +15,7 @@ from emfm.data.download import curl_chunk, download_file
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bootstrap-record", type=Path, required=True)
+    parser.add_argument("--profile", choices=("se", "st"), default="se")
     parser.add_argument("--index-url", default="https://pypi.org/simple/", choices=[
         "https://pypi.org/simple/", "https://mirrors.ustc.edu.cn/pypi/simple/",
         "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/"])
@@ -53,7 +54,9 @@ def main():
                   progress=lambda message: print(message, flush=True))
     subprocess.run(base + [str(torch_path), "--index-url", args.index_url],
                    env=env, check=True, timeout=2400)
-    subprocess.run(base + ["--requirement", "configs/requirements-state-embedding.txt", "--constraint",
+    requirements = ("configs/requirements-state-transition.txt" if args.profile == "st"
+                    else "configs/requirements-state-embedding.txt")
+    subprocess.run(base + ["--requirement", requirements, "--constraint",
                           "configs/constraints-fm.txt", "--index-url", args.index_url],
                    env=env, check=True, timeout=2400)
     source = json.loads(Path("configs/state-source.json").read_text(encoding="utf-8"))
@@ -71,9 +74,12 @@ def main():
     subprocess.run([str(python), "-m", "pip", "check"], env=env, check=True)
     freeze = subprocess.check_output([str(python), "-m", "pip", "freeze"], env=env, text=True)
     Path(f"logs/fm-runtime-freeze-{job_id}.txt").write_text(freeze, encoding="utf-8")
+    packages = ['torch', 'numpy', 'scipy', 'pandas', 'h5py', 'lightning', 'safetensors']
+    if args.profile == "st":
+        packages.append('transformers')
     versions = subprocess.check_output([str(python), "-c",
         "import json; from importlib.metadata import version; "
-        "print(json.dumps({x:version(x) for x in ['torch','numpy','scipy','pandas','h5py','lightning','safetensors']}))"],
+        f"print(json.dumps({{x:version(x) for x in {packages!r}}}))"],
         env=env, text=True)
     versions = json.loads(versions)
     if versions["torch"] != "2.7.1+cu128":
@@ -82,6 +88,7 @@ def main():
               "state_source": source, "source_path": str(source_cache / prefix / "src"),
               "torch_wheel": torch_wheel,
               "package_index": args.index_url,
+              "profile": args.profile, "requirements": requirements,
               "seconds": time.perf_counter() - started,
               "scope": "Dependency installation only; GPU kernels and model loading not yet verified"}
     Path(f"logs/fm-runtime-{job_id}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

@@ -63,3 +63,13 @@ These states are not verified cell types, and this is a classical statistical
 comparator, not an algorithmic novelty claim. Its parameter snapshot contains
 `means`, `covariances`, `observed_doses`, and `dose_weights` instead of regression
 coefficients. It must not be interpreted as the same family as polynomial GEM.
+
+## Native State ST
+
+`load_state_transition` checks pinned assets, safely reads the checkpoint, uses
+the official architecture/hyperparameters, and loads every tensor strictly. It
+also verifies saved values after loading, including shared parameter aliases.
+The fixed source's legacy `vci` imports point to the identical official
+`state.emb` module objects; conflicting installed modules are refused. This
+loader retains the published categorical condition and gene heads. Chemical
+dose/batch/output adaptations must be explicit and trained separately.

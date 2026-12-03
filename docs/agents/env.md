@@ -51,3 +51,5 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 实际 kernel 验收（Slurm 2838，源码 6c109a2）：RTX 5090、sm_120、BF16 GEMM／SDPA 均有限，SDPA 相对 CPU FP32 最大绝对误差 0.007992625，小于预设 0.04；已编译架构包含 sm_120。该阶段约 0.280 秒、峰值 CUDA 分配 22155264 字节，只代表合成 kernel。后续原生 SE 严格加载因蛋白表未注册拒绝，组合总作业 exit 1，不能称为编码完成。
 
 原生模型验收：2840 的 32 细胞和 2841 的 12163 细胞全部有限／行序通过，142 张量 strict=True、19790 行蛋白表逐值一致，BF16 RTX5090 峰值 CUDA 分配 1445530112 字节。全量编码 45.686 秒、包含加载 68.086 秒，未运行 ST 适配训练；训练显存与成本不能据此推断。Transformer／历史 vci 导入链仍待单独验证。
+
+ST 依赖追加计划：复用已记录 .venv-fm，通过 install_fm_runtime.py --profile st 安装 configs/requirements-state-transition.txt；在原固定 SE 依赖上仅增加 Transformers 4.52.3，符合固定 State pyproject 的 >=4.52.3 范围，官方发行见 https://pypi.org/project/transformers/4.52.3/ 。原发布 checkpoint 未启用 LoRA，因此本阶段不需要额外 PEFT；不更改 Torch 2.7.1+cu128、CPU 环境或全局包配置。通过单独 Slurm 作业安装并重新保存 pip check／freeze／版本；安装正常退出后才进行原生 ST 合成 forward/backward，不与 GPU 训练并发修改环境。

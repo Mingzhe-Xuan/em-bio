@@ -1,0 +1,3 @@
+-r requirements-state-embedding.txt
+# Matches the minimum used by the pinned official State source.
+transformers==4.52.3

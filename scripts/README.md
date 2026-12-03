@@ -84,3 +84,9 @@ checkpoint using CPU placement and `weights_only=True`. It records every tensor
 shape and the saved dimensions without instantiating the model or executing
 stored objects. Run it through a CPU Slurm allocation using `.venv-fm/bin/python`;
 its output is a contract audit, not a prediction result.
+
+`install_fm_runtime.py --profile st` adds the pinned Transformers dependency to
+the existing SE environment. `smoke_state_transition.py` then checks the full
+native ST checkpoint with strict tensor loading, synthetic forward shapes and
+finite nonzero backbone gradients in a single-GPU allocation. Its categorical
+inputs and gene head remain unchanged; this smoke is not a task-adapted model.
