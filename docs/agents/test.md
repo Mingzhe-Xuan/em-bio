@@ -338,3 +338,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 冻结作者commit的两notebook／hash映射／药物表和固定scPerturb转换源码，GEO原始pData用于恢复删去的hash质量与车辆信息。新取得入口复用严格范围／全SHA下载器，资产按固定URL、实际长度、观察参考SHA冻结；明确观察摘要不是发布签名。仅Slurm取得／校验／处理真实大注释，不把gzip或源文件完整性等同身份连接成功。验收：资产配置精确对应缓存出处／全SHA，CLI帮助／无Slurm拒绝、编译、已有下载回归；真实pData的完整gzip、行数／字段／cell ID连接由后续独立Slurm检查。
 
 2026-12-03T20:26+08:00实际：6个资产的完整参考大小与SHA逐一匹配；固定作者／处理源码revision和GEO URL已核对，CLI help／无Slurm exit2／编译通过。原始pData完整HTTPS取得84673357字节，观察SHA 860ba5c21846e2cfe97c39c805895982ef9db4b108cdf8b841a4a91be65024c2；仅诊断读取两行确认R表格有隐式行名，未做本地批处理。新增入口复用已通过的curl／续传，真实服务器下载与生物连接尚待Slurm。
+
+## 2026-12-03T20:28+08:00：原始SciPlex3身份与hash QC恢复
+
+实现独立流式R表格读取和作者双轴hash规则，按原始hash map／药物表核对cell line、replicate、time、catalog、dose／vehicle，再精确连接已完整H5AD索引并核查整理标签；缺失不转对照。模块只恢复身份与hash QC，RNA QC／拆分另做，不宣布生物重复独立。测试：隐式行名和cell不符／坏列数拒绝；已知／未知双轴组合、源标签或药物冲突拒绝；5的边界／+Inf合法比例／缺失比例、rt_well1排除；对照只来自作者车辆编码，24h与72h分开；H5AD标签一致／缺失／冲突。真实大注释与矩阵连接仅Slurm，完整来源记录与独立退出门禁后才打开文件。
+
+2026-12-03T20:35+08:00实际：8项原始身份／R表格／QC／整理一致性微型测试OK（0.103秒），完整CPU100项OK（7.008秒，15项可选Torch跳过）。新增CLI help／无Slurm exit2和编译通过。随后原始论文独立确认大screen四浓度，module以nM输出并复核测试；这一来源补证仅适用于SciPlex3，不改变SciPlex2单位限制。真实连接仍待来源取得，2889首个GitHub源连接超时exit1，不是数据身份失败。

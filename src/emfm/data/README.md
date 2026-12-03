@@ -63,3 +63,12 @@ matched audit, rather than rewriting provenance or weakening the audit gate.
 The optional curl task DNS cache accepts public IP addresses for direct HTTPS
 only. It retains the original hostname/TLS checks, validates the exact returned
 range, and does not change resolver configuration or enable insecure TLS.
+
+sciplex3.py reads the GEO R-quoted table with explicit row-name/cell agreement,
+joins the two original hash axes, checks the original catalog/dose/vehicle labels,
+and restores the authors' >=5 hash-count/purity thresholds and rt_well exclusion.
+Missing labels never become controls. It checks harmonized labels separately.
+The 24h cohort is separate from 72h, with no RNA QC or train/test modeling here.
+The large-screen nM dose mapping is independently supported by the original
+[paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7289078/) plus the pinned author
+dose-key source. This verification does not resolve sciPlex2 encoded units.

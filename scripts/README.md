@@ -171,3 +171,10 @@ configs/sciplex3-source-assets.json under Slurm, including the original GEO
 pData. Exact reference bytes/lengths are checked; these observed SHA values are
 not independent publisher signatures. It saves execution and immutable manifest
 provenance, supports an explicit GEO task DNS cache, and does no biological join.
+
+audit_sciplex3_metadata.py requires successful fixed-matrix and source-asset
+records plus their independent exits. It rechecks actual reference bytes, streams
+the original gzip to EOF (including its checksum), requires every matrix cell ID
+to match exactly once, and reports all label conflicts/exclusions. The 24h cohort
+contains only matched, source-verified, hash-QC-passing, label-consistent rows.
+It makes no RNA-QC, independent-replicate, prediction or causal claim.
