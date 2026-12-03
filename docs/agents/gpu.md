@@ -452,3 +452,5 @@
 - 2026-12-04T01:13+08:00：2933真实exit1且直连超时已验收；下一连接先健康/pull298fbe2，确认该源作业已停止、无同名活跃写入后，以四个本地Git blob/SHA核验源CSV向独立.sftp-partial传输。逐16KiB非pipeline确认、已有临时前缀全SHA比对、600秒有界窗口；完整SHA一致才改正式名。再排新的来源重验（不联网已有完整文件）与afterok真实CellBench轴审计，均Slurm1CPU/最多4GiB/10分钟，去重receipt和目录；保留失败来源记录，不改源码或系统网络。
 
 - 2026-12-04T01:17+08:00：四文件SFTP已完整，收到2934/35。下一连接先复用83106健康/pull新发布HEAD，读取两作业持久退出及有界错误/小audit，随后按新冻结S1030 expansion配置提交其余五条件四管线（20次HPO、15固定校准与35CPU评价，所有GPU串行）。提交前核验两个prep独立成功/配置摘要/完整任务存在、全batch预计20×0.6GiB后仍余8GiB、receipt/目录/同名前缀去重；失败不重复提交，不根据外层分数换管线。仅Slurm执行计算，不在登录节点读counts或训练。
+
+- 2026-12-04T01:25+08:00：2936–3005收到完整70项receipt，2934成功/2935明确格式失败。下一连接在兼容修复发布后先健康/pull精确HEAD，核实旧2935终止与新receipt/目录去重，再排CPU1/4GiB/10分钟audit_cellbench_csv --sources-record logs/source-assets-2934.json --run-id cellbench_axes_20261204_v2，保留v1失败目录；同时只读查看expansion首作业/队列/有界错误，不重提活跃HPO。

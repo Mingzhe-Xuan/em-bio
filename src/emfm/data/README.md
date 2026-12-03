@@ -121,3 +121,6 @@ IDs from human ERCC gene symbols. The Slurm audit entry checks independent sourc
 exit, full SHA256 and publisher Git blob hashes before caching arrays and a small
 audit. It verifies count/fraction axes only: RNA-mass/read/cell proportion
 calibration and predictive performance remain separate requirements.
+Both explicit index headers and R CSVs that omit the index-header placeholder
+are detected by exact first-row width. Every later row retains strict width;
+the first sample/gene is never discarded to repair an apparent offset.

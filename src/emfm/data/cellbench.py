@@ -3,6 +3,7 @@
 from collections import Counter
 import csv
 import gzip
+from itertools import chain
 import re
 
 import numpy as np
@@ -12,25 +13,39 @@ from scipy import sparse
 COMPONENTS = ('H1975', 'H2228', 'HCC827')
 
 
+def _indexed_csv_rows(handle):
+    reader = csv.reader(handle)
+    try:
+        header, first = next(reader), next(reader)
+    except StopIteration as error:
+        raise ValueError('Nonempty indexed CSV header and data required') from error
+    if len(first) == len(header) + 1:
+        fields, mode = header, 'R omitted row-name header'
+    elif len(first) == len(header):
+        fields, mode = header[1:], 'explicit row-name header'
+    else:
+        raise ValueError('Indexed CSV first-row width must match explicit or omitted index header')
+    if not fields or len(set(fields)) != len(fields) or any(not x for x in fields):
+        raise ValueError('Unique explicit data-column identities required')
+    return fields, chain([first], reader), mode
+
+
 def read_cellbench_pair(count_path, metadata_path):
     metadata = {}
     with gzip.open(metadata_path, 'rt', encoding='utf-8-sig', newline='') as handle:
-        reader = csv.reader(handle); header = next(reader)
-        fields = header[1:]
-        if len(header) < 2 or len(set(fields)) != len(fields) or any(not x for x in fields):
-            raise ValueError('Unique explicit metadata fields required')
+        fields, reader, metadata_format = _indexed_csv_rows(handle)
         for row in reader:
-            if len(row) != len(header) or not row[0] or row[0] in metadata:
+            if len(row) != len(fields) + 1 or not row[0] or row[0] in metadata:
                 raise ValueError('Unique complete metadata sample IDs and rows required')
             metadata[row[0]] = dict(zip(fields, row[1:]))
     values, columns, pointers, genes, gene_set = [], [], [0], [], set()
     with gzip.open(count_path, 'rt', encoding='utf-8-sig', newline='') as handle:
-        reader = csv.reader(handle); header = next(reader); cells = header[1:]
+        cells, reader, count_format = _indexed_csv_rows(handle)
         if (not cells or len(set(cells)) != len(cells) or any(not x for x in cells)
                 or set(cells) != set(metadata)):
             raise ValueError('Exact unique count/metadata cell IDs required')
         for row in reader:
-            if len(row) != len(header) or not row[0] or row[0] in gene_set:
+            if len(row) != len(cells) + 1 or not row[0] or row[0] in gene_set:
                 raise ValueError('Unique complete gene identities and count rows required')
             numeric = np.asarray(row[1:], dtype=np.float64)
             if (not np.isfinite(numeric).all() or np.any(numeric < 0)
@@ -63,6 +78,7 @@ def read_cellbench_pair(count_path, metadata_path):
         observed = sorted({metadata[cell][field] for cell in cells})
         inventory[field] = {'unique_values': len(observed), 'values_or_first_three': observed if len(observed) <= 20 else observed[:3]}
     audit = {'cells': len(cells), 'genes': len(genes), 'nonzero_counts': counts.nnz,
+             'csv_index_formats': {'counts': count_format, 'metadata': metadata_format},
              'count_representation': 'finite nonnegative integer-like author CSV, not independent raw-read reconstruction',
              'zero_library_cells_retained': int(np.sum(libraries == 0)),
              'library_min_median_max': [float(libraries.min()), float(np.median(libraries)), float(libraries.max())],

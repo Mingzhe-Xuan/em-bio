@@ -48,6 +48,28 @@ class CellbenchTests(unittest.TestCase):
         self.assertEqual(records[0]['source_metadata']['H1975_prop'],'NA')
         self.assertFalse(audit['count_and_fraction_contract_satisfied'])
 
+    def test_R_omitted_index_header_preserves_first_sample_gene_and_annotation(self):
+        with tempfile.TemporaryDirectory() as root:
+            paths=self.fixture(root);expected=read_cellbench_pair(*paths)
+            for path in paths:
+                with gzip.open(path,'rt',newline='') as handle:rows=list(csv.reader(handle))
+                rows[0]=rows[0][1:]
+                with gzip.open(path,'wt',newline='') as handle:csv.writer(handle).writerows(rows)
+            actual=read_cellbench_pair(*paths)
+        np.testing.assert_array_equal(actual[0].toarray(),expected[0].toarray())
+        for index in range(1,5):np.testing.assert_array_equal(actual[index],expected[index])
+        self.assertEqual(actual[5],expected[5])
+        self.assertEqual(actual[6]['csv_index_formats'],{'counts':'R omitted row-name header','metadata':'R omitted row-name header'})
+
+    def test_irregular_csv_widths_are_not_guessed_or_skipped(self):
+        for which in (0,1):
+            with self.subTest(which=which),tempfile.TemporaryDirectory() as root:
+                paths=self.fixture(root)
+                with gzip.open(paths[which],'rt',newline='') as handle:rows=list(csv.reader(handle))
+                rows[1]=rows[1]+['extra','extra']
+                with gzip.open(paths[which],'wt',newline='') as handle:csv.writer(handle).writerows(rows)
+                with self.assertRaisesRegex(ValueError,'first-row width'):read_cellbench_pair(*paths)
+
     def test_duplicate_or_mismatched_identity_and_invalid_count_representations_refused(self):
         for changes in [dict(wrong_id=True),dict(duplicate_gene=True),dict(value=-1),dict(value=.5),dict(value=np.nan)]:
             with self.subTest(changes=changes),tempfile.TemporaryDirectory() as root:
