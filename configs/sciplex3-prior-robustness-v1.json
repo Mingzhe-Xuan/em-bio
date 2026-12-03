@@ -1,0 +1,21 @@
+{
+  "scope": "Exploratory strengthening of the first external baseline after its outer score was observed; not a new confirmatory claim",
+  "data_dir": "runs/prediction-data/sciplex3_pred50_outer100_20261203_v1",
+  "data_config_sha256": "4ed9c85444ab277352ad0d0f2e776898b921c09a75d6fafde91836c2707c8492",
+  "task": "S1030_A549",
+  "dose": 100,
+  "selection_metric": "replicate-macro",
+  "seed": 0,
+  "learning_rates": [0.0001, 0.00003],
+  "steps": [100, 300, 1000],
+  "warmup_steps": 200,
+  "set_size": 256,
+  "sets_per_step": 4,
+  "pipelines": [
+    {"key": "dose_raw", "condition_initialization": "published-panobinostat-dose", "variance_calibration": "none", "fixed_training_trace_postprocessing": true},
+    {"key": "mean_raw", "condition_initialization": "published-drug-mean", "variance_calibration": "none", "fixed_training_trace_postprocessing": true},
+    {"key": "dose_calhpo", "condition_initialization": "published-panobinostat-dose", "variance_calibration": "training-trace", "fixed_training_trace_postprocessing": false}
+  ],
+  "retain_previous_pipelines": ["zero raw HPO", "fixed training-only calibrated zero HPO", "all empirical/statistical comparators"],
+  "interpretation": "Report every pipeline. Do not select a weaker FM using outer scores, change the main endpoint, or interpret MC variation as a biological noninferiority interval."
+}

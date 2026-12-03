@@ -94,3 +94,5 @@
 - 2026-12-04T00:14:15+08:00：抽取原有严格weights-only加载器并保留条件map的字符串/tensor门禁，扩展cell-type候选库存；7项Torch测试通过。独立核对厂家S1030证书与Tahoe Panobinostat结构字段一致。固定官方配置明确batch_col=sample、cell_type_key=cell_name，cell-type标签不能直接索引1344个batch embedding。进入发布/Slurm库存验收。
 
 - 2026-12-04T00:29:52+08:00：实现来源核验S1030的药物均值与7维发布剂量basis先验，保留0/50/500/5000nM原生节点的初始条件输入、范围外明确clip和训练限定数值残差；spec随checkpoint严格恢复。138CPU及独立Torch微验通过，旧Dex/3/4维结果不变。此为强化基线，不作新方法贡献；真实原生smoke成功后才正式HPO/固定与校准感知评价。
+
+- 2026-12-04T00:36:10+08:00：在实际运行前固定首折药物先验鲁棒性计划：dose节点raw-HPO+固定校准、mean raw-HPO+固定校准、dose节点校准感知HPO；旧zero/强校准和所有统计基线保留。不用外层结果挑较弱FM，明确仍是已见外层分数的开发折。
