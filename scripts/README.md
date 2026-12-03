@@ -217,3 +217,13 @@ supervised ridge. `run_cellbench_counts.py --representation-cache ...` reruns
 the existing statistics on exactly the encoder-visible aggregated gene counts.
 SE-100M uses its own `--model-dir` and `--asset-manifest`; it is a size control
 within one model family. The full encoding cache cost is shared across folds.
+`sftp_server_gate.sh` is the remote command for native Windows OpenSSH SFTP:
+`sftp -o ClearAllForwardings=yes -s "/bin/bash /home/xmz/projects/em-bio/scripts/sftp_server_gate.sh" Guqq2`.
+It verifies the existing loopback proxy and pulls the task repository before
+starting the system SFTP server. Diagnostics go to stderr; stdout is protocol
+only. Transfer to a separate partial file, verify any resumed prefix first, and
+check the complete publisher checksum before adopting the final filename.
+`install_geneformer_runtime.py --network-mode direct` selects a process-only
+direct route after probing the actual package page. The default remains
+`loopback-socks`. Both keep full asset, bootstrap and State-environment integrity
+checks; a package-index root HEAD response does not decide package reachability.

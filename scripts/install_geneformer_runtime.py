@@ -39,6 +39,30 @@ def execute_installs(commands, environment, runner=None):
     for command in commands:runner(command,env=environment,check=True,timeout=2400)
 
 
+def network_environment(root, mode):
+    if mode not in ('direct','loopback-socks'):
+        raise ValueError('Explicit direct or loopback-socks route required')
+    environment=dict(os.environ)
+    for key in ('ALL_PROXY','HTTP_PROXY','HTTPS_PROXY','all_proxy','http_proxy','https_proxy','NO_PROXY','no_proxy'):
+        environment.pop(key,None)
+    environment.update(UV_CACHE_DIR=str(Path(root)/'cache/uv'),UV_NO_PROGRESS='1',UV_HTTP_TIMEOUT='60',UV_HTTP_RETRIES='1')
+    if mode=='loopback-socks':
+        environment.update(ALL_PROXY='socks5h://127.0.0.1:1080',HTTP_PROXY='socks5h://127.0.0.1:1080',HTTPS_PROXY='socks5h://127.0.0.1:1080')
+    else:
+        environment['NO_PROXY']='*'
+    return environment
+
+
+def health_commands(index_url, mode):
+    route=['--proxy','socks5h://127.0.0.1:1080','--noproxy',''] if mode=='loopback-socks' else ['--noproxy','*']
+    base=['curl','--disable',*route,'--fail','--silent','--show-error','--connect-timeout','10',
+          '--max-time','25','--output',os.devnull]
+    commands=[]
+    if mode=='loopback-socks':commands.append(base+['--head','https://github.com/'])
+    commands.append(base+['--location','--max-filesize','1048576',index_url.rstrip('/')+'/transformers/'])
+    return commands
+
+
 def base_fingerprint(root):
     base=Path(root)/'.venv-fm';python=base/'bin/python'
     freeze=subprocess.check_output([str(python),'-m','pip','freeze'],text=True)
@@ -52,6 +76,7 @@ def base_fingerprint(root):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bootstrap-record',type=Path)
+    parser.add_argument('--network-mode',choices=('direct','loopback-socks'),default='loopback-socks')
     parser.add_argument('--index-url',choices=('https://pypi.org/simple/','https://mirrors.ustc.edu.cn/pypi/simple/'),
                         default='https://mirrors.ustc.edu.cn/pypi/simple/')
     args=parser.parse_args()
@@ -87,14 +112,9 @@ def main():
         remaining+=max(0,a['size']-max(sizes,default=0))
     required=(8+pending*.6+1.5)*2**30+remaining
     if shutil.disk_usage(root).free<=required:raise ValueError('Insufficient disk after full pending-output/environment reserves')
-    environment=dict(os.environ)
-    environment.update(UV_CACHE_DIR=str(root/'cache/uv'),UV_NO_PROGRESS='1',UV_HTTP_TIMEOUT='60',UV_HTTP_RETRIES='1',
-                       ALL_PROXY='socks5h://127.0.0.1:1080',HTTP_PROXY='socks5h://127.0.0.1:1080',HTTPS_PROXY='socks5h://127.0.0.1:1080')
-    for key in ('all_proxy','http_proxy','https_proxy','NO_PROXY','no_proxy'):environment.pop(key,None)
-    for url in ('https://github.com/',args.index_url):
-        subprocess.run(['curl','--disable','--proxy','socks5h://127.0.0.1:1080','--noproxy','','--head','--fail',
-            '--silent','--show-error','--connect-timeout','10','--max-time','25','--output',os.devnull,url],
-            env=environment,check=True,timeout=30)
+    environment=network_environment(root,args.network_mode)
+    for command in health_commands(args.index_url,args.network_mode):
+        subprocess.run(command,env=environment,check=True,timeout=30)
     python=target/'bin/python'
     if args.bootstrap_record is None:
         interpreter=Path(subprocess.check_output([str(base/'bin/python'),'-c','import sys; print(sys._base_executable)'],text=True).strip()).resolve()
@@ -123,7 +143,7 @@ def main():
             'bootstrap_record':str(bootstrap_path),'packages':versions,'base_fingerprint_verified_unchanged':True,
             'base_fingerprint_scope':'Full installed distribution freeze plus six selected core code files; no claim of whole-tree hashing',
             'requirements_sha256':sha256_file('configs/requirements-geneformer-runtime.txt'),
-            'index_url':args.index_url,'link_mode':'hardlink','seconds':time.perf_counter()-started,
+            'index_url':args.index_url,'network_mode':args.network_mode,'link_mode':'hardlink','seconds':time.perf_counter()-started,
             'scope':'Dependency runtime only; native GF source/model/GPU outputs not yet verified'}
     Path(f'logs/gf-runtime-{job}.json').write_text(json.dumps(record,indent=2));print(json.dumps(record),flush=True)
 

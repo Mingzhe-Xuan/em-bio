@@ -80,3 +80,4 @@ ST 依赖追加计划：复用已记录 .venv-fm，通过 install_fm_runtime.py 
 原生包导入/GPU加载/输出一致性分别验收；依赖安装成功不代表模型比较成功。
 
 - 2026-12-04T03:05+08:00：3013实际exit1，USTC索引的计算节点代理HEAD返回403，发生在python -m venv之前，无bootstrap记录、未执行安装。换已有CLI支持的官方PyPI索引重排，不变更任何依赖版本或默认安装安全门禁；原State环境未被写入。先核对无活跃写入和目标目录，再创建新环境。
+- 2026-12-04T04:10+08:00：3022实际包端点实测USTC direct 200/142084字节/0.378秒，与代理页SHA相同；USTC root HEAD403不能证明安装不可用。下一隔离安装改为显式 `--network-mode direct --index-url https://mirrors.ustc.edu.cn/pypi/simple/`，进程内清继承代理/NO_PROXY=*，创建前仍验证实际包页。`.venv-gf`固定Python/Torch/18依赖、hardlink缓存、磁盘/旧State前后指纹和bootstrap门禁不变；新失败不覆盖部分环境，凭确切bootstrap恢复。旧计划PyPI代理未提交，不因其root检查重复占联网作业。
