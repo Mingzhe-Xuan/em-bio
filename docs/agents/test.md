@@ -392,3 +392,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 固定官方loader用max>35或int(sum(expm1))>5000000猜raw；低计数整数可落入log分支。外部尚未编码/训练，改为显式提供原生支持的log1p(raw counts)，不做库归一化，记录raw歧义及输入语义，保留raw可选和所有原结果。测试：小整数raw歧义例、log1p往返及原生分支阈值检查、负/非整数/非有限/零库拒绝，不修改输入。新共同词表选项明确裁输入并导出原轴mask，缓存校验须区分policy，不能仅裁输出声称输入相同。CLI/编译和回归后发布；原排队smoke/full在开始时记录实际版本/参数，未跑的外部输入不构成改动旧预测。
 
 - 2026-12-03T22:46+08:00：实际：3项计数格式测试OK（0.138秒）；117项CPU回归OK（10.722秒，15项可选Torch跳过），compileall、CLI及diff通过。尚未在本地真实数据编码；外部GPU smoke/full仍需实际验收。
+
+## 2026-12-03T22:55+08:00：外部不泄漏预测payload及通用任务身份
+
+实现前测试计划：已核验cohort与full原生缓存必须有独立exit、完整config/loading/artifact哈希、完全相同cell/global行与输入gene mask；partial缓存不可比较。纯微型数据检查整剂量/培养单位隔离、跨cell line对照不混合、每replicate最低数不足明确排除、global/cohort轴保留、query表达或embedding变化不影响训练，query不输出embedding。通用任务ID仅字母数字下划线且必须在prep完成拆分中，NaN/重复/未知剂量和路径注入拒绝，旧Dex等协议保持。真实payload仅Slurm，CLI/编译、完整CPU回归后发布；外部条件阈值未冻结前不排预测训练。
+
+- 2026-12-03T22:53:44+08:00：实际：6项外部cache/payload/entry检查通过（此前1.200秒，新增失败独立exit分支后复验OK）；完整CPU123项OK（11.748秒，15项可选Torch跳过），CLI help、无Slurm exit2、全compileall、diff/AGENTS不变检查通过。真实数据准备仍需Slurm，不按微型成功声称外部结果。上条计划22:55为预估时刻，本条使用系统实时时钟。

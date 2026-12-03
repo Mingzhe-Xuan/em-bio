@@ -50,7 +50,7 @@ def main():
     output = Path('runs/state') / args.run_id
     output.mkdir(parents=True, exist_ok=False)
     config = {key: str(value) if isinstance(value, Path) else value for key, value in vars(args).items()}
-    config.update(commit=commit, job_id=os.environ['SLURM_JOB_ID'],
+    config.update(schema_version=1, commit=commit, job_id=os.environ['SLURM_JOB_ID'],
                   cohort_commit=cohort_done['commit'], cohort_config_sha256=cohort_done['config_sha256'],
                   data_sha256=cohort_done['matrix_observed_sha256'], expected_width=2058,
                   scope='Partial integration encoding only' if args.max_cells is not None else
@@ -113,7 +113,9 @@ def main():
                         input_mask=input_mask, mapped_original_var_indices=genes['original_var_indices'][mapped])
     artifacts = {name: {'size': (output / name).stat().st_size, 'sha256': sha256_file(output / name)}
                  for name in ('embeddings.npz', 'vocabulary.npz')}
-    result = {'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'], 'cells': len(records),
+    result = {'schema_version': 1, 'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'],
+              'config_sha256': sha256_file(output / 'config.json'),
+              'loading_sha256': sha256_file(output / 'loading.json'), 'cells': len(records),
               'source_cohort_cells': source_cells, 'embedding_dimensions': width,
               'partial_integration_only': args.max_cells is not None,
               'source_human_genes': len(symbols), 'exact_mapped_genes': int(mapped.sum()),

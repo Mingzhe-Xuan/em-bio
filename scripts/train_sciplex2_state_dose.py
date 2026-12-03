@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--drugs", nargs="+", choices=("Dex", "Nutlin", "SAHA", "BMS"), default=["Dex"])
+    parser.add_argument("--drugs", nargs="+", default=["Dex"])
     parser.add_argument("--doses", nargs="+", type=float, default=[1., 10.])
     parser.add_argument("--learning-rates", nargs="+", type=float, default=[1e-4, 3e-5])
     parser.add_argument("--steps", nargs="+", type=int, default=[100, 300, 1000])
@@ -44,13 +44,14 @@ def main():
     from emfm.models.state_dose_adapter import adapt_state_to_dose, load_adapted_state_task
     from emfm.models.state_dose_training import fit_state_task, predict_genes, training_trace_calibration
     from emfm.evaluation.calibration import scale_about_sample_mean
-    from emfm.data.prediction_task import project_gene_samples
+    from emfm.data.prediction_task import project_gene_samples, validate_task_requests
     from emfm.evaluation.distributions import sliced_wasserstein, centered_sliced_wasserstein, rmse
 
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise ValueError("Exactly one allocated CUDA device is required")
     prep = json.loads((args.data_dir / "config.json").read_text())
     preparation = json.loads((args.data_dir / "completed.json").read_text())
+    validate_task_requests(prep, preparation, args.drugs, args.doses)
     if (prep["expected_width"] != 2058 or prep["embedding_repository"] != "arcinstitute/SE-600M"
             or prep["commit"] != preparation["commit"]):
         raise ValueError("Published ST requires verified SE-600M 2058-dimensional inputs")

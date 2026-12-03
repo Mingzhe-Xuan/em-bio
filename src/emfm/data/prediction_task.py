@@ -2,6 +2,26 @@
 
 import numpy as np
 
+
+def validate_task_ids(tasks):
+    import re
+
+    if (not tasks or len(set(tasks)) != len(tasks)
+            or any(not isinstance(x, str) or not re.fullmatch(r'[A-Za-z0-9_]{1,80}', x) for x in tasks)):
+        raise ValueError('Unique safe task IDs required')
+
+
+def validate_task_requests(preparation, completed, tasks, doses):
+    """Accept only safe, explicit task/dose pairs in the completed preparation."""
+    validate_task_ids(tasks)
+    if (preparation['commit'] != completed['commit'] or not tasks or not doses
+            or len(set(doses)) != len(doses)
+            or not np.isfinite(doses).all() or any(d <= 0 for d in doses)):
+        raise ValueError('Unique safe task IDs and finite positive doses from the completed preparation required')
+    allowed = {(r['drug'], r['outer_dose']) for r in completed['splits'] if r['stage'] == 'outer'}
+    if any((task, dose) not in allowed for task in tasks for dose in doses):
+        raise ValueError('Requested task/dose absent from completed preparation')
+
 from emfm.data.preprocessing import TrainingRepresentation
 
 

@@ -12,8 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--drugs", nargs="+", choices=("Dex", "Nutlin", "SAHA", "BMS"),
-                        default=["Dex", "Nutlin", "SAHA", "BMS"])
+    parser.add_argument("--drugs", nargs="+", default=["Dex", "Nutlin", "SAHA", "BMS"])
     parser.add_argument("--doses", nargs="+", type=float, default=[1., 10.])
     parser.add_argument("--max-iter", type=int, default=100)
     parser.add_argument("--initializations", type=int, default=2)
@@ -26,13 +25,16 @@ def main():
     if args.max_iter < 1 or args.initializations < 1:
         parser.error("Positive fitting budgets are required")
     import numpy as np
-    from emfm.data.prediction_task import project_gene_samples
+    from emfm.data.prediction_task import project_gene_samples, validate_task_requests
     from emfm.models.empirical import EmpiricalDose
     from emfm.models.mixture_regression import DoseMixtureEM
     from emfm.models.direct_regression import DoseMixtureDirect
     from emfm.models.shared_states import SharedStateDoseEM
     from emfm.evaluation.distributions import sliced_wasserstein, centered_sliced_wasserstein, rmse
 
+    prep = json.loads((args.data_dir / "config.json").read_text())
+    preparation = json.loads((args.data_dir / "completed.json").read_text())
+    validate_task_requests(prep, preparation, args.drugs, args.doses)
     output = Path("runs/nested-statistics") / args.run_id
     output.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
@@ -40,9 +42,6 @@ def main():
     config.update(commit=commit, job_id=os.environ["SLURM_JOB_ID"],
                   scope="RNA-only nested exploration; no target embeddings read")
     (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
-    prep = json.loads((args.data_dir / "config.json").read_text())
-    if not (args.data_dir / "completed.json").is_file():
-        raise ValueError("Completed task preparation is required")
 
     def payload(path):
         with np.load(path, allow_pickle=False) as handle:

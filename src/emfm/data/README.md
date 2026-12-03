@@ -98,3 +98,13 @@ explicit log input satisfies the native log-branch bounds. Existing raw-input
 results remain separate. The external encoder also records an input gene mask:
 native-vocabulary mode actually restricts the input, whereas restricting output
 genes alone does not establish equal model inputs.
+
+external_prediction.py requires a full native cache with matching source,
+config/loading/artifact hashes, independent exit and exact cell/gene axes. It
+creates separate catalog/cell-line task IDs while preserving original drug and
+unit identities in the source cohort. Eligibility uses per-dose replicate cell
+counts before fitting; excluded cases are explicit. Outer and inner whole-dose
+holdouts each fit their own training features/PCA. Payloads preserve global and
+cohort rows, replicate labels and culture units; query embeddings are omitted.
+prepare_external_prediction.py handles one outer/validation-dose pairing per
+directory, so downstream trainers can reuse the same numerical implementation.
