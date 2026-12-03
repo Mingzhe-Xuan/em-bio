@@ -454,3 +454,7 @@
 - 2026-12-04T01:17+08:00：四文件SFTP已完整，收到2934/35。下一连接先复用83106健康/pull新发布HEAD，读取两作业持久退出及有界错误/小audit，随后按新冻结S1030 expansion配置提交其余五条件四管线（20次HPO、15固定校准与35CPU评价，所有GPU串行）。提交前核验两个prep独立成功/配置摘要/完整任务存在、全batch预计20×0.6GiB后仍余8GiB、receipt/目录/同名前缀去重；失败不重复提交，不根据外层分数换管线。仅Slurm执行计算，不在登录节点读counts或训练。
 
 - 2026-12-04T01:25+08:00：2936–3005收到完整70项receipt，2934成功/2935明确格式失败。下一连接在兼容修复发布后先健康/pull精确HEAD，核实旧2935终止与新receipt/目录去重，再排CPU1/4GiB/10分钟audit_cellbench_csv --sources-record logs/source-assets-2934.json --run-id cellbench_axes_20261204_v2，保留v1失败目录；同时只读查看expansion首作业/队列/有界错误，不重提活跃HPO。
+
+- 2026-12-04T01:27+08:00：收到3006。下一只读连接先复用83106健康/pull，核对3006与首HPO2936实际退出/有界err及本任务活跃队列；成功时仅取来源/配置/两个audit/receipt/expansion receipt小记录到独立v14临时文件，全SHA后采用。可读磁盘和现有虚拟环境元信息以规划第二FM环境，不安装/修改运行中的State环境，不解析矩阵于登录节点。
+
+- 2026-12-04T01:35+08:00：GF316M资源清单发布后下一管理先健康/pull，按receipt/输出/精确job name去重排download_model_assets（1CPU/2GiB/2小时，models/geneformer-v2-316m，4MiB范围），只下载完整发布摘要资源，不创建环境、不加载pickle或推理。提交前根据已成功HPO数扣除已写checkpoint，保守为其余HPO各留0.6GiB、GF完整1.271GB后仍至少8GiB；若不足先记录而不启动，不删除旧结果。只读检查首展开作业与本任务队列，失败保留错误而不重提未知状态任务。

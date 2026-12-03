@@ -1,0 +1,48 @@
+{
+  "repository": "ctheodoris/Geneformer",
+  "revision": "1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+  "hash_source": "Pinned official Hugging Face API LFS SHA256; small config Git blob SHA1 validated before deriving SHA256",
+  "assets": [
+    {
+      "filename": "model.safetensors",
+      "size": 1265455076,
+      "sha256": "965ceccea81953d362081ef3843560a0e4fef88d396c28017881f1e94b1246f3",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/model.safetensors",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/blob/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/model.safetensors",
+      "publisher_git_blob_sha1": "f9c0c25c4a1df80ddc1455def715a9856152882c"
+    },
+    {
+      "filename": "config.json",
+      "size": 591,
+      "sha256": "2cc4af3442644e84af71814a607b61c958d7b4e5ebde6791ab77b5f534ac6f6e",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/config.json",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/blob/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/config.json",
+      "publisher_git_blob_sha1": "6bc648aa565eabb748a6a43ee4def5032a0d5237"
+    },
+    {
+      "filename": "token_dictionary_gc104M.pkl",
+      "size": 425590,
+      "sha256": "67c445f4385127adfc48dcc072320cd65d6822829bf27dd38070e6e787bc597f",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/geneformer/token_dictionary_gc104M.pkl",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/blob/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/geneformer/token_dictionary_gc104M.pkl",
+      "publisher_git_blob_sha1": "b56e406e79c255328f84d9ca00c5c3da2dd04811"
+    },
+    {
+      "filename": "gene_median_dictionary_gc104M.pkl",
+      "size": 1512661,
+      "sha256": "a51c53f6a771d64508dfaf61529df70e394c53bd20856926117ae5d641a24bf5",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/geneformer/gene_median_dictionary_gc104M.pkl",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/blob/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/geneformer/gene_median_dictionary_gc104M.pkl",
+      "publisher_git_blob_sha1": "76b1e84597b859f1ab323038ed7d1513c38b14e4"
+    },
+    {
+      "filename": "ensembl_mapping_dict_gc104M.pkl",
+      "size": 3957652,
+      "sha256": "0819bcbd869cfa14279449b037eb9ed1d09a91310e77bd1a19d927465030e95c",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/geneformer/ensembl_mapping_dict_gc104M.pkl",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/blob/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/geneformer/ensembl_mapping_dict_gc104M.pkl",
+      "publisher_git_blob_sha1": "927b80d0145a186925b04b62dac2e1141db88392"
+    }
+  ],
+  "scope": "Native DECONVersation default-compatible V2-316M assets; no runtime or accuracy claim"
+}
