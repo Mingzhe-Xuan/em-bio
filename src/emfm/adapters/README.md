@@ -55,3 +55,8 @@ was biologically unmeasured. See [the metadata audit](../../../docs/research/dat
 
 Each encoder must still follow its documented expression preprocessing. A
 correct gene-order plan alone does not validate an embedding or prediction.
+
+`resolve_gene_symbols` reads either an explicitly named `gene_symbol` index or
+an explicit symbol column. It preserves order and refuses conflicting sources,
+duplicates, empty names, and an undeclared index. This covers H5AD files whose
+symbol array is the DataFrame index rather than a regular AnnData column.

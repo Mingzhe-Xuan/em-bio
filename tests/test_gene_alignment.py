@@ -4,6 +4,28 @@ import numpy as np
 from scipy import sparse
 
 from emfm.adapters import GeneAlignment
+from emfm.adapters.genes import resolve_gene_symbols
+
+
+class SymbolMetadataTests(unittest.TestCase):
+    def test_declared_index_or_column_preserves_order(self):
+        self.assertEqual(resolve_gene_symbols(["B", "A"], index_name="gene_symbol"), ("B", "A"))
+        self.assertEqual(resolve_gene_symbols(["EN2", "EN1"], column=["B", "A"]), ("B", "A"))
+        self.assertEqual(resolve_gene_symbols(["B", "A"], index_name="gene_symbol", column=["B", "A"]), ("B", "A"))
+
+    def test_conflicting_or_unidentified_symbols_refused(self):
+        with self.assertRaisesRegex(ValueError, "conflict"):
+            resolve_gene_symbols(["B", "A"], index_name="gene_symbol", column=["A", "B"])
+        with self.assertRaisesRegex(ValueError, "No declared"):
+            resolve_gene_symbols(["B", "A"], index_name="ensembl_id")
+        with self.assertRaisesRegex(ValueError, "lengths"):
+            resolve_gene_symbols(["EN1"], column=["A", "B"])
+
+    def test_missing_duplicate_or_empty_symbols_refused(self):
+        for names in [["A", "A"], ["A", ""], ["A", None], []]:
+            with self.subTest(names=names):
+                with self.assertRaises(ValueError):
+                    resolve_gene_symbols(names, index_name="gene_symbol")
 
 
 class GeneAlignmentTests(unittest.TestCase):

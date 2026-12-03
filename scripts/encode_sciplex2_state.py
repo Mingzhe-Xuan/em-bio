@@ -33,6 +33,7 @@ def main():
     from emfm.data.sciplex2 import recover_metadata, read_observations
     from emfm.models.state_embedding import load_state_embedding
     from emfm.data.download import sha256_file
+    from emfm.adapters.genes import resolve_gene_symbols
 
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("Exactly one allocated CUDA device is required")
@@ -60,13 +61,15 @@ def main():
     if args.max_cells is not None:
         accepted = accepted[:args.max_cells]
     adata = adata[accepted].copy()
-    symbols = adata.var["gene_symbol"].astype(str)
-    if not symbols.is_unique:
-        raise ValueError("Gene symbols must be unique; no implicit aggregation is allowed")
-    adata.var_names = symbols.values
-    mapped = sum(g in inferer.protein_embeds for g in adata.var_names)
+    symbol_column = adata.var["gene_symbol"].tolist() if "gene_symbol" in adata.var else None
+    symbols = resolve_gene_symbols(adata.var_names, index_name=adata.var_names.name, column=symbol_column)
+    adata.var_names = np.asarray(symbols, dtype=str)
+    mapped_mask = np.asarray([g in inferer.protein_embeds for g in symbols])
+    mapped = int(mapped_mask.sum())
     if mapped == 0:
         raise ValueError("No exact gene symbols match the native vocabulary")
+    total_umis = float(adata.X.sum(dtype=np.float64))
+    mapped_umis = float(adata.X[:, mapped_mask].sum(dtype=np.float64))
     inferer._vci_conf.model.batch_size = args.batch_size
     from state.emb.data import create_dataloader
     np.random.seed(args.seed)
@@ -103,6 +106,9 @@ def main():
     result = {"commit": commit, "job_id": os.environ["SLURM_JOB_ID"], "cells": len(adata),
               "embedding_dimensions": expected_width, "source_genes": adata.n_vars,
               "exact_mapped_genes": mapped, "encoding_seconds": encoding_seconds,
+              "gene_symbol_source": "var_column" if symbol_column is not None else "declared_var_index",
+              "source_umis": total_umis, "exact_mapped_umis": mapped_umis,
+              "exact_mapped_umi_fraction": mapped_umis / total_umis,
               "artifact_seconds": time.perf_counter() - artifact_started,
               "total_seconds_including_loading": time.perf_counter() - before,
               "gpu": torch.cuda.get_device_name(0), "torch": torch.__version__,

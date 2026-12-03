@@ -13,6 +13,21 @@ def _names(values, kind):
     return values
 
 
+def resolve_gene_symbols(index, *, index_name=None, column=None):
+    """Read declared AnnData symbols without confusing its index with a column."""
+    index = tuple(index)
+    if column is not None:
+        names = _names(column, "Symbol column")
+        if len(names) != len(index):
+            raise ValueError("Symbol column and feature index lengths differ")
+        if index_name == "gene_symbol" and index != names:
+            raise ValueError("Gene-symbol index and column conflict")
+        return names
+    if index_name != "gene_symbol":
+        raise ValueError("No declared gene_symbol column or index")
+    return _names(index, "Symbol index")
+
+
 class GeneAlignment:
     """Plan an exact, ordered join, with optional reviewed name mappings.
 
