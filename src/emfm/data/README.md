@@ -112,3 +112,12 @@ The optional cells-per-condition-replicate cap uses a deterministic seed/cell-ID
 hash ordering, nested across budgets. It applies to training and inner validation;
 outer evaluation keeps all eligible query cells. Eligibility is checked on the
 original cohort before sampling. All methods consume identical saved payloads.
+
+cellbench.py reads the pinned author RNA mixture CSV pairs, aligns metadata by
+exact sample ID and retains the original gene axis and raw annotation strings.
+It refuses ambiguous identities and noninteger count representations, reports
+invalid fraction rows without imputation, and distinguishes standard ERCC spike
+IDs from human ERCC gene symbols. The Slurm audit entry checks independent source
+exit, full SHA256 and publisher Git blob hashes before caching arrays and a small
+audit. It verifies count/fraction axes only: RNA-mass/read/cell proportion
+calibration and predictive performance remain separate requirements.

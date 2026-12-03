@@ -446,3 +446,5 @@
 - 2026-12-04T00:29:52+08:00：prior实现单元发布后，一次管理先健康/pull最新发布HEAD、核对2921真实结果与新pipeline receipt/目录去重，再排S1030_A549/100nM的7维native smoke（1GPU/4CPU/16GiB/15分钟，1步/集合8）。afterok再正式dose先验raw-HPO+固定校准与独立raw/cal评价；另排mean先验同预算对照，以及dose先验training-trace校准感知HPO。全部单卡串行，数据固定prep50_outer100；源药物map全SHA与spec安全重放需作业内通过。任何smoke失败先读错，不改标准或重提未知活跃作业。
 
 - 2026-12-04T00:54:22+08:00：CellBench来源清单发布后，新管理先健康/pull最新HEAD；只读检查2922 smoke及2923–32队列/错误并避免重复提交，再按receipt/目录去重排四个固定CSV源取得（1CPU/2GiB/5分钟，scripts/download_source_assets.py，--manifest configs/cellbench-source-assets.json --output data/cellbench/sources --chunk-mib4）。原生GPU作业继续离线串行；不在登录节点解析count矩阵。完整来源成功后才能排独立真实schema审计。
+
+- 2026-12-04T01:09+08:00：下一只读管理连接先复用83106完成端到端代理健康/pull已发布HEAD，再核实2922–2933持久退出/实际错误及队列。只对已成功终止的加强先验和来源作业生成小记录完整SHA清单，经SFTP临时文件逐一核验后采用到独立v12目录；不下载checkpoint/矩阵，不重提未知状态作业，不在服务器改源码。
