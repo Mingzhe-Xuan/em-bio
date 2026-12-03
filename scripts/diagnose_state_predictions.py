@@ -49,6 +49,7 @@ def main():
             projected = project_gene_samples(values, training)
             rows.append({"drug": fold["drug"], "dose_encoded": fold["dose_encoded"], "draw": draw,
                          "condition_initialization": config.get("condition_initialization", "zero"),
+                         "variance_calibration": config.get("variance_calibration", "none"),
                          "observed_gene_zero_fraction": float(np.mean(query["genes"] == 0)),
                          "predicted_gene_zero_fraction": float(np.mean(values == 0)),
                          **covariance_diagnostics(query["pca_targets"], projected)})

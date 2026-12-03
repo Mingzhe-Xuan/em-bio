@@ -93,3 +93,10 @@ identity without asserting that the two datasets' physical dose units or
 vehicles match. The exact label map must pass its pinned full-file digest;
 unknown identities are refused. Task restore derives the feature width from
 saved adaptation metadata and still verifies every tensor.
+
+`training_trace_calibration` samples only observed training conditions. The
+optional `--variance-calibration training-trace` pipeline estimates the scale
+inside each inner-validation checkpoint, selects the original learning-rate and
+step grid on calibrated validation scores, and refits/recalibrates using only
+outer training data. The default `none` path is unchanged. A separate fixed
+post-processing entry also calibrates completed, unmodified source forecasts.

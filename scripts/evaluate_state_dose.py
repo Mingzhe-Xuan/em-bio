@@ -28,6 +28,11 @@ def main():
     output = Path("runs/prediction-evaluation") / args.run_id
     output.mkdir(parents=True, exist_ok=False)
     rows = []
+    label = f"state_st_se600m_dose_{config['initialization']}"
+    if config.get("condition_initialization", "zero") != "zero":
+        label += "_" + config["condition_initialization"]
+    if config.get("variance_calibration", "none") != "none":
+        label += "_" + config["variance_calibration"]
     for fold in completed["folds"]:
         name = f"{fold['drug']}_{fold['dose_encoded']:g}"
         if not fold["checkpoint_replay_verified"]:
@@ -40,8 +45,9 @@ def main():
             metrics = evaluate_gene_predictions(handle["genes"], handle["feature_symbols"], training, query,
                                                 seed=config["seed"])
         row = {"drug": fold["drug"], "dose_encoded": fold["dose_encoded"],
-               "model": f"state_st_se600m_dose_{config['initialization']}",
+               "model": label,
                "condition_initialization": config.get("condition_initialization", "zero"),
+               "variance_calibration": config.get("variance_calibration", "none"),
                "train_cells": len(training["genes"]), "test_cells": len(query["genes"]),
                "selected": fold["selected"], "total_fold_seconds": fold["total_fold_seconds"],
                "prediction_seconds_three_draws": fold["prediction_seconds_three_draws"],

@@ -127,3 +127,12 @@ same inner-validation search, full backbone training and strict checkpoint repla
 It diagnoses PCA covariance, effective rank and gene zero patterns without
 changing predictions. Observation-level dispersion does not separate biological
 heterogeneity from count-measurement noise; this is a failure-analysis endpoint.
+
+`calibrate_state_variance.py` loads a completed task checkpoint in single-GPU
+Slurm, samples all observed training conditions, fits a global trace scale in
+the saved training PCA space and transforms the original query forecasts about
+their own means. It never opens query targets. Save to a separate run and use
+the independent CPU evaluator. This fixed post-processing control differs from
+`train_sciplex2_state_dose.py --variance-calibration training-trace`, which also
+selects training budgets on calibrated inner-validation forecasts. Both retain
+all source provenance, calibration conditions, negative-value fraction and costs.

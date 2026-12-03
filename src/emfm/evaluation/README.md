@@ -29,3 +29,9 @@ explicit undefined ratios. These are observation-space diagnostics, not an
 estimate of biological variability after removing count-measurement noise.
 `diagnose_state_predictions.py` reads only completed, independently evaluated
 forecast artifacts and also records gene zero fractions; predictions are unchanged.
+
+`calibration.py` fits one global covariance-trace scale from observed training
+conditions, weighted equally across doses. It preserves each predicted cloud's
+mean and never takes query RNA or covariance. This is a standard statistical
+baseline to challenge variance miscalibration, not a novel algorithm or a
+biological-noise decomposition. Keep original and calibrated forecasts separately.

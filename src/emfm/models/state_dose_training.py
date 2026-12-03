@@ -56,6 +56,25 @@ def predict_genes(model, training, dose, size, seed=0, set_size=256):
     return np.concatenate(output)[:size]
 
 
+def training_trace_calibration(model, training, seed=0, set_size=256):
+    from emfm.data.prediction_task import project_gene_samples
+    from emfm.evaluation.calibration import estimate_trace_scale
+
+    started = time.perf_counter()
+    points = project_gene_samples(training["genes"], training)
+    observed, predicted = {}, {}
+    for dose in np.unique(training["doses"]):
+        keep = training["doses"] == dose
+        observed[float(dose)] = points[keep]
+        size = min(512, max(128, int(keep.sum())))
+        predicted[float(dose)] = [project_gene_samples(
+            predict_genes(model, training, float(dose), size, seed + draw, set_size), training)
+            for draw in range(3)]
+    scale, record = estimate_trace_scale(observed, predicted)
+    record["calibration_seconds"] = time.perf_counter() - started
+    return scale, record
+
+
 def fit_state_task(model, new_parameters, training, *, learning_rate, steps,
                    seed=0, set_size=256, sets_per_step=4, warmup_steps=200, checkpoints=(), on_checkpoint=None):
     import torch

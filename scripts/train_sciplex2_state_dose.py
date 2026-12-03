@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--initialization", choices=("pretrained", "random"), default="pretrained")
     parser.add_argument("--condition-initialization", choices=("zero", "published-drug-mean"), default="zero")
+    parser.add_argument("--variance-calibration", choices=("none", "training-trace"), default="none")
     parser.add_argument("--integration-smoke", action="store_true")
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
@@ -41,7 +42,8 @@ def main():
     import torch
     from emfm.models.state_transition import load_state_transition
     from emfm.models.state_dose_adapter import adapt_state_to_dose, load_adapted_state_task
-    from emfm.models.state_dose_training import fit_state_task, predict_genes
+    from emfm.models.state_dose_training import fit_state_task, predict_genes, training_trace_calibration
+    from emfm.evaluation.calibration import scale_about_sample_mean
     from emfm.data.prediction_task import project_gene_samples
     from emfm.evaluation.distributions import sliced_wasserstein, centered_sliced_wasserstein, rmse
 
@@ -96,12 +98,17 @@ def main():
         size = min(512, max(128, len(query["genes"])))
         samples = [predict_genes(model, training, dose, size, args.seed + seed, args.set_size)
                    for seed in range(3)]
+        calibration = {}
+        if args.variance_calibration == "training-trace":
+            scale, calibration = training_trace_calibration(model, training, args.seed, args.set_size)
+            samples = [scale_about_sample_mean(x, scale) for x in samples]
         projected = [project_gene_samples(x, training) for x in samples]
         scores = [sliced_wasserstein(query["pca_targets"], x, seed=args.seed) for x in projected]
         centered = [centered_sliced_wasserstein(query["pca_targets"], x, seed=args.seed) for x in projected]
         return {"validation_projected_sw1": float(np.mean(scores)),
                 "validation_sw1_mc_std": float(np.std(scores)),
                 "validation_centered_sw1": float(np.mean(centered)),
+                "training_only_variance_calibration": calibration,
                 "validation_gene_mean_rmse": rmse(query["genes"].mean(0), np.concatenate(samples).mean(0))}
 
     results = []
@@ -166,12 +173,22 @@ def main():
             predicted = np.stack([predict_genes(model, outer, dose, size, args.seed + seed, args.set_size)
                                   for seed in range(3)])
             prediction_seconds = time.perf_counter() - prediction_started
+            calibration = {}
+            if args.variance_calibration == "training-trace":
+                scale, calibration = training_trace_calibration(model, outer, args.seed, args.set_size)
+                original_mean = predicted.mean(axis=1)
+                predicted = np.stack([scale_about_sample_mean(x, scale) for x in predicted])
+                np.testing.assert_allclose(original_mean, predicted.mean(axis=1), atol=2e-6, rtol=2e-6)
+                (folder / "calibration.json").write_text(json.dumps(calibration, indent=2))
             np.savez_compressed(folder / "predictions.npz", genes=predicted,
                                 feature_symbols=outer["feature_symbols"])
             result = {"drug": drug, "dose_encoded": dose, "selected": selected,
                       "predicted_shape": list(predicted.shape), "prediction_seconds_three_draws": prediction_seconds,
                       "artifact_and_restore_seconds": artifact_seconds,
                       "checkpoint_replay_verified": True, "total_fold_seconds": time.perf_counter() - fold_started,
+                      "variance_calibration": args.variance_calibration,
+                      "training_only_variance_calibration": calibration,
+                      "negative_expression_fraction": float(np.mean(predicted < 0)),
                       "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(), "scope": config["scope"]}
             results.append(result)
             (folder / "completed.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

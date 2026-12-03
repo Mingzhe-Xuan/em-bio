@@ -68,7 +68,7 @@ class StateDoseAdapterTests(unittest.TestCase):
 
     def test_small_training_and_prediction_are_finite_and_restore_mode(self):
         from emfm.models.state_dose_adapter import adapt_state_to_dose
-        from emfm.models.state_dose_training import fit_state_task, predict_genes
+        from emfm.models.state_dose_training import fit_state_task, predict_genes, training_trace_calibration
         torch, model = self.torch, self.model
         model.input_dim = model.output_dim = 4
         model.decoder_loss_weight = 1.
@@ -100,6 +100,11 @@ class StateDoseAdapterTests(unittest.TestCase):
         np.testing.assert_array_equal(first, predict_genes(model, training, .5, 7, set_size=8))
         with self.assertRaisesRegex(ValueError, "interpolated"):
             predict_genes(model, training, 2., 7, set_size=8)
+        training.update(pca_mean=np.zeros(2), pca_components=np.eye(2), pca_variance=np.ones(2))
+        scale, calibration = training_trace_calibration(model, training, seed=0, set_size=8)
+        self.assertTrue(np.isfinite(scale) and scale >= 0)
+        self.assertEqual([x['dose_encoded'] for x in calibration['training_conditions']], [0, 1])
+        self.assertTrue(model.training)
 
     def test_invalid_condition_prior_refused_before_model_mutation(self):
         from emfm.models.state_dose_adapter import adapt_state_to_dose

@@ -168,3 +168,28 @@ to this control. Keep all curves and identify condition initialization in the
 evaluation. This is a fairness improvement prompted by publisher metadata,
 before reading any formal outer FM prediction scores; it is not independent
 confirmation of a tuned hypothesis or an algorithmic contribution.
+
+### Training-only trace calibration (exploratory fairness update)
+
+After observing the first zero-condition pipeline's outer errors, independent
+diagnosis 2866 found excess, rather than collapsed, variance: predicted/observed
+PCA covariance trace ratios 1.92–2.29. This motivates a standard calibration
+control, not a novel method or a preregistered confirmation.
+
+For each observed training dose, use its training RNA and three model-predicted
+populations. Compute each predicted draw's trace separately and average it.
+Weight dose conditions equally and set
+`s² = mean_d trace(C_observed_train,d) / mean_d,draw trace(C_predicted_train,d,draw)`.
+Scale each query cloud around its own predicted mean, with no target RNA,
+target covariance or test-score-based choice. Apply the same scalar to the
+continuous RNA cloud; its mean is preserved, and report any negative values.
+The PCA-space trace is calibrated; full RNA covariance is not claimed correct.
+
+Keep two distinct controls: fixed post-processing of already selected source
+forecasts, and full `training-trace` HPO. The latter estimates s only from inner
+training populations at each existing validation checkpoint, selects the same
+learning-rate/step grid on calibrated inner SW1, then refits and estimates s from
+outer training only. Restore the original neural checkpoint and verify replay
+before this saved scalar transform. Retain all source forecasts, scales, raw
+costs and validation curves. A failed or degenerate calibration is not evidence
+of a foundation-model accuracy failure. Independent data remain required.

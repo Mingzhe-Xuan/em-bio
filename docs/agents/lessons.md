@@ -25,4 +25,6 @@
 
 - 2026-12-03：发布 Torch 元数据可能以 `numpy.str_` 为键，其 pickle 路径随 NumPy 1/2 改变，完整摘要正确也会被 weights-only 默认拒绝。显式检查静态全局列表并仅在局部上下文许可 scalar／dtype 与动态字符串 dtype 类；保留 weights-only，不以 `weights_only=False` 回避契约。静态列表不包含运行中构造的 dtype 类，需合成往返检查。参照官方 [PyTorch serialization](https://docs.pytorch.org/docs/2.7/notes/serialization.html)。
 
+- 2026-12-03：较大的centered SW1或较少的基因零值不能推出神经预测方差收缩。2866实际trace为真实约两倍，方向相反；先测协方差再解释机制。标准训练限定方差校准及按校准验证指标选择预算，是宣称统计模型优于FM之前应完成的强基线；当前看到过的外层结果仍属探索开发，不能据此宣称预注册确认。
+
 - Slurm 的已结束任务可能很快从控制器缓存清除，squeue -j 历史ID会非零退出。在 set -e 的管理脚本里这会中止后续独立操作。查当前队列用当前用户／精确作业名，终态优先核对本任务持久退出及完成文件；缺少历史队列项不能证明成功或失败。
