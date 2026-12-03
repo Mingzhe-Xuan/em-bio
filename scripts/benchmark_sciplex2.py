@@ -23,10 +23,11 @@ from scipy.sparse import csr_matrix
 from emfm.data.preprocessing import TrainingRepresentation
 from emfm.data.sciplex2 import read_observations, recover_metadata
 from emfm.data.splits import dose_holdout
-from emfm.evaluation.distributions import rmse, sliced_wasserstein
+from emfm.evaluation.distributions import rmse, sliced_wasserstein, centered_sliced_wasserstein
 from emfm.models.empirical import EmpiricalDose
 from emfm.models.direct_regression import DoseMixtureDirect
 from emfm.models.mixture_regression import DoseMixtureEM
+from emfm.models.diagnostics import write_fit_artifacts
 
 
 def main():
@@ -115,27 +116,50 @@ def main():
                         train_doses[keep], train_target[keep])
                 else:
                     estimator = DoseMixtureDirect if name.startswith("mixture_direct") else DoseMixtureEM
-                    candidates = [estimator(components=component_count, degree=2, max_iter=args.max_iter,
-                                            seed=args.seed + start).fit(train_doses, train_target)
-                                  for start in range(args.initializations)]
-                    model = max(candidates, key=lambda candidate: candidate.objective_history_[-1])
+                    candidates, initialization_seconds = [], []
+                    seeds = [args.seed + start for start in range(args.initializations)]
+                    for seed in seeds:
+                        fit_started = time.perf_counter()
+                        candidates.append(estimator(components=component_count, degree=2,
+                                                    max_iter=args.max_iter, seed=seed).fit(
+                                                        train_doses, train_target))
+                        initialization_seconds.append(time.perf_counter() - fit_started)
+                    selected_index = max(range(len(candidates)),
+                                         key=lambda i: candidates[i].objective_history_[-1])
+                    model = candidates[selected_index]
                 fit_seconds = time.perf_counter() - before
+                diagnostic_started = time.perf_counter()
+                if component_count is not None:
+                    write_fit_artifacts(output, f"fit_{drug}_{dose:g}_{name}", candidates,
+                                        seeds, initialization_seconds, selected_index)
+                diagnostic_seconds = time.perf_counter() - diagnostic_started
                 before = time.perf_counter()
                 mean = model.mean([dose])[0]
                 samples = [model.sample(dose, min(512, max(128, len(test))), seed=args.seed + seed)
                            for seed in range(3)]
                 predict_seconds = time.perf_counter() - before
                 distances = [sliced_wasserstein(test_target, sample, seed=args.seed) for sample in samples]
+                centered_distances = [centered_sliced_wasserstein(test_target, sample, seed=args.seed)
+                                      for sample in samples]
                 result = {**split, "model": name, "fit_seconds_all_initializations": fit_seconds,
                           "predict_seconds_three_draws": predict_seconds,
                           "projected_sw1_mean": float(np.mean(distances)),
                           "projected_sw1_mc_std": float(np.std(distances)),
+                          "centered_projected_sw1_mean": float(np.mean(centered_distances)),
+                          "centered_projected_sw1_mc_std": float(np.std(centered_distances)),
+                          "fit_artifact_seconds": diagnostic_seconds,
                           "mean_rmse_latent": rmse(test_target.mean(axis=0), mean),
                           "mean_rmse_selected_genes": rmse(test_features.mean(axis=0), representation.inverse(mean)),
                           "process_peak_rss_kib": (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
                                                    if resource is not None and sys.platform.startswith("linux") else None)}
                 if component_count is not None:
                     result.update(iterations=model.iterations_, rejected_iteration=model.rejected_iteration_)
+                    result.update(train_log_likelihood_per_cell=float(model.log_prob(
+                                      train_doses, train_target).mean()),
+                                  heldout_log_likelihood_per_cell=float(model.log_prob(
+                                      np.full(len(test), dose), test_target).mean()),
+                                  training_penalized_objective=float(model.objective_history_[-1]),
+                                  selected_initialization=int(selected_index), stop_reason=model.stop_reason_)
                 all_results.append(result)
                 with (output / "metrics.jsonl").open("a", encoding="utf-8") as handle:
                     handle.write(json.dumps(result, allow_nan=False) + "\n")

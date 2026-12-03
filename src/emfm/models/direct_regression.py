@@ -1,5 +1,7 @@
 """Direct optimization control for exactly the same conditional mixture family."""
 
+from time import perf_counter
+
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import logsumexp
@@ -39,6 +41,7 @@ class DoseMixtureDirect(DoseMixtureEM):
         return float(value), gradient
 
     def fit(self, doses, target):
+        started = perf_counter()
         budget = self.max_iter
         self.max_iter = 0
         try:
@@ -50,9 +53,11 @@ class DoseMixtureDirect(DoseMixtureEM):
         bounds = ([(None, None)] * self.coefficients_.size
                   + [(np.log(self.variance_floor), None)] * self.variances_.size
                   + [(None, None)] * self.gate_.size)
+        before = perf_counter()
         fitted = minimize(self._loss_and_gradient, initial, args=(design, target), jac=True,
                           method="L-BFGS-B", bounds=bounds,
                           options={"maxiter": budget, "ftol": self.tolerance})
+        self.phase_seconds_["direct_optimize"] = perf_counter() - before
         initial_loss = self._loss_and_gradient(initial, design, target)[0]
         if np.isfinite(fitted.fun) and fitted.fun <= initial_loss:
             self._unpack(fitted.x)
@@ -62,4 +67,9 @@ class DoseMixtureDirect(DoseMixtureEM):
         self.iterations_ = int(fitted.nit)
         self.optimization_success_ = bool(fitted.success)
         self.optimization_message_ = str(fitted.message)
+        self.optimization_evaluations_ = int(fitted.nfev)
+        self.objective_history_kind_ = "initial_and_final_only"
+        self.objective_elapsed_seconds_.append(perf_counter() - started)
+        self.stop_reason_ = self.optimization_message_
+        self.phase_seconds_["total_fit"] = perf_counter() - started
         return self

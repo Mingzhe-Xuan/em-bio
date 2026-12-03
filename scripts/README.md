@@ -23,3 +23,14 @@ whole-dose holdouts; it labels results as statistical baselines without FM claim
 `download_sciplex2.py` requests verified HTTP ranges and resumes its `.partial`
 prefix after an interruption. Only a full reference-hash match creates the final
 H5AD. It uses the explicit task proxy through curl when run on the login node.
+
+The benchmark now also writes per-initialization `*.fits.json` records and
+selected `*.parameters.npz` snapshots. Fit time excludes artifact writing, which
+is separately reported. Centered SW1 is a shape diagnostic alongside, not a
+replacement for, the original SW1 and mean errors. New runs use new run IDs so
+the original pilot remains intact.
+
+`probe_fm_resources.py` must run under Slurm. It uses at most four concurrent
+bounded public-resource requests, reads only 1024 bytes per response and saves
+availability metadata under ignored logs. Success of the script is not proof
+that every resource is accessible, that weights downloaded, or that a model ran.

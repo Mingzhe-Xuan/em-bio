@@ -21,3 +21,18 @@ they cannot establish scientific superiority.
 initialization, gate penalty and variance constraint. Its observed-likelihood
 gradient is checked against finite differences. It may outperform EM; the
 comparison is intended to separate optimizer and modeling contributions.
+
+## Fit diagnostics
+
+Mixture fits record accepted penalized objectives and phase timings. GEM
+histories contain initialization plus accepted EM iterations; direct-optimizer
+histories contain only initial/final objectives and separately report SciPy's
+actual iteration count, success flag and message. They are not interchangeable
+convergence traces. Timing adds instrumentation overhead; compare it explicitly
+with the original pilot timings.
+
+`diagnostics.write_fit_artifacts` saves every initialization's JSON record and
+the selected predictor's numerical parameters in NPZ format (no pickle). The
+selection uses only the training penalized objective. `coefficients`, `variances`,
+`gate`, `dose_scale`, `degree`, and `components` are sufficient to replay the
+conditional density/mean/sampling formulas; this is not an executable checkpoint.

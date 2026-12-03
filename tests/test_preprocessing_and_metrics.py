@@ -4,7 +4,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 
 from emfm.data.preprocessing import TrainingRepresentation
-from emfm.evaluation.distributions import sliced_wasserstein
+from emfm.evaluation.distributions import sliced_wasserstein, centered_sliced_wasserstein
 from emfm.models.empirical import EmpiricalDose
 
 
@@ -29,6 +29,18 @@ class PreprocessingTests(unittest.TestCase):
         constant = np.asarray([[0.], [0.]])
         self.assertAlmostEqual(sliced_wasserstein(mixed, mixed), 0.)
         self.assertGreater(sliced_wasserstein(mixed, constant), 0.9)
+
+    def test_centered_distance_separates_translation_from_shape(self):
+        observed = np.array([[-2., 1.], [0., -1.], [2., 0.]])
+        translated = observed + [12., -7.]
+        self.assertGreater(sliced_wasserstein(observed, translated), 1.)
+        self.assertLess(centered_sliced_wasserstein(observed, translated), 1e-12)
+        self.assertGreater(centered_sliced_wasserstein(observed, 2 * observed), 0.1)
+
+    def test_centered_distance_rejects_invalid_samples(self):
+        for other in [[], [[np.nan]], [[1., 2.]]]:
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                centered_sliced_wasserstein([[1.], [2.]], other)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 """A small conditional diagonal Gaussian mixture fitted with generalized EM."""
 
+from time import perf_counter
+
 import numpy as np
 from scipy.cluster.vq import kmeans2
 from scipy.optimize import minimize
@@ -70,10 +72,16 @@ class DoseMixtureEM:
         initial = self.gate_.ravel().copy()
         fitted = minimize(loss, initial, jac=True, method="L-BFGS-B",
                           options={"maxiter": 80, "ftol": 1e-11})
-        if np.isfinite(fitted.fun) and fitted.fun <= loss(initial)[0] + 1e-10:
+        accepted = bool(np.isfinite(fitted.fun) and fitted.fun <= loss(initial)[0] + 1e-10)
+        self.gate_optimizer_reports_.append({
+            "iterations": int(fitted.nit), "evaluations": int(fitted.nfev),
+            "success": bool(fitted.success), "message": str(fitted.message),
+            "accepted": accepted})
+        if accepted:
             self.gate_ = fitted.x.reshape(self.gate_.shape)
 
     def fit(self, doses, target):
+        started = perf_counter()
         doses = np.asarray(doses, dtype=float).reshape(-1)
         target = np.asarray(target, dtype=float)
         if target.ndim != 2 or len(target) != len(doses) or len(target) < self.components:
@@ -82,6 +90,11 @@ class DoseMixtureEM:
             raise ValueError("Targets must be finite")
         if not np.all(np.isfinite(doses)) or np.any(doses < 0):
             raise ValueError("Doses must be finite and nonnegative")
+        self.phase_seconds_ = {"initialization": 0., "e_step": 0.,
+                               "component_m_step": 0., "gate_m_step": 0., "objective": 0.}
+        self.gate_optimizer_reports_ = []
+        self.objective_history_kind_ = "initialization_and_accepted_EM_iterations"
+        self.stop_reason_ = "iteration_budget" if self.max_iter else "initialization_only"
         self.dose_scale_ = max(float(np.log1p(doses).max()), 1.0)
         design = self._design(doses)
         self.coefficients_ = np.zeros((self.components, design.shape[1], target.shape[1]))
@@ -92,26 +105,46 @@ class DoseMixtureEM:
         else:
             _, labels = kmeans2(target, self.components, iter=15, minit="++", seed=self.seed)
             responsibilities = np.eye(self.components)[labels] * 0.98 + 0.02 / self.components
+        self.phase_seconds_["initialization"] = perf_counter() - started
+        before = perf_counter()
         self._update_components(design, target, responsibilities)
+        self.phase_seconds_["component_m_step"] += perf_counter() - before
+        before = perf_counter()
         self._update_gate(design, responsibilities)
+        self.phase_seconds_["gate_m_step"] += perf_counter() - before
+        before = perf_counter()
         self.objective_history_ = [self._objective(design, target)]
+        self.phase_seconds_["objective"] += perf_counter() - before
+        self.objective_elapsed_seconds_ = [perf_counter() - started]
         self.rejected_iteration_ = False
         for _ in range(self.max_iter):
+            before = perf_counter()
             joint = self._joint(design, target)
             responsibilities = np.exp(joint - logsumexp(joint, axis=1, keepdims=True))
+            self.phase_seconds_["e_step"] += perf_counter() - before
             previous = tuple(value.copy() for value in (self.coefficients_, self.variances_, self.gate_))
+            before = perf_counter()
             self._update_components(design, target, responsibilities)
+            self.phase_seconds_["component_m_step"] += perf_counter() - before
+            before = perf_counter()
             self._update_gate(design, responsibilities)
+            self.phase_seconds_["gate_m_step"] += perf_counter() - before
+            before = perf_counter()
             value = self._objective(design, target)
+            self.phase_seconds_["objective"] += perf_counter() - before
             if not np.isfinite(value) or value < self.objective_history_[-1] - 1e-7:
                 self.coefficients_, self.variances_, self.gate_ = previous
                 self.rejected_iteration_ = True
+                self.stop_reason_ = "rejected_update"
                 break
             improvement = value - self.objective_history_[-1]
             self.objective_history_.append(value)
+            self.objective_elapsed_seconds_.append(perf_counter() - started)
             if improvement < self.tolerance * (1 + abs(value)):
+                self.stop_reason_ = "relative_objective_tolerance"
                 break
         self.iterations_ = len(self.objective_history_) - 1
+        self.phase_seconds_["total_fit"] = perf_counter() - started
         return self
 
     def mean(self, doses):

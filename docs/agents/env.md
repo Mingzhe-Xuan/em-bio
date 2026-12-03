@@ -25,3 +25,9 @@
 本地完整数据和源文件已存在；只准备依赖与 CLI，不在获准前运行真实数据训练。计划以已有 F:\Anaconda\python.exe（3.12）创建任务专用 `.venv-local-cpu`，uv 缓存位于本项目 cache/uv-local；安装与服务器相同的 configs/requirements-cpu.txt 固定科学计算版本及本项目 editable 包，不改动共享 Anaconda。获准后的开发命令最多使用 2 个 BLAS/OMP 线程，明确标为 local-development，正式 GPU 比较仍走 Slurm。
 
 实际准备完成：`.venv-local-cpu` 的 Python 3.12.7 与 NumPy 1.26.4、SciPy 1.15.3、h5py 3.13.0、scikit-learn 1.6.1 已核对，21 项测试通过；没有进行真实数据训练。uv 管理的该环境无需安装 pip，使用 importlib.metadata 核对包版本。
+
+## 预训练模型环境准备（尚未创建）
+
+固定源码的 State 0.11.3 要求 Python >=3.11,<3.13 和 NumPy >=2.2.6，不能直接安装进当前 Python 3.10／NumPy 1.26.4 统计环境。先检查系统可用 Python 3.11／3.12 与实际剩余磁盘，再用合适的 python -m venv 在本任务目录创建隔离 FM 环境并记录，然后安装依赖。若缺少解释器，需在任务缓存准备可校验的独立解释器，避免改系统 Python。
+
+GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明该组合支持 Blackwell。具体 patch 版本和 wheel 必须先核对，不能把版本文档当作 RTX 5090 kernel 实测。State 依赖与统计拟合分离，模型输出以数值文件交给固定统计环境；本轮先验证各资源路径，尚未下载权重或创建 CUDA 环境。

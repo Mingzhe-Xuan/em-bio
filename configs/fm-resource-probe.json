@@ -1,0 +1,9 @@
+{
+  "purpose": "Bounded compute-node availability checks, not model inference or full downloads",
+  "requests": [
+    {"name": "pypi_uv_metadata", "url": "https://pypi.org/pypi/uv/json"},
+    {"name": "pytorch_cu128_index", "url": "https://download.pytorch.org/whl/cu128/torch/"},
+    {"name": "state_se100m_config", "url": "https://huggingface.co/arcinstitute/SE-100M/resolve/bc72702320639217128df42673e94a9658f67d24/config.yaml"},
+    {"name": "state_se100m_weights", "url": "https://huggingface.co/arcinstitute/SE-100M/resolve/bc72702320639217128df42673e94a9658f67d24/model.safetensors"}
+  ]
+}
