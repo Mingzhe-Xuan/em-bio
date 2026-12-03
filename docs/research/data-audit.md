@@ -1,7 +1,10 @@
 # sci-Plex2 identity audit
 
-Status: source identity and hash-QC reconstruction is implemented; no model
-comparison or superiority claim has been produced.
+Status: source identity and hash-QC reconstruction is implemented. Statistical
+comparisons and diagnostics are reported in [statistical-pilot.md](statistical-pilot.md),
+[fit-diagnostics.md](fit-diagnostics.md), and [shared-state-pilot.md](shared-state-pilot.md).
+The current statistical models do not outperform the empirical baselines overall;
+foundation-model predictions and comparisons remain pending.
 
 The harmonized H5AD contains 24,262 observations and 58,347 feature columns.
 Its observed SHA-256 is
