@@ -466,3 +466,5 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 实际3007因Could not resolve host: huggingface.co而exit1，无首块。实现前计划：模型下载入口显式接受host/公开IP列表/查询来源三者齐备的可选缓存，全部资源URL必须同原host；复用已有curl --resolve实现，不改系统DNS/TLS/HTTP范围/全SHA。微型检查默认无缓存、四个新鲜公开地址合法、缺字段/私有地址/异域manifest拒绝；保留原下载/摘要测试。新作业须保留3007错误与新receipt，不重提交未知活跃写入。
 
 - 2026-12-04T01:49+08:00：新增2项DNS契约检查OK（<0.001秒），真实匹配download模式的10项范围/续传/来源检查OK（0.195秒），原manifest检查1项OK；CLI help/全编译/diff通过。本次仅新增进程级可选DNS参数，数值模型完整150CPU回归沿用刚通过结果；不把零测试的错误pattern当验证。83106具体句柄仍运行，下一SSH仍先端到端健康。
+
+- 2026-12-04T01:51+08:00：纯状态同步检查：3008实际ID与完整四地址/来源receipt输出一致，服务器健康/pull8c5a471成功；当前快照与最近已核验退出相符。仅更新state/update/test，git diff --check和AGENTS不变检查后发布，无新增数值测试要求。
