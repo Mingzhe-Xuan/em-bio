@@ -1,0 +1,228 @@
+{
+  "repository": "ctheodoris/Geneformer",
+  "revision": "1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+  "archive_filename": "geneformer-1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5-source.zip",
+  "archive_prefix": "geneformer-1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+  "archive_size": 2986146,
+  "archive_sha256": "200e90c56715a6f0aeecbe26632cbf8f7dd9981725965664e76356f04109a28a",
+  "assets": [
+    {
+      "path": "MANIFEST.in",
+      "size": 482,
+      "sha256": "146e11019dc1981cddac9c3ed0c575bedd9a9ce2c28656796834ef48927ab33f",
+      "publisher_git_blob_sha1": "764efdc5ada844c921601ae1ba29bcaf66001986",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "README.md",
+      "size": 9470,
+      "sha256": "56d6e570b349cbedae9a54634421c94e7af8ea467ce0fdd79193372ae3cbdbd8",
+      "publisher_git_blob_sha1": "3a0c2ea3f9c9a5ad324ca67cea38f8d6e1027839",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/__init__.py",
+      "size": 1646,
+      "sha256": "bf0af7a1e703013e691be53c3cd39a886fd24c7e35986a38f69bd9990d1f4a21",
+      "publisher_git_blob_sha1": "38cfecec8ec7924d7c74bf195165417b4c891829",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/classifier.py",
+      "size": 67433,
+      "sha256": "bda1380894755105f40c52cc6ae254b1a7ae99f296a737085c6e584d479310a6",
+      "publisher_git_blob_sha1": "ee99a8a9c0ac4d53e56b18b01a11aa3b1eb5d5c5",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/classifier_utils.py",
+      "size": 24410,
+      "sha256": "0b4135d336e8b8618e29c0c2b73cc55181df3d3e87a8bcc2ededd158d6c33ad3",
+      "publisher_git_blob_sha1": "a30884c34629573b16c3951517d42f05e57ec108",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/collator_for_classification.py",
+      "size": 31653,
+      "sha256": "4babf2d3597e77377c58de76d1482f1ca5f560344bfa97386cd5e030b6919864",
+      "publisher_git_blob_sha1": "a34dda86cb56021a982d76111971f315b8e33e05",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/emb_extractor.py",
+      "size": 35355,
+      "sha256": "50d4eee1677b376f4d2c50887558450fdd39150c4ed902833e9929f25f17adb0",
+      "publisher_git_blob_sha1": "d46ad463a38896d7628d7b49249f000d9783a8e2",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/ensembl_mapping_dict_gc104M.pkl",
+      "size": 3957652,
+      "sha256": "0819bcbd869cfa14279449b037eb9ed1d09a91310e77bd1a19d927465030e95c",
+      "publisher_git_blob_sha1": "927b80d0145a186925b04b62dac2e1141db88392",
+      "publisher_lfs_sha256": "0819bcbd869cfa14279449b037eb9ed1d09a91310e77bd1a19d927465030e95c"
+    },
+    {
+      "path": "geneformer/evaluation_utils.py",
+      "size": 10527,
+      "sha256": "edf3cc4cb9c31ed0b38c9c67f588d96a6c95ce31b4105de0ffafc74e5f144824",
+      "publisher_git_blob_sha1": "88f850cda75150d997f4fb6b4c13f2b13b2e2072",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/gene_dictionaries_30m/ensembl_mapping_dict_gc30M.pkl",
+      "size": 584125,
+      "sha256": "eac0fb0b3007267871b6305ac0003ceba19d4f28d85686cb9067ecf142787869",
+      "publisher_git_blob_sha1": "a3424146ccf037249ffaa23be6d9b7b8b1a97a61",
+      "publisher_lfs_sha256": "eac0fb0b3007267871b6305ac0003ceba19d4f28d85686cb9067ecf142787869"
+    },
+    {
+      "path": "geneformer/gene_dictionaries_30m/gene_median_dictionary_gc30M.pkl",
+      "size": 940965,
+      "sha256": "b3b589bb5ec75040d05fc44dd6bf0184cf87f3c362cf158d196a6ed3b7fe5f39",
+      "publisher_git_blob_sha1": "b2bda1a2d693fb4987842d068471d3cc3592686d",
+      "publisher_lfs_sha256": "b3b589bb5ec75040d05fc44dd6bf0184cf87f3c362cf158d196a6ed3b7fe5f39"
+    },
+    {
+      "path": "geneformer/gene_dictionaries_30m/gene_name_id_dict_gc30M.pkl",
+      "size": 1117117,
+      "sha256": "55e67962e79c0039a6c32d43c5c99f38e51964bbcfa32f736150ee1e285c438c",
+      "publisher_git_blob_sha1": "7d838f1501e435b506c96e7337e04992531fb236",
+      "publisher_lfs_sha256": "55e67962e79c0039a6c32d43c5c99f38e51964bbcfa32f736150ee1e285c438c"
+    },
+    {
+      "path": "geneformer/gene_dictionaries_30m/token_dictionary_gc30M.pkl",
+      "size": 788424,
+      "sha256": "ab9dc40973fa5224d77b793e2fd114cacf3d08423ed9c4c49caf0ba9c7f218f1",
+      "publisher_git_blob_sha1": "9238d4f76c3546871229f31e0794273e7fa9d2c3",
+      "publisher_lfs_sha256": "ab9dc40973fa5224d77b793e2fd114cacf3d08423ed9c4c49caf0ba9c7f218f1"
+    },
+    {
+      "path": "geneformer/gene_median_dictionary_gc104M.pkl",
+      "size": 1512661,
+      "sha256": "a51c53f6a771d64508dfaf61529df70e394c53bd20856926117ae5d641a24bf5",
+      "publisher_git_blob_sha1": "76b1e84597b859f1ab323038ed7d1513c38b14e4",
+      "publisher_lfs_sha256": "a51c53f6a771d64508dfaf61529df70e394c53bd20856926117ae5d641a24bf5"
+    },
+    {
+      "path": "geneformer/gene_name_id_dict_gc104M.pkl",
+      "size": 1660882,
+      "sha256": "fabfa0c2f49c598c59ae432a32c3499a5908c033756c663b5e0cddf58deea8e1",
+      "publisher_git_blob_sha1": "f98c94dd0c7ff50b6b74691d75c66be5affc9fa1",
+      "publisher_lfs_sha256": "fabfa0c2f49c598c59ae432a32c3499a5908c033756c663b5e0cddf58deea8e1"
+    },
+    {
+      "path": "geneformer/in_silico_perturber.py",
+      "size": 67539,
+      "sha256": "5d5bee4832f6e8e934a7e05afeb96bac000e6cdcb89a66e523732e2f7f3d7881",
+      "publisher_git_blob_sha1": "35244c22237abd7e24938bb4324c2129551634a7",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/in_silico_perturber_stats.py",
+      "size": 45892,
+      "sha256": "69e3a9863c40b83cbfef28dd21e16453d4fc99409e3e6cd92e27fd274b57cc51",
+      "publisher_git_blob_sha1": "40c2d5fffbd87de84b294a0a5d608391d07b5128",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl/__init__.py",
+      "size": 64,
+      "sha256": "b54b352926e2823cbaaad077ecdd29f75e677b38614572bade849b7b6b5bdfc0",
+      "publisher_git_blob_sha1": "5f5235c230cb0d1c51e2823e5b92118bb480dba9",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl/collators.py",
+      "size": 2881,
+      "sha256": "34f6d27f068ebe36423a455084067d797ce1a8ae3bff57260a5b4fa27aed7714",
+      "publisher_git_blob_sha1": "b575b23ba592a6f552928b306c7882de8dbe7f4f",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl/data.py",
+      "size": 8484,
+      "sha256": "b69b18c72e1ea9451fea478c26bbf62127137f2696f079f056c4ce228476cdc1",
+      "publisher_git_blob_sha1": "7512f95a98a58e5e2d6076fa863bd628b0a24302",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl/eval_utils.py",
+      "size": 3501,
+      "sha256": "5b70896430a93a46af8fc87fe9adb8781f759b181a99f06e5b1b5ef40a1d88d9",
+      "publisher_git_blob_sha1": "29f98214362f23e4492814948359af2b145abba8",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl/model.py",
+      "size": 4442,
+      "sha256": "8a450052007cede95ef674087a4c1487d8b4fbd9f43c7db6abc62bb2bbfcde71",
+      "publisher_git_blob_sha1": "0422dd77d8a6538717da27957cea59d223efb4db",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl/train.py",
+      "size": 30277,
+      "sha256": "cccb857444832100accf5b562e3c55f5016be36f51e15032bcfa781e8147358c",
+      "publisher_git_blob_sha1": "0e5ffa18c48a27bf07a021925f6f5e5ce110f762",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl/utils.py",
+      "size": 25924,
+      "sha256": "fd6c4c28153a55f7494fc35f747a814d91f5f3e6f844a1e0bfee43ff764da115",
+      "publisher_git_blob_sha1": "1a59a63b4a4a9d2642ed5d504bd1a38b054d10be",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/mtl_classifier.py",
+      "size": 14505,
+      "sha256": "867daad7f9b0b94aa3a2eee12bb855b12d5e019ca6c80f305e3c21abaf74a417",
+      "publisher_git_blob_sha1": "d6f784c3b68d6e58a09a4ca445f62e7833705be5",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/perturber_utils.py",
+      "size": 32493,
+      "sha256": "ce77dd181c77ba612626e19de2282b68fd18601be7d5d495cba6502597cd4475",
+      "publisher_git_blob_sha1": "ad89ce607e3687829deb2857e6ca047af43716a8",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/pretrainer.py",
+      "size": 29452,
+      "sha256": "8e0d02b545b9b19eab0b4bc2fffd8bb8d11e0ec4b3f6b8d2b442fab842d1e0e5",
+      "publisher_git_blob_sha1": "b1af8b8b8d204b8bc6a3003037918465f4a54a92",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "geneformer/token_dictionary_gc104M.pkl",
+      "size": 425590,
+      "sha256": "67c445f4385127adfc48dcc072320cd65d6822829bf27dd38070e6e787bc597f",
+      "publisher_git_blob_sha1": "b56e406e79c255328f84d9ca00c5c3da2dd04811",
+      "publisher_lfs_sha256": "67c445f4385127adfc48dcc072320cd65d6822829bf27dd38070e6e787bc597f"
+    },
+    {
+      "path": "geneformer/tokenizer.py",
+      "size": 34686,
+      "sha256": "689b71a916b75fa618fbb460a7fc460c3ab32d41e4f98064efb0ebb3ee921002",
+      "publisher_git_blob_sha1": "8af0cfa0f336d007feb2b144129a96c88ad8a871",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "requirements.txt",
+      "size": 382,
+      "sha256": "ce24555bcc90a2af82c2516a2d8e16074247508bd78103b3025a9e4f7914c3b6",
+      "publisher_git_blob_sha1": "4b9b25e28193489e3416cc324eefe6db708bc004",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "path": "setup.py",
+      "size": 1087,
+      "sha256": "eaee21265f8a2f08759b498e8197b6b782596f094020cd9bf7451d96b3026868",
+      "publisher_git_blob_sha1": "81d947cea5933da94d1ea315dd5eee59f18c6577",
+      "publisher_lfs_sha256": null
+    }
+  ],
+  "scope": "Locally assembled byte-identical native package archive after official per-file Git blob/LFS verification; archive SHA is derived, not publisher-listed"
+}

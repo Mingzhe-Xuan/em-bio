@@ -486,3 +486,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 实现前计划：新增安装入口只创建.venv-gf、只以uv --python该路径安装，显式hardlink及已完整SHA校验的Torch/uv缓存。默认拒绝已有目录，恢复须精确bootstrap记录；路径/来源版本/原环境快照门禁先于安装，之后对比旧freeze与核心代码哈希并保存新freeze/pip check。合成检查拒绝把旧State路径或外部路径当目标、拒绝不匹配恢复记录；命令构造必须包含--link-mode hardlink和独立python；mock端到端安装失败不伪造完成。真实安装仅Slurm，GPU和原生模型一致性后续单独验收。
 
 - 2026-12-04T02:39+08:00：实际2项独立目标/精确恢复/安装命令/失败传播检查OK（0.018秒）；18个新增版本与官方PyPI记录逐值相符，CLI help/无Slurm exit2、全编译/diff通过。此处mock检查覆盖安装调用失败立即传播且不继续下一安装命令；完整运行时完成记录将在真实Slurm中验收，不冒称本地已安装。没有改数值模型，保留本轮158CPU与后续16下载检查记录。
+
+## 2026-12-04T02:54+08:00：原生GF源码/词典资源归档
+
+来源取得前计划：固定官方HF revision1f7fbae，全部geneformer/包文件及setup/requirements/README等30文件共11469519字节；每个普通文件按publisher Git blob SHA1、LFS文件按publisher完整SHA256核验，再派生每文件SHA256和本地无修改ZIP摘要。归档派生摘要不冒充官方归档摘要；逐成员名称/大小/内容哈希/无路径穿越核验，SFTP独立临时文件后全SHA再采用，真实安装在Slurm且只用.venv-gf。当前metadata副本与原生包资产不是FM准确率证据。
+
+- 2026-12-04T02:58+08:00：实际取得31文件/11470001字节，检查setup.py后补入原始MANIFEST.in以保证词典进入wheel；全部普通Git blob/LFS摘要通过，所有归档成员名称/大小/SHA逐项一致。派生ZIP2986146字节/SHA200e90c56715a6f0aeecbe26632cbf8f7dd9981725965664e76356f04109a28a，未修改任何原生Python或词典。仅发布资源manifest，zip留忽略cache经SFTP；尚未安装/加载原生GF。
