@@ -45,3 +45,5 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 完整 Torch wheel 的官方索引 SHA-256 为 0b64f7d0a6f2a739ed052ba959f7b67c677028c9566ce51997f9f90fe573ddaa，官方文件 HEAD 长度为 1039245529 字节，支持 ranges。先用共享精确范围下载器保存到 cache/fm-wheels 并验证总摘要，再将该本地 wheel 交给 uv；这同时允许下载中断恢复，不依赖安装器的远端 ZIP 元数据读取。仍未完成实际 CUDA 安装／kernel 验证。
 
 2823 已完成该 Torch wheel 的完整校验，SE-100M 三个模型资产亦由 2822 完整校验成功，尚待 CUDA 依赖安装完成。2827 已实际验证 USTC／TUNA 的同一 cupti wheel，完整官方摘要匹配，分别约 6.02／7.16 秒。下一轮只对本任务安装命令显式选择 https://mirrors.ustc.edu.cn/pypi/simple/，保留相同包版本／Torch 约束和原环境，记录 package_index，不设置全局 pip/uv 配置。旧安装必须先确认已终止，不能两个进程同时写 .venv-fm。
+
+实际运行时验收（Slurm 2837，源码 cec8baf，06:57:24–06:57:25 UTC，exit 0）：复用 2832 已安装包及 2835 完整校验的官方源码归档，pip check 通过，完整 freeze 保存为 logs/fm-runtime-freeze-2837.txt。Python 3.12.16、torch 2.7.1+cu128、NumPy 2.2.6、SciPy 1.15.3、pandas 2.2.3、h5py 3.13.0、lightning 2.5.1.post0、safetensors 0.5.3。安装索引为 task-local USTC，源码固定 9bbfe78a434a55205e4de834e1ea99f85f7a3add；未改 CPU 环境或系统。下一步单卡 kernel smoke 与原生 SE 严格加载另验。

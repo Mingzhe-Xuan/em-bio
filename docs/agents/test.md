@@ -200,3 +200,5 @@ GPU 验证计划：安装通过后，单卡 Slurm 检查可见设备恰好一张
 在 Slurm CPU 作业中核对固定资产完整摘要后，以 torch.load 的 weights_only=True／map_location=cpu 读取 checkpoint。记录键、全部权重形状、超参数维度和参数规模，拒绝非张量 state_dict；不执行 pickle 任意对象、不修改权重、不据元数据声称预测成功。CLI 帮助、无 Slurm 拒绝、编译及微型安全 checkpoint 读取检查通过后发布；真实读取必须在服务器调度。若安全读取不兼容，保留明确错误，不默默改为 weights_only=False。
 
 实际：微型 checkpoint 安全保存／读取后形状、元素数和基因名数量一致，缺少 state_dict／非张量值／非正维度三类非法输入均拒绝；CLI 帮助、无 Slurm exit 2、compileall、diff 检查通过。此检查只使用合成微型权重；真实 checkpoint 尚待服务器验收。
+
+运行时与 ST 实际验收：Slurm 2837 的退出、固定包版本、pip check／freeze 和源码全摘要一致；2836 的真实 checkpoint 安全读取 exit 0，维度与独立发布 YAML 一致。此次仅同步过程记录及 env.md，路径／作业号／链接和 diff 检查通过，AGENTS.md 不变；GPU kernel 与原生编码仍待实测。
