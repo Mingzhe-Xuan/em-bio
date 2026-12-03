@@ -398,3 +398,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 实现前测试计划：已核验cohort与full原生缓存必须有独立exit、完整config/loading/artifact哈希、完全相同cell/global行与输入gene mask；partial缓存不可比较。纯微型数据检查整剂量/培养单位隔离、跨cell line对照不混合、每replicate最低数不足明确排除、global/cohort轴保留、query表达或embedding变化不影响训练，query不输出embedding。通用任务ID仅字母数字下划线且必须在prep完成拆分中，NaN/重复/未知剂量和路径注入拒绝，旧Dex等协议保持。真实payload仅Slurm，CLI/编译、完整CPU回归后发布；外部条件阈值未冻结前不排预测训练。
 
 - 2026-12-03T22:53:44+08:00：实际：6项外部cache/payload/entry检查通过（此前1.200秒，新增失败独立exit分支后复验OK）；完整CPU123项OK（11.748秒，15项可选Torch跳过），CLI help、无Slurm exit2、全compileall、diff/AGENTS不变检查通过。真实数据准备仍需Slurm，不按微型成功声称外部结果。上条计划22:55为预估时刻，本条使用系统实时时钟。
+
+## 2026-12-03T23:00:11+08:00：按原始重复等权评价与内层选择
+
+实现前计划：外部payload已保留replicate轴，提供每重复SW/centered SW及等权macro，三次生成MC波动不作生物CI。微型1D不平衡云验证各重复均权而非细胞均权、恒定平移不影响centered、非法空/缺失/错位标签拒绝；缺少replicate_ids的旧payload输出逐值不变。两个训练/统计入口共享选择分数字段，新增显式replicate-macro选项且默认pooled兼容旧协议；没有标签不能选macro。CLI/编译与既有评价回归后发布，不改变尚未冻结外部阈值。
+
+- 2026-12-03T23:04:28+08:00：实际4项等权重复检查OK（0.596秒），旧评价2项OK（0.044秒）；完整CPU127项OK（28.800秒，15项可选Torch跳过），两个CLI选项、全编译/diff通过；最终仅简化dict格式并再编译通过。旧无replicate payload输出保持原值，宏平均不是生物CI。

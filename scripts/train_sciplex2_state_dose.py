@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--set-size", type=int, default=256)
     parser.add_argument("--sets-per-step", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--selection-metric", choices=('pooled', 'replicate-macro'), default='pooled')
     parser.add_argument("--initialization", choices=("pretrained", "random"), default="pretrained")
     parser.add_argument("--condition-initialization", choices=("zero", "published-drug-mean"), default="zero")
     parser.add_argument("--variance-calibration", choices=("none", "training-trace"), default="none")
@@ -46,6 +47,7 @@ def main():
     from emfm.evaluation.calibration import scale_about_sample_mean
     from emfm.data.prediction_task import project_gene_samples, validate_task_requests
     from emfm.evaluation.distributions import sliced_wasserstein, centered_sliced_wasserstein, rmse
+    from emfm.evaluation.prediction import replicate_distribution_scores, selection_score
 
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise ValueError("Exactly one allocated CUDA device is required")
@@ -106,11 +108,14 @@ def main():
         projected = [project_gene_samples(x, training) for x in samples]
         scores = [sliced_wasserstein(query["pca_targets"], x, seed=args.seed) for x in projected]
         centered = [centered_sliced_wasserstein(query["pca_targets"], x, seed=args.seed) for x in projected]
+        macro = replicate_distribution_scores(projected, query, args.seed)
+        score = selection_score({'projected_sw1_mean': float(np.mean(scores)), **macro}, args.selection_metric)
         return {"validation_projected_sw1": float(np.mean(scores)),
                 "validation_sw1_mc_std": float(np.std(scores)),
                 "validation_centered_sw1": float(np.mean(centered)),
                 "training_only_variance_calibration": calibration,
-                "validation_gene_mean_rmse": rmse(query["genes"].mean(0), np.concatenate(samples).mean(0))}
+                "validation_gene_mean_rmse": rmse(query["genes"].mean(0), np.concatenate(samples).mean(0)),
+                "validation_selection_score": score, "validation_replicate_metrics": macro}
 
     results = []
     for drug in args.drugs:
@@ -124,6 +129,8 @@ def main():
             validation = payload(data_folder / "inner_evaluation.npz")
             if not np.all(validation["doses"] == prep["validation_dose"]):
                 raise ValueError("Validation dose differs from frozen preparation")
+            if args.selection_metric == 'replicate-macro' and 'replicate_ids' not in validation:
+                raise ValueError('Replicate-macro selection requires source replicate labels')
             choices = []
             for candidate, lr in enumerate(args.learning_rates):
                 model, new, _, loading = initialize(inner)
@@ -138,12 +145,13 @@ def main():
                 (folder / f"candidate_{candidate}.json").write_text(json.dumps(
                     {"loading": loading, "fit": fitted}, indent=2), encoding="utf-8")
                 choices.extend({"candidate": candidate, "learning_rate": lr, "steps": point["step"],
-                                "validation_projected_sw1": point["validation_projected_sw1"]}
+                                "validation_projected_sw1": point["validation_projected_sw1"],
+                                "validation_selection_score": point['validation_selection_score']}
                                for point in fitted["curve"] if "validation_projected_sw1" in point)
                 del model, new
                 gc.collect()
                 torch.cuda.empty_cache()
-            selected = min(choices, key=lambda x: (x["validation_projected_sw1"], x["steps"], x["learning_rate"]))
+            selected = min(choices, key=lambda x: (x["validation_selection_score"], x["steps"], x["learning_rate"]))
             (folder / "selection.json").write_text(json.dumps(
                 {"all_choices": choices, "selected": selected}, indent=2), encoding="utf-8")
             # Outer labels are deliberately never opened; only training payload and request metadata are used.

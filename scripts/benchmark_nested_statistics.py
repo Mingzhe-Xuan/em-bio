@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--max-iter", type=int, default=100)
     parser.add_argument("--initializations", type=int, default=2)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--selection-metric", choices=('pooled', 'replicate-macro'), default='pooled')
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
         parser.error("Real statistical comparisons require Slurm")
@@ -31,6 +32,7 @@ def main():
     from emfm.models.direct_regression import DoseMixtureDirect
     from emfm.models.shared_states import SharedStateDoseEM
     from emfm.evaluation.distributions import sliced_wasserstein, centered_sliced_wasserstein, rmse
+    from emfm.evaluation.prediction import replicate_distribution_scores, selection_score
 
     prep = json.loads((args.data_dir / "config.json").read_text())
     preparation = json.loads((args.data_dir / "completed.json").read_text())
@@ -83,7 +85,8 @@ def main():
                 "centered_projected_sw1_mean": float(np.mean(centered)),
                 "centered_projected_sw1_mc_std": float(np.std(centered)),
                 "mean_rmse_selected_genes": rmse(query["genes"].mean(0), gene_mean),
-                "mean_rmse_latent": rmse(query["pca_targets"].mean(0), mean)}
+                "mean_rmse_latent": rmse(query["pca_targets"].mean(0), mean),
+                **replicate_distribution_scores(samples, query, args.seed)}
 
     all_rows = []
     for drug in args.drugs:
@@ -101,7 +104,7 @@ def main():
                     choices.append({"family": family, "components": k, "fit": details,
                                     "validation": scores, "candidate_seconds": time.perf_counter() - candidate_started})
             def best(group):
-                return min(group, key=lambda x: (x["validation"]["projected_sw1_mean"], x["components"] or 0, x["family"]))
+                return min(group, key=lambda x: (selection_score(x['validation'], args.selection_metric), x["components"] or 0, x["family"]))
             strategies = {f"{family}_selected": best([x for x in choices if x["family"] == family])
                           for family in ("polynomial_em", "polynomial_direct", "shared_diagonal_em", "shared_full_em")}
             strategies.update({family: next(x for x in choices if x["family"] == family)

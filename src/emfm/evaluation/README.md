@@ -35,3 +35,13 @@ conditions, weighted equally across doses. It preserves each predicted cloud's
 mean and never takes query RNA or covariance. This is a standard statistical
 baseline to challenge variance miscalibration, not a novel algorithm or a
 biological-noise decomposition. Keep original and calibrated forecasts separately.
+
+## Replicate aggregation
+
+`replicate_distribution_scores` evaluates each recorded replicate label against
+the same conditional prediction draws and gives the labels equal weight. It
+reports point scores and generation Monte Carlo variability, without claiming
+biological confidence intervals or independence of source labels. Legacy
+payloads without replicate labels retain their original metric outputs. The
+statistical and State adaptation entry points share `selection_score`; choose
+`--selection-metric replicate-macro` explicitly for new labeled protocols.
