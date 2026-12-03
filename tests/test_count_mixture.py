@@ -60,3 +60,26 @@ class CountMixtureTests(unittest.TestCase):
             (self.counts,self.profiles,{'solver':'unknown'}),
             (self.counts,self.profiles,{'max_iter':0})]:
             with self.subTest(kwargs=kwargs),self.assertRaises(ValueError):fit_count_mixture(counts,profiles,**kwargs)
+
+    def test_squared_EM_preserves_likelihood_and_reduces_maps_on_identifiable_case(self):
+        accelerated=fit_count_mixture(self.counts,self.profiles,solver='squarem',max_iter=2000,tol=1e-10)
+        ordinary=fit_count_mixture(self.counts,self.profiles,max_iter=2000,tol=1e-10)
+        self.assertTrue(accelerated['converged'])
+        np.testing.assert_allclose(accelerated['weights'],self.truth,atol=1e-8)
+        self.assertTrue(np.all(np.diff(accelerated['objective_history_per_read'])<=1e-12))
+        self.assertLess(accelerated['em_map_evaluations'],ordinary['em_map_evaluations'])
+        self.assertLess(accelerated['frank_wolfe_gap_per_read'],1e-8)
+
+    def test_squared_EM_budget_boundary_and_near_collinear_controls(self):
+        unfinished=fit_count_mixture(self.counts,self.profiles,solver='squarem',max_iter=1,tol=1e-15)
+        self.assertFalse(unfinished['converged']);self.assertEqual(unfinished['em_map_evaluations'],1)
+        for profiles,truth in ((self.profiles,np.array([1.,0,0])),
+                (np.column_stack([self.profiles[:,0],.98*self.profiles[:,0]+.02*self.profiles[:,1],self.profiles[:,2]]),self.truth)):
+            counts=10000*(profiles@truth)
+            accelerated=fit_count_mixture(counts,profiles,solver='squarem',max_iter=2000,tol=1e-10)
+            direct=fit_count_mixture(counts,profiles,solver='slsqp',max_iter=2000,tol=1e-13)
+            self.assertLessEqual(accelerated['em_map_evaluations'],2000)
+            self.assertTrue(np.all(accelerated['weights']>=0));self.assertAlmostEqual(accelerated['weights'].sum(),1)
+            self.assertTrue(np.all(np.diff(accelerated['objective_history_per_read'])<=1e-12))
+            self.assertLess(accelerated['objective_history_per_read'][-1]-direct['objective_history_per_read'][-1],1e-8)
+            self.assertLess(accelerated['frank_wolfe_gap_per_read'],1e-7)

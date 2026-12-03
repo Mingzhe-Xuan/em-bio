@@ -139,3 +139,9 @@ including negative coordinates. Zero NNLS mass uses an explicitly reported
 uniform fallback. The existing supervised ridge path and training-only source
 correction use exactly the same labels and validation grid as raw expression.
 These readouts do not claim that embeddings mix linearly or replace fine-tuning.
+The optional `count_mixture` solver `squarem` uses the established squared EM
+extrapolation formula with positive-simplex and monotone fallback safeguards.
+Its budget counts every EM map including rejected stabilization trials; stopping
+uses an ordinary EM fixed-point residual. The vanilla EM/direct controls stay
+available. All fits now report a convex Frank-Wolfe objective-gap diagnostic.
+This is an optimization baseline, not a proposed new statistical model.

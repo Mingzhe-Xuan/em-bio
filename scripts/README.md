@@ -227,3 +227,6 @@ check the complete publisher checksum before adopting the final filename.
 direct route after probing the actual package page. The default remains
 `loopback-socks`. Both keep full asset, bootstrap and State-environment integrity
 checks; a package-index root HEAD response does not decide package reachability.
+`run_cellbench_counts.py --include-squarem` adds the separately frozen standard
+accelerated-EM control from `configs/cellbench-count-optimization-v1.json` while
+retaining the original model, all solvers, calibration and supervised baseline.

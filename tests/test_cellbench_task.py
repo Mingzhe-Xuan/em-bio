@@ -122,6 +122,21 @@ class CellbenchTaskEntryTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'Independent successful'):
                     load_cellbench_cache(plan['cache_directory'],plan['cache_config_sha256'])
 
+    def test_acceleration_is_additional_and_keeps_original_models(self):
+        optimization=json.loads((Path(__file__).resolve().parents[1]/'configs/cellbench-count-optimization-v1.json').read_text())
+        with self.fixture() as (module,output,plan):
+            Path('configs').mkdir();Path('configs/cellbench-count-optimization-v1.json').write_text(json.dumps(optimization))
+            with patch('sys.argv',['entry','--protocol','protocol.json','--run-id','fixture','--include-squarem']):
+                module.main()
+            rows=[json.loads(x) for x in (output/'metrics.jsonl').read_text().splitlines()]
+            self.assertEqual(len(rows),80)
+            self.assertEqual(len([r for r in rows if r['model']=='multinomial_em_calibrated']),8)
+            self.assertEqual(len([r for r in rows if r['model']=='multinomial_squarem_calibrated']),8)
+            for p in output.glob('*/fit_diagnostics.json'):
+                trace=json.loads(p.read_text())['multinomial_squarem']
+                self.assertTrue(all(r['em_map_evaluations']<=2000 for r in trace))
+                self.assertTrue(all(r['frank_wolfe_gap_per_read']>=0 for r in trace))
+
     def test_changed_cached_counts_are_refused_before_array_loading(self):
         with self.fixture() as (_,_,plan):
             path=Path(plan['cache_directory'])/'celseq2/counts.npz'

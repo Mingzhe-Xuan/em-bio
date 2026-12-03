@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--protocol',type=Path,default=Path('configs/cellbench-counts-pilot-v1.json'))
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--representation-cache',type=Path,help='Optional exact native-symbol count support control')
+    parser.add_argument('--include-squarem',action='store_true',help='Add the frozen established squared-EM optimizer control')
     args=parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Real RNA-mixture fitting requires Slurm')
@@ -61,6 +62,13 @@ def main():
             'cache_config_sha256':source_done['config_sha256'],'source_audit_job':source_done['job_id'],
             'protocol':plan,'support_control':support_record,'scope':plan['scope']}
     (output/'config.json').write_text(json.dumps(config,indent=2))
+    specifications=list(plan['count_solvers'])
+    if args.include_squarem:
+        optimization_path=Path('configs/cellbench-count-optimization-v1.json')
+        optimization=json.loads(optimization_path.read_text())
+        config['optimization_control']={'protocol':optimization,'sha256':sha256_file(optimization_path)}
+        specifications.append({k:optimization[k] for k in ('key','solver','max_iter','tolerance')})
+        (output/'config.json').write_text(json.dumps(config,indent=2))
     metrics=[];excluded=[];artifacts={}
     for tech in plan['platforms']:
         item=data[tech];counts=item['counts'];records=item['records']
@@ -82,7 +90,7 @@ def main():
             query=roles['evaluation'];calibration=roles['final_calibration']
             predictions={'uniform':np.full((len(query),3),1/3)}
             costs={'uniform':0.0};calibrations={};diagnostics={}
-            for specification in plan['count_solvers']:
+            for specification in specifications:
                 key=specification['key'];method_started=perf_counter();weights=[];trace=[]
                 all_rows=np.concatenate([calibration,query])
                 for row in all_rows:

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "parent_protocol": "configs/cellbench-counts-pilot-v1.json",
+  "motivation": "Same model and accuracy objective; original 1CPU vanilla EM still costs 65.84s across eight folds. Check a standard optimized EM baseline without relaxing its stopping threshold or removing direct MLE.",
+  "solver": "squarem",
+  "key": "multinomial_squarem",
+  "max_iter": 2000,
+  "tolerance": 1e-10,
+  "budget": "max_iter caps all EM-map evaluations including stabilization trials, not only accepted outer iterations",
+  "constraints": "Positive simplex; norm-ratio squared extrapolation alpha in [1,1e6], up to12 alpha-halving-towards1 backtracking attempts; reject objective worse than two ordinary EM maps, fall back to those maps",
+  "convergence": "Only an ordinary EM map residual <=1e-10, never accelerated-step length alone; report actual map/objective evaluations and convex Frank-Wolfe gap",
+  "reference": "https://doi.org/10.18637/jss.v092.i07",
+  "scope": "Established optimizer control, not a novel algorithm or change to biological labels/splits/reference/calibration; retain all original methods and compare actual Slurm costs"
+}

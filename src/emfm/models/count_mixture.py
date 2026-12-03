@@ -12,6 +12,51 @@ def _objective_gradient(weights, relative_counts, profiles):
             -(profiles.T @ (relative_counts / probabilities)))
 
 
+def _em_map(weights, relative, profiles):
+    allocation = weights * (profiles.T @ (relative / (profiles @ weights)))
+    return allocation / allocation.sum()
+
+
+def _squarem_fit(weights, relative, profiles, max_maps, tol, objective):
+    """Squared EM extrapolation with positive-simplex and monotone safeguards.
+
+    Uses the established SQUAREM norm-ratio step (Du and Varadhan, JSS 2020).
+    This constrained variant backtracks to two ordinary EM maps whenever the
+    trial leaves the open simplex or worsens that fallback objective.
+    """
+    history=[objective];maps=0;cycles=0;objectives=1;accepted=0;attempts=0;converged=False
+    while maps < max_maps:
+        cycles+=1;first=_em_map(weights,relative,profiles);maps+=1
+        residual=first-weights
+        if np.max(np.abs(residual))<=tol or maps==max_maps:
+            current=_objective_gradient(first,relative,profiles)[0];objectives+=1
+            history.append(current);weights=first
+            converged=bool(np.max(np.abs(residual))<=tol)
+            break
+        second=_em_map(first,relative,profiles);maps+=1
+        current=_objective_gradient(second,relative,profiles)[0];objectives+=1
+        if np.max(np.abs(second-first))<=tol:
+            history.append(current);weights=second;converged=True;break
+        curvature=second-2*first+weights;denominator=float(curvature@curvature)
+        alpha=min(1e6,max(1.0,float(np.sqrt(float(residual@residual)/denominator)))) if denominator>0 else 1.0
+        updated=second
+        for _ in range(12):
+            if alpha<=1+1e-8 or maps==max_maps:break
+            trial=weights+2*alpha*residual+alpha*alpha*curvature;attempts+=1
+            if np.isfinite(trial).all() and np.all(trial>0):
+                trial/=trial.sum();stabilized=_em_map(trial,relative,profiles);maps+=1
+                value=_objective_gradient(stabilized,relative,profiles)[0];objectives+=1
+                if value<=current:
+                    updated=stabilized;current=value;accepted+=1;break
+            alpha=(alpha+1)/2
+        if current>history[-1]+1e-10:
+            raise FloatingPointError('Safeguarded squared EM objective increased')
+        history.append(current);weights=updated
+    return weights,history,cycles,converged,{'em_map_evaluations':maps,'objective_evaluations':objectives,
+        'accepted_extrapolations':accepted,'backtracking_attempts':attempts,
+        'map_budget':max_maps,'acceleration':'Existing squared EM extrapolation with explicit positive-simplex backtracking; not a new optimizer'}
+
+
 def fit_count_mixture(counts, profiles, *, solver='em', initial=None, max_iter=1000, tol=1e-9):
     """Fit one sample against a fixed, positive, column-normalized reference.
 
@@ -27,7 +72,7 @@ def fit_count_mixture(counts, profiles, *, solver='em', initial=None, max_iter=1
             or not np.isfinite(profiles).all() or np.any(profiles <= 0)
             or not np.allclose(profiles.sum(axis=0), 1, rtol=0, atol=1e-10)):
         raise ValueError('Positive count total and finite positive column-normalized profiles required')
-    if solver not in ('em', 'slsqp') or not isinstance(max_iter, int) or max_iter < 1 or not np.isfinite(tol) or tol <= 0:
+    if solver not in ('em', 'slsqp', 'squarem') or not isinstance(max_iter, int) or max_iter < 1 or not np.isfinite(tol) or tol <= 0:
         raise ValueError('Explicit supported solver, positive iteration budget and tolerance required')
     k = profiles.shape[1]
     weights = np.full(k, 1 / k) if initial is None else np.asarray(initial, dtype=float).copy()
@@ -37,10 +82,10 @@ def fit_count_mixture(counts, profiles, *, solver='em', initial=None, max_iter=1
     relative = counts / counts.sum()
     objective = _objective_gradient(weights, relative, profiles)[0]
     history, converged = [objective], False
+    diagnostics={}
     if solver == 'em':
         for iteration in range(1, max_iter + 1):
-            allocation_sums = weights * (profiles.T @ (relative / (profiles @ weights)))
-            updated = allocation_sums / allocation_sums.sum()
+            updated = _em_map(weights,relative,profiles)
             current = _objective_gradient(updated, relative, profiles)[0]
             if current > history[-1] + 1e-10:
                 raise FloatingPointError('Multinomial EM objective increased')
@@ -50,6 +95,10 @@ def fit_count_mixture(counts, profiles, *, solver='em', initial=None, max_iter=1
                 converged = True
                 break
         message = 'weight change tolerance reached' if converged else 'iteration budget exhausted'
+        diagnostics={'em_map_evaluations':iteration,'objective_evaluations':len(history)}
+    elif solver=='squarem':
+        weights,history,iteration,converged,diagnostics=_squarem_fit(weights,relative,profiles,max_iter,tol,objective)
+        message='ordinary EM fixed-point tolerance reached' if converged else 'EM-map budget exhausted'
     else:
         result = minimize(_objective_gradient, weights, args=(relative, profiles), jac=True,
                           method='SLSQP', bounds=[(0, 1)] * k,
@@ -62,9 +111,15 @@ def fit_count_mixture(counts, profiles, *, solver='em', initial=None, max_iter=1
         weights = np.maximum(result.x, 0); weights /= weights.sum()
         history.append(_objective_gradient(weights, relative, profiles)[0])
         iteration, converged, message = int(result.nit), bool(result.success), str(result.message)
+    gradient=_objective_gradient(weights,relative,profiles)[1]
+    duality_gap=max(0.0,float(gradient@weights-np.min(gradient)))
     return {'weights':weights, 'solver':solver, 'iterations':iteration, 'converged':converged,
+            'frank_wolfe_gap_per_read':duality_gap,
+            'gap_scope':'Convex per-read negative-loglikelihood suboptimality upper bound, apart from floating-point error',
+            **diagnostics,
             'message':message, 'objective_history_per_read':history,
-            'objective_history_scope':'all EM iterations' if solver=='em' else 'initial/final direct objective',
+            'objective_history_scope':{'em':'all EM iterations','squarem':'all accepted outer cycles; trial values omitted',
+                                       'slsqp':'initial/final direct objective'}[solver],
             'count_total':float(counts.sum()), 'seconds':perf_counter()-started,
             'target':'measurable read contribution; RNA mass or cell fraction requires external calibration'}
 
