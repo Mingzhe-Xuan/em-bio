@@ -90,3 +90,10 @@ the existing SE environment. `smoke_state_transition.py` then checks the full
 native ST checkpoint with strict tensor loading, synthetic forward shapes and
 finite nonzero backbone gradients in a single-GPU allocation. Its categorical
 inputs and gene head remain unchanged; this smoke is not a task-adapted model.
+
+`prepare_sciplex2_prediction.py` checks the audited count hash and complete
+embedding cache, then exports nested inner/outer dose splits. The inner dose 5
+is reserved for training-budget selection. Separate representations are fitted
+on inner and outer training rows; query embeddings are never exported. Use
+expected width 2058 for released ST inputs; 1034 is only for an explicit SE-100M
+readout experiment, not an interchangeable input to the released ST.

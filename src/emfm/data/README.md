@@ -31,3 +31,9 @@ Source: `cole-trapnell-lab/sci-plex`, commit
 `preprocessing.py` learns variable-gene selection and PCA from training counts
 only. Library-size normalization uses each input cell's own observed count sum.
 No preprocessing is fitted on validation/test cells.
+
+`prediction_task.py` exports paired training RNA/embedding arrays and separate
+evaluation RNA targets. Evaluation files contain no query embeddings. Each
+payload holds out whole doses and culture units within one drug and fits its
+variable genes/PCA only on its own training rows. It verifies frozen-cache
+identity/order and replays the saved PCA projection for predicted genes.

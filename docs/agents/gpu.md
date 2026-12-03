@@ -289,3 +289,9 @@
 - 21904 具体代理句柄本轮仍存活，优先复用。新一次性管理连接先仓库存在、HTTPS 健康及 pull，随后仅核实 2842 的队列／独立退出／末尾日志／资产完整记录，不重复提交未知状态作业。
 
 - 本轮第一次只读连接正常退出，健康／pull 5ef394a 通过；2842 仍 RUNNING，主权重超过 2558525440 字节，未重提。发布已测的 ST profile／原生加载后，新一次性管理连接先健康／pull 再确认无活跃运行时安装，提交 1 CPU／4 GiB／30 分钟 --profile st 安装；仅复用已有环境和缓存。安装完成及 pip check／freeze／版本验收后，才提交 1 GPU／4 CPU／16 GiB／10 分钟的原生 ST 合成 forward/backward（run-id=st_native_smoke_20261203_v1）。合成检查不作科学准确率结论，最多一张 32GB 卡。
+
+- ST 安装提交连接正常退出，HTTP／pull e3b9aef 通过，收到 2843；2842 同时仍 RUNNING、主权重约 2.69GB。下一次一次性管理连接只读核实 2843，且只有独立退出 0、profile st、Transformers 4.52.3／Torch 2.7.1+cu128 的完整 runtime 记录通过，才按既定预算去重后提交 st_native_smoke_20261203_v1；失败或未完成不提新作业。
+
+- 2843 已实际 exit 0，profile st／固定 Torch／Transformers／pip check 与 freeze 全部验收；程序门禁通过后收到原生 ST smoke 2844。下一次只读一次性连接先健康／pull，核实 2844 的独立退出、loading／completed／错误，以及 2842 的最后范围和资产完成记录，不重提任一未知状态作业。
+
+- 2844 已实际验收 exit 0：原生 ST 95 张量严格加载且每值一致，forward 输出／gene decoder 和 backbone 梯度均有限／非零。发布 nested payload 后，新管理连接先健康／pull，去重提交完整 CPU 回归（1 CPU／2 GiB／5 分钟），仅在其 afterok 后准备 SE-100M 1034 维的四药物／两外层剂量／固定内层 5（2 CPU／8 GiB／20 分钟，run-id=se100m_nested_20261203_v1），用于独立冻结 readout，不能输入 2058 维原生 ST。同连接检查 2842，只有全资产记录及独立退出 0 才另行提交 SE-600M 32 细胞原生 smoke（1 GPU／4 CPU／16 GiB／15 分钟，新 run-id=se600m_smoke_20261203_v1）；未完整就保持等待，不重复下载。
