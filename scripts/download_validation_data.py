@@ -32,13 +32,20 @@ def main():
         url = asset.get("transport_urls", {}).get("scverse", "")
         if not url.startswith("https://exampledata.scverse.org/pertpy/"):
             raise ValueError("No registered official scverse transport for this fixed dataset")
+    execution_commit = os.environ.get("EMFM_JOB_SOURCE_COMMIT") or subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True).strip()
     started = time.perf_counter()
     path = Path("data/external-validation") / args.dataset / asset["filename"]
+    artifact_preexisted = path.is_file()
+    prefix = path.with_suffix(path.suffix + ".partial")
+    resume_start_bytes = prefix.stat().st_size if prefix.exists() else 0
     download_file(url, path, asset["size"], asset.get("observed_reference_sha256"),
                   chunk_bytes=args.chunk_mib * 2**20, expected_md5=asset["publisher_md5"],
                   fetch=partial(curl_chunk, direct=True), progress=lambda x: print(x, flush=True))
     result = {"dataset": args.dataset, "job_id": os.environ["SLURM_JOB_ID"],
-              "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "commit": execution_commit, "provenance_version": 2,
+              "existing_complete_file_revalidated": artifact_preexisted,
+              "resume_start_bytes": resume_start_bytes,
               "publisher_metadata_url": asset["metadata_url"], "source_url": asset["url"],
               "transport": args.transport, "transport_url": url,
               "path": str(path), "size": path.stat().st_size, "publisher_md5": asset["publisher_md5"],

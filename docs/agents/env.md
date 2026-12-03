@@ -1,5 +1,7 @@
 # 环境记录
 
+2026-12-03：CPU／FM Slurm wrapper新增任务专属`EMFM_JOB_SOURCE_COMMIT`，取自wrapper开始时固定的`task_source_commit`并导出给Python。下载／审计新记录优先使用该值，避免长作业期间正常Git pull使完成时HEAD冒充执行版本；无包版本／虚拟环境变化。已有旧wrapper作业不被追改，仍保留原记录；必要时在新格式作业重新完整验收文件后再接严格审计。
+
 ## 本地检查
 
 2026-12-03：Windows PowerShell；现有 Python 为 `F:\Anaconda\python.exe`，Python 3.12.7，PyTorch 2.11.0+cpu。NumPy、SciPy、pandas、scikit-learn、h5py、requests 可用；anndata、scanpy 不可用。现有 pandas 导入报告 numexpr／bottleneck 可选依赖版本警告。避免直接修改这一共享环境；后续实验优先隔离环境。

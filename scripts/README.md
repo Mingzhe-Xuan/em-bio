@@ -147,3 +147,15 @@ establishes file integrity; matrix, QC and biological identity need separate aud
 compute-node route verification. It retains the fixed publisher length/MD5;
 other dataset versions cannot silently inherit that transport. The default
 remains the publisher URL, and all complete-file checks still apply.
+
+`audit_validation_h5ad.py` checks the exact downloaded version, independent job
+exit and complete publisher MD5/SHA before a bounded CSR/CSC scan. It reports
+count-storage validity, observation/feature dimensions, identifiers and candidate
+metadata groups. Completion is an audit result, not automatic author-QC,
+biological identity or training readiness. Run it in CPU Slurm after download.
+
+CPU/FM wrappers export `EMFM_JOB_SOURCE_COMMIT` from their captured start commit.
+New download records use provenance version 2 and explicitly identify reuse of
+an existing full artifact. For a legacy download still running while code is
+pulled, queue a separate successful full-file revalidation and make the audit
+depend on that record; the original history is retained.

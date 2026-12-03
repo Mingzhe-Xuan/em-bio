@@ -23,6 +23,7 @@ export XDG_CACHE_HOME="$PWD/cache/fm-xdg"
 export HF_HOME="$PWD/cache/huggingface"
 export TORCH_HOME="$PWD/cache/torch"
 task_source_commit=$(git rev-parse HEAD)
+export EMFM_JOB_SOURCE_COMMIT="$task_source_commit"
 task_started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 task_finish() {
   task_exit=$?

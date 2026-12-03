@@ -17,6 +17,7 @@ export OPENBLAS_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export NUMEXPR_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 task_source_commit=$(git rev-parse HEAD)
+export EMFM_JOB_SOURCE_COMMIT="$task_source_commit"
 task_started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 task_finish() {
   task_exit=$?

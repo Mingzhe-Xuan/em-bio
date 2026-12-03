@@ -43,3 +43,19 @@ Public datasets that supply MD5 may explicitly pass `expected_sha256=None` and
 `expected_md5=...`; providing both requires both to match. No checksum means
 failure, and mismatching prefixes never become final files. Record a derived
 SHA256 separately after publisher-MD5 verification; it is not a publisher signature.
+
+`h5ad_audit.py` scans CSR/CSC storage in bounded blocks, including empty rows,
+raw-count validity, index/pointer consistency and table dimensions. It summarizes
+modern/legacy categorical and nullable metadata without interpreting missing
+labels as controls. Candidate joint labels are descriptive, not proof of drug,
+vehicle, dose-unit or replicate identity. Dense matrices need a separate scanner.
+The Slurm entry requires the exact completed download record, independent exit,
+publisher MD5 and observed SHA256 before opening the H5AD; no partials are read.
+Nonnegative integer values are a representation check, not proof of raw-count
+origin: `raw_count_provenance_verified` remains false pending source-history audit.
+
+Download provenance version 2 fixes the execution commit before network work,
+preferring the Slurm wrapper's `EMFM_JOB_SOURCE_COMMIT`. Earlier records used
+HEAD at completion, which could change during a long download. Keep such legacy
+records; revalidate the complete artifact in a new job before a strict source-
+matched audit, rather than rewriting provenance or weakening the audit gate.
