@@ -136,3 +136,9 @@ the independent CPU evaluator. This fixed post-processing control differs from
 `train_sciplex2_state_dose.py --variance-calibration training-trace`, which also
 selects training budgets on calibrated inner-validation forecasts. Both retain
 all source provenance, calibration conditions, negative-value fraction and costs.
+
+`download_validation_data.py --dataset sciplex3_13350497` downloads the exact
+Zenodo version selected in the external-validation manifest through CPU Slurm.
+It resumes strict ranges, verifies publisher MD5 before naming the final file,
+and records an observed SHA256 plus source/version/exit provenance. This only
+establishes file integrity; matrix, QC and biological identity need separate audits.

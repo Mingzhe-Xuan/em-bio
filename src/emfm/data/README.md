@@ -37,3 +37,9 @@ evaluation RNA targets. Evaluation files contain no query embeddings. Each
 payload holds out whole doses and culture units within one drug and fits its
 variable genes/PCA only on its own training rows. It verifies frozen-cache
 identity/order and replays the saved PCA projection for predicted genes.
+
+`download_file` preserves strict HTTP-range and whole-file SHA256 validation.
+Public datasets that supply MD5 may explicitly pass `expected_sha256=None` and
+`expected_md5=...`; providing both requires both to match. No checksum means
+failure, and mismatching prefixes never become final files. Record a derived
+SHA256 separately after publisher-MD5 verification; it is not a publisher signature.

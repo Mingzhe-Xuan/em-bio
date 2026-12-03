@@ -44,12 +44,29 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False):
 
 
 def download_file(url, output, expected_size, expected_sha256, chunk_bytes=4 * 2**20,
-                  fetch=curl_chunk, progress=print):
+                  fetch=curl_chunk, progress=print, *, expected_md5=None):
     output = Path(output)
     if expected_size < 1 or chunk_bytes < 1:
         raise ValueError("Sizes must be positive")
+    if expected_sha256 is None and expected_md5 is None:
+        raise ValueError("A published or audited full-file checksum is required")
+    for digest, width in ((expected_sha256, 64), (expected_md5, 32)):
+        if digest is not None and not re.fullmatch(f"[0-9a-f]{{{width}}}", digest):
+            raise ValueError("Invalid full-file checksum format")
+
+    def valid(path):
+        if expected_sha256 is not None and sha256_file(path) != expected_sha256:
+            return False
+        if expected_md5 is not None:
+            digest = hashlib.md5()
+            with Path(path).open("rb") as handle:
+                for block in iter(lambda: handle.read(2**20), b""):
+                    digest.update(block)
+            if digest.hexdigest() != expected_md5:
+                return False
+        return True
     if output.exists():
-        if output.stat().st_size == expected_size and sha256_file(output) == expected_sha256:
+        if output.stat().st_size == expected_size and valid(output):
             return output
         raise ValueError("Existing final file failed validation; refusing to overwrite")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -66,8 +83,8 @@ def download_file(url, output, expected_size, expected_sha256, chunk_bytes=4 * 2
             handle.write(payload)
         offset += len(payload)
         progress(f"verified_range_bytes={offset}/{expected_size}")
-    if sha256_file(partial) != expected_sha256:
-        raise ValueError("Completed prefix failed whole-file SHA-256; final file not created")
+    if not valid(partial):
+        raise ValueError("Completed prefix failed whole-file SHA-256/MD5; final file not created")
     partial.replace(output)
     progress(f"validated_file={output}")
     return output

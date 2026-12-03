@@ -1,0 +1,40 @@
+{
+  "source": "Official fixed Zenodo record JSON; inspected 2026-12-03",
+  "datasets": {
+    "sciplex2_10044268": {
+      "record": "10044268",
+      "metadata_url": "https://zenodo.org/api/records/10044268",
+      "url": "https://zenodo.org/records/10044268/files/SrivatsanTrapnell2020_sciplex2.h5ad?download=1",
+      "filename": "SrivatsanTrapnell2020_sciplex2.h5ad",
+      "size": 145178504,
+      "publisher_md5": "12a48293a166a859f994551653a2ad8c",
+      "observed_reference_sha256": "0adabca03632ac9421a769fc9eaa4178447d4d572f4c2c54e4fde93a81acde67"
+    },
+    "sciplex3_10044268": {
+      "record": "10044268",
+      "metadata_url": "https://zenodo.org/api/records/10044268",
+      "url": "https://zenodo.org/records/10044268/files/SrivatsanTrapnell2020_sciplex3.h5ad?download=1",
+      "filename": "SrivatsanTrapnell2020_sciplex3.h5ad",
+      "size": 2456030368,
+      "publisher_md5": "d1f51b9f8de35ca07638132539da9a99",
+      "scope": "Older record; not interchangeable with the current Pertpy reference"
+    },
+    "sciplex3_13350497": {
+      "record": "13350497",
+      "metadata_url": "https://zenodo.org/api/records/13350497",
+      "url": "https://zenodo.org/records/13350497/files/SrivatsanTrapnell2020_sciplex3.h5ad?download=1",
+      "filename": "SrivatsanTrapnell2020_sciplex3.h5ad",
+      "size": 2526631614,
+      "publisher_md5": "c9e70629505d98c7ca1a837f62b14e89",
+      "selection_source": "https://pertpy.scverse.org/en/1.0.1/_modules/pertpy/data/_datasets.html#srivatsan_2020_sciplex3"
+    },
+    "sciplex4_10044268": {
+      "record": "10044268",
+      "metadata_url": "https://zenodo.org/api/records/10044268",
+      "url": "https://zenodo.org/records/10044268/files/SrivatsanTrapnell2020_sciplex4.h5ad?download=1",
+      "filename": "SrivatsanTrapnell2020_sciplex4.h5ad",
+      "size": 253335945,
+      "publisher_md5": "9335b581baba2df02ecf92eed4b56ad7"
+    }
+  }
+}

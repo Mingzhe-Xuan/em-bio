@@ -3,13 +3,22 @@
 Status: source identity and hash-QC reconstruction is implemented. Statistical
 comparisons and diagnostics are reported in [statistical-pilot.md](statistical-pilot.md),
 [fit-diagnostics.md](fit-diagnostics.md), and [shared-state-pilot.md](shared-state-pilot.md).
-The current statistical models do not outperform the empirical baselines overall;
-foundation-model predictions and comparisons remain pending.
+The current statistical models do not outperform the empirical baselines overall.
+The first formal State comparisons and the substantial effect of variance
+calibration are tracked in [nested-dose-pilot.md](nested-dose-pilot.md).
 
 The harmonized H5AD contains 24,262 observations and 58,347 feature columns.
 Its observed SHA-256 is
 `0adabca03632ac9421a769fc9eaa4178447d4d572f4c2c54e4fde93a81acde67`.
 This identifies the downloaded file; it is not an independent publisher checksum.
+
+On 2026-12-03 a later official [Zenodo record API](https://zenodo.org/api/records/10044268)
+inspection recovered publisher MD5 `12a48293a166a859f994551653a2ad8c` and exact
+size 145178504. A complete local streaming MD5 now matches this independently
+published value. The server had already matched the local full SHA256. This
+adds publisher-level file integrity; it does not resolve dose units, biological
+replicate hierarchy or any of the label exclusions below. The observed SHA256
+must still not be described as publisher-issued.
 
 The original authors' [analysis](https://github.com/cole-trapnell-lab/sci-plex/blob/079639c50811dd43a206a779ab2f0199a147c98f/small_screen/Notebook_1_small_screen_analysis.R)
 defines zero-dose vehicles, separates Dex's ethanol solvent from DMSO, and

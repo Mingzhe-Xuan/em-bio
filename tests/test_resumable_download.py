@@ -60,3 +60,27 @@ class DownloadTests(unittest.TestCase):
                 download_file("https://example.test/data", path, 4, "0" * 64, 4,
                               fetch=lambda *_: b"xxxx", progress=lambda _: None)
             self.assertFalse(path.exists())
+
+    def test_publisher_md5_resumes_and_accepts_only_a_complete_matching_file(self):
+        payload = b"0123456789abcdef"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'public.bin'
+            path.with_suffix('.bin.partial').write_bytes(payload[:4])
+            requested = []
+            def fetch(url, start, end, total):
+                requested.append(start)
+                return payload[start:end+1]
+            download_file('https://example.test/data', path, len(payload), None, 4,
+                          fetch=fetch, progress=lambda _: None, expected_md5=hashlib.md5(payload).hexdigest())
+            self.assertEqual(requested[0], 4)
+            self.assertEqual(path.read_bytes(), payload)
+
+    def test_md5_and_dual_checksum_cannot_accept_equal_length_wrong_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for name, sha, md5 in [('md5', None, '0'*32),
+                                    ('dual', hashlib.sha256(b'abcd').hexdigest(), '0'*32)]:
+                path = Path(directory) / name
+                with self.assertRaisesRegex(ValueError, 'MD5'):
+                    download_file('https://example.test/data', path, 4, sha, 4,
+                                  fetch=lambda *_: b'abcd', progress=lambda _: None, expected_md5=md5)
+                self.assertFalse(path.exists())
