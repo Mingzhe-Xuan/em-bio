@@ -613,3 +613,6 @@ EM 的 E 步推断 $z_i$ 的后验，M 步更新参数。连续隐变量的 E �
 当前 RNA 统计预实验未获得总体优势。新增相近的染色质可及性备选线索见
 [sciPlex-ATAC 初步可行性](research/atac-feasibility.md)：有公开药物筛选数据与
 可核查的生物学动机，但矩阵完整性和 FM 兼容性尚未验收，不能当作已就绪课题。
+
+State 原生 SE 编码已在 5090 完成全 12163 个合格细胞，运行证据与范围见
+[原生集成记录](research/native-state-integration.md)。它是表示缓存准备，尚非扰动预测胜负。

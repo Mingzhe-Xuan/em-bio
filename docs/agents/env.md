@@ -49,3 +49,5 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 实际运行时验收（Slurm 2837，源码 cec8baf，06:57:24–06:57:25 UTC，exit 0）：复用 2832 已安装包及 2835 完整校验的官方源码归档，pip check 通过，完整 freeze 保存为 logs/fm-runtime-freeze-2837.txt。Python 3.12.16、torch 2.7.1+cu128、NumPy 2.2.6、SciPy 1.15.3、pandas 2.2.3、h5py 3.13.0、lightning 2.5.1.post0、safetensors 0.5.3。安装索引为 task-local USTC，源码固定 9bbfe78a434a55205e4de834e1ea99f85f7a3add；未改 CPU 环境或系统。下一步单卡 kernel smoke 与原生 SE 严格加载另验。
 
 实际 kernel 验收（Slurm 2838，源码 6c109a2）：RTX 5090、sm_120、BF16 GEMM／SDPA 均有限，SDPA 相对 CPU FP32 最大绝对误差 0.007992625，小于预设 0.04；已编译架构包含 sm_120。该阶段约 0.280 秒、峰值 CUDA 分配 22155264 字节，只代表合成 kernel。后续原生 SE 严格加载因蛋白表未注册拒绝，组合总作业 exit 1，不能称为编码完成。
+
+原生模型验收：2840 的 32 细胞和 2841 的 12163 细胞全部有限／行序通过，142 张量 strict=True、19790 行蛋白表逐值一致，BF16 RTX5090 峰值 CUDA 分配 1445530112 字节。全量编码 45.686 秒、包含加载 68.086 秒，未运行 ST 适配训练；训练显存与成本不能据此推断。Transformer／历史 vci 导入链仍待单独验证。

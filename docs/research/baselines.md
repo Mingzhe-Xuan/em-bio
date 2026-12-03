@@ -201,8 +201,10 @@ train/test conditions are checked. All weights remain untested on the 5090.
    these checks and measured test results exist.
 
 The numerical covariate helper in `emfm.adapters` is tested on tiny condition
-tables. No State, scGPT, scFoundation or CellFlow model has yet run in this
-project; this audit establishes implementation options, not benchmark outcomes.
+tables. Native State SE-100M encoding has now completed on 12,163 QC-passing
+cells; see [the integration evidence](native-state-integration.md). State ST
+perturbation prediction and the other model pipelines have not yet run. This
+contract audit does not establish predictive benchmark outcomes.
 
 ## Novelty risks from current primary literature
 
