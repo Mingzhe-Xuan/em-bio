@@ -36,3 +36,13 @@ the selected predictor's numerical parameters in NPZ format (no pickle). The
 selection uses only the training penalized objective. `coefficients`, `variances`,
 `gate`, `dose_scale`, `degree`, and `components` are sufficient to replay the
 conditional density/mean/sampling formulas; this is not an executable checkpoint.
+
+## Optional pretrained State encoder
+
+`state_embedding.load_state_embedding` imports Torch/official State only when
+called. It verifies all complete asset hashes, instantiates the pinned official
+architecture, and strictly loads every serialized parameter. The dataset-class
+count is explicitly recovered from the published head shape because the released
+configuration differs by two classes; no learned tensors are dropped. Native
+protein ordering, BF16 inference and the official encoder/dataloader are retained.
+This module exports representations, not chemical perturbation predictions.

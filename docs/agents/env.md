@@ -39,3 +39,7 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 实际创建已核实（Slurm 2817，源码 d7d39ae，03:37:45–03:40:35 UTC，exit_code=0）：uv wheel 的完整发布摘要通过；uv 0.13.12 获取 CPython 3.12.16 到 /home/xmz/projects/em-bio/cache/python/cpython-3.12.16-linux-x86_64-gnu，并用该解释器的 python -m venv 创建 /home/xmz/projects/em-bio/.venv-fm。实际 Python 3.12.16、pip 26.3；logs/fm-python-bootstrap-2817.json 明确 model_dependencies_installed=false，尚未安装模型依赖。磁盘剩余约 47G。原 CPU 环境不变。
 
 下一安装计划：只在已创建的 .venv-fm 内，经固定 uv 工具安装 torch==2.7.1+cu128，第一阶段索引为官方 https://download.pytorch.org/whl/cu128；随后从 PyPI 安装 configs/requirements-state-embedding.txt 的固定最小 SE 推理依赖，约束 Torch 版本保持不变。来源为官方 State 固定源码 9bbfe78a434a55205e4de834e1ea99f85f7a3add，不安装整个 arc-state 的训练／评估依赖树，实际导入与输出需在 Slurm 验证。依赖安装、wheel 构建均经 Slurm，缓存只写任务 cache/uv。保存完整 freeze 和 pip check；GPU kernel 与模型加载另做有卡作业，不能以安装成功代替推理成功。
+
+安装 2819 已终止 exit_code=1：uv 从该 CUDA 索引解析 nvidia-cuda-cupti-cu12==12.8.57 时报告远端 ZIP 读取失败，未完成 Torch 安装。索引中 CUDA 依赖链接指向 pypi.nvidia.com；这不是发布者文件损坏的证明。修正为 configs/torch-cu128-wheel.json 的官方索引所列 Torch 直接 wheel URL／SHA-256，其余依赖从 PyPI 解析，固定版本仍为 2.7.1+cu128。实际目标环境继续复用已记录的 .venv-fm；不删除缓存、环境或更换系统配置。
+
+完整 Torch wheel 的官方索引 SHA-256 为 0b64f7d0a6f2a739ed052ba959f7b67c677028c9566ce51997f9f90fe573ddaa，官方文件 HEAD 长度为 1039245529 字节，支持 ranges。先用共享精确范围下载器保存到 cache/fm-wheels 并验证总摘要，再将该本地 wheel 交给 uv；这同时允许下载中断恢复，不依赖安装器的远端 ZIP 元数据读取。仍未完成实际 CUDA 安装／kernel 验证。

@@ -34,12 +34,18 @@ def main():
     for key in ("ALL_PROXY", "HTTP_PROXY", "HTTPS_PROXY", "all_proxy", "http_proxy", "https_proxy"):
         env.pop(key, None)
     started = time.perf_counter()
-    for url in ("https://download.pytorch.org/whl/cu128/", "https://pypi.org/simple/"):
+    torch_wheel = json.loads(Path("configs/torch-cu128-wheel.json").read_text(encoding="utf-8"))
+    for url in (torch_wheel["url"].split("#")[0], "https://pypi.org/simple/"):
         subprocess.run(["curl", "--disable", "--noproxy", "*", "--head", "--fail", "--location",
                         "--silent", "--show-error", "--connect-timeout", "20", "--max-time", "45",
                         "--output", "/dev/null", url], env=env, check=True)
     base = [str(uv), "--no-config", "pip", "install", "--python", str(python)]
-    subprocess.run(base + ["torch==2.7.1+cu128", "--index-url", "https://download.pytorch.org/whl/cu128"],
+    torch_path = root / "cache/fm-wheels" / torch_wheel["filename"]
+    download_file(torch_wheel["url"].split("#")[0], torch_path,
+                  torch_wheel["size"], torch_wheel["sha256"], chunk_bytes=4 * 2**20,
+                  fetch=partial(curl_chunk, direct=True),
+                  progress=lambda message: print(message, flush=True))
+    subprocess.run(base + [str(torch_path), "--index-url", "https://pypi.org/simple/"],
                    env=env, check=True, timeout=2400)
     subprocess.run(base + ["--requirement", "configs/requirements-state-embedding.txt", "--constraint",
                           "configs/constraints-fm.txt", "--index-url", "https://pypi.org/simple/"],
@@ -68,6 +74,7 @@ def main():
         raise ValueError("Expected pinned CUDA-enabled Torch build")
     result = {"job_id": job_id, "python": actual_version, "venv": str(venv), "packages": versions,
               "state_source": source, "source_path": str(source_cache / prefix / "src"),
+              "torch_wheel": torch_wheel,
               "seconds": time.perf_counter() - started,
               "scope": "Dependency installation only; GPU kernels and model loading not yet verified"}
     Path(f"logs/fm-runtime-{job_id}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

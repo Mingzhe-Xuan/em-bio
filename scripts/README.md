@@ -57,3 +57,11 @@ the fixed official State source archive, and writes freeze/version records only
 after `pip check`. `slurm_fm.sh` allocates one GPU and uses the FM environment;
 `smoke_fm_cuda.py` separately verifies actual BF16 GEMM/attention kernels. No
 kernel smoke result should be presented as pretrained-model performance.
+
+`encode_sciplex2_state.py` runs the native frozen SE encoder in a single-GPU
+allocation, first checking the audited count-file hash and exact cell identity.
+It applies the same QC as the statistical benchmark, uses exact gene symbols,
+checks native batch row order, and exports finite embeddings plus original row
+indices/IDs. Use `--max-cells 32` for the initial integration smoke. Full observed
+cell embeddings are later training targets/evaluation artifacts; held-out target
+cell embeddings must never be supplied as inputs to a perturbation predictor.

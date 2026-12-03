@@ -21,6 +21,7 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False):
         body = Path(directory) / "body"
         command = ["curl", "--disable", "--fail", "--silent", "--show-error", "--location",
                    "--connect-timeout", "20", "--max-time", "180", "--user-agent", "emfm-research/0.1",
+                   "--retry", "2", "--retry-delay", "2", "--retry-all-errors",
                    "--range", f"{start}-{end}", "--max-filesize", str(end - start + 1),
                    "--dump-header", str(header), "--output", str(body),
                    "--write-out", "%{http_code}"]
