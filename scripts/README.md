@@ -186,3 +186,9 @@ reference URL does not claim the bytes were transferred by that route.
 Source acquisition accepts --chunk-mib 1/2/4/8 (default 4). Choose a chunk that
 can complete within the measured transfer timeout; smaller verified ranges can
 accumulate on slow links while full-file reference validation stays mandatory.
+
+audit_validation_genes.py checks an independently completed matrix audit and
+current full SHA, inventories Ensembl species prefixes, and verifies five fixed
+row extractions against separate raw HDF reads. An explicit human-column read
+must also match the full-row subset. It reports per-row UMI totals and annotation
+agreement; those few rows are not population coverage or biological QC results.
