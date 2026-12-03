@@ -83,3 +83,13 @@ sampler uses training controls and the requested dose; it accepts no query cell
 embeddings. The standalone trainer selects budgets on the inner dose and refits
 on outer training data. These modules implement an adapted baseline, not a new
 biological or algorithmic contribution by themselves.
+
+The default condition projection starts at zero with three numeric features.
+The explicit Dex-only `published-drug-mean` control uses a fourth positive-dose
+indicator: its initial native input is the released generic control one-hot at
+zero and the mean of the three published Dexamethasone one-hots at positive
+doses. All four projection columns remain trainable. This retains known drug
+identity without asserting that the two datasets' physical dose units or
+vehicles match. The exact label map must pass its pinned full-file digest;
+unknown identities are refused. Task restore derives the feature width from
+saved adaptation metadata and still verifies every tensor.

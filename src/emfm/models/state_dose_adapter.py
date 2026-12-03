@@ -3,7 +3,7 @@
 import numpy as np
 
 
-def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3):
+def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3, condition_prior=None):
     import torch
 
     names = tuple(feature_symbols)
@@ -17,6 +17,11 @@ def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3):
         raise ValueError("A positive numeric-condition width is required")
     if getattr(model, "_emfm_dose_adapted", False):
         raise ValueError("Model has already been adapted")
+    if condition_prior is not None:
+        condition_prior = np.asarray(condition_prior)
+        if (condition_prior.shape != (model.pert_dim, condition_width)
+                or not np.isfinite(condition_prior).all()):
+            raise ValueError("Condition prior must be finite and match projection dimensions")
     decoder = model.gene_decoder
     if decoder is None or decoder.residual_decoder or not isinstance(model.batch_encoder, torch.nn.Embedding):
         raise ValueError("This adapter requires the verified ST-SE native decoder/batch architecture")
@@ -30,6 +35,8 @@ def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3):
     task_gene = torch.nn.Linear(original_gene.in_features, len(names), device=device, dtype=dtype)
     with torch.no_grad():
         projection.weight.zero_()
+        if condition_prior is not None:
+            projection.weight.copy_(torch.as_tensor(condition_prior, device=device, dtype=dtype))
         task_batch.weight.copy_(original_batch.weight.mean(dim=0, keepdim=True))
         task_gene.weight.normal_(std=0.01)
         task_gene.bias.copy_(torch.as_tensor(mean, device=device, dtype=dtype))
@@ -45,7 +52,9 @@ def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3):
                 "task_dimensions": {"pert_dim": condition_width, "batch_dim": 1, "gene_dim": len(names)},
                 "feature_symbols": list(names), "original_condition_encoder_retained": True,
                 "backbone_reinitialized": False,
-                "new_condition_projection_initialization": "zero; original condition encoder retained",
+                "new_condition_projection_initialization":
+                    "zero; original condition encoder retained" if condition_prior is None else
+                    "verified published chemical/control prior; original condition encoder retained",
                 "task_batch_initialization": "mean of published batch embeddings",
                 "task_gene_head_initialization": "normal(0,0.01) weights; training gene mean bias",
                 "replaced_heads": ["batch_encoder", f"gene_decoder.decoder.{final_index}"],

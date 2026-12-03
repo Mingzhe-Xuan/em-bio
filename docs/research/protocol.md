@@ -148,3 +148,23 @@ original SW1/centered-SW1/mean-RMSE definitions. Short integration-smoke runs ar
 explicitly marked and refused by the comparison evaluator. This remains
 data-informed pilot development, not independent confirmation or a claim that
 the optimizer, statistical family or pretrained model has already won.
+
+### Published chemical identity control (before formal outer FM evaluation)
+
+The completed metadata audit 2858 contains three exact Dexamethasone conditions
+(0.05, 0.5 and 5 uM) plus the generic DMSO_TF control. The target RNA dose units
+remain unresolved. Add a Dex-only condition initialization control with features
+`[1,t,t²,positive-dose-indicator]`: the initial first projection column is the
+published control one-hot; the fourth is the mean of those three drug one-hots
+minus that control; the two dose columns are zero. All columns are trainable.
+Thus all positive target doses initially retain the published chemical identity
+without guessing a physical dose conversion. This uses the native generic
+control as a parameter prior; the target control cells retain the author's
+EtOH vehicle identity. It does not assert equivalent vehicles.
+
+Keep the default zero-initialized numeric baseline and apply the same frozen
+learning rates, warmup, population set size, validation budgets and refit rules
+to this control. Keep all curves and identify condition initialization in the
+evaluation. This is a fairness improvement prompted by publisher metadata,
+before reading any formal outer FM prediction scores; it is not independent
+confirmation of a tuned hypothesis or an algorithmic contribution.

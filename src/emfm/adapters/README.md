@@ -62,6 +62,12 @@ needed for string keys under NumPy 1.x/2.x paths, refuses unrelated globals, and
 requires string labels and tensor values. It does not replace the caller's
 full-file integrity or logical one-hot-vector checks.
 
+`load_dexamethasone_prior` checks the fixed ST condition map's full-file hash and
+uses only the exact audited Dexamethasone and generic control labels. Its output
+initializes a trainable four-column projection; numerical target dose units
+remain separate. This is a baseline fairness control, not a validated physical
+dose or vehicle conversion.
+
 `resolve_gene_symbols` reads either an explicitly named `gene_symbol` index or
 an explicit symbol column. It preserves order and refuses conflicting sources,
 duplicates, empty names, and an undeclared index. This covers H5AD files whose

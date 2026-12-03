@@ -58,3 +58,46 @@ class StateMetadataTests(unittest.TestCase):
                 self.torch.save(mapping, path)
                 with self.assertRaises(ValueError):
                     load_condition_map(path)
+
+    def test_exact_chemical_prior_keeps_control_and_positive_identity(self):
+        from emfm.adapters.state_metadata import dexamethasone_condition_prior
+
+        labels = ["[('DMSO_TF', 0.0, 'uM')]", *[
+            f"[('Dexamethasone', {dose}, 'uM')]" for dose in (0.05, 0.5, 5.0)]]
+        mapping = {label: self.torch.eye(6)[i] for i, label in enumerate(labels)}
+        prior, provenance = dexamethasone_condition_prior(mapping, width=6)
+        np.testing.assert_allclose(prior @ [1, 0, 0, 0], mapping[labels[0]].numpy())
+        np.testing.assert_allclose(prior @ [1, .2, .04, 1],
+                                   self.torch.stack([mapping[x] for x in labels[1:]]).mean(0).numpy())
+        self.assertFalse(provenance['dose_units_aligned'])
+        del mapping[labels[1]]
+        with self.assertRaisesRegex(ValueError, 'exact condition label missing'):
+            dexamethasone_condition_prior(mapping, width=6)
+        mapping[labels[1]] = mapping[labels[2]]
+        with self.assertRaisesRegex(ValueError, 'reuses'):
+            dexamethasone_condition_prior(mapping, width=6)
+
+    def test_condition_prior_file_integrity_before_read(self):
+        import json
+        from emfm.adapters.state_metadata import load_dexamethasone_prior
+
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            (folder / 'pert_onehot_map.pt').write_bytes(b'not a valid checkpoint')
+            manifest = {'repository': 'arcinstitute/ST-SE-Tahoe',
+                        'revision': 'cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293',
+                        'assets': [{'filename': 'pert_onehot_map.pt', 'size': 22, 'sha256': '0'*64}]}
+            path = folder / 'manifest.json'
+            path.write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, 'full-file integrity'):
+                load_dexamethasone_prior(folder, path)
+
+    def test_numeric_features_and_positive_indicator(self):
+        from emfm.models.state_dose_training import dose_covariates
+
+        numeric = dose_covariates([0, 10], [0, .5, 1], 3)
+        prior_features = dose_covariates([0, 10], [0, .5, 1], 4)
+        np.testing.assert_array_equal(prior_features[:, :3], numeric)
+        np.testing.assert_array_equal(prior_features[:, 3], [0, 1, 1])
+        with self.assertRaises(ValueError):
+            dose_covariates([0, 10], [1], 5)

@@ -116,3 +116,9 @@ search, fit and prediction/evaluation costs are recorded separately.
 before reading perturbation labels and variable dimensions. NumPy string keys
 use a narrowly scoped weights-only reader; candidate label matches are reported
 as leads, not verified chemical/dose identity mappings.
+
+`train_sciplex2_state_dose.py --drugs Dex --condition-initialization published-drug-mean`
+retains the verified native Dexamethasone/control identity vectors in its initial
+condition projection, without matching numerical dose units. The default zero
+initialization and its feature width remain unchanged; both variants use the
+same inner-validation search, full backbone training and strict checkpoint replay.

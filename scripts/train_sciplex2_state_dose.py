@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--sets-per-step", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--initialization", choices=("pretrained", "random"), default="pretrained")
+    parser.add_argument("--condition-initialization", choices=("zero", "published-drug-mean"), default="zero")
     parser.add_argument("--integration-smoke", action="store_true")
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
@@ -34,6 +35,8 @@ def main():
     if (not all(0 < lr < 1 for lr in args.learning_rates) or min(args.steps) < 1
             or args.warmup_steps < 0 or not 1 <= args.set_size <= 256 or not 1 <= args.sets_per_step <= 16):
         parser.error("Invalid learning rate, step budget or native set size")
+    if args.condition_initialization == "published-drug-mean" and args.drugs != ["Dex"]:
+        parser.error("The exact verified published chemical prior currently supports only Dex")
     import numpy as np
     import torch
     from emfm.models.state_transition import load_state_transition
@@ -60,6 +63,11 @@ def main():
     (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     source = "cache/foundation-source/state-9bbfe78a434a55205e4de834e1ea99f85f7a3add/src"
     model_dir, manifest = "models/state-st-se-tahoe", "configs/state-st-se-tahoe-assets.json"
+    condition_prior, condition_provenance = None, None
+    if args.condition_initialization == "published-drug-mean":
+        from emfm.adapters.state_metadata import load_dexamethasone_prior
+        condition_prior, condition_provenance = load_dexamethasone_prior(
+            "models/state-st-se-metadata", "configs/state-st-se-metadata-assets.json")
 
     def payload(path):
         with np.load(path, allow_pickle=False) as handle:
@@ -78,7 +86,9 @@ def main():
                 model = cls(**copy.deepcopy(hp)).cuda()
         torch.manual_seed(args.seed)
         model, new, adaptation = adapt_state_to_dose(
-            model, training["feature_symbols"].tolist(), training["genes"].mean(axis=0))
+            model, training["feature_symbols"].tolist(), training["genes"].mean(axis=0),
+            condition_width=4 if condition_prior is not None else 3, condition_prior=condition_prior)
+        adaptation["condition_prior_provenance"] = condition_provenance
         return model, new, hp, {"verified_release_contract": release,
                                "actual_initialization": args.initialization, "adaptation": adaptation}
 

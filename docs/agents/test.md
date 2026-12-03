@@ -1,5 +1,13 @@
 # 测试与检查记录
 
+## 2026-12-03 17:42 +08:00：保留发布药物身份先验的对照
+
+2858 实际审计含 Dexamethasone 的0.05／0.5／5uM三个标签及通用DMSO_TF对照，原RNA剂量物理单位仍未核实。追加明确的Dex语义初始化对照：四维 `[1,t,t²,positive]`，projection首列初始化为发布通用control one-hot，第四列为三个已知Dex one-hot的平均减control，其余零。数值剂量学习仍只依赖训练集，不猜物理单位；四列均可训练，原条件编码器和transformer保留。默认三维零初始化基线保持不变。完整固定metadata摘要／精确标签／one-hot门禁，未知药物不做模糊映射；task checkpoint仍严格重放。
+
+测试先计划：明确projection初始化下控制／正剂量的原生条件向量等于预期；非法prior维度／非有限拒绝，原模型核心不变；3／4维数值特征、正剂量指示及未知宽度拒绝；相同架构四维head训练梯度和weights-only roundtrip；读取固定元数据及精确标签缺失拒绝。运行有意义的微型Torch检查及CPU回归／CLI／Slurm拒绝后发布，实际完整预算仅在单GPU依赖链中提交。此对照在正式外层FM预测评价读取前定义，不能以当前版本的调优后结果作独立确认。
+
+实际：6项metadata／数值特征Torch检查OK（8.511秒），5项适配／四维训练／checkpoint检查OK（13.509秒）；完整CPU70项OK（6.243秒，15项可选Torch跳过，新旧Torch契约已独立验证）。CLI帮助／无Slurm exit2、compileall、diff通过。18份实际SFTP目标完整长度与源SHA256全部相等后更名；2858／2859退出与来源核对通过。尚待真实四维任务恢复／完整HPO，不据微型测试宣称优越。
+
 ## 2026-12-03 17:30 +08:00：发布条件图 NumPy 字符串键兼容
 
 2852 在完整固定摘要验收后，因 NumPy scalar 未获 weights-only 许可而停止。修复限定在纯字符串标量／dtype 的显式原语，保留 `weights_only=True`，不允许任意全局类型；支持 NumPy 新旧模块名。微型测试验证 NumPy 字符串键及张量往返、新旧 scalar 路径，以及无关自定义类型被拒绝。CLI／Slurm 门禁、编译和已有 CPU 回归须通过后发布，实际元数据仅通过 Slurm 重审，不重复下载已验收资产。

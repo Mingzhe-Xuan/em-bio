@@ -54,7 +54,10 @@ class StateDoseAdapterTests(unittest.TestCase):
 
     def test_task_schema_and_weights_roundtrip_in_safe_checkpoint(self):
         from emfm.models.state_dose_adapter import adapt_state_to_dose
-        model, _, metadata = adapt_state_to_dose(self.model, np.asarray(["B", "A"]), [2., 1.])
+        prior = np.eye(6, 4, dtype=np.float32)
+        model, _, metadata = adapt_state_to_dose(self.model, np.asarray(["B", "A"]), [2., 1.],
+                                              condition_width=4, condition_prior=prior)
+        np.testing.assert_array_equal(model.pert_encoder[0].weight.detach().numpy(), prior)
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "task.pt"
             self.torch.save({"adaptation": metadata, "state_dict": model.state_dict()}, path)
@@ -75,7 +78,8 @@ class StateDoseAdapterTests(unittest.TestCase):
             model.transformer_backbone(model.basal_encoder(batch["ctrl_cell_emb"]) + model.pert_encoder(batch["pert_emb"]))))
         model.gene_decoder.forward = lambda x: model.gene_decoder.decoder(x)
         model._compute_distribution_loss = lambda pred, target: ((pred - target)**2).mean(dim=(-2, -1))
-        model, new, _ = adapt_state_to_dose(model, ["B", "A"], [2., 1.])
+        model, new, _ = adapt_state_to_dose(model, ["B", "A"], [2., 1.], condition_width=4,
+                                          condition_prior=np.eye(6, 4, dtype=np.float32))
         rng = np.random.default_rng(4)
         training = {"embeddings": rng.normal(size=(20, 4)).astype(np.float32),
                     "genes": rng.uniform(size=(20, 2)).astype(np.float32),
@@ -96,6 +100,15 @@ class StateDoseAdapterTests(unittest.TestCase):
         np.testing.assert_array_equal(first, predict_genes(model, training, .5, 7, set_size=8))
         with self.assertRaisesRegex(ValueError, "interpolated"):
             predict_genes(model, training, 2., 7, set_size=8)
+
+    def test_invalid_condition_prior_refused_before_model_mutation(self):
+        from emfm.models.state_dose_adapter import adapt_state_to_dose
+
+        original = self.model.pert_encoder
+        for prior in (np.zeros((6, 3)), np.full((6, 4), np.nan)):
+            with self.assertRaisesRegex(ValueError, 'Condition prior'):
+                adapt_state_to_dose(self.model, ['A'], [1.], condition_width=4, condition_prior=prior)
+            self.assertIs(self.model.pert_encoder, original)
 
 
 if __name__ == "__main__":

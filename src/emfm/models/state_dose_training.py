@@ -11,6 +11,16 @@ def condition_encoder(training_doses):
     return DrugDoseFeatures(degree=2).fit(["task"] * len(training_doses), training_doses)
 
 
+def dose_covariates(training_doses, requested_doses, condition_width=3):
+    requested_doses = np.asarray(requested_doses)
+    features = condition_encoder(training_doses).transform(["task"] * len(requested_doses), requested_doses)
+    if condition_width == 4:
+        return np.column_stack([features, (requested_doses > 0).astype(features.dtype)])
+    if condition_width != 3:
+        raise ValueError("Dose covariates support only numeric or published-prior features")
+    return features
+
+
 def predict_genes(model, training, dose, size, seed=0, set_size=256):
     import torch
 
@@ -22,7 +32,7 @@ def predict_genes(model, training, dose, size, seed=0, set_size=256):
     if not len(controls):
         raise ValueError("Training controls are required")
     basal = torch.as_tensor(training["embeddings"][controls], device=device, dtype=torch.float32)
-    feature = condition_encoder(doses).transform(["task"], [dose])[0]
+    feature = dose_covariates(doses, [dose], model.pert_dim)[0]
     condition = torch.as_tensor(feature, device=device, dtype=torch.float32).expand(set_size, -1)
     rng = np.random.default_rng(seed)
     was_training = model.training
@@ -95,7 +105,7 @@ def fit_state_task(model, new_parameters, training, *, learning_rate, steps,
         {"params": [p for p in trainable if id(p) in new_ids], "lr": 10 * learning_rate}])
     unique = np.unique(doses)
     rows_by_dose = [np.flatnonzero(doses == dose) for dose in unique]
-    covariates = condition_encoder(doses).transform(["task"] * len(unique), unique)
+    covariates = dose_covariates(doses, unique, model.pert_dim)
     covariates = torch.as_tensor(covariates, dtype=torch.float32, device=device)
     model.train()
     joint_started = time.perf_counter()
@@ -144,6 +154,8 @@ def fit_state_task(model, new_parameters, training, *, learning_rate, steps,
             "warmup_seconds": warm_seconds, "warmup_training_losses": warm_losses,
             "joint_training_seconds": joint_seconds - validation_seconds,
             "validation_seconds": validation_seconds, "curve": curve,
-            "numeric_condition_degree": 2, "set_size": set_size, "sets_per_step": sets_per_step,
+            "numeric_condition_degree": 2, "condition_width": model.pert_dim,
+            "positive_dose_indicator": model.pert_dim == 4,
+            "set_size": set_size, "sets_per_step": sets_per_step,
             "condition_sampling": "uniform over observed doses; independent control/target draws",
             "optimizer": "Adam; 10x learning rate for newly introduced heads; clip norm 10"}

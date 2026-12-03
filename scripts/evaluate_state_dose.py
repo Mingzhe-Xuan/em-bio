@@ -41,6 +41,7 @@ def main():
                                                 seed=config["seed"])
         row = {"drug": fold["drug"], "dose_encoded": fold["dose_encoded"],
                "model": f"state_st_se600m_dose_{config['initialization']}",
+               "condition_initialization": config.get("condition_initialization", "zero"),
                "train_cells": len(training["genes"]), "test_cells": len(query["genes"]),
                "selected": fold["selected"], "total_fold_seconds": fold["total_fold_seconds"],
                "prediction_seconds_three_draws": fold["prediction_seconds_three_draws"],
