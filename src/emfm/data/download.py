@@ -31,7 +31,10 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False):
         result = subprocess.run(command + [url], check=True, stdout=subprocess.PIPE)
         text = header.read_text(encoding="latin-1")
         ranges = re.findall(r"^content-range:\s*bytes\s+(\d+)-(\d+)/(\d+)\s*$", text, re.I | re.M)
-        if result.stdout.strip() != b"206" or not ranges or tuple(map(int, ranges[-1])) != (start, end, total):
+        exact_range = (result.stdout.strip() == b"206" and ranges
+                       and tuple(map(int, ranges[-1])) == (start, end, total))
+        complete_body = result.stdout.strip() == b"200" and start == 0 and end == total - 1
+        if not (exact_range or complete_body):
             raise ValueError("Server did not return the exact requested HTTP range")
         payload = body.read_bytes()
         if len(payload) != end - start + 1:

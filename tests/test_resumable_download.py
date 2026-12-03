@@ -2,11 +2,26 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
-from emfm.data.download import download_file
+from emfm.data.download import curl_chunk, download_file
 
 
 class DownloadTests(unittest.TestCase):
+    def test_full_200_is_accepted_only_when_the_request_covers_the_whole_file(self):
+        def response(command, **kwargs):
+            Path(command[command.index("--dump-header") + 1]).write_text("HTTP/1.1 200 OK\r\n\r\n")
+            Path(command[command.index("--output") + 1]).write_bytes(b"abcd")
+            return SimpleNamespace(stdout=b"200")
+
+        with patch("emfm.data.download.subprocess.run", side_effect=response):
+            self.assertEqual(curl_chunk("https://example.test/tiny", 0, 3, 4), b"abcd")
+            with self.assertRaisesRegex(ValueError, "exact requested"):
+                curl_chunk("https://example.test/tiny", 4, 7, 8)
+            with self.assertRaisesRegex(ValueError, "exact requested"):
+                curl_chunk("https://example.test/tiny", 0, 3, 8)
+
     def test_failure_preserves_prefix_and_resume_requests_only_remaining_bytes(self):
         payload = b"0123456789abcdef"
         digest = hashlib.sha256(payload).hexdigest()

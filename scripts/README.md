@@ -44,3 +44,16 @@ shell profiles and the existing CPU environment are not modified.
 The bootstrap wheel uses the shared exact-range downloader in 1 MiB chunks;
 an interrupted prefix is retained and only a whole-file publisher-hash match
 permits extraction. Curl ignores implicit configuration and bounds each body.
+
+`download_model_assets.py` fetches only the explicitly pinned files in its
+manifest. Mirror transport is separate from publisher revision/hash provenance;
+all full hashes must match before a completion record is written. It runs in
+Slurm and writes only under this task's ignored `models/` directory. This is an
+integrity step, not a model loading or inference check.
+
+`install_fm_runtime.py` requires the completed Python bootstrap record, installs
+the pinned CUDA Torch and minimal SE runtime into that existing venv, retrieves
+the fixed official State source archive, and writes freeze/version records only
+after `pip check`. `slurm_fm.sh` allocates one GPU and uses the FM environment;
+`smoke_fm_cuda.py` separately verifies actual BF16 GEMM/attention kernels. No
+kernel smoke result should be presented as pretrained-model performance.

@@ -131,6 +131,22 @@ not measured VRAM, downloaded weights, or successful model loads.
 | [ST-HVG-Tahoe](https://huggingface.co/arcinstitute/ST-HVG-Tahoe/tree/ef2f1e13966a2a8f61fb3e8d178fae2b46aad195) | `ef2f1e13966a2a8f61fb3e8d178fae2b46aad195` | zeroshot `final.ckpt`: 1084165727 |
 | [ST-SE-Tahoe](https://huggingface.co/arcinstitute/ST-SE-Tahoe/tree/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293) | `cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293` | zeroshot `final.ckpt`: 1123195723 |
 
+SE-100M 加载前的新检查：固定官方 safetensors 头部读取为 HTTP 206、15424
+字节 JSON、142 个张量。当前固定源码的 Inference.load_model 使用 Lightning
+load_from_checkpoint，不能直接把该文件交给 CLI。另有一处发布元数据不一致：
+config 的当前数据集 num_datasets=14420，权重 dataset_encoder.4.weight/bias 的
+输出维为 14418。若按权重形状修正这一个架构元数据，必须显式记录并严格加载
+全部键，不能静默丢弃分类头或使用随机参数。该头部检查不等于完整权重验证。
+上述来源分别为[官方配置](https://huggingface.co/arcinstitute/SE-100M/blob/bc72702320639217128df42673e94a9658f67d24/config.yaml)、
+[官方权重](https://huggingface.co/arcinstitute/SE-100M/blob/bc72702320639217128df42673e94a9658f67d24/model.safetensors)
+和[固定加载器](https://github.com/ArcInstitute/state/blob/9bbfe78a434a55205e4de834e1ea99f85f7a3add/src/state/emb/inference.py)。
+
+configs/state-se100m-assets.json 单独记录发布 revision／LFS 摘要与公共镜像的
+传输地址。镜像不提供新的模型事实；完整发布摘要匹配后才能使用。State 官方
+固定源码归档约 2.79MB，其本地观察摘要见 configs/state-source.json；该摘要
+不是发布者独立签名。仅准备 SE 最小推理依赖和原始官方源码，不改其业务代码，
+实际 GPU kernel／严格模型加载／原生预处理输出仍须分别验证。
+
 Download only the selected checkpoint and its required configuration/mappings.
 The SE-600M repository also contains individual approximately 11.55 GB training
 checkpoints; the ST repositories contain saved evaluation H5ADs exceeding

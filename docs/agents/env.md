@@ -35,3 +35,7 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 实际检查（本轮）：系统仅 Python 3.10.12，未找到 3.11／3.12／uv；磁盘剩余 48G。Slurm 2814 明确验证 curl 直连 PyPI 与官方 PyTorch 索引均为 HTTP 200，HF 域名 DNS 解析失败；同节点回环 TCP 1080 可连接，但对上述资源的 SOCKS 请求超时，不能用于安装可用性的结论。
 
 下一环境创建方案：在 Slurm 中用 curl 从 PyPI 官方固定 URL 获取 uv 0.13.12 Linux wheel（17871043 字节，SHA-256 b474962e22ab0a1ee00921698763df427e944c166e27b0699c7f87db4dc80f7a），校验后只提取任务缓存内的 ELF 工具；使用其管理的 Python 3.12 放入 cache/python，禁用全局 bin 链接和 PATH 修改。先验证 Python 构建来源网络，再运行该解释器的 python -m venv .venv-fm；创建成功后记录具体解释器／pip 版本，再另行安装模型依赖。CPU .venv 不变，不使用 sudo 或修改系统 Python。
+
+实际创建已核实（Slurm 2817，源码 d7d39ae，03:37:45–03:40:35 UTC，exit_code=0）：uv wheel 的完整发布摘要通过；uv 0.13.12 获取 CPython 3.12.16 到 /home/xmz/projects/em-bio/cache/python/cpython-3.12.16-linux-x86_64-gnu，并用该解释器的 python -m venv 创建 /home/xmz/projects/em-bio/.venv-fm。实际 Python 3.12.16、pip 26.3；logs/fm-python-bootstrap-2817.json 明确 model_dependencies_installed=false，尚未安装模型依赖。磁盘剩余约 47G。原 CPU 环境不变。
+
+下一安装计划：只在已创建的 .venv-fm 内，经固定 uv 工具安装 torch==2.7.1+cu128，第一阶段索引为官方 https://download.pytorch.org/whl/cu128；随后从 PyPI 安装 configs/requirements-state-embedding.txt 的固定最小 SE 推理依赖，约束 Torch 版本保持不变。来源为官方 State 固定源码 9bbfe78a434a55205e4de834e1ea99f85f7a3add，不安装整个 arc-state 的训练／评估依赖树，实际导入与输出需在 Slurm 验证。依赖安装、wheel 构建均经 Slurm，缓存只写任务 cache/uv。保存完整 freeze 和 pip check；GPU kernel 与模型加载另做有卡作业，不能以安装成功代替推理成功。
