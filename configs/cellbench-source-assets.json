@@ -1,0 +1,39 @@
+{
+  "author_repository": "https://github.com/LuyiTian/sc_mixology",
+  "author_git_commit": "7d00ffb0bd043467f365a9358d7312f294f13c9f",
+  "assets": [
+    {
+      "filename": "RNAmix_celseq2.count.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_celseq2.count.csv.gz",
+      "size": 2130546,
+      "observed_reference_sha256": "3bc1323f10f74779e69f068cbfd052633049745f69107bba4133368a01ec24b9",
+      "publisher_git_blob_sha1": "5d85138ef9dc3b84646d4237b07d6617b5b41e81",
+      "checksum_scope": "Derived SHA256 after byte-for-byte Git blob SHA1 validation against pinned author commit; not a publisher-listed SHA256"
+    },
+    {
+      "filename": "RNAmix_celseq2.metadata.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_celseq2.metadata.csv.gz",
+      "size": 21123,
+      "observed_reference_sha256": "b4dfd97335bb24691d22b16748410d42ea08c7dee634d2d9d2584ef2d9e60956",
+      "publisher_git_blob_sha1": "3072a03c9bc297f5be1a9e82cfe196cfc09f3b1f",
+      "checksum_scope": "Derived SHA256 after byte-for-byte Git blob SHA1 validation against pinned author commit; not a publisher-listed SHA256"
+    },
+    {
+      "filename": "RNAmix_sortseq.count.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_sortseq.count.csv.gz",
+      "size": 1902439,
+      "observed_reference_sha256": "81a2c15fc0fc1216328fa348ad3375b0b2faa604fce9811330b78a190cdfd3d0",
+      "publisher_git_blob_sha1": "88660d16ee00bd84a74443210e9d705cd89f2bfe",
+      "checksum_scope": "Derived SHA256 after byte-for-byte Git blob SHA1 validation against pinned author commit; not a publisher-listed SHA256"
+    },
+    {
+      "filename": "RNAmix_sortseq.metadata.csv.gz",
+      "url": "https://raw.githubusercontent.com/LuyiTian/sc_mixology/7d00ffb0bd043467f365a9358d7312f294f13c9f/data/csv/RNAmix_sortseq.metadata.csv.gz",
+      "size": 18852,
+      "observed_reference_sha256": "1ea8edd24736c3efdf7dec102e42b01b75df18a811084cfcfd2ea5c87b89fead",
+      "publisher_git_blob_sha1": "9bbd09f13e8e9c01b99f7db9effa4b91ac52ae65",
+      "checksum_scope": "Derived SHA256 after byte-for-byte Git blob SHA1 validation against pinned author commit; not a publisher-listed SHA256"
+    }
+  ],
+  "scope": "Byte provenance only; count/sample axes and RNA fraction metadata still require Slurm audit"
+}
