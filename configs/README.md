@@ -24,3 +24,8 @@ evaluation. Exploratory runs are explicitly labeled as such.
 configuration/weight URLs at a pinned Hugging Face revision for bounded
 compute-node network probes. It does not install dependencies or download full
 weights. Python and CUDA environments must be inspected and documented first.
+
+sciplex3-source-assets.json pins six original-source/reference assets, including
+the GEO pData. Their observed reference SHA values are distinguished from
+publisher signatures; the author and processing Git revisions are explicit.
+It enables exact metadata recovery after independent whole-matrix verification.

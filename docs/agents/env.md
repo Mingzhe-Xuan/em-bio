@@ -57,3 +57,5 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 ST 依赖追加计划：复用已记录 .venv-fm，通过 install_fm_runtime.py --profile st 安装 configs/requirements-state-transition.txt；在原固定 SE 依赖上仅增加 Transformers 4.52.3，符合固定 State pyproject 的 >=4.52.3 范围，官方发行见 https://pypi.org/project/transformers/4.52.3/ 。原发布 checkpoint 未启用 LoRA，因此本阶段不需要额外 PEFT；不更改 Torch 2.7.1+cu128、CPU 环境或全局包配置。通过单独 Slurm 作业安装并重新保存 pip check／freeze／版本；安装正常退出后才进行原生 ST 合成 forward/backward，不与 GPU 训练并发修改环境。
 
 实际 ST runtime 2843（e3b9aef，08:04:34–08:04:37 UTC）exit 0，pip check／freeze／固定版本通过，新增 Transformers 4.52.3、tokenizers 0.21.4、huggingface-hub 0.36.2、hf-xet 1.8.0、regex 2026.12.2。2844 原生 ST GPU 检查 exit 0（08:07:09–08:07:17 UTC）：95 张量严格加载且每值一致，109871322 唯一参数／85295322 可训练；32×2058 latent 与32×2000 gene 输出有限，backbone 梯度非零且有限，合成 forward/backward 约 0.355 秒、峰值 CUDA 819894272 字节。只是合成检查，未进行任务训练或预算结论。
+
+- 2026-12-03T20:55+08:00：传输辅助使用本地既有F:/Anaconda/python.exe 3.12.7与Paramiko 4.0.0，无安装或环境修改。仅作SSH已授权认证／known_hosts核验与SFTP，不执行真实数据预处理；CPU与FM科学环境不变。固定公钥信任沿用现有known_hosts，拒绝未知／变化的主机key，不输出或复制私钥内容。

@@ -50,10 +50,12 @@ def main():
             raise ValueError('Unexpected original-source filename or host')
         cache = args.geo_resolve_address if parsed.hostname == 'ftp.ncbi.nlm.nih.gov' else []
         path = args.output / asset['filename']
+        artifact_preexisted = path.is_file()
         download_file(asset['url'], path, asset['size'], asset['observed_reference_sha256'],
                       chunk_bytes=4 * 2**20,
                       fetch=partial(curl_chunk, direct=True, resolve_addresses=cache))
         record = {'filename': asset['filename'], 'url': asset['url'], 'size': path.stat().st_size,
+                  'existing_complete_file_revalidated': artifact_preexisted,
                   'observed_reference_sha256': sha256_file(path), 'checksum_scope': asset['checksum_scope'],
                   'task_dns_cache': {'addresses': cache, 'source': args.resolve_source if cache else None}}
         records.append(record)

@@ -178,3 +178,7 @@ the original gzip to EOF (including its checksum), requires every matrix cell ID
 to match exactly once, and reports all label conflicts/exclusions. The 24h cohort
 contains only matched, source-verified, hash-QC-passing, label-consistent rows.
 It makes no RNA-QC, independent-replicate, prediction or causal claim.
+
+Source asset records mark existing_complete_file_revalidated per file when an
+already complete artifact (including a verified SFTP copy) is reused. The
+reference URL does not claim the bytes were transferred by that route.
