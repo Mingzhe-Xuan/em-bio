@@ -49,9 +49,11 @@ curl --proxy socks5h://127.0.0.1:1080 --head --connect-timeout 10 https://github
 
 2. 许可操作
 
-- 本地：负责代码编辑、提交到github、从服务器上 scp 结果数据。
+- 本地：负责代码编辑、提交到github、通过 SFTP 从服务器获取结果数据。
 
-增、删、改、查， git push, git add, git commit, git clone, scp。单个文件达到或超过 10 MiB 时视为大文件，不得通过普通 Git 提交；数据集、模型权重、checkpoint、运行日志和批量结果等生成物无论大小都应默认加入 `.gitignore`。如果确实需要把大文件传到服务器（如服务器网络不可用），请使用 scp 从本地传输。
+增、删、改、查， git push, git add, git commit, git clone, sftp。单个文件达到或超过 10 MiB 时视为大文件，不得通过普通 Git 提交；数据集、模型权重、checkpoint、运行日志和批量结果等生成物无论大小都应默认加入 `.gitignore`。如果确实需要把大文件传到服务器（如服务器网络不可用），请使用 SFTP 从本地传输。
+
+Windows 可使用 WinSCP，协议选择 SFTP，并启用二进制传输、断点续传和传输中断后的自动重连。命令行使用 `sftp -o ClearAllForwardings=yes Guqq2`，上传续传使用 `reput`，下载续传使用 `reget`。文件先传到独立临时文件，完成后比对源文件和目标文件的 SHA-256，一致后再改为正式文件名。
 
 - 服务器：查看集群情况、负责拉取代码同步、任务提交。
 
