@@ -420,3 +420,5 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 实现前计划：只给现有严格publisher哈希/weights-only元数据审计增加显式搜索terms与开始源码/manifest摘要记录；默认旧terms保持，字符串匹配仅产生候选标签，不自动断言盐型/立体化学/车辆或剂量可互换。CLI help与无Slurm exit2、编译/diff检查后发布，真实condition tensor审计通过Slurm执行。并复核v9共20小记录全SHA、四个独立退出和第一折完整强校准结果，不把主要SW略差掩饰成非劣。
 
 - 2026-12-03T23:54:50+08:00：实际元数据CLI help/terms、无Slurm exit2、编译/diff通过，未新增或改变数值模型；v9全部20记录SHA、四独立exit/commit/预测源匹配通过。第一折主/次终点及成本由已验收小JSON逐值重算，与报告表一致；生成物仍忽略，AGENTS没有改动。
+
+- 2026-12-04T00:05:16+08:00：末次纯记录验收：v10七文件源/目标全SHA、2919/2920独立exit/commit一致；两个完整embedding NPZ大小/SHA完全相同，Panobinostat三剂量精确候选标签存在。所有新相对Markdown链接、diff和AGENTS不变检查通过；仅更新研究/过程文档，无新增数值代码测试要求。
