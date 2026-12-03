@@ -2,6 +2,7 @@
 
 import argparse
 from functools import partial
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -38,16 +39,33 @@ def validate_manifest(manifest):
     return manifest
 
 
+def validate_dns_cache(host, addresses, source, manifest):
+    if not any((host, addresses, source)):
+        return None
+    if not all((host, addresses, source)) or isinstance(addresses, str):
+        raise ValueError('Task DNS cache requires a host, explicit address list and lookup source')
+    if {urlsplit(a['url']).hostname for a in manifest['assets']} != {host}:
+        raise ValueError('Task DNS host must match every original asset URL')
+    if any(not ipaddress.ip_address(address).is_global for address in addresses):
+        raise ValueError('Only public DNS cache addresses are accepted')
+    return {'host':host, 'addresses':list(addresses), 'lookup_source':source,
+            'scope':'Process-local curl resolution only; original HTTPS hostname/TLS remain enforced'}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=Path("configs/state-se100m-assets.json"))
     parser.add_argument("--output", type=Path, default=Path("models/state-se100m"))
     parser.add_argument("--chunk-mib", type=int, choices=(1, 2, 4, 8), default=4)
+    parser.add_argument('--resolve-host')
+    parser.add_argument('--resolve-address', action='append', default=[])
+    parser.add_argument('--resolve-source')
     args = parser.parse_args()
     job_id = os.environ.get("SLURM_JOB_ID")
     if not job_id:
         parser.error("Model asset downloads must run through Slurm")
     manifest = validate_manifest(json.loads(args.manifest.read_text(encoding="utf-8")))
+    dns_cache = validate_dns_cache(args.resolve_host, args.resolve_address, args.resolve_source, manifest)
     root = (Path.cwd() / "models").resolve()
     output = args.output.resolve()
     if not output.is_relative_to(root):
@@ -56,9 +74,10 @@ def main():
     for asset in manifest["assets"]:
         print(json.dumps({"asset": asset["filename"], "expected_bytes": asset["size"]}), flush=True)
         download_file(asset["url"], output / asset["filename"], asset["size"], asset["sha256"],
-                      chunk_bytes=args.chunk_mib * 2**20, fetch=partial(curl_chunk, direct=True),
+                      chunk_bytes=args.chunk_mib * 2**20,
+                      fetch=partial(curl_chunk, direct=True, resolve_addresses=args.resolve_address),
                       progress=lambda message: print(message, flush=True))
-    record = {"job_id": job_id, "manifest": manifest, "output": str(output),
+    record = {"job_id": job_id, "manifest": manifest, "output": str(output), 'task_dns_cache':dns_cache,
               "seconds": time.perf_counter() - started, "all_full_hashes_validated": True,
               "scope": "Asset integrity only; model loading/inference not yet verified"}
     Path(f"logs/model-assets-{job_id}.json").write_text(json.dumps(record, indent=2), encoding="utf-8")

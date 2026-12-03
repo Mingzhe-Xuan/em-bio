@@ -119,3 +119,8 @@ trace and the direct solver's two endpoint objectives. Reference smoothing and
 gene selection must be fixed using training data. RNA mass conversion requires
 supplied positive source yields; their biological calibration is not inferred by
 this module. This is a classical comparator, without an optimizer novelty claim.
+
+The model-asset download entry accepts an optional process-local DNS cache only
+with an explicit matching original host, public address list and lookup source.
+It records those inputs and retains original HTTPS/TLS, exact ranges and full
+publisher hashes; it does not change machine-wide resolver configuration.
