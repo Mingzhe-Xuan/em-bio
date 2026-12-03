@@ -110,3 +110,12 @@ inside each inner-validation checkpoint, selects the original learning-rate and
 step grid on calibrated validation scores, and refits/recalibrates using only
 outer training data. The default `none` path is unchanged. A separate fixed
 post-processing entry also calibrates completed, unmodified source forecasts.
+
+count_mixture.py fits measurable read shares against fixed positive, column-
+normalized gene profiles. It provides exact multinomial EM and a matched convex
+SLSQP control with the same observed likelihood and initialization. Records keep
+actual convergence, iteration counts and the distinction between a complete EM
+trace and the direct solver's two endpoint objectives. Reference smoothing and
+gene selection must be fixed using training data. RNA mass conversion requires
+supplied positive source yields; their biological calibration is not inferred by
+this module. This is a classical comparator, without an optimizer novelty claim.
