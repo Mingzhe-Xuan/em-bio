@@ -19,7 +19,8 @@ def curl_chunk(url, start, end, total, limit_rate=None):
     with tempfile.TemporaryDirectory(prefix="emfm-range-") as directory:
         header = Path(directory) / "headers"
         body = Path(directory) / "body"
-        command = ["curl", "--fail", "--silent", "--show-error", "--location", "--max-time", "180",
+        command = ["curl", "--fail", "--silent", "--show-error", "--location",
+                   "--connect-timeout", "20", "--max-time", "180", "--user-agent", "emfm-research/0.1",
                    "--range", f"{start}-{end}", "--dump-header", str(header), "--output", str(body),
                    "--write-out", "%{http_code}"]
         if limit_rate is not None:
