@@ -67,6 +67,14 @@ class StateDoseAdapterTests(unittest.TestCase):
                 self.assertTrue(self.torch.equal(value, restored["state_dict"][key]))
 
     def test_small_training_and_prediction_are_finite_and_restore_mode(self):
+        self.small_training_contract()
+
+    def test_small_published_dose_training_prediction_and_calibration_are_finite(self):
+        import json
+        spec=json.loads((Path(__file__).resolve().parents[1]/'configs/panobinostat-published-prior.json').read_text())['feature_spec']
+        self.small_training_contract(spec)
+
+    def small_training_contract(self, spec=None):
         from emfm.models.state_dose_adapter import adapt_state_to_dose
         from emfm.models.state_dose_training import fit_state_task, predict_genes, training_trace_calibration
         torch, model = self.torch, self.model
@@ -78,8 +86,11 @@ class StateDoseAdapterTests(unittest.TestCase):
             model.transformer_backbone(model.basal_encoder(batch["ctrl_cell_emb"]) + model.pert_encoder(batch["pert_emb"]))))
         model.gene_decoder.forward = lambda x: model.gene_decoder.decoder(x)
         model._compute_distribution_loss = lambda pred, target: ((pred - target)**2).mean(dim=(-2, -1))
-        model, new, _ = adapt_state_to_dose(model, ["B", "A"], [2., 1.], condition_width=4,
-                                          condition_prior=np.eye(6, 4, dtype=np.float32))
+        prior=np.eye(6,4,dtype=np.float32)
+        if spec is not None:
+            prior=np.zeros((6,7),dtype=np.float32);prior[:4,3:]=np.eye(4)
+        model, new, _ = adapt_state_to_dose(model, ["B", "A"], [2., 1.], condition_width=prior.shape[1],
+                                          condition_prior=prior, condition_spec=spec)
         rng = np.random.default_rng(4)
         training = {"embeddings": rng.normal(size=(20, 4)).astype(np.float32),
                     "genes": rng.uniform(size=(20, 2)).astype(np.float32),
@@ -114,6 +125,30 @@ class StateDoseAdapterTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Condition prior'):
                 adapt_state_to_dose(self.model, ['A'], [1.], condition_width=4, condition_prior=prior)
             self.assertIs(self.model.pert_encoder, original)
+
+    def test_published_dose_spec_and_condition_encoder_replay_in_task_checkpoint(self):
+        import copy
+        import json
+        from unittest.mock import patch
+        from emfm.models.state_dose_adapter import adapt_state_to_dose, load_adapted_state_task
+        from emfm.models.state_dose_training import dose_covariates
+
+        spec=json.loads((Path(__file__).resolve().parents[1]/'configs/panobinostat-published-prior.json').read_text())['feature_spec']
+        original=copy.deepcopy(self.model);prior=np.zeros((6,7),dtype=np.float32);prior[:4,3:]=np.eye(4)
+        original_condition=self.model.pert_encoder
+        model,_,metadata=adapt_state_to_dose(self.model,['B','A'],[2.,1.],condition_width=7,
+            condition_prior=prior,condition_spec=spec)
+        features=self.torch.tensor(dose_covariates([0,10000],[0,50,500,5000],7,spec),dtype=self.torch.float32)
+        expected=original_condition(self.torch.eye(6)[:4]).detach()
+        self.torch.testing.assert_close(model.pert_encoder(features),expected)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'task.pt';self.torch.save(dict(adaptation=metadata,state_dict=model.state_dict()),path)
+            with patch('emfm.models.state_transition.load_state_transition',return_value=(original,{},{})):
+                restored,_=load_adapted_state_task(path,'unused','unused','unused',device='cpu')
+            self.assertEqual(restored._emfm_condition_spec,spec)
+            self.torch.testing.assert_close(restored.pert_encoder(features),expected)
+        with self.assertRaises(ValueError):
+            adapt_state_to_dose(copy.deepcopy(original),['A'],[1.],condition_width=7)
 
 
 if __name__ == "__main__":

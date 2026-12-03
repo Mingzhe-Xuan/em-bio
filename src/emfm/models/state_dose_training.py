@@ -11,9 +11,13 @@ def condition_encoder(training_doses):
     return DrugDoseFeatures(degree=2).fit(["task"] * len(training_doses), training_doses)
 
 
-def dose_covariates(training_doses, requested_doses, condition_width=3):
+def dose_covariates(training_doses, requested_doses, condition_width=3, condition_spec=None):
     requested_doses = np.asarray(requested_doses)
     features = condition_encoder(training_doses).transform(["task"] * len(requested_doses), requested_doses)
+    if condition_spec is not None or condition_width == 7:
+        from emfm.adapters.published_dose import published_dose_weights, validate_dose_prior_spec
+        validate_dose_prior_spec(condition_spec, condition_width)
+        return np.column_stack([features, published_dose_weights(requested_doses, condition_spec)])
     if condition_width == 4:
         return np.column_stack([features, (requested_doses > 0).astype(features.dtype)])
     if condition_width != 3:
@@ -32,7 +36,7 @@ def predict_genes(model, training, dose, size, seed=0, set_size=256):
     if not len(controls):
         raise ValueError("Training controls are required")
     basal = torch.as_tensor(training["embeddings"][controls], device=device, dtype=torch.float32)
-    feature = dose_covariates(doses, [dose], model.pert_dim)[0]
+    feature = dose_covariates(doses, [dose], model.pert_dim, getattr(model, '_emfm_condition_spec', None))[0]
     condition = torch.as_tensor(feature, device=device, dtype=torch.float32).expand(set_size, -1)
     rng = np.random.default_rng(seed)
     was_training = model.training
@@ -124,7 +128,7 @@ def fit_state_task(model, new_parameters, training, *, learning_rate, steps,
         {"params": [p for p in trainable if id(p) in new_ids], "lr": 10 * learning_rate}])
     unique = np.unique(doses)
     rows_by_dose = [np.flatnonzero(doses == dose) for dose in unique]
-    covariates = dose_covariates(doses, unique, model.pert_dim)
+    covariates = dose_covariates(doses, unique, model.pert_dim, getattr(model, '_emfm_condition_spec', None))
     covariates = torch.as_tensor(covariates, dtype=torch.float32, device=device)
     model.train()
     joint_started = time.perf_counter()

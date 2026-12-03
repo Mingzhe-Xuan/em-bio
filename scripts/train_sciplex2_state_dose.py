@@ -26,7 +26,8 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--selection-metric", choices=('pooled', 'replicate-macro'), default='pooled')
     parser.add_argument("--initialization", choices=("pretrained", "random"), default="pretrained")
-    parser.add_argument("--condition-initialization", choices=("zero", "published-drug-mean"), default="zero")
+    parser.add_argument("--condition-initialization", choices=("zero", "published-drug-mean", 'published-panobinostat-dose'), default="zero")
+    parser.add_argument('--panobinostat-profile', type=Path, default=Path('configs/panobinostat-published-prior.json'))
     parser.add_argument("--variance-calibration", choices=("none", "training-trace"), default="none")
     parser.add_argument("--integration-smoke", action="store_true")
     args = parser.parse_args()
@@ -37,8 +38,6 @@ def main():
     if (not all(0 < lr < 1 for lr in args.learning_rates) or min(args.steps) < 1
             or args.warmup_steps < 0 or not 1 <= args.set_size <= 256 or not 1 <= args.sets_per_step <= 16):
         parser.error("Invalid learning rate, step budget or native set size")
-    if args.condition_initialization == "published-drug-mean" and args.drugs != ["Dex"]:
-        parser.error("The exact verified published chemical prior currently supports only Dex")
     import numpy as np
     import torch
     from emfm.models.state_transition import load_state_transition
@@ -54,6 +53,11 @@ def main():
     prep = json.loads((args.data_dir / "config.json").read_text())
     preparation = json.loads((args.data_dir / "completed.json").read_text())
     validate_task_requests(prep, preparation, args.drugs, args.doses, args.selection_metric)
+    panobinostat_prior = args.condition_initialization == 'published-panobinostat-dose' or (
+        args.condition_initialization == 'published-drug-mean' and args.drugs != ['Dex'])
+    if panobinostat_prior:
+        from emfm.adapters.published_dose import require_panobinostat_task
+        require_panobinostat_task(prep, preparation, args.drugs, args.doses)
     if (prep["expected_width"] != 2058 or prep["embedding_repository"] != "arcinstitute/SE-600M"
             or prep["commit"] != preparation["commit"]):
         raise ValueError("Published ST requires verified SE-600M 2058-dimensional inputs")
@@ -68,8 +72,13 @@ def main():
     (output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     source = "cache/foundation-source/state-9bbfe78a434a55205e4de834e1ea99f85f7a3add/src"
     model_dir, manifest = "models/state-st-se-tahoe", "configs/state-st-se-tahoe-assets.json"
-    condition_prior, condition_provenance = None, None
-    if args.condition_initialization == "published-drug-mean":
+    condition_prior, condition_provenance, condition_spec = None, None, None
+    if panobinostat_prior:
+        from emfm.adapters.state_metadata import load_panobinostat_prior
+        condition_prior, condition_provenance, condition_spec = load_panobinostat_prior(
+            'models/state-st-se-metadata', 'configs/state-st-se-metadata-assets.json', args.panobinostat_profile,
+            mode='dose' if args.condition_initialization == 'published-panobinostat-dose' else 'mean')
+    elif args.condition_initialization == "published-drug-mean":
         from emfm.adapters.state_metadata import load_dexamethasone_prior
         condition_prior, condition_provenance = load_dexamethasone_prior(
             "models/state-st-se-metadata", "configs/state-st-se-metadata-assets.json")
@@ -92,7 +101,8 @@ def main():
         torch.manual_seed(args.seed)
         model, new, adaptation = adapt_state_to_dose(
             model, training["feature_symbols"].tolist(), training["genes"].mean(axis=0),
-            condition_width=4 if condition_prior is not None else 3, condition_prior=condition_prior)
+            condition_width=condition_prior.shape[1] if condition_prior is not None else 3,
+            condition_prior=condition_prior, condition_spec=condition_spec)
         adaptation["condition_prior_provenance"] = condition_provenance
         return model, new, hp, {"verified_release_contract": release,
                                "actual_initialization": args.initialization, "adaptation": adaptation}

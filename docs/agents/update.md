@@ -92,3 +92,5 @@
 - 2026-12-04T00:05:16+08:00：共同输入2919和条件库存2920实际0，v10七记录SFTP全SHA采用，累计218。共同词表限制前后embedding完整NPZ位级相同，输入词表改变编码的解释不成立于此实例。发布候选Panobinostat三剂量及DMSO_TF已发现，化学/车辆/剂量映射尚未自动采用；下一步强化该先验与batch映射基线，然后继续预定条件及备用数据核验。研究目标仍active，第一折不证明非劣。
 
 - 2026-12-04T00:14:15+08:00：抽取原有严格weights-only加载器并保留条件map的字符串/tensor门禁，扩展cell-type候选库存；7项Torch测试通过。独立核对厂家S1030证书与Tahoe Panobinostat结构字段一致。固定官方配置明确batch_col=sample、cell_type_key=cell_name，cell-type标签不能直接索引1344个batch embedding。进入发布/Slurm库存验收。
+
+- 2026-12-04T00:29:52+08:00：实现来源核验S1030的药物均值与7维发布剂量basis先验，保留0/50/500/5000nM原生节点的初始条件输入、范围外明确clip和训练限定数值残差；spec随checkpoint严格恢复。138CPU及独立Torch微验通过，旧Dex/3/4维结果不变。此为强化基线，不作新方法贡献；真实原生smoke成功后才正式HPO/固定与校准感知评价。

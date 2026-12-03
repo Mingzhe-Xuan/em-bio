@@ -85,7 +85,7 @@ on outer training data. These modules implement an adapted baseline, not a new
 biological or algorithmic contribution by themselves.
 
 The default condition projection starts at zero with three numeric features.
-The explicit Dex-only `published-drug-mean` control uses a fourth positive-dose
+The legacy Dex `published-drug-mean` control uses a fourth positive-dose
 indicator: its initial native input is the released generic control one-hot at
 zero and the mean of the three published Dexamethasone one-hots at positive
 doses. All four projection columns remain trainable. This retains known drug
@@ -93,6 +93,16 @@ identity without asserting that the two datasets' physical dose units or
 vehicles match. The exact label map must pass its pinned full-file digest;
 unknown identities are refused. Task restore derives the feature width from
 saved adaptation metadata and still verifies every tensor.
+
+For verified SciPlex3 S1030 tasks, `published-drug-mean` can instead use the
+audited Panobinostat labels. `published-panobinostat-dose` adds four fixed
+concentration basis values to the three numeric features; the trainable
+7-to-native projection initially reproduces each published condition input at
+its node. All original condition-encoder weights are retained. The adapter's
+condition_spec travels with the checkpoint and is restored for training,
+prediction and calibration. Native nodes constrain initialization only; later
+adaptation can move them. Zero/mean/dose variants are reported as separate
+baseline pipelines, without choosing a weaker one using outer scores.
 
 `training_trace_calibration` samples only observed training conditions. The
 optional `--variance-calibration training-trace` pipeline estimates the scale

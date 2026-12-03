@@ -111,3 +111,38 @@ class StateMetadataTests(unittest.TestCase):
         np.testing.assert_array_equal(prior_features[:, 3], [0, 1, 1])
         with self.assertRaises(ValueError):
             dose_covariates([0, 10], [1], 5)
+
+    def test_panobinostat_prior_preserves_each_published_node_and_legacy_mean(self):
+        import copy
+        import json
+        from emfm.adapters.state_metadata import panobinostat_condition_prior
+        from emfm.models.state_dose_training import dose_covariates
+
+        profile=json.loads((Path(__file__).resolve().parents[1]/'configs/panobinostat-published-prior.json').read_text())
+        labels=profile['labels'];mapping={label:self.torch.eye(6)[i] for i,label in enumerate(labels)}
+        prior,provenance,spec=panobinostat_condition_prior(mapping,profile,width=6)
+        features=dose_covariates([0,10,10000],profile['knots_nM'],7,spec)
+        np.testing.assert_allclose(features@prior.T,self.torch.eye(6)[:4].numpy(),atol=1e-7)
+        self.assertTrue(provenance['dose_units_aligned'])
+        mean,_,spec=panobinostat_condition_prior(mapping,profile,'mean',width=6)
+        self.assertIsNone(spec)
+        np.testing.assert_allclose(mean@[1,.3,.09,1],np.mean([mapping[x].numpy() for x in labels[1:]],axis=0))
+        wrong=copy.deepcopy(profile);wrong['target_dose_unit']='uM'
+        with self.assertRaisesRegex(ValueError,'unit conversion'):panobinostat_condition_prior(mapping,wrong,width=6)
+        del mapping[labels[1]]
+        with self.assertRaisesRegex(ValueError,'exact condition label missing'):panobinostat_condition_prior(mapping,profile,width=6)
+        mapping[labels[1]]=mapping[labels[2]]
+        with self.assertRaisesRegex(ValueError,'reuses'):panobinostat_condition_prior(mapping,profile,width=6)
+
+    def test_panobinostat_integrity_gate_precedes_deserialization(self):
+        import json
+        from unittest.mock import patch
+        from emfm.adapters.state_metadata import load_panobinostat_prior
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory);(folder/'pert_onehot_map.pt').write_bytes(b'bad')
+            manifest=dict(repository='arcinstitute/ST-SE-Tahoe',revision='cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293',
+                assets=[dict(filename='pert_onehot_map.pt',size=3,sha256='0'*64)])
+            (folder/'manifest.json').write_text(json.dumps(manifest))
+            with patch('emfm.adapters.state_metadata.load_condition_map',side_effect=AssertionError('must remain closed')):
+                with self.assertRaisesRegex(ValueError,'full-file integrity'):
+                    load_panobinostat_prior(folder,folder/'manifest.json',folder/'missing-profile.json')

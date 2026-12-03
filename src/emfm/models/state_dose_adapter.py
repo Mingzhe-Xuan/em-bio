@@ -3,8 +3,14 @@
 import numpy as np
 
 
-def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3, condition_prior=None):
+def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3, condition_prior=None,
+                        condition_spec=None):
     import torch
+    import copy
+
+    if condition_spec is not None or condition_width == 7:
+        from emfm.adapters.published_dose import validate_dose_prior_spec
+        validate_dose_prior_spec(condition_spec, condition_width)
 
     names = tuple(feature_symbols)
     if not names or len(set(names)) != len(names) or any(not isinstance(x, str) or not x for x in names):
@@ -47,10 +53,12 @@ def adapt_state_to_dose(model, feature_symbols, gene_mean, condition_width=3, co
     model.gene_dim = model.hvg_dim = len(names)
     model.gene_names = list(names)
     model._emfm_dose_adapted = True
+    model._emfm_condition_spec = copy.deepcopy(condition_spec)
     new_parameters = list(projection.parameters()) + list(task_batch.parameters()) + list(task_gene.parameters())
     metadata = {"original_dimensions": old_dimensions,
                 "task_dimensions": {"pert_dim": condition_width, "batch_dim": 1, "gene_dim": len(names)},
                 "feature_symbols": list(names), "original_condition_encoder_retained": True,
+                'condition_spec': copy.deepcopy(condition_spec),
                 "backbone_reinitialized": False,
                 "new_condition_projection_initialization":
                     "zero; original condition encoder retained" if condition_prior is None else
@@ -71,7 +79,8 @@ def load_adapted_state_task(checkpoint_path, model_dir, source_dir, manifest_pat
     metadata = saved["adaptation"]
     model, _, _ = load_state_transition(model_dir, source_dir, manifest_path, device="cpu")
     model, _, _ = adapt_state_to_dose(model, metadata["feature_symbols"],
-        np.zeros(len(metadata["feature_symbols"])), metadata["task_dimensions"]["pert_dim"])
+        np.zeros(len(metadata["feature_symbols"])), metadata["task_dimensions"]["pert_dim"],
+        condition_spec=metadata.get('condition_spec'))
     model.load_state_dict(saved["state_dict"], strict=True)
     _verify_loaded_tensors(model, saved["state_dict"])
     model = model.to(device)

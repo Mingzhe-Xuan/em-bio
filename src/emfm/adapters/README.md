@@ -73,6 +73,15 @@ initializes a trainable four-column projection; numerical target dose units
 remain separate. This is a baseline fairness control, not a validated physical
 dose or vehicle conversion.
 
+`published_dose.py` validates the source-bound S1030 task and explicit physical
+nM dose basis. `load_panobinostat_prior` verifies the published condition-map
+digest and the reviewed exact labels in `configs/panobinostat-published-prior.json`.
+The mean variant supplies chemical identity; the dose variant initializes four
+hat-basis columns with the native control and 50/500/5000 nM one-hots. Three
+numeric residual columns start at zero. The basis is convex in log1p(nM) and
+clips beyond published support. It is an initialization, not a guarantee that
+fine-tuned responses preserve the publisher's curve or that vehicles match.
+
 `resolve_gene_symbols` reads either an explicitly named `gene_symbol` index or
 an explicit symbol column. It preserves order and refuses conflicting sources,
 duplicates, empty names, and an undeclared index. This covers H5AD files whose

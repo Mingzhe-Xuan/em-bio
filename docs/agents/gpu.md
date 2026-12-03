@@ -440,3 +440,7 @@
 - 2026-12-04T00:00:53+08:00：收到共同输入缓存2919实际0，23925×2058/19056输入基因；其embedding NPZ SHA与全人类输入缓存完全相同，不能再把词表输入差异当作已证明的原因。药物候选库存2920已提。下一仅只读先健康/pull87d6c09，确认2920实际退出与labels；同连接SFTP取2919四记录/状态和2920状态/输出/receipt到v10，全SHA后采用。不取大embedding数组，不自动采用候选药物标签或改变主终点。
 
 - 2026-12-04T00:14:15+08:00：本轮reader/库存单元发布后，一次管理先复用83106端到端健康/pull并核对发布HEAD；核实新receipt/精确job name不存在后，排原发布metadata cell-type库存1GPU/1CPU/4GiB/5分钟，原始资产全SHA与weights-only不变，--terms panobinostat dmso --cell-line-terms a549 mcf7 mcf-7 k562 k-562。只读取候选类型/维度，不自动映射sample batch；保持单卡，不重启健康代理。
+
+- 2026-12-04T00:27:26+08:00：新读连接先复用83106健康/pull当前已发布6b4179f（本地prior实现尚未提交，不传源码），读取2921实际持久退出/候选cell_type映射与原生batch_col=sample配置；只在exit0时SFTP取status/metadata/receipt三个小记录至20261204_v11临时文件，全SHA后采用。若失败只取有界err、不自动把cell type码当batch码，也不重提原作业。
+
+- 2026-12-04T00:29:52+08:00：prior实现单元发布后，一次管理先健康/pull最新发布HEAD、核对2921真实结果与新pipeline receipt/目录去重，再排S1030_A549/100nM的7维native smoke（1GPU/4CPU/16GiB/15分钟，1步/集合8）。afterok再正式dose先验raw-HPO+固定校准与独立raw/cal评价；另排mean先验同预算对照，以及dose先验training-trace校准感知HPO。全部单卡串行，数据固定prep50_outer100；源药物map全SHA与spec安全重放需作业内通过。任何smoke失败先读错，不改标准或重提未知活跃作业。
