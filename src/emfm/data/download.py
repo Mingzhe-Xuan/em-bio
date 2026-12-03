@@ -17,7 +17,9 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_addresses=None):
+def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_addresses=None, proxy_url=None):
+    if proxy_url is not None and (direct or resolve_addresses or proxy_url != 'socks5h://127.0.0.1:1080'):
+        raise ValueError('Explicit task loopback SOCKS is incompatible with direct/DNS-cache transport')
     resolve = None
     if resolve_addresses:
         parsed = urlsplit(url)
@@ -42,6 +44,8 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_ad
                    "--write-out", "%{http_code}"]
         if direct:
             command += ["--noproxy", "*"]
+        if proxy_url is not None:
+            command += ['--proxy',proxy_url,'--noproxy','']
         if resolve is not None:
             command += ["--resolve", resolve]
         if limit_rate is not None:

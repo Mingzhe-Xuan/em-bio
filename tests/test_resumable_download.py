@@ -9,6 +9,20 @@ from emfm.data.download import curl_chunk, download_file
 
 
 class DownloadTests(unittest.TestCase):
+    def test_explicit_loopback_proxy_preserves_exact_range_and_size_limits(self):
+        def response(command, **kwargs):
+            self.assertEqual(command[command.index('--proxy')+1],'socks5h://127.0.0.1:1080')
+            self.assertEqual(command[command.index('--noproxy')+1],'')
+            self.assertEqual(command[command.index('--range')+1],'0-3')
+            self.assertEqual(command[command.index('--max-filesize')+1],'4')
+            Path(command[command.index('--dump-header')+1]).write_text('HTTP/1.1 206 OK\r\nContent-Range: bytes 0-3/8\r\n\r\n')
+            Path(command[command.index('--output')+1]).write_bytes(b'abcd')
+            return SimpleNamespace(stdout=b'206')
+        with patch('emfm.data.download.subprocess.run',side_effect=response):
+            self.assertEqual(curl_chunk('https://example.test/file',0,3,8,proxy_url='socks5h://127.0.0.1:1080'),b'abcd')
+        for options in ({'direct':True},{'resolve_addresses':['13.35.202.121']}):
+            with self.assertRaises(ValueError):curl_chunk('https://example.test/file',0,3,8,proxy_url='socks5h://127.0.0.1:1080',**options)
+
     def test_full_200_is_accepted_only_when_the_request_covers_the_whole_file(self):
         def response(command, **kwargs):
             Path(command[command.index("--dump-header") + 1]).write_text("HTTP/1.1 200 OK\r\n\r\n")
