@@ -54,6 +54,7 @@ def main():
         artifact_preexisted = path.is_file()
         download_file(asset['url'], path, asset['size'], asset['observed_reference_sha256'],
                       chunk_bytes=args.chunk_mib * 2**20,
+                      progress=lambda value: print(value, flush=True),
                       fetch=partial(curl_chunk, direct=True, resolve_addresses=cache))
         record = {'filename': asset['filename'], 'url': asset['url'], 'size': path.stat().st_size,
                   'existing_complete_file_revalidated': artifact_preexisted,

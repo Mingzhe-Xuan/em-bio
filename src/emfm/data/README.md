@@ -72,3 +72,10 @@ The 24h cohort is separate from 72h, with no RNA QC or train/test modeling here.
 The large-screen nM dose mapping is independently supported by the original
 [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7289078/) plus the pinned author
 dose-key source. This verification does not resolve sciPlex2 encoded units.
+
+h5ad_rows.py reads explicitly selected unique cell rows and optional gene
+columns directly from CSR HDF5. It preserves caller row/column order and values,
+and bounds each input span by chunk_entries (except an indivisible larger row).
+Scratch excludes the required selected output and its assembly copies; it never
+loads the whole X/data or fits normalization/QC/features. Use source integrity
+and biological-identity gates before real task preparation.
