@@ -12,6 +12,11 @@ The existing sciPlex2 full file also matches the publisher MD5; its observed
 SHA256 is a reproducibility identifier, not a publisher signature. Full-file
 integrity does not establish QC, feature identity or biological replication.
 
+The optional scverse transport for SciPlex3 was verified by a bounded compute-
+node prefix request matching the selected version's exact file length. It is
+only a transport lead: the complete publisher MD5 remains mandatory, and the
+source record and transport URL are both retained in the download result.
+
 Experiment conditions and selection rules must be recorded before confirmatory
 evaluation. Exploratory runs are explicitly labeled as such.
 

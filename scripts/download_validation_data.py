@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--manifest", type=Path, default=Path("configs/external-validation-data.json"))
     parser.add_argument("--chunk-mib", type=int, choices=(1, 2, 4, 8), default=8)
+    parser.add_argument("--transport", choices=("publisher", "scverse"), default="publisher")
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
         parser.error("Real external-data acquisition requires Slurm")
@@ -26,14 +27,20 @@ def main():
     if (not asset["url"].startswith(f"https://zenodo.org/records/{asset['record']}/files/")
             or Path(asset["filename"]).name != asset["filename"]):
         raise ValueError("Unsafe or inconsistent publisher data identity")
+    url = asset["url"]
+    if args.transport == "scverse":
+        url = asset.get("transport_urls", {}).get("scverse", "")
+        if not url.startswith("https://exampledata.scverse.org/pertpy/"):
+            raise ValueError("No registered official scverse transport for this fixed dataset")
     started = time.perf_counter()
     path = Path("data/external-validation") / args.dataset / asset["filename"]
-    download_file(asset["url"], path, asset["size"], asset.get("observed_reference_sha256"),
+    download_file(url, path, asset["size"], asset.get("observed_reference_sha256"),
                   chunk_bytes=args.chunk_mib * 2**20, expected_md5=asset["publisher_md5"],
                   fetch=partial(curl_chunk, direct=True), progress=lambda x: print(x, flush=True))
     result = {"dataset": args.dataset, "job_id": os.environ["SLURM_JOB_ID"],
               "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
               "publisher_metadata_url": asset["metadata_url"], "source_url": asset["url"],
+              "transport": args.transport, "transport_url": url,
               "path": str(path), "size": path.stat().st_size, "publisher_md5": asset["publisher_md5"],
               "observed_sha256_not_publisher_signature": sha256_file(path),
               "publisher_full_file_checksum_verified": True,

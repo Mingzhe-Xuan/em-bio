@@ -142,3 +142,8 @@ Zenodo version selected in the external-validation manifest through CPU Slurm.
 It resumes strict ranges, verifies publisher MD5 before naming the final file,
 and records an observed SHA256 plus source/version/exit provenance. This only
 establishes file integrity; matrix, QC and biological identity need separate audits.
+
+`--transport scverse` explicitly selects the registered official mirror after
+compute-node route verification. It retains the fixed publisher length/MD5;
+other dataset versions cannot silently inherit that transport. The default
+remains the publisher URL, and all complete-file checks still apply.

@@ -26,6 +26,9 @@
       "filename": "SrivatsanTrapnell2020_sciplex3.h5ad",
       "size": 2526631614,
       "publisher_md5": "c9e70629505d98c7ca1a837f62b14e89",
+      "transport_urls": {
+        "scverse": "https://exampledata.scverse.org/pertpy/srivatsan_2020_sciplex3.h5ad"
+      },
       "selection_source": "https://pertpy.scverse.org/en/1.0.1/_modules/pertpy/data/_datasets.html#srivatsan_2020_sciplex3"
     },
     "sciplex4_10044268": {
