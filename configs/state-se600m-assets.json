@@ -1,0 +1,28 @@
+{
+  "repository": "arcinstitute/SE-600M",
+  "revision": "5a9a80f44f7ce32ce57059933ef0d735d7c10ce5",
+  "hash_source": "Official pinned Hugging Face API LFS SHA-256; small YAML SHA-256 from content checked against publisher Git blob",
+  "assets": [
+    {
+      "filename": "config.yaml",
+      "size": 4597,
+      "sha256": "807d9f741a7b3c1243f361fa5672c92b3d7f775fccf890136cd8bff41618881a",
+      "publisher_url": "https://huggingface.co/arcinstitute/SE-600M/resolve/5a9a80f44f7ce32ce57059933ef0d735d7c10ce5/config.yaml",
+      "url": "https://hf-mirror.com/arcinstitute/SE-600M/resolve/5a9a80f44f7ce32ce57059933ef0d735d7c10ce5/config.yaml"
+    },
+    {
+      "filename": "model.safetensors",
+      "size": 2860276816,
+      "sha256": "3ebec58bd9e9c07f0a76de25b900dad13d015768fbff1e68e5dcbdfb3b2245de",
+      "publisher_url": "https://huggingface.co/arcinstitute/SE-600M/resolve/5a9a80f44f7ce32ce57059933ef0d735d7c10ce5/model.safetensors",
+      "url": "https://hf-mirror.com/arcinstitute/SE-600M/resolve/5a9a80f44f7ce32ce57059933ef0d735d7c10ce5/model.safetensors"
+    },
+    {
+      "filename": "protein_embeddings.pt",
+      "size": 410886729,
+      "sha256": "a210e1cc7901513999b2bca3836ba9e2f203cd008be4e9a9d6412a2267de9748",
+      "publisher_url": "https://huggingface.co/arcinstitute/SE-600M/resolve/5a9a80f44f7ce32ce57059933ef0d735d7c10ce5/protein_embeddings.pt",
+      "url": "https://hf-mirror.com/arcinstitute/SE-600M/resolve/5a9a80f44f7ce32ce57059933ef0d735d7c10ce5/protein_embeddings.pt"
+    }
+  ]
+}

@@ -6,9 +6,9 @@ of measured comparisons.
 
 | Method | Role | Current evidence and remaining work |
 | --- | --- | --- |
-| Empirical nearest dose / adjacent mixture | Statistical distribution baselines | Implemented; preserve observed heterogeneity; real-data pilot pending |
+| Empirical nearest dose / adjacent mixture | Statistical distribution baselines | Real pilot completed; strongest current distribution baselines overall |
 | One-component dose regression | Unimodal statistical baseline | Implemented in the same mixture family; tests passed |
-| Two/three-component dose GEM | Candidate | Implemented; synthetic and split tests passed; no real superiority result |
+| Two/three-component dose GEM | Candidate | Real pilot and diagnostics completed; generally below empirical baselines, with exploratory local candidates only |
 | GPerturb | Published statistical/neural-parameterized comparator | Public dose implementation exists; must reproduce and validate version migration |
 | CPA / chemCPA | Dose-capable deep perturbation comparators | Published implementations support dose; neither is automatically a foundation model |
 | scGPT | Pretrained cell representation / perturbation pipeline candidate | Original tutorial uses gene flags; State also supplies a chemical variant, but that variant reduces condition vectors by argmax and needs modification for continuous dose |
@@ -83,6 +83,27 @@ is an adapted model, not unchanged zero-shot inference. Frozen SE with a newly
 trained ST is another valid pipeline, but is not the same experiment as
 transferring a pretrained ST checkpoint.
 [Released configuration](https://huggingface.co/arcinstitute/ST-HVG-Tahoe/blob/ef2f1e13966a2a8f61fb3e8d178fae2b46aad195/zeroshot/state_generalization_zeroshot_X_hvg/config.yaml).
+
+### Released State ST input dimensions
+
+Released ST-SE compatibility was checked against the fixed official
+[hparams](https://huggingface.co/arcinstitute/ST-SE-Tahoe/blob/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/version_0/hparams.yaml)
+and [configuration](https://huggingface.co/arcinstitute/ST-SE-Tahoe/blob/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/config.yaml).
+The input and latent output are 2058-dimensional, perturbation width is 1138,
+batch width is 1344, and the gene decoder width is 2000. SE-100M's 1034-dimensional
+output cannot be passed directly to this checkpoint. The compatible SE-600M
+configuration has output_dim=2048 plus 10 dataset dimensions. Both official YAML
+files were checked against their publisher Git blobs; they do not prove that
+continuous-dose transfer or target-gene alignment works.
+
+The minimal pinned SE-600M and ST-SE-Tahoe file manifests are respectively
+configs/state-se600m-assets.json and configs/state-st-se-tahoe-assets.json.
+They total 3271168142 and 1123988195 bytes, excluding dependencies and caches.
+They omit the repositories' very large saved prediction datasets and optimizer
+variants. The 1138-dimensional categorical condition input, 1344 batch input,
+and 2000-gene output still require an explicit adaptation/alignment audit;
+download success cannot substitute for it. A frozen representation comparison
+and a released ST transfer comparison remain separate experiments.
 
 ### scGPT and scFoundation: use their actual interfaces
 

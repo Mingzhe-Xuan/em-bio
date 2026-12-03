@@ -1,0 +1,28 @@
+{
+  "repository": "arcinstitute/ST-SE-Tahoe",
+  "revision": "cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293",
+  "hash_source": "Official pinned Hugging Face API LFS SHA-256; small YAML SHA-256 from content checked against publisher Git blob",
+  "assets": [
+    {
+      "filename": "config.yaml",
+      "size": 2914,
+      "sha256": "a58ae8d0b64deb9d3cf3ab8cdbd21d23f2509864fbc82a08f869dc08780ca2b5",
+      "publisher_url": "https://huggingface.co/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/config.yaml",
+      "url": "https://hf-mirror.com/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/config.yaml"
+    },
+    {
+      "filename": "hparams.yaml",
+      "size": 789558,
+      "sha256": "ce2486bca7523015a5884defc93fa6675e4630ee7cbb9ba8916a49dc4d0c1601",
+      "publisher_url": "https://huggingface.co/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/version_0/hparams.yaml",
+      "url": "https://hf-mirror.com/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/version_0/hparams.yaml"
+    },
+    {
+      "filename": "final.ckpt",
+      "size": 1123195723,
+      "sha256": "9e1554c8b25221832be4376ffae9c8c745db9c9aa558f9e27fe21190fdf9d7cd",
+      "publisher_url": "https://huggingface.co/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/checkpoints/final.ckpt",
+      "url": "https://hf-mirror.com/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/checkpoints/final.ckpt"
+    }
+  ]
+}
