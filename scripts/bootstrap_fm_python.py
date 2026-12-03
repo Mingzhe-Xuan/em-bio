@@ -7,6 +7,9 @@ import os
 from pathlib import Path
 import subprocess
 import zipfile
+from functools import partial
+
+from emfm.data.download import curl_chunk, download_file
 
 
 def extract_uv(wheel, output, expected_sha256, expected_size):
@@ -47,15 +50,8 @@ def main():
         subprocess.run(["curl", "--disable", "--noproxy", "*", "--head", "--fail", "--location",
                         "--silent", "--show-error", "--connect-timeout", "20", "--max-time", "45",
                         "--output", "/dev/null", config["url"]], check=True)
-        temporary = wheel.with_suffix(wheel.suffix + ".partial")
-        subprocess.run(["curl", "--disable", "--noproxy", "*", "--fail", "--location",
-                        "--connect-timeout", "20", "--max-time", "180", "--user-agent",
-                        "emfm-research/0.1", "--output", str(temporary), config["url"]], check=True)
-        # A mismatching download is retained for diagnosis but never executed.
-        if temporary.stat().st_size != config["size"] or hashlib.sha256(
-                temporary.read_bytes()).hexdigest() != config["sha256"]:
-            raise ValueError("Downloaded uv wheel failed published validation")
-        temporary.replace(wheel)
+        download_file(config["url"], wheel, config["size"], config["sha256"],
+                      chunk_bytes=2**20, fetch=partial(curl_chunk, direct=True))
     uv = cache / "uv"
     extract_uv(wheel, uv, config["sha256"], config["size"])
     subprocess.run([str(uv), "--version"], check=True)

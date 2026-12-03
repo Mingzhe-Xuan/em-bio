@@ -41,3 +41,6 @@ It then uses that interpreter's `python -m venv` to create `.venv-fm`, refuses
 to overwrite an existing environment, and records actual Python/pip versions.
 It must run in Slurm and does not install model dependencies. Global links,
 shell profiles and the existing CPU environment are not modified.
+The bootstrap wheel uses the shared exact-range downloader in 1 MiB chunks;
+an interrupted prefix is retained and only a whole-file publisher-hash match
+permits extraction. Curl ignores implicit configuration and bounds each body.

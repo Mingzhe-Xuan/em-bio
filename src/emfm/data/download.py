@@ -15,14 +15,17 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def curl_chunk(url, start, end, total, limit_rate=None):
+def curl_chunk(url, start, end, total, limit_rate=None, direct=False):
     with tempfile.TemporaryDirectory(prefix="emfm-range-") as directory:
         header = Path(directory) / "headers"
         body = Path(directory) / "body"
-        command = ["curl", "--fail", "--silent", "--show-error", "--location",
+        command = ["curl", "--disable", "--fail", "--silent", "--show-error", "--location",
                    "--connect-timeout", "20", "--max-time", "180", "--user-agent", "emfm-research/0.1",
-                   "--range", f"{start}-{end}", "--dump-header", str(header), "--output", str(body),
+                   "--range", f"{start}-{end}", "--max-filesize", str(end - start + 1),
+                   "--dump-header", str(header), "--output", str(body),
                    "--write-out", "%{http_code}"]
+        if direct:
+            command += ["--noproxy", "*"]
         if limit_rate is not None:
             command += ["--limit-rate", limit_rate]
         result = subprocess.run(command + [url], check=True, stdout=subprocess.PIPE)
