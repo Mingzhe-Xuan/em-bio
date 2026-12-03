@@ -205,3 +205,15 @@ It exports 2058-dimensional embeddings with raw H5AD rows/cell IDs and an exact
 vocabulary mask, reports cohort UMI coverage by cell line, and measures GPU
 cost. --max-cells marks integration-only caches, which cannot be task baselines.
 Run a small Slurm smoke before the full cache, both with exactly one GPU.
+# CellBench native representation comparison
+
+Under `slurm_fm.sh`, `encode_cellbench_state.py --run-id NAME` uses the strict
+native SE loader and input representation, producing all measured-well embeddings
+and fold-specific pooled pure-reference embeddings. No query proportion enters
+encoding. Under `slurm_cpu.sh`, `run_cellbench_representations.py
+--representation-cache runs/deconvolution/NAME --run-id READOUT` uses the frozen
+eight folds, both reference constructions, two reference solvers and matched
+supervised ridge. `run_cellbench_counts.py --representation-cache ...` reruns
+the existing statistics on exactly the encoder-visible aggregated gene counts.
+SE-100M uses its own `--model-dir` and `--asset-manifest`; it is a size control
+within one model family. The full encoding cache cost is shared across folds.

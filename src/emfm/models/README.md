@@ -131,3 +131,11 @@ ridge readouts. The ridge path solves a sample-space Gram system, with all
 standardization fitted on supplied training rows. It accepts no query labels.
 The same interface can compare raw expression and frozen pretrained features;
 calibration success alone does not establish physical RNA mass identifiability.
+# RNA representation readouts
+
+`deconvolution_baselines.reference_embedding_weights` compares both normalized
+NNLS and simplex-constrained least squares in native embedding coordinates,
+including negative coordinates. Zero NNLS mass uses an explicitly reported
+uniform fallback. The existing supervised ridge path and training-only source
+correction use exactly the same labels and validation grid as raw expression.
+These readouts do not claim that embeddings mix linearly or replace fine-tuning.

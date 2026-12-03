@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "counts_protocol": "configs/cellbench-counts-pilot-v1.json",
+  "models": ["arcinstitute/SE-600M", "arcinstitute/SE-100M"],
+  "encoding": "Unmodified pinned native State architecture/weights/protein table; log1p raw UMI; no target fractions enter encoding",
+  "alignment": "Publisher GC104M plain symbol-to-Ensembl dictionary, exact version-stripped ID; require one native candidate; aggregate count columns sharing one symbol; save masks",
+  "reference_embeddings": ["Mean of native-encoded pure training wells", "Native encode of pooled pure training raw counts, separately for each platform/held amount/component"],
+  "supervised_readout": "Identical frozen ridge grid, inner split, standardization, simplex projection, refit label budget and primary metric as raw counts protocol",
+  "reference_readout": "NNLS in native embedding space; nonnegative weights normalized; training-only source-yield correction also reported",
+  "shared_input_control": "Rerun all count solvers and raw ridge on the exact aggregated native-symbol counts; retain original all-human results",
+  "cost": "Report whole-cache native load/encoding once for all eight folds, CPU task costs separately, peak GPU allocation. Do not assign whole-cache cost to every fold or claim it is per-query inference",
+  "scope": "Exploratory known-reference RNA deconvolution. Two SE sizes are one family; Geneformer/cancer pretraining/fine-tuning and independent data remain required before broad replacement claims. No external-fold model selection."
+}

@@ -19,6 +19,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--protocol',type=Path,default=Path('configs/cellbench-counts-pilot-v1.json'))
     parser.add_argument('--run-id',required=True)
+    parser.add_argument('--representation-cache',type=Path,help='Optional exact native-symbol count support control')
     args=parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Real RNA-mixture fitting requires Slurm')
@@ -41,12 +42,24 @@ def main():
     data,source_config,source_done=load_cellbench_cache(plan['cache_directory'],plan['cache_config_sha256'])
     if source_config['author_git_commit']!=plan['source_design']['author_commit']:
         raise ValueError('Protocol must match the verified original CellBench source')
+    support_record=None
+    if args.representation_cache is not None:
+        from emfm.data.cellbench_embedding import load_representation_cache,aggregate_visible_counts
+        ids=[tech+':'+r['cell_id'] for tech in plan['platforms'] for r in data[tech]['records']]
+        _,vocabularies,_,support_done=load_representation_cache(args.representation_cache,sha256_file(args.protocol),ids)
+        for tech in plan['platforms']:
+            item=data[tech];vocabulary=vocabularies[tech]
+            item['counts']=aggregate_visible_counts(item['counts'],item['gene_ids'],vocabulary)
+            item['gene_ids']=vocabulary['symbols']
+        support_record={'representation_cache':str(args.representation_cache),
+                        'representation_config_sha256':support_done['config_sha256'],
+                        'scope':'Exact native-symbol aggregation shared with frozen encoder; all-human results retained separately'}
     output=Path('runs/deconvolution')/args.run_id;output.mkdir(parents=True,exist_ok=False)
     commit=os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     config={'schema_version':1,'commit':commit,'job_id':os.environ['SLURM_JOB_ID'],
             'protocol_path':str(args.protocol),'protocol_sha256':sha256_file(args.protocol),
             'cache_config_sha256':source_done['config_sha256'],'source_audit_job':source_done['job_id'],
-            'protocol':plan,'scope':plan['scope']}
+            'protocol':plan,'support_control':support_record,'scope':plan['scope']}
     (output/'config.json').write_text(json.dumps(config,indent=2))
     metrics=[];excluded=[];artifacts={}
     for tech in plan['platforms']:

@@ -131,3 +131,11 @@ Pure references and equal-mixture calibration use other RNA input amounts;
 skewed mixtures never enter training. Source 0.33 values are retained, and only
 the verified equal-mixture IDs receive the explicit nominal 1/3 assumption.
 reference_profiles pools pure training counts with a fixed positive pseudocount.
+# Native CellBench representations
+
+`cellbench_embedding` reads the byte-verified publisher symbol dictionary from
+the pinned source ZIP with a restricted plain-dictionary unpickler. Exact Ensembl
+mapping removes versions, drops ambiguous native candidates, and sums columns
+sharing one native symbol. It takes no fraction labels. Saved column maps permit
+an identical-input count baseline; representation caches require independent
+successful job records, all artifact hashes, and exact sample order.

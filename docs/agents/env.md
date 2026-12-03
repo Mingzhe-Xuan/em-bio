@@ -78,3 +78,5 @@ ST 依赖追加计划：复用已记录 .venv-fm，通过 install_fm_runtime.py 
 至少余8GiB；旧环境freeze与选定核心代码/metadata哈希在安装前后对比。bootstrap记录
 先落盘，失败只凭该记录恢复本任务环境，不覆盖已有目录。实际包freeze/pip check、
 原生包导入/GPU加载/输出一致性分别验收；依赖安装成功不代表模型比较成功。
+
+- 2026-12-04T03:05+08:00：3013实际exit1，USTC索引的计算节点代理HEAD返回403，发生在python -m venv之前，无bootstrap记录、未执行安装。换已有CLI支持的官方PyPI索引重排，不变更任何依赖版本或默认安装安全门禁；原State环境未被写入。先核对无活跃写入和目标目录，再创建新环境。

@@ -74,3 +74,30 @@ def predict_ridge(features, model):
     features = np.asarray(features,dtype=float)
     values = ((features-model['feature_mean'])/model['feature_scale'])@model['coefficients'] + model['target_mean']
     return project_simplex(values)
+
+
+def reference_embedding_weights(queries, references, solver):
+    """Decode a shared native coordinate system without expression-specific assumptions."""
+    from scipy.optimize import minimize, nnls
+    from time import perf_counter
+
+    x, a = np.asarray(queries,dtype=float), np.asarray(references,dtype=float)
+    if (x.ndim != 2 or a.ndim != 2 or a.shape[0] != 3 or a.shape[1] != x.shape[1]
+            or not np.isfinite(x).all() or not np.isfinite(a).all() or solver not in ('nnls','simplex_lsq')):
+        raise ValueError('Aligned finite native queries and three reference vectors required')
+    started = perf_counter();weights = [];diagnostics = []
+    for row in x:
+        if solver == 'nnls':
+            w,residual = nnls(a.T,row,maxiter=1000);degenerate = bool(w.sum() <= 0)
+            w = w/w.sum() if not degenerate else np.full(3,1/3)
+            trace = {'converged':True,'degenerate_uniform_fallback':degenerate,'residual_l2':float(residual)}
+        else:
+            gram = a@a.T;cross = a@row
+            result = minimize(lambda w: .5*float(w@gram@w)-float(cross@w),np.full(3,1/3),
+                jac=lambda w:gram@w-cross,method='SLSQP',bounds=[(0,1)]*3,
+                constraints=[{'type':'eq','fun':lambda w:float(w.sum()-1),'jac':lambda w:np.ones(3)}],
+                options={'maxiter':1000,'ftol':1e-12})
+            w = project_simplex(result.x[None,:])[0]
+            trace = {'converged':bool(result.success),'iterations':int(result.nit),'message':str(result.message)}
+        weights.append(w);diagnostics.append(trace)
+    return np.asarray(weights), {'solver':solver,'seconds':perf_counter()-started,'fits':diagnostics}
