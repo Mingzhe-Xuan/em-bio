@@ -137,6 +137,19 @@ class CellbenchTaskEntryTests(unittest.TestCase):
                 self.assertTrue(all(r['em_map_evaluations']<=2000 for r in trace))
                 self.assertTrue(all(r['frank_wolfe_gap_per_read']>=0 for r in trace))
 
+    def test_standalone_acceleration_cost_does_not_run_other_solvers_or_ridge(self):
+        optimization=json.loads((Path(__file__).resolve().parents[1]/'configs/cellbench-count-optimization-v1.json').read_text())
+        with self.fixture() as (module,output,plan):
+            Path('configs').mkdir();Path('configs/cellbench-count-optimization-v1.json').write_text(json.dumps(optimization))
+            with patch('sys.argv',['entry','--protocol','protocol.json','--run-id','fixture','--include-squarem','--squarem-only']),\
+                    patch('emfm.models.deconvolution_baselines.fit_ridge_path',side_effect=AssertionError('unrelated readout')):
+                module.main()
+            done=json.loads((output/'completed.json').read_text())
+            rows=[json.loads(x) for x in (output/'metrics.jsonl').read_text().splitlines()]
+            self.assertEqual(len(rows),24);self.assertTrue(done['squarem_only'])
+            self.assertEqual({r['model'] for r in rows},{'uniform','multinomial_squarem_raw','multinomial_squarem_calibrated'})
+            self.assertGreaterEqual(done['seconds_from_main_including_optional_imports'],done['seconds'])
+
     def test_changed_cached_counts_are_refused_before_array_loading(self):
         with self.fixture() as (_,_,plan):
             path=Path(plan['cache_directory'])/'celseq2/counts.npz'

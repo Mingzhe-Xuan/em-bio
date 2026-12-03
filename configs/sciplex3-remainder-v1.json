@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "parent_protocol": "configs/sciplex3-prediction-v1.json",
+  "scope": "Complete the other sixteen original eligible condition comparisons with the originally fixed pretrained zero-initialized pipeline and training-trace calibration. All S1030 outcomes and prior variants remain; this is not selection of new conditions based on EM wins.",
+  "tasks": ["S1378_A549", "S1378_MCF7", "S1378_K562", "S1133_MCF7", "S1133_K562", "S7110_A549", "S7110_MCF7", "S7110_K562"],
+  "outer_doses": [100, 1000],
+  "data": {
+    "100": {"directory": "runs/prediction-data/sciplex3_pred50_outer100_20261203_v1", "config_sha256": "4ed9c85444ab277352ad0d0f2e776898b921c09a75d6fafde91836c2707c8492"},
+    "1000": {"directory": "runs/prediction-data/sciplex3_pred50_outer1000_20261203_v1", "config_sha256": "1a47d2687ba737861aabfb43acea1a8bfabdafea193fd4c4959a8f4709699f99"}
+  },
+  "selection_metric": "replicate-macro",
+  "seed": 0,
+  "learning_rates": [0.0001, 0.00003],
+  "steps": [100, 300, 1000],
+  "warmup_steps": 200,
+  "set_size": 256,
+  "sets_per_step": 4,
+  "initialization": "pretrained",
+  "condition_initialization": "zero",
+  "variance_calibration": "none",
+  "postprocessing": "Retain raw predictions and add fixed training-only trace calibration after raw-validation HPO; no outer-score selection",
+  "resources": {"serial_gpu_jobs": true, "start_after_native_cellbench_encoding_jobs": [3016, 3019], "checkpoint_gib_per_hpo_reserved": 0.6, "minimum_free_gib_after_reserved_outputs": 8},
+  "remaining_fairness_requirements": ["Verified chemical prior for non-S1030 compounds", "Second task-compatible pretrained family and generative controls", "Larger cell-budget sensitivity and common-input controls", "Independent experimental study", "Biological uncertainty and pretraining overlap audit"],
+  "interpretation": "A completed base matrix does not by itself discharge the outstanding stronger-prior, independent-data or top-conference novelty requirements. Never call Monte Carlo variance biological confidence."
+}

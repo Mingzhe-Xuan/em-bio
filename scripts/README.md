@@ -230,3 +230,8 @@ checks; a package-index root HEAD response does not decide package reachability.
 `run_cellbench_counts.py --include-squarem` adds the separately frozen standard
 accelerated-EM control from `configs/cellbench-count-optimization-v1.json` while
 retaining the original model, all solvers, calibration and supervised baseline.
+For an isolated accelerated-EM pipeline cost, add `--squarem-only` together with
+`--include-squarem`. It retains the same eight folds/references/calibration and
+data integrity checks, omits unrelated optimizers and supervised readouts, and
+reports time from entry plus Linux process RSS. Complete comparisons remain
+the default. Cached FM readout and native cache construction are separate costs.

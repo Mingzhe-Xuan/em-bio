@@ -16,12 +16,16 @@ def serializable(value):
 
 
 def main():
+    entry_started=perf_counter()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--protocol',type=Path,default=Path('configs/cellbench-counts-pilot-v1.json'))
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--representation-cache',type=Path,help='Optional exact native-symbol count support control')
     parser.add_argument('--include-squarem',action='store_true',help='Add the frozen established squared-EM optimizer control')
+    parser.add_argument('--squarem-only',action='store_true',help='Isolate accelerated EM pipeline cost; original complete benchmarks remain separate')
     args=parser.parse_args()
+    if args.squarem_only and not args.include_squarem:
+        parser.error('--squarem-only requires --include-squarem')
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Real RNA-mixture fitting requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):
@@ -60,7 +64,7 @@ def main():
     config={'schema_version':1,'commit':commit,'job_id':os.environ['SLURM_JOB_ID'],
             'protocol_path':str(args.protocol),'protocol_sha256':sha256_file(args.protocol),
             'cache_config_sha256':source_done['config_sha256'],'source_audit_job':source_done['job_id'],
-            'protocol':plan,'support_control':support_record,'scope':plan['scope']}
+            'protocol':plan,'support_control':support_record,'squarem_only':args.squarem_only,'scope':plan['scope']}
     (output/'config.json').write_text(json.dumps(config,indent=2))
     specifications=list(plan['count_solvers'])
     if args.include_squarem:
@@ -69,10 +73,12 @@ def main():
         config['optimization_control']={'protocol':optimization,'sha256':sha256_file(optimization_path)}
         specifications.append({k:optimization[k] for k in ('key','solver','max_iter','tolerance')})
         (output/'config.json').write_text(json.dumps(config,indent=2))
+    if args.squarem_only:
+        specifications=[s for s in specifications if s['solver']=='squarem']
     metrics=[];excluded=[];artifacts={}
     for tech in plan['platforms']:
         item=data[tech];counts=item['counts'];records=item['records']
-        feature_started=perf_counter();features=log_library_counts(counts)
+        feature_started=perf_counter();features=log_library_counts(counts) if not args.squarem_only else None
         shared_feature_seconds=perf_counter()-feature_started
         for amount in plan['held_amounts_pg']:
             fold=split_cellbench_records(records,item['fractions'],amount,plan['split'])
@@ -112,17 +118,18 @@ def main():
                 elapsed=perf_counter()-method_started+reference_seconds
                 costs[key+'_raw']=elapsed;costs[key+'_calibrated']=elapsed
                 calibrations[key]=gain;diagnostics[key]=trace
-            ridge_started=perf_counter();inner=np.concatenate([roles['reference'],roles['inner_calibration']]);validation=roles['validation']
-            candidates=fit_ridge_path(features[inner],nominal[inner],plan['supervised_readout']['ridge_alphas'])
-            choices=[{'alpha':model['alpha'],'validation_macro_mse':fraction_mse(
-                predict_ridge(features[validation],model),nominal[validation],fold['mix_ids'][validation])} for model in candidates]
-            selected=min(choices,key=lambda x:x['validation_macro_mse'])
-            final_rows=np.concatenate([roles['reference'],roles['final_calibration']])
-            model=fit_ridge_path(features[final_rows],nominal[final_rows],[selected['alpha']])[0]
-            predictions['supervised_raw_ridge']=predict_ridge(features[query],model)
-            costs['supervised_raw_ridge']=perf_counter()-ridge_started
-            np.savez_compressed(folder/'ridge_model.npz',**model)
-            (folder/'ridge_selection.json').write_text(json.dumps({'choices':choices,'selected':selected},indent=2))
+            if not args.squarem_only:
+                ridge_started=perf_counter();inner=np.concatenate([roles['reference'],roles['inner_calibration']]);validation=roles['validation']
+                candidates=fit_ridge_path(features[inner],nominal[inner],plan['supervised_readout']['ridge_alphas'])
+                choices=[{'alpha':model['alpha'],'validation_macro_mse':fraction_mse(
+                    predict_ridge(features[validation],model),nominal[validation],fold['mix_ids'][validation])} for model in candidates]
+                selected=min(choices,key=lambda x:x['validation_macro_mse'])
+                final_rows=np.concatenate([roles['reference'],roles['final_calibration']])
+                model=fit_ridge_path(features[final_rows],nominal[final_rows],[selected['alpha']])[0]
+                predictions['supervised_raw_ridge']=predict_ridge(features[query],model)
+                costs['supervised_raw_ridge']=perf_counter()-ridge_started
+                np.savez_compressed(folder/'ridge_model.npz',**model)
+                (folder/'ridge_selection.json').write_text(json.dumps({'choices':choices,'selected':selected},indent=2))
             (folder/'calibration.json').write_text(json.dumps(calibrations,default=serializable,indent=2))
             (folder/'fit_diagnostics.json').write_text(json.dumps(diagnostics,default=serializable))
             np.savez_compressed(folder/'predictions.npz',**predictions,nominal_fractions=nominal[query],
@@ -143,10 +150,16 @@ def main():
     with (output/'metrics.jsonl').open('w') as handle:
         for row in metrics:handle.write(json.dumps(row)+'\n')
     artifacts['metrics.jsonl']={'size':(output/'metrics.jsonl').stat().st_size,'sha256':sha256_file(output/'metrics.jsonl')}
+    try:
+        import resource
+        peak_rss=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)*1024
+    except ImportError:
+        peak_rss=None
     completed={'schema_version':1,'commit':commit,'job_id':os.environ['SLURM_JOB_ID'],
                'config_sha256':sha256_file(output/'config.json'),'artifacts':artifacts,
                'eligible_folds':len({r['fold'] for r in metrics}),'excluded_folds':excluded,
-               'seconds':perf_counter()-started,'scope':plan['scope']}
+               'seconds':perf_counter()-started,'seconds_from_main_including_optional_imports':perf_counter()-entry_started,
+               'peak_process_rss_bytes_linux':peak_rss,'squarem_only':args.squarem_only,'scope':plan['scope']}
     (output/'completed.json').write_text(json.dumps(completed,indent=2));print(json.dumps(completed),flush=True)
 
 

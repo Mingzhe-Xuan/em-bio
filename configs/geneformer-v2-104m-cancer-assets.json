@@ -1,0 +1,36 @@
+{
+  "repository": "ctheodoris/Geneformer",
+  "revision": "1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+  "variant": "Geneformer-V2-104M_CLcancer",
+  "hash_source": "Pinned official Hugging Face API; publisher LFS SHA for weights, verified Git blobs for configs",
+  "assets": [
+    {
+      "filename": "config.json",
+      "size": 762,
+      "sha256": "b3e1f3e71b1df7238f0f1d6dda258d560ea84e5e9698351a1588cfad06321e18",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/config.json",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/config.json",
+      "publisher_git_blob_sha1": "8af4fee97b1880ff66cb6a183e824da7318c1416",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "filename": "generation_config.json",
+      "size": 90,
+      "sha256": "07f46e7e174ffc98dd5072d6a7e0df8935f44046258d30dbf7b78edadcd44af4",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/generation_config.json",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/generation_config.json",
+      "publisher_git_blob_sha1": "6f690c1f39b5b262e6b898b8891afd9d44978f11",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "filename": "model.safetensors",
+      "size": 417571156,
+      "sha256": "827738139bfed4bafa9d1f3df7c6146da2e3b85f7225076adc32c6eda0ba4357",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/model.safetensors",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/model.safetensors",
+      "publisher_git_blob_sha1": "659afe038802fc98201c0216f28bb466ed84f89d",
+      "publisher_lfs_sha256": "827738139bfed4bafa9d1f3df7c6146da2e3b85f7225076adc32c6eda0ba4357"
+    }
+  ],
+  "scope": "Cancer-domain native pretrained variant; no local model loading or biological inference"
+}
