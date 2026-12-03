@@ -46,6 +46,10 @@ count is explicitly recovered from the published head shape because the released
 configuration differs by two classes; no learned tensors are dropped. Native
 protein ordering, BF16 inference and the official encoder/dataloader are retained.
 This module exports representations, not chemical perturbation predictions.
+The official architecture initially leaves `pe_embedding` unset. The adapter
+registers this external table before strict loading and requires exact equality
+between the checkpoint rows and the published protein dictionary in insertion
+order. It refuses mismatches and retains the saved table after loading.
 
 ## Exploratory shared states
 

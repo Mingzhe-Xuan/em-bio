@@ -202,3 +202,9 @@ GPU 验证计划：安装通过后，单卡 Slurm 检查可见设备恰好一张
 实际：微型 checkpoint 安全保存／读取后形状、元素数和基因名数量一致，缺少 state_dict／非张量值／非正维度三类非法输入均拒绝；CLI 帮助、无 Slurm exit 2、compileall、diff 检查通过。此检查只使用合成微型权重；真实 checkpoint 尚待服务器验收。
 
 运行时与 ST 实际验收：Slurm 2837 的退出、固定包版本、pip check／freeze 和源码全摘要一致；2836 的真实 checkpoint 安全读取 exit 0，维度与独立发布 YAML 一致。此次仅同步过程记录及 env.md，路径／作业号／链接和 diff 检查通过，AGENTS.md 不变；GPU kernel 与原生编码仍待实测。
+
+## 实现单元：SE 蛋白表注册的严格加载修复
+
+2838 实际 kernel 数值通过，但原生编码严格加载因 pe_embedding.weight 未注册而拒绝。官方类初始化设该属性为 None、推理器从蛋白字典注入。修复须在 strict=True 前注册相同字典顺序的表，并逐值验证发布 checkpoint 表与外部蛋白字典一致；不删除 key，不以 strict=False 绕过，不在加载后覆盖已保存权重。微型测试覆盖完整严格加载、词表行次序颠倒／数值不符拒绝、缺表或维度不符拒绝；编译及不引入重依赖的导入检查后发布。真实模型以新 run-id 经单卡 Slurm 验证，原失败运行保留。
+
+实际：3 项微型 Torch 契约测试 OK（0.082 秒），注册后 strict=True 无缺失／额外 key，冻结及词表次序保留；错误次序、值、维度、缺失与非有限表均拒绝。CPU 环境可导入模块且不导入 Torch，compileall／diff 通过；不改统计模型路径，无需重复已通过的数值拟合测试。真实发布表是否逐值一致仍由服务器验证，尚未宣称加载完成。

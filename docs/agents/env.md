@@ -47,3 +47,5 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 2823 已完成该 Torch wheel 的完整校验，SE-100M 三个模型资产亦由 2822 完整校验成功，尚待 CUDA 依赖安装完成。2827 已实际验证 USTC／TUNA 的同一 cupti wheel，完整官方摘要匹配，分别约 6.02／7.16 秒。下一轮只对本任务安装命令显式选择 https://mirrors.ustc.edu.cn/pypi/simple/，保留相同包版本／Torch 约束和原环境，记录 package_index，不设置全局 pip/uv 配置。旧安装必须先确认已终止，不能两个进程同时写 .venv-fm。
 
 实际运行时验收（Slurm 2837，源码 cec8baf，06:57:24–06:57:25 UTC，exit 0）：复用 2832 已安装包及 2835 完整校验的官方源码归档，pip check 通过，完整 freeze 保存为 logs/fm-runtime-freeze-2837.txt。Python 3.12.16、torch 2.7.1+cu128、NumPy 2.2.6、SciPy 1.15.3、pandas 2.2.3、h5py 3.13.0、lightning 2.5.1.post0、safetensors 0.5.3。安装索引为 task-local USTC，源码固定 9bbfe78a434a55205e4de834e1ea99f85f7a3add；未改 CPU 环境或系统。下一步单卡 kernel smoke 与原生 SE 严格加载另验。
+
+实际 kernel 验收（Slurm 2838，源码 6c109a2）：RTX 5090、sm_120、BF16 GEMM／SDPA 均有限，SDPA 相对 CPU FP32 最大绝对误差 0.007992625，小于预设 0.04；已编译架构包含 sm_120。该阶段约 0.280 秒、峰值 CUDA 分配 22155264 字节，只代表合成 kernel。后续原生 SE 严格加载因蛋白表未注册拒绝，组合总作业 exit 1，不能称为编码完成。
