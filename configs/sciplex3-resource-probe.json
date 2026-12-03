@@ -1,0 +1,13 @@
+{
+  "scope": "Bounded 1024-byte compute-node availability and exact file-length leads only; full publisher MD5 remains required",
+  "requests": [
+    {
+      "name": "sciplex3-pinned-zenodo-record",
+      "url": "https://zenodo.org/records/13350497/files/SrivatsanTrapnell2020_sciplex3.h5ad?download=1"
+    },
+    {
+      "name": "sciplex3-scverse-transport-candidate",
+      "url": "https://exampledata.scverse.org/pertpy/srivatsan_2020_sciplex3.h5ad"
+    }
+  ]
+}
