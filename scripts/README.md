@@ -78,3 +78,9 @@ approximately 10MB publisher-pinned CUDA wheel. Each route has a bounded index
 read and download timeout; only a complete PyPI hash match validates the file.
 It runs in Slurm, does not install packages, and writes per-route outcomes so
 a successful probe process cannot be mistaken for success of every mirror.
+
+`audit_state_transition.py` validates the pinned ST assets and reads the
+checkpoint using CPU placement and `weights_only=True`. It records every tensor
+shape and the saved dimensions without instantiating the model or executing
+stored objects. Run it through a CPU Slurm allocation using `.venv-fm/bin/python`;
+its output is a contract audit, not a prediction result.
