@@ -36,7 +36,7 @@ def main():
 
     prep = json.loads((args.data_dir / "config.json").read_text())
     preparation = json.loads((args.data_dir / "completed.json").read_text())
-    validate_task_requests(prep, preparation, args.drugs, args.doses)
+    validate_task_requests(prep, preparation, args.drugs, args.doses, args.selection_metric)
     output = Path("runs/nested-statistics") / args.run_id
     output.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()

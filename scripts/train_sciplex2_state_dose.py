@@ -53,7 +53,7 @@ def main():
         raise ValueError("Exactly one allocated CUDA device is required")
     prep = json.loads((args.data_dir / "config.json").read_text())
     preparation = json.loads((args.data_dir / "completed.json").read_text())
-    validate_task_requests(prep, preparation, args.drugs, args.doses)
+    validate_task_requests(prep, preparation, args.drugs, args.doses, args.selection_metric)
     if (prep["expected_width"] != 2058 or prep["embedding_repository"] != "arcinstitute/SE-600M"
             or prep["commit"] != preparation["commit"]):
         raise ValueError("Published ST requires verified SE-600M 2058-dimensional inputs")

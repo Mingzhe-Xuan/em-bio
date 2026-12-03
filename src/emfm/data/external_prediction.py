@@ -1,6 +1,7 @@
 """Verified native cache and whole-dose external prediction payloads."""
 
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 
@@ -8,6 +9,14 @@ import numpy as np
 
 from emfm.data.download import sha256_file
 from emfm.data.prediction_task import make_prediction_payload
+
+
+def validate_external_protocol(protocol, arguments):
+    if (protocol['schema_version'] != 1
+            or protocol['selection_metric'] not in ('pooled', 'replicate-macro')
+            or any(arguments.get(k) != value for k, value in protocol['preparation'].items())
+            or [arguments['outer_dose'], arguments['validation_dose']] not in protocol['holdout_pairs']):
+        raise ValueError('Preparation differs from the frozen external protocol')
 
 
 def load_native_cohort_cache(directory, records, genes, cohort_done, gene_policy):
@@ -61,7 +70,8 @@ def load_native_cohort_cache(directory, records, genes, cohort_done, gene_policy
 
 
 def external_nested_fold(counts, embeddings, genes, records, catalog, line, outer_dose, validation_dose,
-                         *, min_cells_per_replicate, min_replicates, genes_budget=1000, dimensions=10, seed=0):
+                         *, min_cells_per_replicate, min_replicates, genes_budget=1000, dimensions=10, seed=0,
+                         cells_per_condition_replicate=None):
     """One catalog/line case; eligibility uses labels/counts before any prediction."""
     from emfm.data.prediction_task import validate_task_ids
 
@@ -71,6 +81,10 @@ def external_nested_fold(counts, embeddings, genes, records, catalog, line, oute
     if (outer_dose not in measured[1:] or validation_dose not in measured[1:] or outer_dose == validation_dose
             or min_cells_per_replicate < 1 or min_replicates < 1 or catalog == 'S0000'):
         raise ValueError('Distinct measured holdouts and explicit positive eligibility thresholds required')
+    if (cells_per_condition_replicate is not None
+            and (not isinstance(cells_per_condition_replicate, int)
+                 or cells_per_condition_replicate < min_cells_per_replicate)):
+        raise ValueError('Cell budget must be an integer at least the eligibility threshold')
     selected = [i for i, r in enumerate(records) if r['cell_line'] == line
                 and r['catalog_number'] in (catalog, 'S0000')]
     units = Counter((records[i]['dose_encoded'], records[i]['replicate']) for i in selected)
@@ -81,6 +95,7 @@ def external_nested_fold(counts, embeddings, genes, records, catalog, line, oute
             reasons.append({'dose_nM': dose, 'eligible_replicates': len(eligible)})
     audit = {'task_id': task, 'catalog_number': catalog, 'cell_line': line, 'time_h': 24, 'dose_unit': 'nM',
              'outer_dose': outer_dose, 'validation_dose': validation_dose,
+             'cells_per_condition_replicate': cells_per_condition_replicate,
              'counts_by_dose_replicate': [{'dose_nM': d, 'replicate': r, 'cells': n}
                                          for (d, r), n in sorted(units.items())],
              'eligible': not reasons, 'ineligible_conditions': reasons}
@@ -92,8 +107,25 @@ def external_nested_fold(counts, embeddings, genes, records, catalog, line, oute
     test = [i for i in selected if records[i]['dose_encoded'] == outer_dose]
     inner = [i for i in outer if records[i]['dose_encoded'] != validation_dose]
     validation = [i for i in outer if records[i]['dose_encoded'] == validation_dose]
+
+    def budget(rows):
+        if cells_per_condition_replicate is None:
+            return rows
+        groups = {}
+        for i in rows:
+            r = records[i]; groups.setdefault((r['dose_encoded'], r['replicate']), []).append(i)
+        chosen = []
+        for group in groups.values():
+            ordered = sorted(group, key=lambda i: hashlib.sha256(
+                f"{seed}|{records[i]['cell_id']}".encode('utf-8')).digest())
+            chosen.extend(ordered[:cells_per_condition_replicate])
+        return sorted(chosen)
+
     payloads = {}
     for stage, train_rows, query_rows in [('inner', inner, validation), ('outer', outer, test)]:
+        train_rows = budget(train_rows)
+        if stage == 'inner':
+            query_rows = budget(query_rows)
         train, query = make_prediction_payload(counts, embeddings, lookup, view, train_rows, query_rows,
             genes=genes_budget, dimensions=dimensions, seed=seed)
         train['feature_symbols'] = genes['symbols'][train['feature_indices']]

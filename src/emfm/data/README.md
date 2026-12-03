@@ -108,3 +108,7 @@ holdouts each fit their own training features/PCA. Payloads preserve global and
 cohort rows, replicate labels and culture units; query embeddings are omitted.
 prepare_external_prediction.py handles one outer/validation-dose pairing per
 directory, so downstream trainers can reuse the same numerical implementation.
+The optional cells-per-condition-replicate cap uses a deterministic seed/cell-ID
+hash ordering, nested across budgets. It applies to training and inner validation;
+outer evaluation keeps all eligible query cells. Eligibility is checked on the
+original cohort before sampling. All methods consume identical saved payloads.

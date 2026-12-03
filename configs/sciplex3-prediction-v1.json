@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "scope": "Frozen exploratory external small-sample protocol before any external forecast; not independent-lab confirmation or a noninferiority claim",
+  "cohort_config_sha256": "995d90ce81f37db939ba4b0d4beeadb3eb25929a6e5b8d17ca8de87c4be7bba4",
+  "count_audit_sha256": "035e1e85482755bab2713bd5ae20635c2a331168db677fe85e2d3a0a427ca14a",
+  "selection_metric": "replicate-macro",
+  "preparation": {
+    "min_cells_per_replicate": 20,
+    "min_replicates": 2,
+    "cells_per_condition_replicate": 50,
+    "gene_policy": "all-human",
+    "genes": 1000,
+    "dimensions": 10,
+    "seed": 0
+  },
+  "holdout_pairs": [[100, 1000], [1000, 100]],
+  "expected_eligible_tasks": [
+    "S1030_A549", "S1030_MCF7", "S1030_K562",
+    "S1378_A549", "S1378_MCF7", "S1378_K562",
+    "S1133_MCF7", "S1133_K562",
+    "S7110_A549", "S7110_MCF7", "S7110_K562"
+  ],
+  "excluded_tasks": {
+    "S1047_A549": "No selected identity/hash-QC 24h cohort cells",
+    "S1047_MCF7": "No selected identity/hash-QC 24h cohort cells",
+    "S1047_K562": "No selected identity/hash-QC 24h cohort cells",
+    "S1133_A549": "10000 nM rep1 has 8 cells, below 20"
+  },
+  "statistics": {"max_iter": 100, "initializations": 2, "components": [1, 2, 3]},
+  "state": {
+    "learning_rates": [0.0001, 0.00003],
+    "steps": [100, 300, 1000],
+    "warmup_steps": 200,
+    "set_size": 256,
+    "sets_per_step": 4,
+    "initialization": "pretrained",
+    "condition_initialization": "zero",
+    "primary_postprocessing": "Fixed training-only trace calibration of the raw-validation-selected predictor; retain raw output too",
+    "chemical_prior_status": "Must audit exact published labels and add a verified chemical prior before any final replacement claim"
+  },
+  "sensitivity_tasks_selected_before_outcomes": ["S1030_A549", "S1030_MCF7", "S1030_K562"],
+  "sensitivity_requirements": ["Actual common native-vocabulary inputs for both methods", "Calibration-aware State hyperparameter selection", "Larger training/validation cell budgets", "Pilot RNA QC sensitivity without treating damaged-cell removal as biologically neutral"],
+  "interpretation": "Monte Carlo variability is not a biological CI. Report empirical baselines and all excluded cases; EM must outperform or match strong alternatives before a replacement story."
+}

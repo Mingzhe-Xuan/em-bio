@@ -11,7 +11,7 @@ def validate_task_ids(tasks):
         raise ValueError('Unique safe task IDs required')
 
 
-def validate_task_requests(preparation, completed, tasks, doses):
+def validate_task_requests(preparation, completed, tasks, doses, selection_metric=None):
     """Accept only safe, explicit task/dose pairs in the completed preparation."""
     validate_task_ids(tasks)
     if (preparation['commit'] != completed['commit'] or not tasks or not doses
@@ -21,6 +21,8 @@ def validate_task_requests(preparation, completed, tasks, doses):
     allowed = {(r['drug'], r['outer_dose']) for r in completed['splits'] if r['stage'] == 'outer'}
     if any((task, dose) not in allowed for task in tasks for dose in doses):
         raise ValueError('Requested task/dose absent from completed preparation')
+    if selection_metric is not None and preparation.get('selection_metric', selection_metric) != selection_metric:
+        raise ValueError('Selection metric differs from the frozen preparation')
 
 from emfm.data.preprocessing import TrainingRepresentation
 

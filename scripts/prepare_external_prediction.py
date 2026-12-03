@@ -21,6 +21,8 @@ def main():
     parser.add_argument('--genes', type=int, default=1000)
     parser.add_argument('--dimensions', type=int, default=10)
     parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--cells-per-condition-replicate', type=int)
+    parser.add_argument('--protocol', type=Path)
     args = parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Real external prediction preparation requires Slurm')
@@ -28,18 +30,27 @@ def main():
         parser.error('run-id must be a directory basename')
     if min(args.min_cells_per_replicate, args.min_replicates, args.genes, args.dimensions) < 1:
         parser.error('Explicit positive eligibility and representation budgets required')
+    if args.cells_per_condition_replicate is not None and args.cells_per_condition_replicate < args.min_cells_per_replicate:
+        parser.error('Cell budget must be at least the eligibility threshold')
     if (args.outer_dose not in (10, 100, 1000, 10000) or args.validation_dose not in (10, 100, 1000, 10000)
             or args.outer_dose == args.validation_dose):
         parser.error('Distinct measured positive outer and validation doses required')
     import numpy as np
     from emfm.data.download import sha256_file
     from emfm.data.external_cohort import load_prepared_cohort
-    from emfm.data.external_prediction import load_native_cohort_cache, external_nested_fold
+    from emfm.data.external_prediction import load_native_cohort_cache, external_nested_fold, validate_external_protocol
 
     started = time.perf_counter()
     commit = os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], text=True).strip()
+    protocol = None
+    if args.protocol is not None:
+        protocol = json.loads(args.protocol.read_text())
+        validate_external_protocol(protocol, vars(args))
     counts, all_genes, records, cohort_config, cohort_done = load_prepared_cohort(args.cohort_dir)
+    if protocol is not None and (protocol['cohort_config_sha256'] != cohort_done['config_sha256']
+            or protocol['count_audit_sha256'] != cohort_done['artifacts']['audit.json']['sha256']):
+        raise ValueError('Cohort differs from the frozen external protocol')
     embeddings, input_mask, encoder_config, loading, encoder_done = load_native_cohort_cache(
         args.embedding_dir, records, all_genes, cohort_done, args.gene_policy)
     counts = counts[:, input_mask]
@@ -57,13 +68,16 @@ def main():
         embedding_repository=loading['repository'], embedding_revision=loading['revision'],
         embedding_input_representation=encoder_config['input_representation'],
         scope='Exploratory external whole-dose payloads; no query embeddings exported; no predictions yet')
+    if protocol is not None:
+        config.update(protocol_sha256=sha256_file(args.protocol), selection_metric=protocol['selection_metric'])
     splits, eligibility, tasks, artifacts = [], [], [], {}
     settings = cohort_config['configuration']
     for catalog in settings['catalog_numbers']:
         for line in settings['cell_lines']:
             payloads, audit = external_nested_fold(counts, embeddings, genes, records, catalog, line,
                 args.outer_dose, args.validation_dose, min_cells_per_replicate=args.min_cells_per_replicate,
-                min_replicates=args.min_replicates, genes_budget=args.genes, dimensions=args.dimensions, seed=args.seed)
+                min_replicates=args.min_replicates, genes_budget=args.genes, dimensions=args.dimensions, seed=args.seed,
+                cells_per_condition_replicate=args.cells_per_condition_replicate)
             eligibility.append(audit)
             if not audit['eligible']:
                 continue
@@ -80,6 +94,8 @@ def main():
     config['drugs'] = tasks
     (output / 'config.json').write_text(json.dumps(config, indent=2))
     (output / 'eligibility.json').write_text(json.dumps(eligibility, indent=2))
+    if protocol is not None and set(tasks) != set(protocol['expected_eligible_tasks']):
+        raise ValueError('Observed eligible tasks differ from frozen cohort count audit')
     if not tasks:
         raise ValueError('No eligible external cases; exclusion audit retained without successful completion')
     artifacts['eligibility.json'] = {'size': (output/'eligibility.json').stat().st_size,
