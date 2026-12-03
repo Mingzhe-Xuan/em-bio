@@ -448,3 +448,7 @@
 - 2026-12-04T00:54:22+08:00：CellBench来源清单发布后，新管理先健康/pull最新HEAD；只读检查2922 smoke及2923–32队列/错误并避免重复提交，再按receipt/目录去重排四个固定CSV源取得（1CPU/2GiB/5分钟，scripts/download_source_assets.py，--manifest configs/cellbench-source-assets.json --output data/cellbench/sources --chunk-mib4）。原生GPU作业继续离线串行；不在登录节点解析count矩阵。完整来源成功后才能排独立真实schema审计。
 
 - 2026-12-04T01:09+08:00：下一只读管理连接先复用83106完成端到端代理健康/pull已发布HEAD，再核实2922–2933持久退出/实际错误及队列。只对已成功终止的加强先验和来源作业生成小记录完整SHA清单，经SFTP临时文件逐一核验后采用到独立v12目录；不下载checkpoint/矩阵，不重提未知状态作业，不在服务器改源码。
+
+- 2026-12-04T01:13+08:00：2933真实exit1且直连超时已验收；下一连接先健康/pull298fbe2，确认该源作业已停止、无同名活跃写入后，以四个本地Git blob/SHA核验源CSV向独立.sftp-partial传输。逐16KiB非pipeline确认、已有临时前缀全SHA比对、600秒有界窗口；完整SHA一致才改正式名。再排新的来源重验（不联网已有完整文件）与afterok真实CellBench轴审计，均Slurm1CPU/最多4GiB/10分钟，去重receipt和目录；保留失败来源记录，不改源码或系统网络。
+
+- 2026-12-04T01:17+08:00：四文件SFTP已完整，收到2934/35。下一连接先复用83106健康/pull新发布HEAD，读取两作业持久退出及有界错误/小audit，随后按新冻结S1030 expansion配置提交其余五条件四管线（20次HPO、15固定校准与35CPU评价，所有GPU串行）。提交前核验两个prep独立成功/配置摘要/完整任务存在、全batch预计20×0.6GiB后仍余8GiB、receipt/目录/同名前缀去重；失败不重复提交，不根据外层分数换管线。仅Slurm执行计算，不在登录节点读counts或训练。

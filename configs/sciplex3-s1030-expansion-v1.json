@@ -1,0 +1,31 @@
+{
+  "scope": "Exploratory completion of all six originally eligible S1030 conditions; statistics and the A549/100nM development results have already been observed",
+  "parent_protocol": "configs/sciplex3-prediction-v1.json",
+  "development_case_reused_without_rerun": "S1030_A549_100",
+  "remaining_cases": [
+    {"task": "S1030_MCF7", "dose": 100},
+    {"task": "S1030_K562", "dose": 100},
+    {"task": "S1030_A549", "dose": 1000},
+    {"task": "S1030_MCF7", "dose": 1000},
+    {"task": "S1030_K562", "dose": 1000}
+  ],
+  "data": {
+    "100": {"directory": "runs/prediction-data/sciplex3_pred50_outer100_20261203_v1", "config_sha256": "4ed9c85444ab277352ad0d0f2e776898b921c09a75d6fafde91836c2707c8492"},
+    "1000": {"directory": "runs/prediction-data/sciplex3_pred50_outer1000_20261203_v1", "config_sha256": "1a47d2687ba737861aabfb43acea1a8bfabdafea193fd4c4959a8f4709699f99"}
+  },
+  "selection_metric": "replicate-macro",
+  "seed": 0,
+  "learning_rates": [0.0001, 0.00003],
+  "steps": [100, 300, 1000],
+  "warmup_steps": 200,
+  "set_size": 256,
+  "sets_per_step": 4,
+  "pipelines": [
+    {"key": "zero_raw", "condition_initialization": "zero", "variance_calibration": "none", "fixed_training_trace_postprocessing": true},
+    {"key": "dose_raw", "condition_initialization": "published-panobinostat-dose", "variance_calibration": "none", "fixed_training_trace_postprocessing": true},
+    {"key": "mean_raw", "condition_initialization": "published-drug-mean", "variance_calibration": "none", "fixed_training_trace_postprocessing": true},
+    {"key": "dose_calhpo", "condition_initialization": "published-panobinostat-dose", "variance_calibration": "training-trace", "fixed_training_trace_postprocessing": false}
+  ],
+  "reporting": "Report each fixed pipeline over all six conditions alongside every frozen statistical strategy. No per-condition outer-score method selection or noninferiority from Monte Carlo standard deviations. This is a staged subset of the original 22-condition panel, not a replacement for it.",
+  "resources": {"serial_gpu_jobs": true, "estimated_checkpoint_gib_per_hpo_reserved": 0.6, "minimum_free_gib_after_reserved_outputs": 8}
+}
