@@ -59,3 +59,22 @@ ST 依赖追加计划：复用已记录 .venv-fm，通过 install_fm_runtime.py 
 实际 ST runtime 2843（e3b9aef，08:04:34–08:04:37 UTC）exit 0，pip check／freeze／固定版本通过，新增 Transformers 4.52.3、tokenizers 0.21.4、huggingface-hub 0.36.2、hf-xet 1.8.0、regex 2026.12.2。2844 原生 ST GPU 检查 exit 0（08:07:09–08:07:17 UTC）：95 张量严格加载且每值一致，109871322 唯一参数／85295322 可训练；32×2058 latent 与32×2000 gene 输出有限，backbone 梯度非零且有限，合成 forward/backward 约 0.355 秒、峰值 CUDA 819894272 字节。只是合成检查，未进行任务训练或预算结论。
 
 - 2026-12-03T20:55+08:00：传输辅助使用本地既有F:/Anaconda/python.exe 3.12.7与Paramiko 4.0.0，无安装或环境修改。仅作SSH已授权认证／known_hosts核验与SFTP，不执行真实数据预处理；CPU与FM科学环境不变。固定公钥信任沿用现有known_hosts，拒绝未知／变化的主机key，不输出或复制私钥内容。
+
+## 2026-12-04T02:32+08:00：独立Geneformer原生环境计划（尚未创建）
+
+实测State .venv-fm为6.8GiB、cache/uv为6.9GiB、Torch文件nlink=2且同设备66306。
+因此放弃尚未执行的.pth overlay设想，使用已有Python3.12.16通过python -m venv
+创建独立.venv-gf，include-system-site-packages=false。uv0.13.12以显式hardlink
+复用已验证CUDA Torch2.7.1+cu128及缓存不可变wheel文件，新旧Transformers各自安装，
+不执行旧环境的pip/uv安装，不直接编辑共享库文件。
+
+依赖使用configs/requirements-geneformer-runtime.txt，18个新增固定版本已从官方PyPI
+逐项核验存在/支持Python3.12；保留原NumPy2.2.6/SciPy1.15.3/pandas2.2.3等核心版本。
+原生源码要求Transformers==4.46，此独立环境固定4.46.0/tokenizers0.20.3；State保持
+4.52.3/0.21.4。通过当前计算作业内验证的回环SOCKS设置进程级代理，安装索引显式
+选USTC或官方PyPI，不改任何全局配置。uv已支持SOCKS（官方issue4227于2024年完成）。
+
+创建前核对所有路径在任务目录、剩余HPO每项0.6GiB、未落盘模型字节及新环境1.5GiB后
+至少余8GiB；旧环境freeze与选定核心代码/metadata哈希在安装前后对比。bootstrap记录
+先落盘，失败只凭该记录恢复本任务环境，不覆盖已有目录。实际包freeze/pip check、
+原生包导入/GPU加载/输出一致性分别验收；依赖安装成功不代表模型比较成功。

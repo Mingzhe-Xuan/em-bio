@@ -1,0 +1,26 @@
+# Official Geneformer revision 1f7fbae requires Transformers ==4.46.
+# CUDA Torch is installed from the already publisher-verified local wheel.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.2.3
+anndata==0.11.4
+scikit-learn==1.6.1
+safetensors==0.5.3
+transformers==4.46.0
+tokenizers==0.20.3
+datasets==3.1.0
+pyarrow==18.1.0
+scanpy==1.10.4
+loompy==3.0.8
+accelerate==1.1.1
+peft==0.13.2
+matplotlib==3.9.4
+seaborn==0.13.2
+statsmodels==0.14.4
+optuna==4.1.0
+optuna-integration==4.1.0
+hyperopt==0.2.7
+ray==2.40.0
+tdigest==0.5.2.2
+tensorboard==2.18.0
+bitsandbytes==0.48.2

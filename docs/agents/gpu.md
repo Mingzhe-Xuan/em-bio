@@ -474,3 +474,7 @@
 - 2026-12-04T02:17+08:00：收到真实计数3010与64KB探针3011。下一只读连接先健康/pull7361a7f，核实两job独立退出/有界错误/最终Content-Range；若3010完成则只取8折小metrics/calibration/selection/split及摘要、当前c0新增calHPO和c1已终止小结果，经新v16完整SHA SFTP采用。矩阵/大诊断/checkpoint不传；不重复原job或在登录节点计算。
 
 - 2026-12-04T02:22+08:00：3011已实测代理HF206/65536字节精确范围；下一管理在传输选项发布后先健康/pull，核实旧3007/08已失败且无同模型写入，再去重排同manifest/同输出的loopback-socks完整下载（1CPU/2GiB/2小时，4MiB范围）。入口每个作业内另测端到端健康，不信任旧探针替代本作业检查；仍按剩余HPO预留0.6GiB/项与至少8GiB底线，不复制State6.8GiB环境或改其依赖。
+
+- 2026-12-04T02:26+08:00：同上述下载管理中仅补读cache/uv、cache/fm-wheels及已知Torch文件的容量/设备号/硬链接数，以确认能否用既有uv缓存建立独立venv而不复制GPU依赖。若可共享不可变wheel硬链接，优先独立venv，替代尚未执行的overlay设想；不创建环境/安装/修改State文件，环境方案先写env.md后另执行。
+
+- 2026-12-04T02:39+08:00：新独立环境入口发布后下一管理先健康/pull，去重排install_geneformer_runtime（2CPU/4GiB/90分钟，USTC显式索引、作业内端到端代理）。创建前脚本重验uv/Torch全SHA、同设备hardlink与剩余全部HPO/模型/环境后的8GiB底线；旧环境完整freeze及六核心文件指纹前后比对，bootstrap先落盘，任何失败保留记录不自动覆盖环境。另只读查3012当前范围/实际退出与本任务GPU运行项，不把未完成权重或依赖安装当原生模型成功。
