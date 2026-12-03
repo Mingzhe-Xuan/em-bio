@@ -139,3 +139,10 @@ mapping removes versions, drops ambiguous native candidates, and sums columns
 sharing one native symbol. It takes no fraction labels. Saved column maps permit
 an identical-input count baseline; representation caches require independent
 successful job records, all artifact hashes, and exact sample order.
+`independent_mixture` audits the separate GSE220605 study: exact bulk CSV axes,
+original GEO SOFT sample titles/processing metadata, and the published XLSX cell
+coordinates without evaluating formulas. It rejects nonfinite/negative values,
+duplicate genes/samples and unmapped sample identities. Fractional bulk expression
+is preserved and never silently recast as raw UMI counts or RNA-mass truth.
+`scripts/audit_independent_mixture.py` runs all real-data parsing in Slurm after
+source archive/member checksum checks; prediction requires a separate protocol.

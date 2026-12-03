@@ -501,3 +501,6 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T04:08+08:00 实施前：3022实测USTC实际transformers页direct 200/0.378秒。隔离GF安装入口新增显式direct模式，默认代理保持；健康检查从无关root HEAD换实际包GET，direct环境清除所有继承代理并显式NO_PROXY=*，不改系统。微型测试核对两模式环境隔离、命令endpoint/代理和失败传播；不因root403绕过实际包检查。原State前后指纹、固定版本、磁盘和bootstrap门禁全部保留。
 
 - 2026-12-04T04:12+08:00 实际验收：GF runtime四项测试0.016秒OK（新增direct清代理/实际包GET、默认代理双健康门禁，原隔离及失败传播仍通过）；入口py_compile通过。原生SFTP门禁使用实际Git Bash F:/Git/bin/bash.exe -n通过，静态确认所有curl/git诊断stderr且exec只在成功后。最初假设C:/Program Files/Git路径不存在，未把该尝试当语法通过。diff空白检查通过；AGENTS.md无差异。
+- 2026-12-04T04:16+08:00 实施前：独立GSE220605先仅审计，不运行预测。新增source manifest及单个Slurm入口，验证公开GEO表达CSV、SOFT样本元数据、原论文SupplementTableS1 XLSX的完整来源SHA；严格拒绝重名/错列/非有限负值/样本轴不一致，报告整数性/范围/单位原文和原表单元格，不能把bulk表达自动当UMI或细胞比例当RNA比例。微型CSV与SOFT/XLSX夹具覆盖索引格式、重复/错列和缺失table成员；真实表解析只在Slurm，审计通过后再固定独立预测方案。
+
+- 2026-12-04T04:23+08:00 实际验收：独立来源模块2项合成测试0.128秒OK，覆盖精确sample/SOFT、非整数表达保持、重名/错列/非有限拒绝、原表sharedStrings/坐标恢复和缺失成员拒绝；两个入口/模块py_compile通过。source manifest三成员/归档大小SHA与原字节再次核验；所有真实源解析仍未在本地执行。新增文档路径/来源URL与diff检查。

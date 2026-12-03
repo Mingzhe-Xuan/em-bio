@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "accession": "GSE220605",
+  "paper_doi": "10.1186/s13059-023-03016-6",
+  "assets": [
+    {
+      "filename": "GSE220605_family.soft.gz",
+      "size": 4945,
+      "sha256": "50166021e644961a3734a44766e55e6fbc09383cae5331dc462b85f57c69183e",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220605/soft/GSE220605_family.soft.gz"
+    },
+    {
+      "filename": "GSE220605_DataMatrix_Mixture_CellLines_Bulk_RNA-seq.csv.gz",
+      "size": 1285163,
+      "sha256": "a5335bef999f6136c0aad5ae00682fc0fa439450a2bbbd90a56ddf4ea4f578ab",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220605/suppl/GSE220605_DataMatrix_Mixture_CellLines_Bulk_RNA-seq.csv.gz"
+    },
+    {
+      "filename": "13059_2023_3016_MOESM2_ESM.xlsx",
+      "size": 18536,
+      "sha256": "e00455cbec86204ebe6e1b18f29f3140daac2ee6b811ee11f6264e11b9742459",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-023-03016-6/MediaObjects/13059_2023_3016_MOESM2_ESM.xlsx"
+    }
+  ],
+  "archive_filename": "gse220605-source-v1.zip",
+  "archive_size": 1304083,
+  "archive_sha256": "e69ec7c7fff7c73a1e36bf87af8626d43a80d14a2bef5ecea8aeb5d83cf2d4e2",
+  "scope": "Original public source files only; derived transfer checksums, not publisher-provided SHA; no locally processed biological values",
+  "geo_original_listing": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220605/suppl/",
+    "sha256": "4f5bd36e8bf6d9bde778d186184ce40feb93eeb329db5e6144941370bec865b7"
+  }
+}
