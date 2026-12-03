@@ -332,3 +332,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 2886已明确DNS exit1，新增约92MB完整范围，前缀796917760；2887为DependencyNeverSatisfied，不能称运行。新的下载选项仅显式scverse允许将本地当前公开DNS地址传给curl --resolve，保持HTTPS域名／证书校验、direct路线、严格Content-Range与全文件MD5；不修改系统DNS、不设置默认IP。记录传入地址与解析来源，旧默认行为不变。测试：构造受控curl响应检查准确参数、两IP／IPv6编码和默认不带resolve；非法IP／域名／非HTTPS拒绝；旧续传／来源回归、CLI／编译。源文件发布后才续传，并仅在确认旧下载终止及原审计等待时更新该审计依赖。
 
 实际：3项受控curl检查0.066秒、5项续传0.054秒、扩展5项来源0.192秒全部OK。完整CPU92项OK（6.790秒，15项可选Torch跳过）；本次未改Torch路径。compileall／CLI帮助及无Slurm exit2／diff与AGENTS不变检查通过。
+
+## 2026-12-03T20:22+08:00：外部数据原始来源元数据
+
+冻结作者commit的两notebook／hash映射／药物表和固定scPerturb转换源码，GEO原始pData用于恢复删去的hash质量与车辆信息。新取得入口复用严格范围／全SHA下载器，资产按固定URL、实际长度、观察参考SHA冻结；明确观察摘要不是发布签名。仅Slurm取得／校验／处理真实大注释，不把gzip或源文件完整性等同身份连接成功。验收：资产配置精确对应缓存出处／全SHA，CLI帮助／无Slurm拒绝、编译、已有下载回归；真实pData的完整gzip、行数／字段／cell ID连接由后续独立Slurm检查。
+
+2026-12-03T20:26+08:00实际：6个资产的完整参考大小与SHA逐一匹配；固定作者／处理源码revision和GEO URL已核对，CLI help／无Slurm exit2／编译通过。原始pData完整HTTPS取得84673357字节，观察SHA 860ba5c21846e2cfe97c39c805895982ef9db4b108cdf8b841a4a91be65024c2；仅诊断读取两行确认R表格有隐式行名，未做本地批处理。新增入口复用已通过的curl／续传，真实服务器下载与生物连接尚待Slurm。

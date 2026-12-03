@@ -1,0 +1,48 @@
+{
+  "purpose": "Restore original metadata for external screen audit; integrity does not establish biological identity",
+  "assets": [
+    {
+      "filename": "Notebook1_preprocess_data.R",
+      "url": "https://raw.githubusercontent.com/cole-trapnell-lab/sci-plex/079639c50811dd43a206a779ab2f0199a147c98f/large_screen/Notebook1_preprocess_data.R",
+      "size": 4259,
+      "observed_reference_sha256": "b9f845170b6f345060c0540bbd5956dc6f87be5919ed44bf675d136432eee3c0",
+      "checksum_scope": "Observed reference SHA256 for author source at commit 079639c50811dd43a206a779ab2f0199a147c98f; not an independent publisher checksum"
+    },
+    {
+      "filename": "Notebook3_preprocess_data.R",
+      "url": "https://raw.githubusercontent.com/cole-trapnell-lab/sci-plex/079639c50811dd43a206a779ab2f0199a147c98f/large_screen/Notebook3_preprocess_data.R",
+      "size": 8147,
+      "observed_reference_sha256": "0692810ca129ff30769de648a4ab7676e485c3fae8f4a64f36d903460506fc36",
+      "checksum_scope": "Observed reference SHA256 for author source at commit 079639c50811dd43a206a779ab2f0199a147c98f; not an independent publisher checksum"
+    },
+    {
+      "filename": "sciChem3_screen2_hashMeta_data.tsv",
+      "url": "https://raw.githubusercontent.com/cole-trapnell-lab/sci-plex/079639c50811dd43a206a779ab2f0199a147c98f/large_screen/bin/sciChem3_screen2_hashMeta_data.tsv",
+      "size": 195743,
+      "observed_reference_sha256": "b5829c78ed50222e4543e09340c357397b788ab431bddfc0ca294b7d88b1b4ae",
+      "checksum_scope": "Observed reference SHA256 for author source at commit 079639c50811dd43a206a779ab2f0199a147c98f; not an independent publisher checksum"
+    },
+    {
+      "filename": "drugProperties_short.tsv",
+      "url": "https://raw.githubusercontent.com/cole-trapnell-lab/sci-plex/079639c50811dd43a206a779ab2f0199a147c98f/large_screen/bin/drugProperties_short.tsv",
+      "size": 66263,
+      "observed_reference_sha256": "2fb69b8f9014c911fb48b39593a066cf67c21a0875529cbdaacb4c14c197c533",
+      "checksum_scope": "Observed reference SHA256 for author source at commit 079639c50811dd43a206a779ab2f0199a147c98f; not an independent publisher checksum"
+    },
+    {
+      "filename": "scPerturb-SrivatsanTrapnell2020.py",
+      "url": "https://raw.githubusercontent.com/sanderlab/scPerturb/c98c9c47787122ae7cefdc5c4cf4a616bfd8da31/dataset_processing/snakemake/subworkflows/SrivatsanTrapnell2020/SrivatsanTrapnell2020.py",
+      "size": 7979,
+      "observed_reference_sha256": "de994cecf761cf8661bc77d54406149c4c37077780a5d41ae2aeb05ccc55f89e",
+      "checksum_scope": "Observed source SHA256 at pinned Git commit; not proof of the Zenodo build commit"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4150nnn/GSM4150378/suppl/GSM4150378_sciPlex3_pData.txt.gz",
+      "size": 84673357,
+      "observed_reference_sha256": "860ba5c21846e2cfe97c39c805895982ef9db4b108cdf8b841a4a91be65024c2",
+      "filename": "GSM4150378_sciPlex3_pData.txt.gz",
+      "checksum_scope": "Observed reference SHA256 from publisher HTTPS; no independent publisher checksum",
+      "publisher_last_modified": "Tue, 05 Nov 2019 16:39:36 GMT"
+    }
+  ]
+}

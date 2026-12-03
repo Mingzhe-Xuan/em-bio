@@ -165,3 +165,9 @@ downloader accepts repeated --resolve-address plus --resolve-source describing t
 current lookup and time. This explicit per-process curl --resolve cache keeps the
 original HTTPS URL and certificate verification. It has no default IP, changes no
 system DNS, and never replaces range or whole-file integrity checks.
+
+download_source_assets.py obtains the six fixed assets in
+configs/sciplex3-source-assets.json under Slurm, including the original GEO
+pData. Exact reference bytes/lengths are checked; these observed SHA values are
+not independent publisher signatures. It saves execution and immutable manifest
+provenance, supports an explicit GEO task DNS cache, and does no biological join.

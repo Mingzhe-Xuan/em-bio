@@ -64,3 +64,9 @@ SOFT已下载6788字节，列出原始pData.txt.gz；可候选精确按cell ID�
 2886从704643072续至796917760字节后于12:12:42 UTC再次DNS exit1；
 2887为DependencyNeverSatisfied，尚未运行。新的任务限定公开地址缓存
 仍要求原域名证书及完整摘要，用以处理此网络故障，与模型表现无关。
+
+原始pData参考实际从GEO HTTPS取得84673357字节，完整观察SHA256
+860ba5c21846e2cfe97c39c805895982ef9db4b108cdf8b841a4a91be65024c2，
+不是独立发布校验和。头两行显示R表格有隐式行名，行名与cell列均须核对；
+不能用普通CSV默认列数直接读取。六资产清单固定于configs/sciplex3-source-assets.json，
+后续服务器独立取得并核对相同参考字节，身份连接／gzip CRC仍待调度。
