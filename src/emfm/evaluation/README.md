@@ -22,3 +22,10 @@ training PCA space, with exact output-gene identity checks. It reports the same
 SW1/shape/mean endpoints as the statistical benchmark; Monte Carlo variation
 across draws is not a biological confidence interval. Task-smoke outputs are
 excluded from comparison by the separate evaluation entry point.
+
+`moments.py` separates mean shifts from observed covariance errors: trace ratio,
+eigenvalues, effective rank and Frobenius error. Degenerate references have
+explicit undefined ratios. These are observation-space diagnostics, not an
+estimate of biological variability after removing count-measurement noise.
+`diagnose_state_predictions.py` reads only completed, independently evaluated
+forecast artifacts and also records gene zero fractions; predictions are unchanged.

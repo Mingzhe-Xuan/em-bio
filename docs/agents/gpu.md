@@ -318,3 +318,7 @@
 - 17:42 +08:00：管理连接HTTP200／pull4a75504通过，正式2856仍RUNNING，内层100／300步轨迹已写出；CPU新回执2858（metadata v2）、2859（nested统计Dex1）。下一只读连接先健康／pull，再核实四作业持久状态、metadata完整输出、统计基线十记录与正式训练最新轨迹／错误；仅在2859完成时对照历史同拆分经验结果，终态小文件生成完整源SHA供SFTP独立临时下载，不改模型预算或重复提交。
 
 - 17:43 +08:00：2858／2859均持久exit0，Dex1经验nearest .1406344656／adjacent .1238466994 与原单折（浮点精度内）一致，nested EM内层选shared-full K3，外层SW1 .1222367607，仅是探索性统计结果。只读连接已取得18个终态小文件完整源摘要。下一次轻量健康／pull后建立SFTP（ClearAllForwardings），仅下载这18份记录至results/native-task-records/20261203_v1下独立.sftp-partial；全目标长度／SHA256与源一致后才更名，不传输嵌入／checkpoint／预测矩阵。若SFTP中断保留前缀，不能冒充已取回。
+
+- 17:52 +08:00：SFTP27470实际exit0，18份全源／目标摘要通过并更名。发布49019d7后新管理连接先健康／pull，程序核验2859完成与经验一致性，再去重提交全部四药物／两剂量nested统计（1CPU／4GiB／20分钟，nested_statistics_all_20261203_v1）。另外精确核实2856仍活跃时以afterany2856串行申请Dex prior对照（1GPU／4CPU／16GiB／1小时）：同作业内先运行四维短集成并检查checkpoint重放，再执行相同冻结完整HPO／外层1和10；其afterok独立CPU评价。若2856已终态仅在持久状态可核实且无本任务其他GPU活动时取消该依赖，不重复原作业。新prior run与integration目录独立，所有GPU任务串行最多一张卡。
+
+- 17:55 +08:00：管理连接HTTP200／pull49019d7通过，收到2860（全部nested统计）、2861（afterany2856的prior集成＋正式训练）、2862（afterok2861独立CPU评价）。2856当时RUNNING14:48，Dex1正式checkpoint已重放、fold总627.873秒，Dex10正在内层搜索，无外层分数读取。下一只读连接同门禁检查五作业持久终态／全药物统计汇总／正式训练与评价，且为已完成小文件生成全源摘要，不改预算、不重复提交。

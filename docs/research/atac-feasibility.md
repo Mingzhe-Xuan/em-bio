@@ -3,6 +3,14 @@
 状态：仅完成公开资料核查，尚未下载／验证矩阵或运行模型。它不是当前 RNA
 负结果的独立复制，也不是已证明 EM 更优的任务。
 
+2026-12-03补查：官方GEO文本与补充文件目录可直接取得（本地仅缓存文本
+元数据），确认A549、四药物／DMSO或EtOH、GRCh38处理，以及最终cellMetaData
+包含质控／hash身份。独立`md5sum.txt`请求404，目录未列该文件；这只说明
+该路径未提供摘要，不能宣称全站没有校验信息。peak／GeneScore疑点仍须真实
+文件内容验证，尚未下载任何ATAC矩阵或片段。
+[GEO完整文本](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5401969&targ=self&form=text&view=full)，
+[官方文件目录](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5401nnn/GSM5401969/suppl/)
+
 ## 生物问题与动机
 
 问题是预测未测药物剂量下的染色质可及性分布，输出为可及性及其群体分布，

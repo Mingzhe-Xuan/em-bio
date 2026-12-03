@@ -122,3 +122,8 @@ retains the verified native Dexamethasone/control identity vectors in its initia
 condition projection, without matching numerical dose units. The default zero
 initialization and its feature width remain unchanged; both variants use the
 same inner-validation search, full backbone training and strict checkpoint replay.
+
+`diagnose_state_predictions.py` runs in CPU Slurm after independent evaluation.
+It diagnoses PCA covariance, effective rank and gene zero patterns without
+changing predictions. Observation-level dispersion does not separate biological
+heterogeneity from count-measurement noise; this is a failure-analysis endpoint.
