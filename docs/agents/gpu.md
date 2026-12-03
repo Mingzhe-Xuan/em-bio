@@ -410,3 +410,5 @@
 - 2026-12-03T22:06+08:00：外部cohort接口在本地微验后发布；下一管理连接先健康／pull核对HEAD，核实2894/2895及现有cohort作业/receipt和输出目录，去重提交4CPU／16GiB／40分钟cohort提取，afterok2895，参数明确指向identity v3。矩阵/原注释摘要和独立退出在作业内重验，只提取5catalog、3line、24h以及明确车辆；不预先训练，不取消活动下载或更改QC标准。
 
 - 2026-12-03T22:22+08:00：cohort2897已afterok2895排队。发布schema/完整artifact加载器和冻结编码入口后，新管理连接先健康／pull，再核实cohortjob活跃或成功、GPU作业/receipt与输出目录，去重排8细胞SE600 smoke（1GPU／4CPU／16GiB／15分钟，afterok2897），再full frozen cache（1GPU／4CPU／16GiB／1小时，afterok smoke）。不训练外部预测器、不开额外卡；中间任一门禁失败不得把缓存作胜负。
+
+- 2026-12-03T22:46+08:00：发布本轮明确输入格式后，一次只读管理连接先复用55323代理健康、pull并核对最新已发布HEAD，再读取2894/2895/2897/2898/2899的queue、持久退出和有界日志及cohort小audit。不开新代理、不重提或取消活跃任务、不在登录节点处理矩阵。

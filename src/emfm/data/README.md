@@ -90,3 +90,11 @@ Prepared external cohorts use schema_version 1 with an independently recorded
 config SHA and exact artifact set. load_prepared_cohort requires the independent
 Slurm exit, all hashes, positive human libraries, unique source row/cell axes and
 explicit human gene identities before downstream encoding or task preparation.
+
+state_input.py prepares explicit log1p(raw UMI) input for the pinned native SE
+collator, without library normalization. Its raw/log heuristic can misread small
+integer counts; the helper records that numerical diagnostic and verifies that
+explicit log input satisfies the native log-branch bounds. Existing raw-input
+results remain separate. The external encoder also records an input gene mask:
+native-vocabulary mode actually restricts the input, whereas restricting output
+genes alone does not establish equal model inputs.

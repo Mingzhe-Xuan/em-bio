@@ -19,6 +19,8 @@ def main():
     parser.add_argument('--batch-size', type=int, default=8)
     parser.add_argument('--max-cells', type=int)
     parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--input-representation', choices=('raw', 'log1p'), default='log1p')
+    parser.add_argument('--gene-policy', choices=('all-human', 'native-vocabulary'), default='all-human')
     args = parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Real frozen encoding requires a Slurm GPU allocation')
@@ -32,6 +34,7 @@ def main():
     import torch
     from emfm.data.download import sha256_file
     from emfm.data.external_cohort import load_prepared_cohort
+    from emfm.data.state_input import prepare_native_state_counts
     from emfm.models.state_embedding import load_state_embedding
 
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
@@ -73,9 +76,11 @@ def main():
         matched = float(counts[rows][:, mapped].sum(dtype=np.float64))
         coverage[line] = {'encoded_cells': len(rows), 'human_umis': total,
                           'exact_mapped_umis': matched, 'exact_mapped_umi_fraction': matched / total}
-    adata = anndata.AnnData(counts,
+    input_mask = mapped if args.gene_policy == 'native-vocabulary' else np.ones(len(symbols), dtype=bool)
+    encoder_counts, input_format = prepare_native_state_counts(counts[:, input_mask], args.input_representation)
+    adata = anndata.AnnData(encoder_counts,
         obs=pd.DataFrame(index=pd.Index([r['cell_id'] for r in records], name='cell_id')),
-        var=pd.DataFrame(index=pd.Index(symbols, name='gene_symbol')))
+        var=pd.DataFrame(index=pd.Index(symbols[input_mask], name='gene_symbol')))
     inferer._vci_conf.model.batch_size = args.batch_size
     from state.emb.data import create_dataloader
     np.random.seed(args.seed); torch.manual_seed(args.seed)
@@ -105,13 +110,15 @@ def main():
         original_row_indices=np.asarray([r['h5ad_row'] for r in records], dtype=np.int64),
         cell_ids=np.asarray([r['cell_id'] for r in records], dtype=str))
     np.savez_compressed(output / 'vocabulary.npz', source_symbols=symbols, mapped_mask=mapped,
-                        mapped_original_var_indices=genes['original_var_indices'][mapped])
+                        input_mask=input_mask, mapped_original_var_indices=genes['original_var_indices'][mapped])
     artifacts = {name: {'size': (output / name).stat().st_size, 'sha256': sha256_file(output / name)}
                  for name in ('embeddings.npz', 'vocabulary.npz')}
     result = {'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'], 'cells': len(records),
               'source_cohort_cells': source_cells, 'embedding_dimensions': width,
               'partial_integration_only': args.max_cells is not None,
               'source_human_genes': len(symbols), 'exact_mapped_genes': int(mapped.sum()),
+              'input_genes': int(input_mask.sum()), 'input_gene_policy': args.gene_policy,
+              'input_format': input_format,
               'coverage_by_cell_line': coverage, 'artifacts': artifacts,
               'encoding_seconds': encoding_seconds, 'total_seconds': time.perf_counter() - started,
               'peak_cuda_allocated_bytes': torch.cuda.max_memory_allocated(),
