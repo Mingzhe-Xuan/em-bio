@@ -97,3 +97,10 @@ is reserved for training-budget selection. Separate representations are fitted
 on inner and outer training rows; query embeddings are never exported. Use
 expected width 2058 for released ST inputs; 1034 is only for an explicit SE-100M
 readout experiment, not an interchangeable input to the released ST.
+
+`train_sciplex2_state_dose.py` performs nested fine-tuning and exports restored-
+checkpoint RNA samples. It reads inner validation targets and outer training
+data, never outer target RNA. New head definitions, all validation curves and
+training/search/artifact timings are retained. `--integration-smoke` labels a
+short pipeline check. `evaluate_state_dose.py` runs final metrics separately in
+the CPU environment and refuses these smoke outputs as model comparisons.

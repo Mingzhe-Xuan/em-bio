@@ -295,3 +295,8 @@
 - 2843 已实际 exit 0，profile st／固定 Torch／Transformers／pip check 与 freeze 全部验收；程序门禁通过后收到原生 ST smoke 2844。下一次只读一次性连接先健康／pull，核实 2844 的独立退出、loading／completed／错误，以及 2842 的最后范围和资产完成记录，不重提任一未知状态作业。
 
 - 2844 已实际验收 exit 0：原生 ST 95 张量严格加载且每值一致，forward 输出／gene decoder 和 backbone 梯度均有限／非零。发布 nested payload 后，新管理连接先健康／pull，去重提交完整 CPU 回归（1 CPU／2 GiB／5 分钟），仅在其 afterok 后准备 SE-100M 1034 维的四药物／两外层剂量／固定内层 5（2 CPU／8 GiB／20 分钟，run-id=se100m_nested_20261203_v1），用于独立冻结 readout，不能输入 2058 维原生 ST。同连接检查 2842，只有全资产记录及独立退出 0 才另行提交 SE-600M 32 细胞原生 smoke（1 GPU／4 CPU／16 GiB／15 分钟，新 run-id=se600m_smoke_20261203_v1）；未完整就保持等待，不重复下载。
+
+- 新的一次性管理连接先健康／pull，核实 2845／2846（回归及 SE100M nested 导出）独立退出与完成记录，并重用已去重的 SE600M 条件提交逻辑：只有 2842 全资产／exit 0 才提交既定 32 细胞 smoke，不重复 CPU 准备或活跃下载。
+
+- 2845完整服务器CPU回归57项OK（4项可选Torch跳过），2846于08:19:25 UTC exit0，SE100M四药物八外层／十六内外层payload全部导出，耗时26.449秒。2842主权重已全摘要通过，蛋白表最后观测293601280/410886729仍在下载。
+- 发布任务训练／独立评价及补充元数据清单后，新一次性连接先健康／pull：确认2842全部资产与独立exit0，才去重提交SE600M 32细胞smoke→afterok全量原生编码→afterok 2058维nested准备→afterok Dex剂量1短步数任务集成（2步joint／2步warmup／set32／1组累积，明确--integration-smoke），均新独立run目录。GPU阶段串行依赖，最多一张卡；任一步失败则下游不执行，不把该检查当模型比较。正式默认HPO须在此集成验收后另提。另提交1CPU／2GiB／20分钟补充元数据下载，完成后在Slurm以FM解释器审计条件映射／变量元数据；不改变正在下载的SE600M配置。

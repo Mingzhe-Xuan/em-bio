@@ -1,0 +1,35 @@
+{
+  "repository": "arcinstitute/ST-SE-Tahoe",
+  "revision": "cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293",
+  "hash_source": "Pinned official HF tree LFS hashes; small metadata full bytes checked against publisher Git blob SHA1 before deriving SHA256",
+  "assets": [
+    {
+      "filename": "cell_type_onehot_map.torch",
+      "size": 29797,
+      "sha256": "af59985236828a8b6d59e588572dd860ab0328414744a05a9098a2427ac493ef",
+      "publisher_url": "https://huggingface.co/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/cell_type_onehot_map.torch",
+      "url": "https://hf-mirror.com/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/cell_type_onehot_map.torch"
+    },
+    {
+      "filename": "data_module.torch",
+      "size": 2093,
+      "sha256": "0a5bbcfb8c6c3624a12c5206b086f480f5670ba8dd7e04938a5df2f2eb3f2e47",
+      "publisher_url": "https://huggingface.co/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/data_module.torch",
+      "url": "https://hf-mirror.com/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/data_module.torch"
+    },
+    {
+      "filename": "pert_onehot_map.pt",
+      "size": 5727781,
+      "sha256": "4569915bc4566bee7c44c7eca90535489961cbf0dd19978eb99e12f98ca5946f",
+      "publisher_url": "https://huggingface.co/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/pert_onehot_map.pt",
+      "url": "https://hf-mirror.com/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/pert_onehot_map.pt"
+    },
+    {
+      "filename": "var_dims.pkl",
+      "size": 977656,
+      "sha256": "7be406450d019fa11d46a8c3955cdc0a26a92d1bbf202b0348844777e0af3153",
+      "publisher_url": "https://huggingface.co/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/var_dims.pkl",
+      "url": "https://hf-mirror.com/arcinstitute/ST-SE-Tahoe/resolve/cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293/zeroshot/state_generalization_zeroshot_X_state/var_dims.pkl"
+    }
+  ]
+}

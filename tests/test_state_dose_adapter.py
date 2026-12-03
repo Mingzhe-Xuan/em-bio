@@ -1,0 +1,102 @@
+import unittest
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+
+class StateDoseAdapterTests(unittest.TestCase):
+    def setUp(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("Optional Torch runtime is required")
+        self.torch = torch
+        model = torch.nn.Module()
+        model.pert_dim, model.batch_dim, model.gene_dim = 6, 3, 7
+        model.pert_encoder = torch.nn.Linear(6, 8)
+        model.batch_encoder = torch.nn.Embedding(3, 8)
+        model.transformer_backbone = torch.nn.Linear(8, 8)
+        model.gene_decoder = torch.nn.Module()
+        model.gene_decoder.residual_decoder = False
+        model.gene_decoder.decoder = torch.nn.Sequential(
+            torch.nn.Linear(4, 5), torch.nn.ReLU(), torch.nn.Linear(5, 7), torch.nn.ReLU())
+        self.model = model
+
+    def test_core_and_condition_weights_retained_and_heads_aligned(self):
+        from emfm.models.state_dose_adapter import adapt_state_to_dose
+        torch, model = self.torch, self.model
+        core = {k: v.clone() for k, v in model.transformer_backbone.state_dict().items()}
+        original = model.pert_encoder
+        batch_mean = model.batch_encoder.weight.mean(dim=0).detach().clone()
+        model, new, metadata = adapt_state_to_dose(model, ["B", "A"], np.array([2., 1.]))
+        self.assertIs(model.pert_encoder[1], original)
+        for k, v in core.items():
+            self.assertTrue(torch.equal(v, model.transformer_backbone.state_dict()[k]))
+        self.assertTrue(torch.equal(model.batch_encoder.weight[0], batch_mean))
+        self.assertEqual(model.gene_names, ["B", "A"])
+        self.assertEqual(model.gene_decoder.decoder[-2].out_features, 2)
+        self.assertTrue(torch.equal(model.gene_decoder.decoder[-2].bias, torch.tensor([2., 1.])))
+        self.assertFalse(metadata["backbone_reinitialized"])
+        model.pert_encoder(torch.tensor([[1., .2, .04]])).sum().backward()
+        self.assertGreater(torch.count_nonzero(model.pert_encoder[0].weight.grad).item(), 0)
+        self.assertTrue(all(p.requires_grad for p in new))
+
+    def test_invalid_gene_schema_and_repeated_adaptation_refused(self):
+        from emfm.models.state_dose_adapter import adapt_state_to_dose
+        for names, mean in [(["A", "A"], [1., 2.]), (["A"], [np.nan]), (["A"], [-1.]), (["A"], [1., 2.])]:
+            with self.subTest(names=names):
+                with self.assertRaises(ValueError):
+                    adapt_state_to_dose(self.model, names, mean)
+        adapt_state_to_dose(self.model, ["A"], [1.])
+        with self.assertRaisesRegex(ValueError, "already"):
+            adapt_state_to_dose(self.model, ["A"], [1.])
+
+    def test_task_schema_and_weights_roundtrip_in_safe_checkpoint(self):
+        from emfm.models.state_dose_adapter import adapt_state_to_dose
+        model, _, metadata = adapt_state_to_dose(self.model, np.asarray(["B", "A"]), [2., 1.])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "task.pt"
+            self.torch.save({"adaptation": metadata, "state_dict": model.state_dict()}, path)
+            restored = self.torch.load(path, map_location="cpu", weights_only=True)
+            self.assertEqual(restored["adaptation"]["feature_symbols"], ["B", "A"])
+            for key, value in model.state_dict().items():
+                self.assertTrue(self.torch.equal(value, restored["state_dict"][key]))
+
+    def test_small_training_and_prediction_are_finite_and_restore_mode(self):
+        from emfm.models.state_dose_adapter import adapt_state_to_dose
+        from emfm.models.state_dose_training import fit_state_task, predict_genes
+        torch, model = self.torch, self.model
+        model.input_dim = model.output_dim = 4
+        model.decoder_loss_weight = 1.
+        model.basal_encoder = torch.nn.Linear(4, 8)
+        model.project_out = torch.nn.Linear(8, 4)
+        model.forward = lambda batch, padded=False: model.project_out(torch.tanh(
+            model.transformer_backbone(model.basal_encoder(batch["ctrl_cell_emb"]) + model.pert_encoder(batch["pert_emb"]))))
+        model.gene_decoder.forward = lambda x: model.gene_decoder.decoder(x)
+        model._compute_distribution_loss = lambda pred, target: ((pred - target)**2).mean(dim=(-2, -1))
+        model, new, _ = adapt_state_to_dose(model, ["B", "A"], [2., 1.])
+        rng = np.random.default_rng(4)
+        training = {"embeddings": rng.normal(size=(20, 4)).astype(np.float32),
+                    "genes": rng.uniform(size=(20, 2)).astype(np.float32),
+                    "doses": np.repeat([0., 1.], 10)}
+        checked = []
+        def validate(candidate, step):
+            values = predict_genes(candidate, training, .5, 7, seed=0, set_size=8)
+            self.assertEqual(values.shape, (7, 2))
+            self.assertTrue(np.isfinite(values).all())
+            checked.append(step)
+            return {"validation_smoke": float(values.mean())}
+        fitted = fit_state_task(model, new, training, learning_rate=1e-3, steps=3,
+                                warmup_steps=2, set_size=8, checkpoints=[1, 3], on_checkpoint=validate)
+        self.assertEqual(checked, [1, 3])
+        self.assertTrue(model.training)
+        self.assertEqual(len(fitted["curve"]), 2)
+        first = predict_genes(model, training, .5, 7, set_size=8)
+        np.testing.assert_array_equal(first, predict_genes(model, training, .5, 7, set_size=8))
+        with self.assertRaisesRegex(ValueError, "interpolated"):
+            predict_genes(model, training, 2., 7, set_size=8)
+
+
+if __name__ == "__main__":
+    unittest.main()

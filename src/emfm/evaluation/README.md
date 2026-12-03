@@ -16,3 +16,9 @@ same projected Wasserstein calculation. It separates translation error from
 shape error. This uses the observed held-out mean as part of metric evaluation;
 it does not create a test-mean-corrected deployable predictor. Always retain the
 original distribution distance and mean error alongside it.
+
+`prediction.py` evaluates three restored-model RNA sample sets in the saved
+training PCA space, with exact output-gene identity checks. It reports the same
+SW1/shape/mean endpoints as the statistical benchmark; Monte Carlo variation
+across draws is not a biological confidence interval. Task-smoke outputs are
+excluded from comparison by the separate evaluation entry point.

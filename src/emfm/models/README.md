@@ -73,3 +73,13 @@ The fixed source's legacy `vci` imports point to the identical official
 `state.emb` module objects; conflicting installed modules are refused. This
 loader retains the published categorical condition and gene heads. Chemical
 dose/batch/output adaptations must be explicit and trained separately.
+
+`state_dose_adapter.py` retains the ST backbone and condition encoder, prepends
+numeric dose features, and explicitly retargets dataset/gene heads. Target gene
+order is saved; task checkpoints restore every tensor strictly. `state_dose_training.py`
+warms the decoder with paired training data and then uses the native population
+energy objective, with averaged gradients across independent cell sets. Its
+sampler uses training controls and the requested dose; it accepts no query cell
+embeddings. The standalone trainer selects budgets on the inner dose and refits
+on outer training data. These modules implement an adapted baseline, not a new
+biological or algorithmic contribution by themselves.

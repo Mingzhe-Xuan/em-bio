@@ -112,3 +112,39 @@ confirmation. A promising result still needs appropriate simple smoothing
 baselines, same-family direct optimization, biological validation and external
 replication. A model-family change is not evidence of EM-specific optimization
 superiority or a new mixture algorithm.
+
+## Nested State ST adaptation, frozen before task forecasts
+
+This is a fine-tuned pipeline, not zero-shot use of released categorical labels.
+Strictly load the original ST checkpoint before adaptation. Keep the complete
+transformer and original condition encoder; prepend a learned projection from
+the train-scaled degree-two log-dose basis to its original condition width.
+Initialize one dataset batch embedding at the published batch-table mean.
+Replace only the gene decoder's final linear layer with the explicit training
+gene order, since the published 2,000-gene head has no verified matching order.
+The released predictor requires native SE-600M 2,058-dimensional embeddings.
+SE-100M 1,034-dimensional features are a separate readout question.
+
+For each original drug and outer dose 1/10, reserve inner dose 5. Fit inner
+variable genes/PCA on inner training only; refit the final representation on all
+outer training rows. Query embeddings are never exported to predictor inputs.
+Use paired training latent/RNA data for 200 decoder-MSE warmup steps (batch 128,
+Adam learning rate 1e-3). Joint training uses the native latent-plus-gene energy
+loss in FP32 distances, BF16 forward, Adam, clipping at 10, and four independent
+256-cell sets averaged per optimizer step. Sample observed dose conditions
+uniformly and control/target cells independently from training data.
+
+Compare backbone learning rates 1e-4 and 3e-5; new task heads use a 10x multiplier.
+At steps 100/300/1000, choose by inner-dose SW1, using three fixed-seed draws and
+the same 64 projections. Resolve ties by smaller step budget, then learning rate.
+Reinitialize from the released checkpoint and train on all outer training data
+for the selected budget. The same architecture with random initialization is a
+separate planned transfer control with the same adaptation and search rules.
+
+Save all validation curves. Restore the final task checkpoint strictly and
+verify a fixed prediction replay before producing outer predictions. The
+trainer never reads outer target expression; a separate CPU evaluation uses the
+original SW1/centered-SW1/mean-RMSE definitions. Short integration-smoke runs are
+explicitly marked and refused by the comparison evaluator. This remains
+data-informed pilot development, not independent confirmation or a claim that
+the optimizer, statistical family or pretrained model has already won.
