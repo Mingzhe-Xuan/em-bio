@@ -86,3 +86,29 @@ Final success requires verified accuracy and efficiency comparisons to relevant
 pretrained pipelines, external replication, mechanism/ablation evidence, a
 current related-work audit, and a coherent paper argument. Pilot code or a
 synthetic numerical success alone does not meet the user's goal.
+
+## Exploratory revision after the first real negative results
+
+The first polynomial conditional mixture loses to empirical dose distributions
+overall. BMS diagnostics show that higher training likelihood can coexist with
+worse held-dose mean/shape errors. This motivates a distinct stable-state
+hypothesis: within some measured drug ranges, dose changes state proportions
+more than state locations. It is a biological/modeling assumption to test.
+
+The added classical model is
+`p(y | d) = sum_k pi_k(d) Normal(y; mu_k, Sigma_k)` with shared means/covariances.
+Observed doses have free proportions; EM responsibility counts and weighted
+moments give closed M steps with the same variance floor. Unobserved-dose weights
+are interpolated in log1p dose between adjacent observed weights. This forecasts
+a denoised adjacent mixture and refuses extrapolation; it does not identify an
+arbitrary missing-dose response without an interpolation assumption.
+
+An explicit benchmark flag adds diagonal and full covariance versions for
+K=1/2/3, two initializations and at most 100 iterations, retaining all original
+nine methods. Initial means use standard k-means++ seeding and Lloyd refinement;
+fit selection uses training likelihood only. Report every condition/method,
+including failures. These tests are data-informed exploration, not independent
+confirmation. A promising result still needs appropriate simple smoothing
+baselines, same-family direct optimization, biological validation and external
+replication. A model-family change is not evidence of EM-specific optimization
+superiority or a new mixture algorithm.

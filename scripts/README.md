@@ -65,3 +65,16 @@ checks native batch row order, and exports finite embeddings plus original row
 indices/IDs. Use `--max-cells 32` for the initial integration smoke. Full observed
 cell embeddings are later training targets/evaluation artifacts; held-out target
 cell embeddings must never be supplied as inputs to a perturbation predictor.
+
+`benchmark_sciplex2.py --include-shared-states` explicitly adds stable-state
+proportion models with diagonal/full covariance for each requested K. The
+original nine methods and defaults remain available, and all models use the
+same training-only representation and held-out conditions. This extension is
+exploratory and refuses dose extrapolation. Artifact export records its distinct
+model family/parameters; selection remains training likelihood only.
+
+`probe_package_mirrors.py` compares two documented package mirrors using one
+approximately 10MB publisher-pinned CUDA wheel. Each route has a bounded index
+read and download timeout; only a complete PyPI hash match validates the file.
+It runs in Slurm, does not install packages, and writes per-route outcomes so
+a successful probe process cannot be mistaken for success of every mirror.

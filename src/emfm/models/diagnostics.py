@@ -41,8 +41,9 @@ def write_fit_artifacts(directory, stem, models, seeds, fit_seconds, selected_in
     (directory / f"{stem}.fits.json").write_text(
         json.dumps(record, indent=2, allow_nan=False), encoding="utf-8")
     model = models[selected_index]
-    np.savez_compressed(directory / f"{stem}.parameters.npz",
-                        coefficients=model.coefficients_, variances=model.variances_, gate=model.gate_,
-                        dose_scale=np.asarray(model.dose_scale_), degree=np.asarray(model.degree),
-                        components=np.asarray(model.components))
+    arrays = (model.parameter_arrays() if hasattr(model, "parameter_arrays") else
+              dict(coefficients=model.coefficients_, variances=model.variances_, gate=model.gate_,
+                   dose_scale=np.asarray(model.dose_scale_), degree=np.asarray(model.degree),
+                   components=np.asarray(model.components)))
+    np.savez_compressed(directory / f"{stem}.parameters.npz", **arrays)
     return record

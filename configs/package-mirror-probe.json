@@ -1,0 +1,12 @@
+{
+  "package": "nvidia-cuda-cupti-cu12",
+  "version": "12.8.57",
+  "filename": "nvidia_cuda_cupti_cu12-12.8.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "size": 10237547,
+  "sha256": "8e0b2eb847de260739bee4a3f66fac31378f4ff49538ff527a38a01a9a39f950",
+  "publisher_metadata": "https://pypi.org/pypi/nvidia-cuda-cupti-cu12/12.8.57/json",
+  "indices": [
+    "https://mirrors.ustc.edu.cn/pypi/simple/nvidia-cuda-cupti-cu12/",
+    "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/nvidia-cuda-cupti-cu12/"
+  ]
+}

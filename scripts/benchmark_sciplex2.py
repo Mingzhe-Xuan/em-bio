@@ -28,6 +28,7 @@ from emfm.models.empirical import EmpiricalDose
 from emfm.models.direct_regression import DoseMixtureDirect
 from emfm.models.mixture_regression import DoseMixtureEM
 from emfm.models.diagnostics import write_fit_artifacts
+from emfm.models.shared_states import SharedStateDoseEM
 
 
 def main():
@@ -43,6 +44,8 @@ def main():
     parser.add_argument("--initializations", type=int, default=2)
     parser.add_argument("--max-iter", type=int, default=100)
     parser.add_argument("--include-direct", action="store_true")
+    parser.add_argument("--include-shared-states", action="store_true",
+                        help="Exploratory stable-state proportions; interpolation only")
     parser.add_argument("--allow-local-development", action="store_true",
                         help="Explicit development-only exception; project policy requires user authorization")
     parser.add_argument("--seed", type=int, default=0)
@@ -108,6 +111,11 @@ def main():
             specifications += [(f"mixture_em_k{k}", k) for k in args.components]
             if args.include_direct:
                 specifications += [(f"mixture_direct_k{k}", k) for k in args.components]
+            if args.include_shared_states:
+                if split["task"] != "interpolation":
+                    raise ValueError("Shared-state comparison supports interpolation only")
+                specifications += [(f"shared_state_{covariance}_em_k{k}", k)
+                                   for covariance in ["diagonal", "full"] for k in args.components]
             for name, component_count in specifications:
                 before = time.perf_counter()
                 if component_count is None:
@@ -115,12 +123,16 @@ def main():
                     model = EmpiricalDose(interpolate=(name == "empirical_adjacent_mixture")).fit(
                         train_doses[keep], train_target[keep])
                 else:
-                    estimator = DoseMixtureDirect if name.startswith("mixture_direct") else DoseMixtureEM
+                    shared = name.startswith("shared_state_")
+                    estimator = (SharedStateDoseEM if shared else
+                                 DoseMixtureDirect if name.startswith("mixture_direct") else DoseMixtureEM)
+                    extra = ({"covariance_type": "diagonal" if "diagonal" in name else "full"}
+                             if shared else {"degree": 2})
                     candidates, initialization_seconds = [], []
                     seeds = [args.seed + start for start in range(args.initializations)]
                     for seed in seeds:
                         fit_started = time.perf_counter()
-                        candidates.append(estimator(components=component_count, degree=2,
+                        candidates.append(estimator(components=component_count, **extra,
                                                     max_iter=args.max_iter, seed=seed).fit(
                                                         train_doses, train_target))
                         initialization_seconds.append(time.perf_counter() - fit_started)

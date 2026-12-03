@@ -46,3 +46,16 @@ count is explicitly recovered from the published head shape because the released
 configuration differs by two classes; no learned tensors are dropped. Native
 protein ordering, BF16 inference and the official encoder/dataloader are retained.
 This module exports representations, not chemical perturbation predictions.
+
+## Exploratory shared states
+
+`SharedStateDoseEM` tests a different biological assumption: doses change the
+proportions of stable Gaussian states. Means/covariances are shared across doses;
+each observed dose has maximum-likelihood weights. Responsibility counts and
+weighted moments give closed M steps, including a covariance eigenvalue floor.
+Both diagonal and full covariance versions are available. Predicted weights
+interpolate in log1p dose; queries outside observed support fail explicitly.
+These states are not verified cell types, and this is a classical statistical
+comparator, not an algorithmic novelty claim. Its parameter snapshot contains
+`means`, `covariances`, `observed_doses`, and `dose_weights` instead of regression
+coefficients. It must not be interpreted as the same family as polynomial GEM.
