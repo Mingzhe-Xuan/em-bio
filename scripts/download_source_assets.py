@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--output', type=Path, default=Path('data/sciplex3/sources'))
     parser.add_argument('--geo-resolve-address', action='append', default=[])
     parser.add_argument('--resolve-source')
+    parser.add_argument('--chunk-mib', type=int, choices=(1, 2, 4, 8), default=4)
     args = parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Real source-annotation acquisition requires Slurm')
@@ -52,7 +53,7 @@ def main():
         path = args.output / asset['filename']
         artifact_preexisted = path.is_file()
         download_file(asset['url'], path, asset['size'], asset['observed_reference_sha256'],
-                      chunk_bytes=4 * 2**20,
+                      chunk_bytes=args.chunk_mib * 2**20,
                       fetch=partial(curl_chunk, direct=True, resolve_addresses=cache))
         record = {'filename': asset['filename'], 'url': asset['url'], 'size': path.stat().st_size,
                   'existing_complete_file_revalidated': artifact_preexisted,
@@ -63,6 +64,7 @@ def main():
     result = {'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'],
               'manifest': str(args.manifest), 'manifest_sha256': hashlib.sha256(manifest_bytes).hexdigest(),
               'output': str(args.output), 'assets': records,
+              'chunk_mib': args.chunk_mib,
               'seconds': time.perf_counter() - started,
               'scope': 'Reference byte integrity only; biological identity join/QC not yet performed'}
     Path(f"logs/source-assets-{os.environ['SLURM_JOB_ID']}.json").write_text(json.dumps(result, indent=2))

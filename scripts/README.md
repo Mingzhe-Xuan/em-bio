@@ -182,3 +182,7 @@ It makes no RNA-QC, independent-replicate, prediction or causal claim.
 Source asset records mark existing_complete_file_revalidated per file when an
 already complete artifact (including a verified SFTP copy) is reused. The
 reference URL does not claim the bytes were transferred by that route.
+
+Source acquisition accepts --chunk-mib 1/2/4/8 (default 4). Choose a chunk that
+can complete within the measured transfer timeout; smaller verified ranges can
+accumulate on slow links while full-file reference validation stays mandatory.
