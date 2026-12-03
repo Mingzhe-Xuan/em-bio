@@ -124,3 +124,10 @@ The model-asset download entry accepts an optional process-local DNS cache only
 with an explicit matching original host, public address list and lookup source.
 It records those inputs and retains original HTTPS/TLS, exact ranges and full
 publisher hashes; it does not change machine-wide resolver configuration.
+
+deconvolution_baselines.py provides a shared diagonal correction learned from
+known training mixtures, Euclidean simplex projection and training-standardized
+ridge readouts. The ridge path solves a sample-space Gram system, with all
+standardization fitted on supplied training rows. It accepts no query labels.
+The same interface can compare raw expression and frozen pretrained features;
+calibration success alone does not establish physical RNA mass identifiability.

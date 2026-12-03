@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Exploratory physical RNA-mixture deconvolution; protocol fixed before any CellBench prediction scores",
+  "cache_directory": "runs/deconvolution-data/cellbench_axes_20261204_v2",
+  "cache_config_sha256": "c82fe5824beaf70b8c209dd928a3eaa67b6cfc158adbfd2722881b83b48990b5",
+  "platforms": ["celseq2", "sortseq"],
+  "held_amounts_pg": [3.75, 7.5, 15.0, 30.0],
+  "component_order": ["H1975", "H2228", "HCC827"],
+  "source_design": {"author_commit": "7d00ffb0bd043467f365a9358d7312f294f13c9f", "rna_design_git_blob_sha1": "775336a1f30e72c53fe0b3c677b85e30f11c9e0f", "rna_design_sha256": "54ea23c646a6dd86346ba34addc20181058f08734c6bbbf0cbf8974759fe03b4"},
+  "split": {
+    "reference": "Same platform, other three RNA amounts, pure mixtures 3/4/5 only",
+    "inner_calibration": "Same platform, other amounts, mixture 1 only",
+    "inner_validation": "Same platform, other amounts, mixture 2 only",
+    "outer_calibration": "After selection, mixtures 1+2 at other amounts for every calibrated method",
+    "evaluation": "Held-out RNA amount, complete skewed compositions 6/7/8; no skewed composition enters training at any amount",
+    "minimum_reference_per_component": 3,
+    "minimum_inner_calibration": 3,
+    "minimum_validation": 3,
+    "minimum_evaluation_per_composition": 1
+  },
+  "fraction_policy": {
+    "preserve_raw_annotations": true,
+    "balanced_nominal_assumption": "Only verified mixtures 1/2 with raw 0.33/0.33/0.33 are assigned nominal 1/3 each; not an independent measurement of pipetting precision",
+    "skewed_nominal": "Preserve source 0.68/0.16/0.16 permutations",
+    "annotation_precision_sensitivity_halfwidth": 0.005,
+    "target": "Nominal pipetted RNA contribution after training-label calibration; never cell-number fraction"
+  },
+  "genes": "All exact human Ensembl genes from the source cache; exclude standard ERCC. Shared native-vocabulary sensitivity must be added before broad FM claims.",
+  "reference_profile": {"aggregation": "Pooled reference counts within component", "pseudocount_per_gene": 0.5},
+  "count_solvers": [{"key":"multinomial_em", "solver":"em", "max_iter":2000, "tolerance":1e-10}, {"key":"multinomial_slsqp", "solver":"slsqp", "max_iter":2000, "tolerance":1e-12}, {"key":"normalized_count_nnls", "solver":"nnls", "max_iter":1000}],
+  "source_yield_calibration": {"formula":"g_k = mean_equal_well(predicted_read_share_k) / (1/3); corrected = normalize(raw_share / g)", "minimum_share_floor":1e-8, "report_degenerate_floored_calibration":true, "scope":"Training-label correction, not proof that ERCC and endogenous RNA share a capture factor"},
+  "supervised_readout": {"input":"log1p(10000 * count / human_library)", "standardization":"Training rows only; constant gene scales set to one", "ridge_alphas":[0.01,0.1,1.0,10.0,100.0,1000.0], "prediction":"Euclidean projection to probability simplex", "selection":"Equal-composition mean squared error on inner validation; refit with validation rows after selection"},
+  "primary_metric": "RMSE of nominal three-component RNA fractions, equal weight per composition within fold and per held amount/platform across folds",
+  "required_statistics": ["uniform", "all count solvers uncalibrated", "all count solvers calibrated", "supervised raw-expression ridge"],
+  "fm_requirements": ["Native DECONVersation multiple solvers", "Mean of encoded pure references as well as encode of aggregate signature", "Frozen supervised readout with same labels and ridge grid", "Task fine tuning and cancer-domain pretrained variant", "At least one additional pretrained model family"],
+  "limitations": "Seven discrete nominal compositions and technical wells from shared original RNA; not continuous-composition coverage, independent biology, clinical validity or a noninferiority trial. EM superiority requires direct-optimizer and strong empirical/readout controls. This backup does not replace unfinished original dose-response conditions."
+}

@@ -124,3 +124,10 @@ calibration and predictive performance remain separate requirements.
 Both explicit index headers and R CSVs that omit the index-header placeholder
 are detected by exact first-row width. Every later row retains strict width;
 the first sample/gene is never discarded to repair an apparent offset.
+
+cellbench_task.py revalidates the independent cache exit and all artifacts, then
+constructs whole-amount/whole-composition tasks from the pinned source design.
+Pure references and equal-mixture calibration use other RNA input amounts;
+skewed mixtures never enter training. Source 0.33 values are retained, and only
+the verified equal-mixture IDs receive the explicit nominal 1/3 assumption.
+reference_profiles pools pure training counts with a fixed positive pseudocount.
