@@ -48,3 +48,19 @@
 当前主要结论已经受一次反驳：训练限定的简单方差校准将State的分布误差
 大幅降低。外部试验必须包含这种强对照、经验插值及同族直接优化，并区分
 均值、异质性、测量噪声和完整成本。新的数据本身不是论文创新。
+
+2026-12-03来源补查发现新的身份门禁：原作者固定commit的
+[Notebook3](https://github.com/cole-trapnell-lab/sci-plex/blob/079639c50811dd43a206a779ab2f0199a147c98f/large_screen/Notebook3_preprocess_data.R)
+要求两轴hash UMIs和top/second比例各至少5、两标签非缺失、rt_well不为1，
+并将24h另取。当前公开[scPerturb转换源码](https://github.com/sanderlab/scPerturb/blob/c98c9c47787122ae7cefdc5c4cf4a616bfd8da31/dataset_processing/snakemake/subworkflows/SrivatsanTrapnell2020/SrivatsanTrapnell2020.py)
+明确删除这些hash字段、车辆及若干原始身份列。该源码版本不是已证明的
+Zenodo构建commit，须用实际H5AD列核对，不能据源码直接宣布本文件缺列。
+[GEO GSM4150378](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4150378)
+SOFT已下载6788字节，列出原始pData.txt.gz；可候选精确按cell ID连接恢复。
+未完成原始注释连接前，不能把全部标签视为高置信真值或声称复现作者QC。
+原作者hash映射、药物表、两notebook已缓存固定commit，观察SHA保留；
+尚未下载pData或执行真实连接，不把此步骤当作完成身份审计。
+
+2886从704643072续至796917760字节后于12:12:42 UTC再次DNS exit1；
+2887为DependencyNeverSatisfied，尚未运行。新的任务限定公开地址缓存
+仍要求原域名证书及完整摘要，用以处理此网络故障，与模型表现无关。

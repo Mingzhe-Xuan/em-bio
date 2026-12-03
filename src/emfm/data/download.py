@@ -1,10 +1,12 @@
 """Bounded HTTP range downloads with resumable prefixes and final validation."""
 
 import hashlib
+import ipaddress
 import re
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 def sha256_file(path):
@@ -15,7 +17,20 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def curl_chunk(url, start, end, total, limit_rate=None, direct=False):
+def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_addresses=None):
+    resolve = None
+    if resolve_addresses:
+        parsed = urlsplit(url)
+        if (not direct or parsed.scheme != "https" or not parsed.hostname
+                or parsed.username or parsed.password or parsed.port not in (None, 443)):
+            raise ValueError("Task DNS cache requires direct HTTPS on the original host/443")
+        if isinstance(resolve_addresses, str):
+            raise ValueError("Task DNS addresses must be an explicit sequence")
+        addresses = [ipaddress.ip_address(x) for x in resolve_addresses]
+        if any(not x.is_global for x in addresses):
+            raise ValueError("Task DNS cache requires public IP addresses")
+        formatted = [f"[{x.compressed}]" if x.version == 6 else x.compressed for x in addresses]
+        resolve = f"{parsed.hostname}:443:{','.join(formatted)}"
     with tempfile.TemporaryDirectory(prefix="emfm-range-") as directory:
         header = Path(directory) / "headers"
         body = Path(directory) / "body"
@@ -27,6 +42,8 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False):
                    "--write-out", "%{http_code}"]
         if direct:
             command += ["--noproxy", "*"]
+        if resolve is not None:
+            command += ["--resolve", resolve]
         if limit_rate is not None:
             command += ["--limit-rate", limit_rate]
         result = subprocess.run(command + [url], check=True, stdout=subprocess.PIPE)

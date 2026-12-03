@@ -59,3 +59,7 @@ preferring the Slurm wrapper's `EMFM_JOB_SOURCE_COMMIT`. Earlier records used
 HEAD at completion, which could change during a long download. Keep such legacy
 records; revalidate the complete artifact in a new job before a strict source-
 matched audit, rather than rewriting provenance or weakening the audit gate.
+
+The optional curl task DNS cache accepts public IP addresses for direct HTTPS
+only. It retains the original hostname/TLS checks, validates the exact returned
+range, and does not change resolver configuration or enable insecure TLS.

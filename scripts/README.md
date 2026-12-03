@@ -159,3 +159,9 @@ New download records use provenance version 2 and explicitly identify reuse of
 an existing full artifact. For a legacy download still running while code is
 pulled, queue a separate successful full-file revalidation and make the audit
 depend on that record; the original history is retained.
+
+For verified transient DNS failures on the registered scverse route, the external
+downloader accepts repeated --resolve-address plus --resolve-source describing the
+current lookup and time. This explicit per-process curl --resolve cache keeps the
+original HTTPS URL and certificate verification. It has no default IP, changes no
+system DNS, and never replaces range or whole-file integrity checks.

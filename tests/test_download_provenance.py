@@ -74,3 +74,32 @@ class DownloadProvenanceTests(unittest.TestCase):
                     self.module.main()
             self.assertEqual(path.read_bytes(), b'bad!')
             self.assertFalse(Path('logs/validation-data-fixture.json').exists())
+
+    def test_task_dns_cache_is_logged_with_explicit_source_for_registered_transport(self):
+        with self.fixture('c' * 40) as path:
+            manifest = json.loads(Path('manifest.json').read_text())
+            manifest['datasets']['tiny']['transport_urls'] = {
+                'scverse': 'https://exampledata.scverse.org/pertpy/tiny.h5ad'}
+            Path('manifest.json').write_text(json.dumps(manifest))
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b'data')
+            with patch('sys.argv', ['download', '--dataset', 'tiny', '--manifest', 'manifest.json',
+                    '--transport', 'scverse', '--resolve-address', '104.21.61.133',
+                    '--resolve-source', 'fixture public DNS lookup']):
+                self.module.main()
+            result = json.loads(Path('logs/validation-data-fixture.json').read_text())
+            self.assertEqual(result['task_dns_cache']['addresses'], ['104.21.61.133'])
+            self.assertEqual(result['task_dns_cache']['lookup_source'], 'fixture public DNS lookup')
+            self.assertTrue(result['publisher_full_file_checksum_verified'])
+
+    def test_dns_override_without_source_or_transport_is_refused_before_download(self):
+        with self.fixture('c' * 40):
+            for extra in [ ['--transport', 'scverse', '--resolve-address', '104.21.61.133'],
+                           ['--resolve-address', '104.21.61.133', '--resolve-source', 'fixture'],
+                           ['--transport', 'scverse', '--resolve-address', '127.0.0.1', '--resolve-source', 'fixture'] ]:
+                with self.subTest(extra=extra), patch('sys.argv',
+                        ['download', '--dataset', 'tiny', '--manifest', 'manifest.json'] + extra):
+                    with patch('emfm.data.download.download_file', side_effect=AssertionError('Download forbidden')):
+                        with patch('sys.stderr', io.StringIO()), self.assertRaises(SystemExit) as error:
+                            self.module.main()
+                        self.assertEqual(error.exception.code, 2)

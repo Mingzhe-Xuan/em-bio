@@ -326,3 +326,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 实际训练／评价检查：4 项 Torch 适配／梯度累积／预测／安全checkpoint测试 OK（最终42.517秒），2 项 RNA 评价测试 OK（0.057秒），完整 CPU 63项 OK（8项可选Torch跳过，25.161秒；Torch相关已另验）。训练／评价／元数据入口无Slurm均 exit2，编译、配置4文件来源校验和diff通过。外层目标文件不会由训练入口读取，最终实际 checkpoint恢复／预测重放仍须服务器集成验收；当前不把短步数输出作为比较。
 
 发布前复核（20:12 +08:00）：3项来源0.122秒、6项HDF0.358秒全部OK，两wrapper语法均exit0；AGENTS.md保持与HEAD相同。全量CPU87项此前已通过，最后元数据字段不改变数值模型。
+
+## 2026-12-03 20:17 +08:00：任务限定DNS地址缓存
+
+2886已明确DNS exit1，新增约92MB完整范围，前缀796917760；2887为DependencyNeverSatisfied，不能称运行。新的下载选项仅显式scverse允许将本地当前公开DNS地址传给curl --resolve，保持HTTPS域名／证书校验、direct路线、严格Content-Range与全文件MD5；不修改系统DNS、不设置默认IP。记录传入地址与解析来源，旧默认行为不变。测试：构造受控curl响应检查准确参数、两IP／IPv6编码和默认不带resolve；非法IP／域名／非HTTPS拒绝；旧续传／来源回归、CLI／编译。源文件发布后才续传，并仅在确认旧下载终止及原审计等待时更新该审计依赖。
+
+实际：3项受控curl检查0.066秒、5项续传0.054秒、扩展5项来源0.192秒全部OK。完整CPU92项OK（6.790秒，15项可选Torch跳过）；本次未改Torch路径。compileall／CLI帮助及无Slurm exit2／diff与AGENTS不变检查通过。
