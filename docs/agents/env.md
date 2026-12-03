@@ -31,3 +31,7 @@
 固定源码的 State 0.11.3 要求 Python >=3.11,<3.13 和 NumPy >=2.2.6，不能直接安装进当前 Python 3.10／NumPy 1.26.4 统计环境。先检查系统可用 Python 3.11／3.12 与实际剩余磁盘，再用合适的 python -m venv 在本任务目录创建隔离 FM 环境并记录，然后安装依赖。若缺少解释器，需在任务缓存准备可校验的独立解释器，避免改系统 Python。
 
 GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明该组合支持 Blackwell。具体 patch 版本和 wheel 必须先核对，不能把版本文档当作 RTX 5090 kernel 实测。State 依赖与统计拟合分离，模型输出以数值文件交给固定统计环境；本轮先验证各资源路径，尚未下载权重或创建 CUDA 环境。
+
+实际检查（本轮）：系统仅 Python 3.10.12，未找到 3.11／3.12／uv；磁盘剩余 48G。Slurm 2814 明确验证 curl 直连 PyPI 与官方 PyTorch 索引均为 HTTP 200，HF 域名 DNS 解析失败；同节点回环 TCP 1080 可连接，但对上述资源的 SOCKS 请求超时，不能用于安装可用性的结论。
+
+下一环境创建方案：在 Slurm 中用 curl 从 PyPI 官方固定 URL 获取 uv 0.13.12 Linux wheel（17871043 字节，SHA-256 b474962e22ab0a1ee00921698763df427e944c166e27b0699c7f87db4dc80f7a），校验后只提取任务缓存内的 ELF 工具；使用其管理的 Python 3.12 放入 cache/python，禁用全局 bin 链接和 PATH 修改。先验证 Python 构建来源网络，再运行该解释器的 python -m venv .venv-fm；创建成功后记录具体解释器／pip 版本，再另行安装模型依赖。CPU .venv 不变，不使用 sudo 或修改系统 Python。

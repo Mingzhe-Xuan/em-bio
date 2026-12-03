@@ -1,0 +1,9 @@
+{
+  "package": "uv",
+  "version": "0.13.12",
+  "filename": "uv-0.13.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "url": "https://files.pythonhosted.org/packages/a7/96/b45e5b4fe983d24d331b0466184ac7047d2498e666731606322408f5cf09/uv-0.13.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "size": 17871043,
+  "sha256": "b474962e22ab0a1ee00921698763df427e944c166e27b0699c7f87db4dc80f7a",
+  "provenance": "Official PyPI release JSON retrieved 2026-12-03; only the task-local executable is extracted"
+}

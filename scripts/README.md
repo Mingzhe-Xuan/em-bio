@@ -34,3 +34,10 @@ the original pilot remains intact.
 bounded public-resource requests, reads only 1024 bytes per response and saves
 availability metadata under ignored logs. Success of the script is not proof
 that every resource is accessible, that weights downloaded, or that a model ran.
+
+`bootstrap_fm_python.py` validates the pinned public uv wheel, extracts only a
+task-local Linux executable, and prepares managed Python 3.12 under `cache/`.
+It then uses that interpreter's `python -m venv` to create `.venv-fm`, refuses
+to overwrite an existing environment, and records actual Python/pip versions.
+It must run in Slurm and does not install model dependencies. Global links,
+shell profiles and the existing CPU environment are not modified.

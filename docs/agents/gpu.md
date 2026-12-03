@@ -204,3 +204,12 @@
 - 轻量检查限于本任务文件／系统可用 python3.11、python3.12、磁盘空间、现有任务环境；不扫描或复用其他项目环境、不运行登录节点模型计算。实际检查结果用于决定独立 FM venv 创建方式。
 - 通过 Slurm 提交本轮完整微型测试、有界 FM 资源探测（1 CPU／1 GiB／5 分钟），以及原四药物 pooled、A→B、B→A 诊断复跑（各 4 CPU／4 GiB／30 分钟）。概率模型、种子、K、迭代预算和拆分保持不变，使用新 run-id，保存目标／最终参数和去中心形状指标。
 - 公网资源探测必须逐项解读，不能因某个源可达就外推 PyPI／PyTorch／HF；在可用 Python 和磁盘检查完成并写入 env.md 前，不创建／安装新的 FM 环境。GPU smoke 另行记录并经 Slurm 提交，最多 1 张 32GB 卡。
+
+- 实际：代理／工作会话 89936／84038 已通过 HTTP 200 和 pull（9573e6e）。服务器系统只找到 Python 3.10.12，PATH 未找到 python3.11、python3.12 或 uv；本任务所在盘剩余 48G。2809 的 35 项测试 OK、exit_code=0；2810 四个 Python 直连资源探测均为约 15 秒 URLError，不能据此断言永久不可达。诊断作业 2811／2812／2813 已提交并从队列消失，退出记录待核对。
+- 新证据：登录 hostname 为 node42，与已调度计算节点名相同。下一步在同一已过门禁工作连接中提交 1 CPU／1 GiB／3 分钟 Slurm 对比诊断：先测试计算作业内 127.0.0.1:1080 TCP 可达，再以 curl 分别做明确直连（禁用默认配置／代理）和该回环 SOCKS 路径的 HEAD 请求，目标限 PyPI、官方 PyTorch 索引与固定 State 配置。明确验证网络路径，不把相同 hostname 或监听端口当作可用性结论，不对外开放代理、不修改系统配置。
+
+- 2811／2812／2813 的独立状态均 exit_code=0；2814 exit_code=0，明确 curl 直连 PyPI／PyTorch 各 HTTP 200，HF DNS 解析失败；回环 SOCKS 对三者均超时。因此继续 curl 已验证路径，并单独检查 GitHub Python 构建来源和公开 HF 镜像，不改变系统 DNS／代理设置。镜像若用于权重，须与发布者固定 revision 的 LFS SHA-256 一致，不发送账号或 token。
+- 新 SFTP 连接仅取回本任务 diag_pooled／AtoB／BtoA 的 metrics/config/cohort/completed/job-status 以及 pooled 的 BMS10／Nutlin10／Dex1 选定拟合记录，写入本地 results/sciplex2 对应忽略目录。此连接沿用本轮健康检查和 pull 门禁；不读取其他任务，不上传代码。
+- 同一工作连接另行提交 1 CPU／1 GiB／3 分钟 HEAD 探测，目标限固定 uv wheel 的 files.pythonhosted.org URL、官方 GitHub python-build-standalone release 页面和 hf-mirror 的固定 State 配置，记录状态，最多 20 秒每请求；均为公开资源且不发送凭证。
+
+- 2815 已正常退出 0，上述三个 curl HEAD 均为 200。准备发布已通过 37 项本地测试的 Python 引导代码；同一工作连接重新健康检查和 pull 后，提交 1 CPU／2 GiB／15 分钟的 bootstrap_fm_python.py。脚本验证 uv 发布摘要后运行任务缓存的工具，只创建隔离 Python／venv，版本记录核实并写 env.md 后才能安装模型依赖。若旧连接已终止，先依既定网络恢复门禁核实回环端口，不能继续向旧句柄发命令。
