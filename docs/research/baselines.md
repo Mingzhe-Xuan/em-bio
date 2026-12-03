@@ -225,3 +225,14 @@ properties predict failure of that replacement? These are research questions,
 not established gaps or results. They need a wider literature check, independent
 datasets, a serious generative comparator and failure cases. Do not promise a
 top-conference contribution from the present implementation alone.
+
+## Current publisher revision rechecked during external preparation
+
+The official [model API](https://huggingface.co/api/models/arcinstitute/ST-SE-Tahoe)
+was re-read on 2026-12-03: main remains cc18b5b489d0ba0a4d1a15e8a36b0a26981e8293,
+last modified 2026-11-12. The publisher-listed final checkpoint SHA256
+9e1554c8b25221832be4376ffae9c8c745db9c9aa558f9e27fe21190fdf9d7cd
+already equals our pinned asset. The November refresh therefore does not require
+a silent baseline replacement or duplicate download. API/card copies are cached
+under cache/baseline-refresh-audit; a second task-compatible pretrained pipeline
+remains outstanding, and related State variants are not independent FM families.

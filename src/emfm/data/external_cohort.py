@@ -1,6 +1,9 @@
 """Source-verified external-panel selection and human RNA diagnostics."""
 
 from collections import Counter
+import gzip
+import json
+from pathlib import Path
 
 import numpy as np
 from scipy import sparse
@@ -69,3 +72,54 @@ def human_rna_quality(counts, symbols, *, min_human_umis=500, min_human_genes=50
                    & (percent <= max_percent_mito))
     return {'human_umis': total, 'human_genes': detected, 'human_percent_mito': percent,
             'primary_rna_pass': primary, 'pilot_qc_sensitivity_pass': sensitivity}
+
+
+def load_prepared_cohort(directory):
+    """Load only a complete, independently successful and byte-verified cohort."""
+    from emfm.data.download import sha256_file
+
+    directory = Path(directory)
+    completed = json.loads((directory / 'completed.json').read_text())
+    config = json.loads((directory / 'config.json').read_text())
+    status = json.loads(Path(f"logs/job-{completed['job_id']}-status.json").read_text())
+    if (completed['schema_version'] != 1 or config['schema_version'] != 1
+            or config['commit'] != completed['commit'] or config['job_id'] != completed['job_id']
+            or status['exit_code'] != 0 or status['source_commit'] != completed['commit']
+            or sha256_file(directory / 'config.json') != completed['config_sha256']):
+        raise ValueError('Exact schema/config and independent successful cohort exit required')
+    expected = {'counts.npz', 'genes.npz', 'cohort.jsonl.gz', 'all_rna_qc.jsonl.gz', 'audit.json'}
+    if set(completed['artifacts']) != expected:
+        raise ValueError('Complete cohort artifact set required')
+    for name, artifact in completed['artifacts'].items():
+        path = directory / name
+        if path.stat().st_size != artifact['size'] or sha256_file(path) != artifact['sha256']:
+            raise ValueError('Cohort artifact integrity failed: ' + name)
+    counts = sparse.load_npz(directory / 'counts.npz')
+    with np.load(directory / 'genes.npz', allow_pickle=False) as archive:
+        genes = {key: archive[key] for key in archive.files}
+    if (not sparse.isspmatrix_csr(counts) or list(counts.shape) != completed['counts_shape']
+            or not np.isfinite(counts.data).all() or np.iscomplexobj(counts.data)
+            or np.any(counts.data < 0) or np.any(np.asarray(counts.sum(axis=1)).ravel() <= 0)):
+        raise ValueError('Cohort count matrix contract failed')
+    if set(genes) != {'symbols', 'ensembl_ids', 'original_var_indices'}:
+        raise ValueError('Explicit cohort gene axes required')
+    symbols, ensembl, indices = (genes[k] for k in ('symbols', 'ensembl_ids', 'original_var_indices'))
+    if (any(x.ndim != 1 or len(x) != counts.shape[1] for x in genes.values())
+            or symbols.dtype.kind not in 'US' or ensembl.dtype.kind not in 'US'
+            or len(set(symbols)) != len(symbols) or any(not x for x in symbols)
+            or not all(str(x).startswith('ENSG') for x in ensembl)
+            or not np.issubdtype(indices.dtype, np.integer) or np.any(indices < 0)
+            or len(np.unique(indices)) != len(indices)):
+        raise ValueError('Human gene identity/order contract failed')
+    with gzip.open(directory / 'cohort.jsonl.gz', 'rt', encoding='utf-8') as handle:
+        records = [json.loads(line) for line in handle]
+    if (len(records) != counts.shape[0] or not records
+            or [r['cohort_row'] for r in records] != list(range(len(records)))
+            or any(r.get('accepted') is not True or r.get('primary_rna_pass') is not True for r in records)
+            or any(not isinstance(r.get('cell_id'), str) or not r['cell_id'] for r in records)
+            or any(not isinstance(r.get('h5ad_row'), int) or isinstance(r['h5ad_row'], bool)
+                   or r['h5ad_row'] < 0 for r in records)
+            or len({r['cell_id'] for r in records}) != len(records)
+            or len({r['h5ad_row'] for r in records}) != len(records)):
+        raise ValueError('Cohort cell/row identity contract failed')
+    return counts, genes, records, config, completed

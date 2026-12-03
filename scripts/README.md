@@ -198,3 +198,10 @@ independent exit and exact cohort/matrix bytes, selects the predefined catalog
 panel, and extracts only human gene columns through bounded CSR reads. It
 exports counts.npz, genes.npz, source-linked cohort rows and RNA-QC diagnostics,
 with full artifact hashes. It does no learned preprocessing or model fitting.
+
+encode_validation_cohort_state.py applies the same publisher-verified native
+SE-600M encoder to a complete external cohort without changing its weights.
+It exports 2058-dimensional embeddings with raw H5AD rows/cell IDs and an exact
+vocabulary mask, reports cohort UMI coverage by cell line, and measures GPU
+cost. --max-cells marks integration-only caches, which cannot be task baselines.
+Run a small Slurm smoke before the full cache, both with exactly one GPU.

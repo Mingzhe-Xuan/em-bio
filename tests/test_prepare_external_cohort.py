@@ -14,6 +14,8 @@ import h5py
 import numpy as np
 from scipy import sparse
 
+from emfm.data.external_cohort import load_prepared_cohort
+
 
 class ExternalCohortEntryTests(unittest.TestCase):
     def setUp(self):
@@ -94,3 +96,30 @@ class ExternalCohortEntryTests(unittest.TestCase):
             with patch('emfm.data.h5ad_rows.read_csr_rows',side_effect=AssertionError('Counts must stay closed')):
                 with self.assertRaisesRegex(ValueError,'cell ID'):
                     self.module.main()
+
+    def completed_fixture(self, output):
+        self.module.main()
+        Path('logs/job-fixture-cohort-status.json').write_text(json.dumps(
+            dict(source_commit='b'*40, exit_code=0)))
+
+    def test_prepared_loader_checks_all_artifacts_and_preserves_axes(self):
+        with self.fixture() as output:
+            self.completed_fixture(output)
+            counts, genes, records, _, _ = load_prepared_cohort(output)
+            np.testing.assert_array_equal(counts.toarray(), [[1, 4], [0, 3]])
+            self.assertEqual([r['h5ad_row'] for r in records], [0, 1])
+            self.assertEqual(genes['symbols'].tolist(), ['MT-ND1', 'A'])
+            with (output/'counts.npz').open('ab') as f:f.write(b'corrupt')
+            with self.assertRaisesRegex(ValueError,'integrity'):
+                load_prepared_cohort(output)
+
+    def test_prepared_loader_refuses_changed_config_or_failed_exit(self):
+        with self.fixture() as output:
+            self.completed_fixture(output)
+            Path('logs/job-fixture-cohort-status.json').write_text(json.dumps(dict(source_commit='b'*40,exit_code=1)))
+            with self.assertRaisesRegex(ValueError,'independent successful'):
+                load_prepared_cohort(output)
+            Path('logs/job-fixture-cohort-status.json').write_text(json.dumps(dict(source_commit='b'*40,exit_code=0)))
+            with (output/'config.json').open('a') as f:f.write(' ')
+            with self.assertRaisesRegex(ValueError,'schema/config'):
+                load_prepared_cohort(output)

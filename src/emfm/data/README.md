@@ -85,3 +85,8 @@ explicit vehicle/dose agreement and unique cell/row IDs. Human RNA diagnostics
 canonicalize sparse storage on a copy. The primary rule retains all positive
 human libraries after author hash QC; extra pilot RNA thresholds are recorded
 as sensitivity flags, preserving potential treatment-related RNA changes.
+
+Prepared external cohorts use schema_version 1 with an independently recorded
+config SHA and exact artifact set. load_prepared_cohort requires the independent
+Slurm exit, all hashes, positive human libraries, unique source row/cell axes and
+explicit human gene identities before downstream encoding or task preparation.

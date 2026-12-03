@@ -72,7 +72,7 @@ def main():
         raise ValueError('Selected source panel contains no positive human libraries')
     output = Path('runs/validation-cohorts') / args.run_id
     output.mkdir(parents=True, exist_ok=False)
-    config = {'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'],
+    config = {'schema_version': 1, 'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'],
               'configuration': settings, 'configuration_sha256': hashlib.sha256(configuration_bytes).hexdigest(),
               'metadata_dir': str(args.metadata_dir), 'metadata_job_id': metadata['job_id'],
               'metadata_cohort_sha256': metadata['cohort_observed_sha256'],
@@ -114,7 +114,8 @@ def main():
     (output / 'audit.json').write_text(json.dumps(audit, indent=2, allow_nan=False))
     artifacts = {name: {'size': (output / name).stat().st_size, 'sha256': sha256_file(output / name)}
                  for name in ('counts.npz', 'genes.npz', 'cohort.jsonl.gz', 'all_rna_qc.jsonl.gz', 'audit.json')}
-    completed = {'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'], 'counts_shape': [retained, len(symbols)],
+    completed = {'schema_version': 1, 'commit': commit, 'job_id': os.environ['SLURM_JOB_ID'],
+                 'config_sha256': sha256_file(output / 'config.json'), 'counts_shape': [retained, len(symbols)],
                  'metadata_job_id': metadata['job_id'], 'matrix_observed_sha256': metadata['matrix_observed_sha256'],
                  'artifacts': artifacts, 'seconds': time.perf_counter() - started, 'scope': config['scope']}
     (output / 'completed.json').write_text(json.dumps(completed, indent=2))
