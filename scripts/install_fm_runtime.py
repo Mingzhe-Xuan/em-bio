@@ -15,6 +15,9 @@ from emfm.data.download import curl_chunk, download_file
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bootstrap-record", type=Path, required=True)
+    parser.add_argument("--index-url", default="https://pypi.org/simple/", choices=[
+        "https://pypi.org/simple/", "https://mirrors.ustc.edu.cn/pypi/simple/",
+        "https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple/"])
     args = parser.parse_args()
     job_id = os.environ.get("SLURM_JOB_ID")
     if not job_id:
@@ -35,20 +38,23 @@ def main():
         env.pop(key, None)
     started = time.perf_counter()
     torch_wheel = json.loads(Path("configs/torch-cu128-wheel.json").read_text(encoding="utf-8"))
-    for url in (torch_wheel["url"].split("#")[0], "https://pypi.org/simple/"):
+    torch_path = root / "cache/fm-wheels" / torch_wheel["filename"]
+    probe_urls = [args.index_url]
+    if not torch_path.exists():
+        probe_urls.append(torch_wheel["url"].split("#")[0])
+    for url in probe_urls:
         subprocess.run(["curl", "--disable", "--noproxy", "*", "--head", "--fail", "--location",
                         "--silent", "--show-error", "--connect-timeout", "20", "--max-time", "45",
                         "--output", "/dev/null", url], env=env, check=True)
     base = [str(uv), "--no-config", "pip", "install", "--python", str(python)]
-    torch_path = root / "cache/fm-wheels" / torch_wheel["filename"]
     download_file(torch_wheel["url"].split("#")[0], torch_path,
                   torch_wheel["size"], torch_wheel["sha256"], chunk_bytes=4 * 2**20,
                   fetch=partial(curl_chunk, direct=True),
                   progress=lambda message: print(message, flush=True))
-    subprocess.run(base + [str(torch_path), "--index-url", "https://pypi.org/simple/"],
+    subprocess.run(base + [str(torch_path), "--index-url", args.index_url],
                    env=env, check=True, timeout=2400)
     subprocess.run(base + ["--requirement", "configs/requirements-state-embedding.txt", "--constraint",
-                          "configs/constraints-fm.txt", "--index-url", "https://pypi.org/simple/"],
+                          "configs/constraints-fm.txt", "--index-url", args.index_url],
                    env=env, check=True, timeout=2400)
     source = json.loads(Path("configs/state-source.json").read_text(encoding="utf-8"))
     source_cache = root / "cache/foundation-source"
@@ -75,6 +81,7 @@ def main():
     result = {"job_id": job_id, "python": actual_version, "venv": str(venv), "packages": versions,
               "state_source": source, "source_path": str(source_cache / prefix / "src"),
               "torch_wheel": torch_wheel,
+              "package_index": args.index_url,
               "seconds": time.perf_counter() - started,
               "scope": "Dependency installation only; GPU kernels and model loading not yet verified"}
     Path(f"logs/fm-runtime-{job_id}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

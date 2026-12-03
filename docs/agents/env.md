@@ -43,3 +43,5 @@ GPU 依赖优先核查 PyTorch 2.7 的 CUDA 12.8 官方二进制；官方说明�
 安装 2819 已终止 exit_code=1：uv 从该 CUDA 索引解析 nvidia-cuda-cupti-cu12==12.8.57 时报告远端 ZIP 读取失败，未完成 Torch 安装。索引中 CUDA 依赖链接指向 pypi.nvidia.com；这不是发布者文件损坏的证明。修正为 configs/torch-cu128-wheel.json 的官方索引所列 Torch 直接 wheel URL／SHA-256，其余依赖从 PyPI 解析，固定版本仍为 2.7.1+cu128。实际目标环境继续复用已记录的 .venv-fm；不删除缓存、环境或更换系统配置。
 
 完整 Torch wheel 的官方索引 SHA-256 为 0b64f7d0a6f2a739ed052ba959f7b67c677028c9566ce51997f9f90fe573ddaa，官方文件 HEAD 长度为 1039245529 字节，支持 ranges。先用共享精确范围下载器保存到 cache/fm-wheels 并验证总摘要，再将该本地 wheel 交给 uv；这同时允许下载中断恢复，不依赖安装器的远端 ZIP 元数据读取。仍未完成实际 CUDA 安装／kernel 验证。
+
+2823 已完成该 Torch wheel 的完整校验，SE-100M 三个模型资产亦由 2822 完整校验成功，尚待 CUDA 依赖安装完成。2827 已实际验证 USTC／TUNA 的同一 cupti wheel，完整官方摘要匹配，分别约 6.02／7.16 秒。下一轮只对本任务安装命令显式选择 https://mirrors.ustc.edu.cn/pypi/simple/，保留相同包版本／Torch 约束和原环境，记录 package_index，不设置全局 pip/uv 配置。旧安装必须先确认已终止，不能两个进程同时写 .venv-fm。
