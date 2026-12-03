@@ -79,3 +79,9 @@ and bounds each input span by chunk_entries (except an indivisible larger row).
 Scratch excludes the required selected output and its assembly copies; it never
 loads the whole X/data or fits normalization/QC/features. Use source integrity
 and biological-identity gates before real task preparation.
+
+external_cohort.py selects source-verified 24h catalog/cell-line panels with
+explicit vehicle/dose agreement and unique cell/row IDs. Human RNA diagnostics
+canonicalize sparse storage on a copy. The primary rule retains all positive
+human libraries after author hash QC; extra pilot RNA thresholds are recorded
+as sensitivity flags, preserving potential treatment-related RNA changes.

@@ -192,3 +192,9 @@ current full SHA, inventories Ensembl species prefixes, and verifies five fixed
 row extractions against separate raw HDF reads. An explicit human-column read
 must also match the full-row subset. It reports per-row UMI totals and annotation
 agreement; those few rows are not population coverage or biological QC results.
+
+prepare_sciplex3_cohort.py verifies a completed original-metadata audit, its
+independent exit and exact cohort/matrix bytes, selects the predefined catalog
+panel, and extracts only human gene columns through bounded CSR reads. It
+exports counts.npz, genes.npz, source-linked cohort rows and RNA-QC diagnostics,
+with full artifact hashes. It does no learned preprocessing or model fitting.

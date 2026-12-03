@@ -29,3 +29,8 @@ sciplex3-source-assets.json pins six original-source/reference assets, including
 the GEO pData. Their observed reference SHA values are distinguished from
 publisher signatures; the author and processing Git revisions are explicit.
 It enables exact metadata recovery after independent whole-matrix verification.
+
+sciplex3-cohort.json fixes the five-catalog/three-cell-line/24h extraction panel
+and RNA diagnostic policy before external forecasts. Primary cells preserve
+author hash QC and positive human libraries; pilot-style additional thresholds
+are sensitivity flags. Condition eligibility/model selection is a later audit.

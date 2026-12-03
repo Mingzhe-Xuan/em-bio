@@ -1,0 +1,9 @@
+{
+  "catalog_numbers": ["S1030", "S1047", "S1378", "S1133", "S7110"],
+  "cell_lines": ["A549", "MCF7", "K562"],
+  "time_hours": 24,
+  "measured_doses_nm": [0, 10, 100, 1000, 10000],
+  "primary_rna_rule": "positive human library; no extra detected-gene or mitochondrial filter",
+  "pilot_qc_sensitivity": {"min_human_umis": 500, "min_human_genes": 500, "max_percent_mito": 20},
+  "scope": "Mechanism panel selected before external model results; condition eligibility and modeling protocol still require sample-count audit"
+}
