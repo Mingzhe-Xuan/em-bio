@@ -47,4 +47,18 @@ class IndependentEntryTests(unittest.TestCase):
                         self.assertEqual(len(z['cell_ids']),3)
                         np.testing.assert_allclose(replay,z['raw_all_nested_readout'])
                         np.testing.assert_allclose(z['squarem_cell_calibrated'].sum(axis=1),1)
+                from emfm.models.count_mixture import fit_count_mixture
+                observed=[]
+                def only_accelerated(*args,**kwargs):
+                    observed.append(kwargs['solver']);self.assertEqual(kwargs['solver'],'squarem')
+                    return fit_count_mixture(*args,**kwargs)
+                with patch('emfm.data.independent_task.load_independent_cache',return_value=(data,axes['folds'],{'config_sha256':'synthetic'})),patch.dict(os.environ,SLURM_JOB_ID='synthetic',EMFM_JOB_SOURCE_COMMIT='synthetic'),patch('sys.argv',['counts','--protocol','plan.json','--run-id','standalone','--squarem-only']),patch('emfm.models.count_mixture.fit_count_mixture',side_effect=only_accelerated),patch('emfm.models.composition_readout.fit_composition_readout',side_effect=AssertionError('Standalone EM must not run readout selection')),contextlib.redirect_stdout(io.StringIO()):
+                    module.main()
+                standalone=Path('runs/independent-comparison/standalone')
+                self.assertEqual(len(observed),18)
+                rows=[json.loads(r) for r in (standalone/'metrics.jsonl').read_text().splitlines()];self.assertEqual(len(rows),18)
+                for mixture in axes['folds']:
+                    with np.load(folder/mixture/'predictions.npz',allow_pickle=False) as before,np.load(standalone/mixture/'predictions.npz',allow_pickle=False) as after:
+                        for key in after.files:np.testing.assert_array_equal(before[key],after[key])
+                    self.assertFalse((standalone/mixture/'selection.json').exists())
             finally:os.chdir(previous)

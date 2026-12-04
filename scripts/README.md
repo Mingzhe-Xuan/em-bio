@@ -293,3 +293,7 @@ integration-smoke-only scope excludes it from scientific model comparisons.
 requires a successful exact-input GPU integration record, retains zero-step
 adaptation as an inner-selected candidate, refits on the original final labels,
 and verifies adapter-only checkpoint replay on every original outer fold.
+`run_independent_counts.py --squarem-only` isolates the accelerated-EM cold
+pipeline without changing its six-fold references/calibration/predictions. It
+skips other optimizers and supervised HPO, records full main-entry wall time and
+Linux process RSS, and retains the default complete 66-row comparison separately.

@@ -566,3 +566,7 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T12:11:28+08:00 资源连接复用实际验收：独立片68同一已gate连接继续写，2MiB完整SHA通过28.797秒（旧双连接常47–128秒），prefix/512KiB每handle确认及240秒硬上限未变。原父已退出，probe已结束，未来helper原子替换后从69完整断点恢复；无科学模型采用。正式adaptation role合成1项0.153秒通过：每fold24内训/9验证/33最终、每源2/1参考、整组成验证及query身份不影响选择。
 
 - 2026-12-04T12:25:07+08:00 正式适配实现验收：Torch投影/外层label变动不影响训练2项9.976秒OK；完整六fold控制器（真实GPU仅用tiny CPU stub模拟IO/选模，训练核另独立测试）1项1.973秒OK，12行、所有candidate/最终33-label预算/仅inner选25步与LR及存档重放通过；roles1项0.153秒OK，三模块/入口py_compile及diff检查。两真实GPU集成3094/95均全SHA验收exit0/原生差0/72张量更新/原base不变，仍非胜负。输入负控制四job全SHA采用，原native逐值相同而encoded好于bag核；文档撤回不受支持的编码信息损失归因。
+
+- 2026-12-04T12:34:49+08:00 独立冷启动成本单元（实施前）：新增squarem-only flag，默认完整66行/原solver/HPO保留；flag只加速EM和同六fold校准/评分18行（uniform/raw/cal），记录包括imports/cache校验/保存的main秒及Linux RSS。合成验证默认66/flag18、相同预测、flag不调用其他solver/ridge；真实仅Slurm，all-original/native-vocabulary三support分别新run，不把共享solver秒冒称完整单管线成本。上轮最后工具被续接中断，此计划以实际文件追加为准。
+
+- 2026-12-04T12:42:25+08:00 独立单管线成本实际检查：合成完整入口1项14.862秒OK，默认66行保持、standalone恰18行、只18个squarem拟合且禁止调用readout/其他solver；两个模式全部共同预测逐值相同。入口py_compile/diff通过，实际冷启动新run尚未跑。v29新增52小文件SFTP全SHA采用，累计1594；3098/99各8/6fold全部exit0/重放成功，但14fold均选择0步且正步数内层误差饱和，不能当稳定微调基线成功。
