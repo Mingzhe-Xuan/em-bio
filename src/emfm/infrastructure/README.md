@@ -1,0 +1,16 @@
+# Task infrastructure
+
+`windows_proxy.WindowsProxyCommand(command_line)` adapts the stdout/stdin pipes
+of one owned OpenSSH process to Paramiko's socket interface. Queue-based reads
+avoid selecting a Windows pipe; sends return the actual unbuffered write count,
+allowing Paramiko Transport to retry short writes. Zero means no bytes written.
+
+The adapter records `proxy_send_calls`, `proxy_short_writes` and
+`proxy_sent_bytes`. These are transport diagnostics, not scientific results or
+evidence that short writes caused a particular observed failure.
+
+Closing terminates only the exact process this object created, is idempotent,
+and uses a bounded wait. The class neither discovers nor terminates other SSH
+sessions, modifies SSH configuration, creates extra proxy holders, or bypasses
+the remote health/source synchronization gates. Paramiko is an optional local
+management dependency; model and data modules do not import this package.

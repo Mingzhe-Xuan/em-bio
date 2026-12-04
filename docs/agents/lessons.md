@@ -54,3 +54,4 @@
 - 2026-12-04T13:24:00+08:00 数值型作者DWLS原实现含1e-6预测floor和绝对迭代tol，签名与query应显式使用相同CPM尺度，不能无说明把单位和为1的概率传入再声称复现。本项目将未改作者四函数隔离在models/author_dwls，资源完整性在执行前验证；原R包与作者Python实现分别标注。任务控制器的科学有效性（训练角色、校准及query隔离）独立于作者函数数学测试检查。
 - 2026-12-04T14:13:03.000+08:00 Geneformer V1发布含bert.embeddings.position_ids，新版Transformers默认将此buffer排除state_dict；必须核对与原架构arange值/shape/dtype完全一致后保留为persistent，而非丢弃所有unexpected keys。Safetensors共享decoder别名缺失只能由模型对象真实共享storage证明，不能按名字猜测/随机初始化补独立权重。固定原生BERT及作者extractor须经GPU原生loader重放，tiny本地兼容测试不等于服务器已验。
 - 2026-12-04T14:13:03.000+08:00 Windows打开的HF Arrow数据通常被memory-map，不能原地写坏作为负测试；可损坏同一manifest中的未映射轴文件，验证在任何Arrow解析前拒绝。科研Arrow输出保持只读。SFTP窗口ACK可能远慢于登录/metadata，阶段时间必须分开记录，不能把大传输慢误归因于1080未绑定或重复重启健康代理。
+- 2026-12-04T14:24:47.000+08:00 Paramiko4.0 ProxyCommand.send在bufsize0原始pipe上忽略write返回值而返回len(content)；socket适配层应上报实际写入量，Transport才可正确续写。这是可由fake short-write复现的契约缺陷，是否影响本次Vlab需真实short-write计数，不可凭代码缺陷便归因所有TLS/大文件超时。新适配器放独立infrastructure模块，不能散落到生物算法业务代码。
