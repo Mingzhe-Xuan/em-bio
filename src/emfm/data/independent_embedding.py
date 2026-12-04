@@ -40,9 +40,11 @@ def align_mixed_native_symbols(counts, gene_ids, mapping, native_symbols):
 def load_independent_representation(directory, protocol_sha256, sample_ids):
     directory=Path(directory);c=json.loads((directory/'config.json').read_text());d=json.loads((directory/'completed.json').read_text())
     s=json.loads(Path('logs/job-'+d['job_id']+'-status.json').read_text())
+    expected={'embeddings.npz','vocabulary.npz','loading.json'}
+    if c.get('save_native_inputs'):expected.add('native_inputs.npz')
     if (s['exit_code']!=0 or s['source_commit']!=d['commit'] or c['commit']!=d['commit']
             or sha256_file(directory/'config.json')!=d['config_sha256'] or c['protocol_sha256']!=protocol_sha256
-            or set(d['artifacts'])!={'embeddings.npz','vocabulary.npz','loading.json'}):
+            or set(d['artifacts'])!=expected):
         raise ValueError('Exact successful independent native representation cache required')
     for name,r in d['artifacts'].items():
         p=directory/name

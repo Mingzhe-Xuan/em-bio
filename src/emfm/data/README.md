@@ -164,3 +164,7 @@ labels must be positive known cell fractions and come only from training mixture
 using fractions, retains exact native symbols, drops unknown/ambiguous mappings,
 and sums shared native columns. It verifies completed native-cache provenance,
 full artifact checksums and exact sample order before any readout comparison.
+`native_tokens` creates input information controls from captured native token IDs
+and actual quantized weights. It preserves zero-weight token presence/repetition
+and separates the learned CLS token. Repeated gene tokens must have the same
+weight. Original and recaptured native outputs are checked before attribution.

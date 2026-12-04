@@ -278,3 +278,10 @@ raw-input branch, reports token capacity, and stores label-free mixed gene-ID
 alignment for common-count controls. `run_independent_representations.py` applies
 the frozen five-inner-composition kernel grid to every fixed native subspace and
 both raw feature supports; all saved readouts are replayed before completion.
+The State encoding scripts accept `--save-native-inputs` in separate run IDs.
+The strong/readout scripts accept `--native-input-features` plus the original
+`--reference-representation-cache`. They verify native replay within declared
+BF16 tolerance and add the same nested kernel control on the actual token-weight
+and presence bags plus separate CLS weight. No raw counts, omitted genes or
+library-depth feature is supplied to this control. It is a post-pilot diagnostic,
+not a new primary method or an assertion that encoding must lose information.

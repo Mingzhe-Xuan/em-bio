@@ -101,6 +101,7 @@ def load_representation_cache(directory, protocol_sha256, expected_cell_ids):
             or config['protocol_sha256'] != protocol_sha256):
         raise ValueError('Independent successful exact representation cache required')
     expected = {'embeddings.npz','celseq2/vocabulary.npz','sortseq/vocabulary.npz','loading.json'}
+    if config.get('save_native_inputs'):expected.add('native_inputs.npz')
     if set(done['artifacts']) != expected:
         raise ValueError('Exact native representation artifacts required')
     for name, asset in done['artifacts'].items():

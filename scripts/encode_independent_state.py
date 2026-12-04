@@ -11,7 +11,8 @@ def main():
     p.add_argument('--protocol',type=Path,default=Path('configs/independent-cellmix-v1.json'))
     p.add_argument('--model-dir',type=Path,required=True);p.add_argument('--asset-manifest',type=Path,required=True)
     p.add_argument('--state-source',type=Path,default=Path('cache/foundation-source/state-9bbfe78a434a55205e4de834e1ea99f85f7a3add/src'))
-    p.add_argument('--batch-size',type=int,default=8);args=p.parse_args()
+    p.add_argument('--batch-size',type=int,default=8)
+    p.add_argument('--save-native-inputs',action='store_true');args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real independent native encoding requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..') or args.batch_size<1:p.error('Basename run ID and positive batch size required')
     import anndata
@@ -31,7 +32,7 @@ def main():
     mapping,dictionary=load_symbol_dictionary('cache/foundation-source-archives','configs/geneformer-native-source.json')
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],'protocol_sha256':sha256_file(args.protocol),
         'model_dir':str(args.model_dir),'asset_manifest':str(args.asset_manifest),'source_config_sha256':source['config_sha256'],'dictionary':dictionary,
-        'scope':plan['scope']};(output/'config.json').write_text(json.dumps(config,indent=2))
+        'save_native_inputs':args.save_native_inputs,'scope':plan['scope']};(output/'config.json').write_text(json.dumps(config,indent=2))
     torch.cuda.reset_peak_memory_stats();inferer,loading=load_state_embedding(args.model_dir,args.state_source,args.asset_manifest)
     counts,vocabulary,coverage=align_mixed_native_symbols(data['values'],data['gene_ids'],mapping,inferer.protein_embeds)
     np.savez_compressed(output/'vocabulary.npz',**vocabulary)
@@ -47,10 +48,13 @@ def main():
     np.random.seed(0);torch.manual_seed(0)
     loader=create_dataloader(inferer._vci_conf,workers=1,adata=adata,adata_name='gse220605',shape_dict={'gse220605':adata.shape},
         shuffle=False,protein_embeds=inferer.protein_embeds,precision=torch.bfloat16,gene_column='gene_symbol')
-    arrays=[];position=0;torch.cuda.synchronize();encode_started=perf_counter()
+    arrays=[];input_ids=[];input_weights=[];input_masks=[];position=0;torch.cuda.synchronize();encode_started=perf_counter()
     for batch in loader:
         index=batch[3].numpy()
         np.testing.assert_array_equal(index,np.arange(position,position+len(index)))
+        if args.save_native_inputs:
+            input_ids.append(batch[0].cpu().numpy().astype(np.int32));input_weights.append(batch[7].cpu().float().numpy())
+            input_masks.append(batch[5].cpu().numpy().astype(bool))
         cell,dataset=next(inferer.encode([batch]));array=np.concatenate([cell,dataset],axis=1).astype(np.float32)
         if not np.isfinite(array).all():raise ValueError('Finite native embeddings required')
         arrays.append(array);position+=len(array)
@@ -59,7 +63,12 @@ def main():
     if values.shape!=(42,cell_width+dataset_width):raise ValueError('Exact native measured/pure pool output shape required')
     np.savez_compressed(output/'embeddings.npz',embeddings=values[:36],cell_ids=data['sample_ids'],pooled_embeddings=values[36:],pooled_ids=np.asarray(plan['component_order']))
     (output/'loading.json').write_text(json.dumps(loading,indent=2))
-    done={**config,'config_sha256':sha256_file(output/'config.json'),'artifacts':{n:{'size':(output/n).stat().st_size,'sha256':sha256_file(output/n)} for n in ('embeddings.npz','vocabulary.npz','loading.json')},
+    files=['embeddings.npz','vocabulary.npz','loading.json']
+    if args.save_native_inputs:
+        np.savez_compressed(output/'native_inputs.npz',token_ids=np.concatenate(input_ids)[:36],weights=np.concatenate(input_weights)[:36],
+                            masks=np.concatenate(input_masks)[:36],cell_ids=data['sample_ids'],protein_rows=np.asarray(loading['protein_rows']))
+        files.append('native_inputs.npz')
+    done={**config,'config_sha256':sha256_file(output/'config.json'),'artifacts':{n:{'size':(output/n).stat().st_size,'sha256':sha256_file(output/n)} for n in files},
         'layout':{'cell':cell_width,'dataset':dataset_width},'native_pad_length':int(inferer.model.cfg.dataset.pad_length),
         'coverage':coverage,'input_record':input_record,'encoding_seconds':seconds,'total_seconds':perf_counter()-started,
         'peak_cuda_allocated_bytes':torch.cuda.max_memory_allocated(),'gpu':torch.cuda.get_device_name(0)}

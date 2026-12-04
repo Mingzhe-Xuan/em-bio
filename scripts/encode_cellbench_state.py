@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--dictionary-archive-directory',type=Path,default=Path('cache/foundation-source-archives'))
     parser.add_argument('--dictionary-manifest',type=Path,default=Path('configs/geneformer-native-source.json'))
     parser.add_argument('--batch-size',type=int,default=8)
+    parser.add_argument('--save-native-inputs',action='store_true',help='Save actual post-collation IDs/BF16 weights for a separate information control')
     args = parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Real mixture encoding requires Slurm')
@@ -97,11 +98,14 @@ def main():
         shape_dict={'cellbench':adata.shape},shuffle=False,protein_embeds=inferer.protein_embeds,
         precision=torch.bfloat16,gene_column='gene_symbol')
     width = int(inferer.model.cfg.model.output_dim)+int(inferer.model.z_dim_ds)
-    arrays = [];position = 0;torch.cuda.synchronize();encode_started = perf_counter()
+    arrays = [];input_ids=[];input_weights=[];input_masks=[];position = 0;torch.cuda.synchronize();encode_started = perf_counter()
     for batch in loader:
         indices = batch[3].numpy()
         if not np.array_equal(indices,np.arange(position,position+len(indices))):
             raise ValueError('Native encoder changed source well order')
+        if args.save_native_inputs:
+            input_ids.append(batch[0].cpu().numpy().astype(np.int32));input_weights.append(batch[7].cpu().float().numpy())
+            input_masks.append(batch[5].cpu().numpy().astype(bool))
         embedding,dataset_embedding = next(inferer.encode([batch]))
         values = np.concatenate([embedding,dataset_embedding],axis=1).astype(np.float32)
         if not np.isfinite(values).all() or values.shape[1] != width:
@@ -117,6 +121,11 @@ def main():
         cell_ids=np.asarray(global_ids,dtype=str),pooled_embeddings=values[source_wells:],
         pooled_ids=np.asarray(pooled_ids,dtype=str))
     files = ['embeddings.npz','loading.json']+[tech+'/vocabulary.npz' for tech in plan['platforms']]
+    if args.save_native_inputs:
+        np.savez_compressed(output/'native_inputs.npz',token_ids=np.concatenate(input_ids)[:source_wells],
+            weights=np.concatenate(input_weights)[:source_wells],masks=np.concatenate(input_masks)[:source_wells],
+            cell_ids=np.asarray(global_ids),protein_rows=np.asarray(loading['protein_rows']))
+        files.append('native_inputs.npz')
     artifacts = {name:{'size':(output/name).stat().st_size,'sha256':sha256_file(output/name)} for name in files}
     done = {'schema_version':1,'commit':commit,'job_id':os.environ['SLURM_JOB_ID'],
         'config_sha256':sha256_file(output/'config.json'),'artifacts':artifacts,

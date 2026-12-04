@@ -552,3 +552,7 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T11:39:17+08:00 源码同步串行化（实施前）：资源66在bootstrap git pull返回Cannot fast-forward to multiple branches，停止且未写片；与研究管理同时pull可能竞争FETCH_HEAD。仅在任务cache/source-sync.lock上用flock -w45串行化git pull --ff-only origin main，显式远端/分支；失败不执行业务，保留stderr/stdout界限及健康门禁。AGENTS.md保持不变。检查bash -n和门禁命令结构，下一次连接核实flock可用及成功同步；不重启健康代理，不更改系统/其他项目。
 
 - 2026-12-04T11:41:24+08:00 同步串行化检查：bash -n scripts/sftp_server_gate.sh和三个管理helper py_compile通过；只增加task缓存锁及明确origin main，stdout SFTP协议/健康门禁保持。1368已验小文件中v26新124成员全SHA一致；独立3067–3072全部exit0，表格从原标量重算。99035明确退出，公网GH/HF200，远端仅诊断在途，未重启未知代理。
+
+- 2026-12-04T11:47:12+08:00 原生实际token信息控制（实施前）：两个真实数据、两个SE型号新cache显式可选保存collator后实际batch[0]全局token ID、batch[7]已BF16量化权重及mask；原默认cache及结果不覆盖。diag直接比较由这些实际输入构造的gene权重bag+存在次数bag+CLS权重的训练内ridge/RBF与相应native embedding。固定蛋白表/原架构无position encoder，CLS单独处理，保留零权token的presence；不额外加入library depth、原count或未进入native输入的gene。全SHA/原sample轴、原强内层/外层拆分、相同grid与预算；新cache须核对重新编码与原cache一致才用于编码步骤归因。合成测试：重复token与零权token/CLS正确、合法row范围/非有限/错轴拒绝；新optional-artifact门禁/原cache不变与完整strong入口。真实仅Slurm；结果未知，不假设预处理或编码必然是根因。
+
+- 2026-12-04T11:52:41+08:00 实际token信息控制验收：基础token/replay2项0.071秒OK；强八fold完整入口5项1.975秒、独立六fold入口2项1.370秒OK，新flag恰32/42行、旧24/36及固定48行不变，所有模型重放/内层选择隔离；token-input不进入encoded-space联合选择。此前25项CellBench11.462秒全通过。4入口/3模块py_compile及diff检查通过；回放差门槛1e-4预先固定，尚无真实新cache或控制分数。

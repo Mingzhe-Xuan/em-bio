@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import shutil
 import unittest
 from unittest.mock import patch
 
@@ -51,12 +52,22 @@ class StrongReadoutTests(unittest.TestCase):
     def test_fixed_native_parts_keep_joint_selection_and_do_not_choose_on_outer_scores(self):
         self._run_entry(True)
 
-    def _run_entry(self,report_parts):
+    def test_actual_native_input_control_keeps_original_outputs_and_replay_gate(self):
+        self._run_entry(False,True)
+
+    def _run_entry(self,report_parts,input_control=False):
         with tempfile.TemporaryDirectory() as d,working_directory(d):
             root=Path(d);counts_plan=protocol();data,cache,_,_=make_cache(root,counts_plan,repeats=2)
             config=json.loads((cache/'config.json').read_text());config['model_dir']='models/fixture'
             (cache/'config.json').write_text(json.dumps(config));done=json.loads((cache/'completed.json').read_text())
             done['config_sha256']=sha256_file(cache/'config.json');(cache/'completed.json').write_text(json.dumps(done))
+            if input_control:
+                old=root/'original';shutil.copytree(cache,old)
+                with np.load(cache/'embeddings.npz',allow_pickle=False) as z:ids=z['cell_ids'];weights=np.column_stack([np.ones(len(ids)),z['embeddings']+.4])
+                np.savez_compressed(cache/'native_inputs.npz',token_ids=np.tile([0,0,1,2],(len(ids),1)),weights=weights,masks=np.zeros(weights.shape,dtype=bool),cell_ids=ids,protein_rows=np.asarray(3))
+                config['save_native_inputs']=True;(cache/'config.json').write_text(json.dumps(config))
+                done['config_sha256']=sha256_file(cache/'config.json');done['artifacts']['native_inputs.npz']={'size':(cache/'native_inputs.npz').stat().st_size,'sha256':sha256_file(cache/'native_inputs.npz')}
+                (cache/'completed.json').write_text(json.dumps(done))
             plan=json.loads((ROOT/'configs/cellbench-strong-readout-v1.json').read_text())
             plan.update(counts_protocol=str(root/'protocol.json'),layouts={'fixture':{'cell':2,'dataset':1}},alphas=[.01,1],rbf_bandwidths=[.5,2])
             path=root/'strong.json';path.write_text(json.dumps(plan))
@@ -64,13 +75,18 @@ class StrongReadoutTests(unittest.TestCase):
             module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             argv=['entry','--protocol',str(path),'--representation-cache',str(cache),'--run-id','fixture']
             if report_parts:argv.append('--report-native-parts')
+            if input_control:argv+=['--native-input-features','--reference-representation-cache',str(old)]
             with patch('sys.argv',argv),patch.dict(os.environ,{'SLURM_JOB_ID':'unit','EMFM_JOB_SOURCE_COMMIT':'test'}),\
                     patch('emfm.data.cellbench_task.load_cellbench_cache',return_value=(data,{},{})),redirect_stdout(io.StringIO()):
                 module.main()
             output=root/'runs/deconvolution/fixture';done=json.loads((output/'completed.json').read_text())
             self.assertEqual(done['eligible_folds'],8)
             rows=[json.loads(x) for x in (output/'metrics.jsonl').read_text().splitlines()]
-            self.assertEqual(len(rows),48 if report_parts else 24);self.assertTrue(all(r['checkpoint_replay_verified'] for r in rows))
+            self.assertEqual(len(rows),(48 if report_parts else 24)+(8 if input_control else 0));self.assertTrue(all(r['checkpoint_replay_verified'] for r in rows))
+            if input_control:
+                saved_config=json.loads((output/'config.json').read_text())
+                self.assertEqual(saved_config['native_input_replay']['maximum_absolute_embedding_difference'],0)
+                self.assertEqual(sum(r['model']=='native-input-bag_validation_selected_readout' for r in rows),8)
             for folder in (p for p in output.iterdir() if p.is_dir()):
                 split=json.loads((folder/'split.json').read_text());roles=split['outer_roles']
                 self.assertFalse(set(split['inner_training'])&set(split['inner_validation']))

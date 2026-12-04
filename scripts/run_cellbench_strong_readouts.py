@@ -14,7 +14,10 @@ def main():
     parser.add_argument('--representation-cache',type=Path,required=True)
     parser.add_argument('--run-id',required=True)
     parser.add_argument('--report-native-parts',action='store_true',help='Also evaluate each fixed native subspace with inner-selected hyperparameters')
+    parser.add_argument('--native-input-features',action='store_true')
+    parser.add_argument('--reference-representation-cache',type=Path)
     args=parser.parse_args()
+    if args.native_input_features and args.reference_representation_cache is None:parser.error('Native input control requires the original reference representation cache')
     if not os.environ.get('SLURM_JOB_ID'):parser.error('Real stronger readouts require Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):parser.error('Basename run ID required')
     import numpy as np
@@ -32,6 +35,15 @@ def main():
     counts_plan=json.loads(counts_path.read_text());data,_,_=load_cellbench_cache(counts_plan['cache_directory'],counts_plan['cache_config_sha256'])
     ids=[tech+':'+r['cell_id'] for tech in counts_plan['platforms'] for r in data[tech]['records']]
     arrays,vocabularies,cache_config,cache_done=load_representation_cache(args.representation_cache,sha256_file(counts_path),ids)
+    input_features=None;input_replay=None
+    if args.native_input_features:
+        from emfm.data.native_tokens import load_native_token_features,verify_native_replay
+        old,old_vocab,old_config,old_done=load_representation_cache(args.reference_representation_cache,sha256_file(counts_path),ids)
+        if Path(cache_config['model_dir']).name!=Path(old_config['model_dir']).name:raise ValueError('Same original native model required')
+        for tech in vocabularies:
+            for key in vocabularies[tech]:np.testing.assert_array_equal(vocabularies[tech][key],old_vocab[tech][key])
+        input_replay={**verify_native_replay(arrays,old),'reference_config_sha256':old_done['config_sha256']}
+        input_features=load_native_token_features(args.representation_cache,ids)
     model_key=Path(cache_config['model_dir']).name;layout=plan['layouts'][model_key]
     if arrays['embeddings'].shape[1]!=layout['cell']+layout['dataset'] or min(layout.values())<1:
         raise ValueError('Exact frozen native cell/dataset representation layout required')
@@ -40,7 +52,7 @@ def main():
     config={'schema_version':1,'commit':commit,'job_id':os.environ['SLURM_JOB_ID'],
         'protocol_sha256':sha256_file(args.protocol),'protocol':plan,'counts_protocol_sha256':sha256_file(counts_path),
         'representation_cache':str(args.representation_cache),'representation_config_sha256':cache_done['config_sha256'],
-        'cache_config':cache_config,'report_native_parts':args.report_native_parts,'scope':plan['stage']}
+        'cache_config':cache_config,'report_native_parts':args.report_native_parts,'native_input_replay':input_replay,'scope':plan['stage']}
     (output/'config.json').write_text(json.dumps(config,indent=2));metrics=[];artifacts={};offset=0
     for tech in counts_plan['platforms']:
         item=data[tech];records=item['records'];features=arrays['embeddings'][offset:offset+len(records)];offset+=len(records)
@@ -52,6 +64,9 @@ def main():
         shared_feature_seconds=perf_counter()-feature_started
         families={'native':plan['native_feature_spaces'],
                   'raw-all-human':['raw-all-human'],'raw-native-vocabulary':['raw-native-vocabulary']}
+        if input_features is not None:
+            spaces['native-input-bag']=input_features[offset-len(records):offset].toarray()
+            families['native-input-bag']=['native-input-bag']
         for amount in counts_plan['held_amounts_pg']:
             fold=split_cellbench_records(records,item['fractions'],amount,counts_plan['split'])
             if not fold['eligible']:raise ValueError('Every frozen outer fold must remain eligible')
