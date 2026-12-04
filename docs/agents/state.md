@@ -10,20 +10,20 @@
 
 真实血液8资源12.69MB及原Morandini metadata已服务器SFTP完整SHA采用。Slurm3231/3232真实R4.1.2审计exit0，全产物SFTP逐SHA取回；v3共29记录、ZIP345169B，SHA4005e8b859dcbf0d9b2b1d1a303c9289ee3699a17108330ee5c3c8a5afe02a26。159个RNA样本精确对应159唯一健康供体，仅156有FACS。114分选参考按显式sample列与标签一一配对，六类样本数B20/Mono20/NK14/Neutrophils20/CD4T20/CD8T20。Hoek原GEO证实2位供体各4时间点；Finotello9 RNA对12 FACS须按ID交集。参考含疾病/治疗背景且缺mDC等，父子门控和未覆盖细胞不能直接放同一simplex，尚未冻结真实血液benchmark或产生性能结果。两轮已采用RAM审计输出已逐SHA复验后精确清理，原数据与本地全部证据保留。
 
-Geneformer隔离runtime和V1/V2四个原生输入缓存已完成；全量编码/完整缓存及6/8折强读出入口已实现，必须先通过完整publisher权重SHA和同输入原生loader对照。当前仍无第二家族有效比较。V1暂存于node42私有RAM，已验证连续前缀22,118,400B，完整41,183,536B尚未采用；后续限速原生SFTP也超时，最终字节数待管理复验。癌症104M及正常316M原资源/分片范围保留，不以V1替代癌症域对照。不能把传输/编码准备当作模型负结果。
+Geneformer V1完整第二家族控制已采用：Slurm3233–3239全exit0、官方41,183,536B权重完整SHA、两数据各2行作者原生oracle及全量编码重放差0，全部8/6fold内选RMSE0.160205/0.134907。固定拼接CellBench0.155973更好也保留，不用outer替换主结果。116记录/ZIP7,883,922B及全部成员SHA通过。V1预训练排除恶性/永生化细胞，不能代替癌症104M、原版316M或更强任务适配；小模型成本也不能与EM冷入口混口径宣称全面效率优势。3240将同publisher权重持久采用到models/geneformer-v1-10m，4记录全SHA取回，随后精确清理全部已采用私有RAM副本。原V2资源/分片和四个原生输入范围保留。
 
 HADACA3体外配对6资源41.50MB已本地完整资源SHA校验，固定生成代码证实RNA参考为CPM逐类中位数、mix为DESeq normalized，不能当raw UMI。服务器仅部分前缀，真实轴/原15/15划分审计尚未完成；MOADE、HADACA3 v2、MEAD及ReDeconv已覆盖多项拟议改进，尚无新方法贡献。完整原药物、双组学、第二家族和真实外部验证范围均不删。
 
 # 当前计划
 
-1. 完成第二家族的资源、原生验证、全量编码和全部6/8折强读出；只在完整exit/config/artifact SHA及SFTP证据齐全后采用。V1是额外控制，癌症104M仍需完成。保留全部固定层/池化和训练内选择结果，不从outer表现选模型。
+1. 已完成并采用V1原生全6/8fold控制；继续癌症104M、原版316M及更强任务适配，保留全部固定层/池化和训练内选择结果。真实数据已展示V1域局限，不能从它的失败外推所有GF。保持完整exit/config/artifact SHA及SFTP门禁。
 2. 真实血液先冻结可解释的目标和来源角色：核对原门控图/分母、缺失细胞、Linsley供体与疾病/处理metadata、原QC和符号ID映射；供体整体拆分，所有方法获得相同参考/真实标签预算。任何条件化比例必须明确其分母，不能静默归一化制造完整真值。
 3. 加强任务适配，检验训练内伪混合、参考/平台/年龄偏移及校准预算的失效边界。既有原生EMixed也是强对照；若改进只来自已知校准、换优化器或补实现差异，不能作为创新。
 4. HADACA3保留原15/15划分，先完成真实轴/单位/类别覆盖审计，再检验少量配对模态能否改善RNA-only推断；FM必须获得相同额外训练信息。不能把甲基化或ATAC默认为无噪声细胞真值。
 5. 保留药物负结果及原未完成4条件，空间达到原缓冲后再决定提交。统计不确定性必须对应真实独立单位，不能用技术well、重复库或分配seed虚增样本量。
 6. 网络当前小管理/端到端健康可成功，大传输仍不稳定。已有确切前缀可保留续传；连续失败先查lessons并诊断，不盲重启健康holder、不放宽SHA或8GiB持久盘缓冲。私有RAM资源是节点本地且易失，须限定node42并记录；已采用产物精确清理，其他项目不触碰。
 
-模块保持data（输入/来源/轴及缓存完整性）、models（测量模型、原生编码和读出）、evaluation/infrastructure及scripts/tests/docs边界，各模块README记录接口。真实处理、编码、拟合均Slurm；本地仅源编辑、合成测试和已校验标量汇总，发布后服务器锁pull，单普通连接。每次连接前记录gpu.md，阶段状态/测试/进度按规范追加；本阶段收尾应关闭本任务专用代理并确认1080释放。
+模块保持data（输入/来源/轴及缓存完整性）、models（测量模型、原生编码和读出）、evaluation/infrastructure及scripts/tests/docs边界，各模块README记录接口。真实处理、编码、拟合均Slurm；本地仅源编辑、合成测试和已校验标量汇总，发布后服务器锁pull，单普通连接。每次连接前记录gpu.md，阶段状态/测试/进度按规范追加。本阶段专用代理21152及child8996已按创建时间和父子关系精确关闭，Guqq21080无监听/curl拒绝7已确认，emfm队列0。持久盘最后实测9,076,228,096B，仍保留8GiB底线。
 
 AGENTS.md仅SFTP传输修改a50a8a6已完成，本阶段未改；用户docs/candidates.md现有44行新增保留，不代提交。
 
@@ -198,3 +198,5 @@ AGENTS.md仅SFTP传输修改a50a8a6已完成，本阶段未改；用户docs/cand
 - 2026-12-04T16:03Z Full Geneformer encoding entry and verified cache unit complete locally:4 provenance/controller plus4 existing strict native-view tests passed, all original rows/pools and fixed last/penultimate views required. It does not establish real GPU or task accuracy. Clinical v3 fully adopted; reference/gating limitations now recorded. Next publish source, inspect system SFTP outcome, then only on full bytes submit publisher assembly and native integration via Slurm; retain original cancer104M and real-blood evaluation scope.
 
 - 2026-12-04T16:18Z Reconciled current snapshots without deleting prior change history; new GF6/8-fold native readout implementation tested, real weights/native replay and clinical target certification still pending. Original cases positive, ordinary EMixed overlap established, top-conference objective remains active and unachieved.
+
+- 2026-12-04T16:55Z Finished V1 resource/native/encoding/full-readout stage and adopted all116 records plus3240 persistent proof. Seven successful capped SFTP deltas and one interrupted131072B delta completed officialV1 bytes without relaxing SHA. Source7f853a3 real6/8fold control now available; V1 cancer-domain mismatch and timer limits recorded, cancer104M/316M and full adaptation still required. Clinical3231/3232 evidence adopted and owned RAM removed. Closed exact holder21152/8996, verified1080empty/curl7 and taskqueue0; next stage reference shift/strong-domain FM/true blood target certification, goal active.

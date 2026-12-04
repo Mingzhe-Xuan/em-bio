@@ -32,3 +32,7 @@ Hoek的8个RNA/FACS ID精确匹配，但ID为HD30/HD31各四个时间点，需�
 Slurm3232已复验完整8资源和原meta（c44a385，exit0，15:50:12–15:50:15Z）。标签表严格按sample字段与114个RNA ID一一对应：B20、Monocytes20、NK14、Neutrophils20、CD4 T20、CD8 T20。v3 SFTP ZIP345169B，SHA`4005e8b859dcbf0d9b2b1d1a303c9289ee3699a17108330ee5c3c8a5afe02a26`，29记录逐成员size/SHA通过；全部轴和原标签保存在忽略的`results/native-task-records/20261204_clinical_v3/`。缺少mDC、Tregs及未分类细胞；Neutrophils与Granulocytes不是可无证等同的类别。ID配对通过不等于细胞类别或真值分母认证。
 
 原[GSE64655设计](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64655)已确认Hoek为2位供体、疫苗前及后1/3/7天，必须按HD30/HD31整体分组。原[GSE60424设计](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60424)说明Linsley参考包含健康者及T1D、ALS、脓毒症、MS治疗前后；不能把114个纯样本当作114位健康供体，也不能默认全体参考与健康Morandini背景一致。后续需要显式供体/疾病/处理metadata和按供体构造伪混合，比较参考变化时所有方法使用相同参考。不能看性能后再选择健康参考或删困难类别。
+
+这些血液队列及六来源混合已经出现在[DECONVersation的FM benchmark](https://github.com/nygenome/DECONVersation)中，不能把增加这些数据本身称为创新。固定`a777bf2dc75b21d7a34b4ce38512ba355959cf53`的公开Hoek教程使用Hao单细胞参考，并把pDC/mDC合并后与原FACS对齐；这与本次候选Linsley分选参考不是同一协议。不能拿其发表分数直接当作我们相同信息预算的结果。
+
+目标分母也会产生方法无法突破的误差下限：若K个观测标签之和为s，而预测强制总和为1，由Cauchy–Schwarz有`RMSE >= |1-s|/K`。例如Hoek五类标签和0.9121–0.9523，单样本该下限约0.00954–0.01758。它只是基本约束推导，不是新定理，也不说明这些标签错误；它说明需要区分绝对比例、已覆盖类别内条件比例与未观测余类，不能通过静默归一化改变生物学问题。
