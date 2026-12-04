@@ -814,3 +814,111 @@
 - 2026-12-04T17:57:55.796575+00:00 Before one ordinary platform-stress submission connection: exact uploader18072 tree was stopped, no other ordinary writer; holder74453 retained. Health/locked pull published841187c first, then inspect immutable cache metadata/free disk and submit all80/160 cases for classical,State600/100 andGFV1 as serial CPU Slurm jobs, preserving8GiB reserve and original source. No real matrices parsed on login, no source edits or current shifted scores observed.
 
 - 2026-12-04T17:59:22.070071+00:00 Before one ordinary lightweight storage check: first health/locked pull841187c, then free bytes for persistent and task-privateRAM and no-submission confirmation only. Previous submit refused128MiB scratch over8GiB, no jobs. Keep buffer; plan separately owned volatile experiment outputs and node42 binding, no original deletion/source edit.
+
+- 2026-12-04T18:05:47.676540+00:00 Before one ordinary platform-stress submission connection: no other ordinary writer; holder74453 retained. Health/locked pull publishedfccd836 first, inspect cache metadata and actualRAM free space, submit all80/160 cases for classical,State600/100 andGFV1 as serial CPU Slurm jobs with exact owned volatile outputs onnode42; then dependent full evidence Slurm job. Default8GiB persistent guard retained, no original deletion. No real matrices parsed on login or shifted scores observed.
+
+- 2026-12-04T18:06:53.305770+00:00 Before one ordinary cancer-part metadata/SFTP connection: no previous writer remains; reuse soleholder74453, end-to-end health and locked pull current published HEAD first. Verify3242 completed stage/config and exact privateRAM marker/manifest; only one <=2MiB incoming part is hashed/promoted or resumed per session. Do not parse tensors or relax whole publisher model SHA. Original persistent cache is read-only.
+
+- 2026-12-04T18:07:06.406297+00:00 Before single native SFTP resource connection after just-closed verified pull/prefix gate: reput canonical cancer part97 from1081344 to2097152 bytes, <=2MiB delta. ClearAllForwardings/R4/B32768/512Kbit bound, no concurrent ordinary connection. Temporary file is formalized only at full exact part SHA next session; whole asset remains Slurm-only adoption.
+
+- 2026-12-04T18:07:32.523168+00:00 Before one ordinary cancer-part metadata/SFTP connection: no previous writer remains; reuse soleholder74453, end-to-end health and locked pull current published HEAD first. Verify3242 completed stage/config and exact privateRAM marker/manifest; only one <=2MiB incoming part is hashed/promoted or resumed per session. Do not parse tensors or relax whole publisher model SHA. Original persistent cache is read-only.
+
+- 2026-12-04T18:07:45.526731+00:00 Before single native SFTP resource connection after just-closed verified pull/prefix gate: put canonical cancer part98 from0 to2097152 bytes, <=2MiB delta. ClearAllForwardings/R4/B32768/512Kbit bound, no concurrent ordinary connection. Temporary file is formalized only at full exact part SHA next session; whole asset remains Slurm-only adoption.
+
+- 2026-12-04T18:07:58.595140+00:00 Before one ordinary cancer-part metadata/SFTP connection: no previous writer remains; reuse soleholder74453, end-to-end health and locked pull current published HEAD first. Verify3242 completed stage/config and exact privateRAM marker/manifest; only one <=2MiB incoming part is hashed/promoted or resumed per session. Do not parse tensors or relax whole publisher model SHA. Original persistent cache is read-only.
+
+- 2026-12-04T18:08:11.012678+00:00 Before single native SFTP resource connection after just-closed verified pull/prefix gate: reput canonical cancer part98 from163840 to2097152 bytes, <=2MiB delta. ClearAllForwardings/R4/B32768/512Kbit bound, no concurrent ordinary connection. Temporary file is formalized only at full exact part SHA next session; whole asset remains Slurm-only adoption.
+
+- 2026-12-04T18:08:51.400007+00:00 Before one ordinary cancer-part metadata/SFTP connection: no previous writer remains; reuse soleholder74453, end-to-end health and locked pull current published HEAD first. Verify3242 completed stage/config and exact privateRAM marker/manifest; only one <=2MiB incoming part is hashed/promoted or resumed per session. Do not parse tensors or relax whole publisher model SHA. Original persistent cache is read-only.
+
+- 2026-12-04T18:09:04.212101+00:00 Before single native SFTP resource connection after just-closed verified pull/prefix gate: put canonical cancer part99 from0 to2097152 bytes, <=2MiB delta. ClearAllForwardings/R4/B32768/512Kbit bound, no concurrent ordinary connection. Temporary file is formalized only at full exact part SHA next session; whole asset remains Slurm-only adoption.
+
+- 2026-12-04T18:11:06.761638+00:00 Before one ordinary platform-status connection after uploader yielded/closed: health/locked pull current publishedfccd836 first, then only Slurm queue/status, small completed config and error metadata for3243-3247. Do not parse matrices or aggregate performance on login. If evidence3247 independently completed, SFTP its small receipt/config/status/completed metadata with full SHA for later opaque ZIP transfer. No source edits or job duplicates.
+
+- 2026-12-04T18:12:17.073310+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset0; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:13:10.950442+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset2097152; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:13:56.985513+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset4194304; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:14:44.901777+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset6291456; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:15:32.606090+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset8388608; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:16:22.230243+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset10485760; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:17:07.428224+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset11534336; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:18:30.894498+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset13631488; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:18:58.799083+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset15728640; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:19:24.591993+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset17825792; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:19:50.347850+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset19922944; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:20:16.771396+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset22020096; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:20:47.635659+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset24117248; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:21:12.682494+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset26214400; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:21:38.687509+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset28311552; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:22:06.455886+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset30408704; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:22:32.074593+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset32505856; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:22:57.300021+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset34603008; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:23:21.647914+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset36700160; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:23:46.889441+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset38797312; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:24:12.934900+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset40894464; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:24:38.629018+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset42991616; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:25:04.322503+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset45088768; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:25:28.655712+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset47185920; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:27:08.581839+00:00 Before one proxy-only diagnostic after16 successful bounded evidence sessions and a new SSH banner EOF:47185920B prefix retained, no prior ordinary writer. Check loopback/current-user SSH/end-to-end GitHub only before pull, reuse holder74453 if healthy; local public Git ls-remote just succeeded. No blind holder restart or model/score access during diagnostic.
+
+- 2026-12-04T18:28:22.116034+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset47185920; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:28:47.286117+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset49283072; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:29:18.229831+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset51380224; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:29:43.992481+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset53477376; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:30:09.912690+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset55574528; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:30:36.412872+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset57671680; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:31:02.487378+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset59768832; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:31:29.731269+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset61865984; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:32:41.892489+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset63963136; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:33:07.291224+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset66060288; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:33:32.896244+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset68157440; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:33:58.422289+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset70254592; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:34:23.707157+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset72351744; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:34:47.712825+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset74448896; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:35:13.801553+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset76546048; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:35:42.896221+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset78643200; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:36:06.647365+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset80740352; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:36:29.691723+00:00 Before one opaque platform-evidence SFTP connection: prior connection closed, reuseholder74453, health/locked pull current published HEAD first. Read <=2MiB from exact immutable bundle at offset82837504; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.
+
+- 2026-12-04T18:46:05.253137+00:00 Before one ordinary cancer-part metadata/SFTP connection: no previous writer remains; reuse soleholder74453, end-to-end health and locked pull current published HEAD first. Verify3242 completed stage/config and exact privateRAM marker/manifest; only one <=2MiB incoming part is hashed/promoted or resumed per session. Do not parse tensors or relax whole publisher model SHA. Original persistent cache is read-only.

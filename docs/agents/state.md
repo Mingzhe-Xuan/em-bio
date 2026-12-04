@@ -6,20 +6,20 @@
 
 GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.134907，CellBench固定拼接更好0.155973也保留。V1预训练排除恶性/永生化细胞，不能替代癌症104M或原316M。全部116记录/7,883,922B结果ZIP和完整权重SHA已核验；V1权重已持久化，旧私有RAM副本已精确清理。细小模型计时与EM冷入口口径不同，不能声称所有FM效率都差。
 
-当前阶段检验跨平台参考/校准偏移。Slurm3241源审计已完整采用：CELseq2有340库、SORTseq有296库，精确共有13,880基因；SORTseq的15pg/H1975纯样本组缺失。新协议在跨平台预测结果出现前固定五种匹配分配、80训练案例/160目标折。匹配参考与校准库数量、保留全部原评测库，分别改变参考平台和校准平台；不把技术库或seed当生物独立重复。实现和合成验收已完成，真实比较待发布后Slurm执行。
+跨平台参考/校准偏移阶段已完成并采用。Slurm3241审计确认636库、13,880共同基因及缺失的SORTseq15pg/H1975纯组；3243–3247在fccd836全部exit0，四组方法各80训练/160目标折及全证据打包完成。SFTP84,921,392B/1,985成员全部SHA通过，2,880标量分数完整。四条件校准EM宏RMSE0.077344–0.083250，State600M固定full0.088296–0.095765、内选0.094992–0.101582。个别技术折会输，参考变化具有方向性；匹配库数未匹配分子深度，不能当因果或独立生物学结论。6,920个EM拟合全部收敛，最大FW gap2.168e-9。固定强视图、全部控制和负结果保留；本轮未重跑作者默认EMixed80/160，RNA目标重合不当新算法。
 
-Slurm3242已逐SHA重校并将88个完整癌症104M分片、184,549,376B复制到任务私有RAM；原缓存和部分前缀保留。修正首次上传必须put而非reput的问题后，已有99/200正式分片，97号正在传输时为让出单普通工作连接结束了本任务精确PID18072树；下一次先核验前缀再续传。曾有一次健康HTTP403，诊断恢复200后复用了原代理，未盲重启。整个417,571,156B模型仍未采用，必须Slurm组装及publisher SHA和原生oracle后才能编码。
+Slurm3242先逐SHA重校并将88个癌症104M分片复制到私有RAM；随后SFTP实际推进到102/200正式分片、213,909,504B，当前首缺100号、零前缀（197/198早已存在）。完整417,571,156B模型尚未采用，仍须全部分片、Slurm组装/publisher SHA和原生oracle后编码。原缓存/旧部分前缀保留；首次上传put/reput错误已修复，新增会话间让出标记维持单普通连接。403及一次bannerEOF经端到端200诊断后复用原holder，未盲重启。
 
-真实血液8资源及原供体metadata完整审计已采用：159 RNA供体中156有FACS；原父子门控不是同一simplex，参考含疾病/处理且缺部分细胞；Hoek仅2供体×4时间点。未冻结临床benchmark，不能靠归一化制造完整真值。HADACA3本地完整资源与原单位来源已核验，服务器尚不完整。原药物负结果、未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。现有相关工作重合仍限制新颖性。
+真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
 # 当前计划
 
-1. 发布已验收的跨平台协议与代码，服务器锁定pull后串行提交classical、State600M/100M及GeneformerV1全部80/160案例。完整退出/config/artifact SHA与SFTP采用后再分析；结果不利也保留。
-2. 恢复癌症104M的单连接分片续传，保留全模型SHA/原生oracle门禁；原316M与更强适配继续保留。GPU任务两数据集间最多一个并发，所有实际矩阵处理、编码、拟合均Slurm。
+1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
+2. 下一阶段从100号恢复癌症104M分片，保留全模型SHA/原生oracle门禁；再完成原316M与训练内伪混合/作者任务适配。两数据集间最多一个GPU并发，所有实际矩阵处理、编码、拟合均Slurm。
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；维持持久盘8GiB底线，不覆盖其他任务环境、数据或结果。
-6. 复用专用代理74453，保持一个普通工作连接；结束本阶段时精确关闭本任务holder并确认1080释放。源码本地测试/提交/push后服务器pull；每次连接事前记gpu.md。
+6. 本阶段专用代理74453当前仍在运行、科学队列已结束；发布/同步后精确关闭并确认1080释放。源码本地测试/提交/push后服务器pull；每次连接事前记gpu.md。已采用的RAM实验/证据副本暂保留供按精确allowlist清理，癌症未完成分片不得删除；持久盘最后实测约8.55GB，低于8GiB，继续用已验证私有RAM输出。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
@@ -207,3 +207,7 @@ Slurm3242已逐SHA重校并将88个完整癌症104M分片、184,549,376B复制�
 - 2026-12-04T17:55:26.105049+00:00 Matched transfer implementation and frozen protocol complete; all7 new synthetic tests plus8 targeted native/design regressions passed (15 total across two runs, including State controller). Next publish, locked pull, all80/160 Slurm cases and full SFTP adoption.99 cancer parts formal; task-owned uploader tree stopped by exact PID/parent/starttime to preserve single ordinary connection.
 
 - 2026-12-04T18:04:45.698183+00:00 Stage storage adjustment:841187c published/pulled but preflight refused; confirmed no submission. Default persistent8GiB remains, actualfree8555712512B. Implemented/tested privateRAM full experiment outputs and Slurm full-proof ZIP pipeline (5+3 checks), no scientific split/model changes. Next publish this infrastructure adjustment and submit all80/160 four-family cases onnode42.
+
+- 2026-12-04T18:07:02.639552+00:00 Full platform stress submitted after locked pullfccd836:3243classical ->3244State600M ->3245State100M ->3246GFV1 ->3247full evidence package, serial CPU onnode42. Each source family80 trained cases/160 targets, privateRAM output; original protocolsha00abb50d04e39509518223fbf1b75b8c6154ec26b4bace2d43c3a0a492c4b560 unchanged. No outcome adopted yet; continue resource SFTP only with closed-session yield so one ordinary connection.
+
+- 2026-12-04T18:50:59.574309+00:00 Completed/adopted all3243-3247 real platform cases:84,921,392B ZIP c7064668a71c85308c740352cc10bbce7f96ae5485a927e3b2fd9edc3fc776c5 and1985 members full SHA,2880 scores; EM0.077344-0.083250 vs stronger fixed-full600M0.088296-0.095765, directional/per-fold negatives retained.6920 fits all converged. New scalar-only summary unit4tests passed; figure visually checked.102 cancer parts verified formal, first missing100/zero prefix. Added fixed-code clinical source audit and honest story/novelty limits; no new EM contribution or top-conference completion claim.

@@ -50,3 +50,5 @@ three-part nominal labels with a shared per-composition, sum-zero perturbation
 bounded by delta. Wells and folds share the physical composition truth. This
 evaluation-only sensitivity keeps predictions/calibration fixed and does not
 estimate biological or pipetting uncertainty.
+
+`platform_summary.summarize_platform_scores(rows)` accepts scalar scores only and requires the complete declared2880-row grid (four families, all fixed views/controls, five allocations and160 targets per method). It validates axes, query counts, match flags, MSE/RMSE and calibration invariance of raw count predictions. It reports square-root equal-fold mean MSE for every reference/calibration condition and both query directions, five allocation values/ranges and paired point-estimate wins. Allocation ranges and technical folds are not biological confidence intervals; fixed views remain visible alongside training-selected views.

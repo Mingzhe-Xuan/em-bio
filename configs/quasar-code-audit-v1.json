@@ -1,0 +1,25 @@
+{
+  "repository": "SergejRuff/QuasarDeconData",
+  "revision": "9f1bccb3537be6c801130f65ebc39988437fff13",
+  "source_files": [
+    {
+      "path": "data-raw/import_bulk.R",
+      "size": 3926,
+      "git_blob_sha1": "8e3611e180cc8c2690cf09ac8881a57d1743a858",
+      "sha256": "8c3af6d9cfc396976d6951aad0562b92cd02f142102c64539f9e0ceefc9f0658"
+    },
+    {
+      "path": "data-raw/import_data_and_save_internal.R",
+      "size": 1454,
+      "git_blob_sha1": "5cc73c1a9d6695e6cda1bd83235fbfc94fd0f92f",
+      "sha256": "5ed1c29caf0d190fb5e1e9a5ee65d48895428d39c9c572ae5c78a803b4ce7b2a"
+    },
+    {
+      "path": "R/data_documentation.R",
+      "size": 47099,
+      "git_blob_sha1": "dc640f9578b98c79fcecd88f26fa147cd0d18486",
+      "sha256": "9f05f386f5249047a1e513099b6b40a87ad89ef6602e45c970bc355f261b7eee"
+    }
+  ],
+  "scope": "Three R sources and Git tree metadata only; no real matrices fetched or executed"
+}
