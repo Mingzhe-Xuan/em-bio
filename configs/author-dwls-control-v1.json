@@ -1,0 +1,11 @@
+{
+  "schema_version":1,
+  "source_manifest":"configs/deconversation-dwls-source-v1.json",
+  "profiles":["pooled-smoothed","mean-library-cpm"],
+  "pooled_pseudocount_per_gene":0.5,
+  "units":"CPM for both reference signatures and mixture expression; remove only genes with all-zero training reference signature",
+  "solver":"Unedited pinned author Python solve_dampened_wls defaults: n_boot=100 in dampening selection, max_iter=1000, tol=0.01; not original R package",
+  "targets":"Exactly existing CellBench RNA-fraction or independent GSE220605 cell-number targets",
+  "calibration":"Same permitted training-only calibration rule as each parent count protocol; both raw and calibrated outputs retained",
+  "scope":"Post-pilot specialized statistical baseline control; no outer score selects profile/calibration; all original folds and negative results retained"
+}

@@ -163,3 +163,8 @@ publisher-weight loading or represent full-parameter fine-tuning as completed.
 training-only ridge readout, trains standard adapters/head with composition-balanced
 batches, and keeps validation selection separate from final refitting. No query
 labels enter the fitting engine. The original frozen controls remain available.
+`author_dwls` validates the pinned DECONVersation module against full SHA256 and
+publisher Git blob, then compiles four unchanged author FunctionDef nodes. This
+is the author's Python implementation, distinct from the original DWLS R package.
+It keeps original defaults and uses explicit CPM-scale pure-reference signatures,
+avoiding numerical floors being applied to unit-sum probabilities by accident.

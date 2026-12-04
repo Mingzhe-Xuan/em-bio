@@ -302,3 +302,9 @@ train unprojected linear-score MSE and project only at prediction, with smaller
 independent head/adapter rates. `--inner-only --first-fold-only` records only
 training/validation diagnostics and produces no fitted query predictions or outer
 metrics. This diagnostic never counts as a completed scientific comparison.
+`run_author_dwls.py` evaluates pinned, unchanged author Python DWLS functions on
+the exact original tasks, with both pooled-smoothed and mean-library-CPM pure
+references and all raw/calibrated outcomes. It validates the small source archive
+first; use Slurm CPU jobs. This is not a claim of reproducing the original R package.
+The optional publisher-function test needs the manifest-pinned source archive;
+ordinary synthetic signature tests remain offline and independent of that cache.

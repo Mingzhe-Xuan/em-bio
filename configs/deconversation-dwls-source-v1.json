@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "repository": "nygenome/DECONVersation",
+  "revision": "a777bf2dc75b21d7a34b4ce38512ba355959cf53",
+  "archive_filename": "deconversation-a777bf2dc75b21d7a34b4ce38512ba355959cf53-dwls-source-v1.zip",
+  "archive_size": 6473,
+  "archive_sha256": "69c1a51930e6bcafce648609d8655fffe02c9a7dd7281243c83dd5a05fd80280",
+  "member": "deconversation/deconvolution.py",
+  "source_size": 20350,
+  "source_sha256": "38e76f6ba7748f3cb58d8ce0107a5ff148555d4793c42001d1a6b6a9c871fa00",
+  "publisher_git_blob_sha1": "930c134860f114652c9a80815cfce46367e925c7",
+  "source_url": "https://raw.githubusercontent.com/nygenome/DECONVersation/a777bf2dc75b21d7a34b4ce38512ba355959cf53/deconversation/deconvolution.py",
+  "functions": [
+    "solve_ols_internal",
+    "solve_dampened_wls_j",
+    "find_dampening_constant",
+    "solve_dampened_wls"
+  ],
+  "scope": "Unmodified author Python DWLS functions; not a validation of the original R implementation; resource bytes only"
+}
