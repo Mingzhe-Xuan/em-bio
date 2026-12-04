@@ -68,20 +68,42 @@ def load_native_geneformer(model_directory, asset_manifest, device='cuda'):
                   'publisher_assets':checked,'last_hidden_layer':config.num_hidden_layers,'device':str(device),'dtype':'float32'}
 
 
-def extract_native_geneformer(model,dataset,tokenizer,model_version,batch_size=4):
+class _SingleNativeBatch:
+    def __init__(self,model):
+        self.model=model;self.config=model.config;self.inputs=None;self.output=None;self.forward_count=0
+
+    def __call__(self,**kwargs):
+        import torch
+        if self.output is None:
+            self.inputs={k:v.detach().clone() for k,v in kwargs.items()}
+            self.output=self.model.bert(**kwargs);self.forward_count+=1
+        elif set(kwargs)!=set(self.inputs) or any(not torch.equal(v,self.inputs[k]) for k,v in kwargs.items()):
+            raise ValueError('Native views must use exactly the same batch inputs before forward reuse')
+        return self.output
+
+
+def extract_native_geneformer(model,dataset,tokenizer,model_version,batch_size=4,layer_offsets=(0,)):
     import numpy as np
     from geneformer.emb_extractor import get_embs
-    if model_version not in ('V1','V2') or batch_size<1:raise ValueError('Native version and positive batch size required')
+    if (model_version not in ('V1','V2') or batch_size<1 or len(dataset)<1 or model.training
+            or not layer_offsets or len(set(layer_offsets))!=len(layer_offsets)
+            or any(type(i) is not int or i not in (0,-1) or model.config.num_hidden_layers+i<1 for i in layer_offsets)):
+        raise ValueError('Native evaluation mode, valid layers, nonempty data and positive batch size required')
     expected_size=2048 if model_version=='V1' else 4096
     if model.config.max_position_embeddings!=expected_size or tokenizer.model_input_size!=expected_size:
         raise ValueError('Model and tokenizer versions must match')
     inverse={v:k for k,v in tokenizer.gene_token_dict.items()}
     modes=('cell',) if model_version=='V1' else ('cell','cls');arrays={}
-    for mode in modes:
-        values=get_embs(model,dataset,emb_mode=mode,layer_to_quant=model.config.num_hidden_layers,
-            pad_token_id=tokenizer.gene_token_dict['<pad>'],forward_batch_size=batch_size,token_gene_dict=inverse,
-            special_token=tokenizer.special_token,silent=True).detach().cpu().numpy().astype(np.float32)
-        if values.shape!=(len(dataset),model.config.hidden_size) or not np.isfinite(values).all():
-            raise ValueError('Complete finite native gene-mean/CLS output required')
-        arrays['mean-last' if mode=='cell' else 'cls-last']=values
-    return arrays
+    for start in range(0,len(dataset),batch_size):
+        rows=list(range(start,min(start+batch_size,len(dataset))));batch=dataset.select(rows);cached=_SingleNativeBatch(model)
+        for offset in layer_offsets:
+            for mode in modes:
+                values=get_embs(cached,batch,emb_mode=mode,layer_to_quant=model.config.num_hidden_layers+offset,
+                    pad_token_id=tokenizer.gene_token_dict['<pad>'],forward_batch_size=batch_size,token_gene_dict=inverse,
+                    special_token=tokenizer.special_token,silent=True).detach().cpu().numpy().astype(np.float32)
+                if values.shape!=(len(batch),model.config.hidden_size) or not np.isfinite(values).all():
+                    raise ValueError('Complete finite native gene-mean/CLS output required')
+                name=('mean' if mode=='cell' else 'cls')+('-last' if offset==0 else '-penultimate')
+                arrays.setdefault(name,[]).append(values)
+        if cached.forward_count!=1:raise ValueError('Exactly one native encoder forward per actual batch required')
+    return {name:np.concatenate(values) for name,values in arrays.items()}

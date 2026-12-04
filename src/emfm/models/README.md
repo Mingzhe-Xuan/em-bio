@@ -181,3 +181,11 @@ Even a one-composition budget uses inner validation and final refitting; outer
 labels never select samples or hyperparameters. Seeds measure allocation
 sensitivity, not biological replication. Full-budget predictions must reproduce
 the original independently successful baselines in the scientific entry point.
+Geneformer extraction may request both final and penultimate native layers; the
+author's EmbExtractor default is penultimate (`emb_layer=-1`). Original `get_embs`
+pooling is retained. An input-checked cache reuses one actual forward per batch
+across requested layer/pooling views, rather than inflating the encoding cost by
+recomputing the same batch. Source order and the old last-only call are retained.
+The frozen BERT backbone skips only unused MLM logits; every publisher parameter
+is retained. Integration compares against the author's full original MLM forward
+and pooling, so both sides do not share the optimized forward implementation.

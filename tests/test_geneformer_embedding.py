@@ -46,12 +46,36 @@ class StrictGeneformerTests(unittest.TestCase):
         from emfm.models.geneformer_embedding import extract_native_geneformer
         records=[]
         def native(model,dataset,**kwargs):
-            records.append(kwargs);return torch.arange(len(dataset)*8).reshape(len(dataset),8).float()
+            records.append(kwargs);model(input_ids=torch.ones((len(dataset),2),dtype=torch.long),attention_mask=torch.ones((len(dataset),2),dtype=torch.long))
+            return torch.arange(len(dataset)*8).reshape(len(dataset),8).float()
+        class Rows(list):
+            def select(self,rows):return Rows(self[r] for r in rows)
         module=types.SimpleNamespace(get_embs=native)
         for version,size,special,modes in [('V1',2048,False,['cell']),('V2',4096,True,['cell','cls'])]:
-            records.clear();model=self.model();model.config.max_position_embeddings=size
+            records.clear();model=self.model().eval();model.config.max_position_embeddings=size
             tokenizer=types.SimpleNamespace(model_input_size=size,special_token=special,gene_token_dict={'<pad>':0,'ENSG1':3})
             with patch.dict(sys.modules,{'geneformer':types.ModuleType('geneformer'),'geneformer.emb_extractor':module}):
-                result=extract_native_geneformer(model,['sample-b','sample-a'],tokenizer,version)
+                result=extract_native_geneformer(model,Rows(['sample-b','sample-a']),tokenizer,version)
             self.assertEqual([r['emb_mode'] for r in records],modes);self.assertTrue(all(r['layer_to_quant']==2 for r in records))
             self.assertEqual(result['mean-last'].shape,(2,8));self.assertEqual(result['mean-last'][1,0],8)
+
+    def test_two_layers_and_poolings_share_one_forward_without_reusing_changed_inputs(self):
+        from emfm.models.geneformer_embedding import extract_native_geneformer,_SingleNativeBatch
+        class Rows(list):
+            def select(self,rows):return Rows(self[r] for r in rows)
+        calls=[];model=self.model().eval();model.config.max_position_embeddings=4096
+        hook=model.bert.register_forward_hook(lambda *args:calls.append(1))
+        def native(model,dataset,**kwargs):
+            ids=torch.tensor([[int(i),2] for i in dataset]);output=model(input_ids=ids,attention_mask=torch.ones_like(ids))
+            values=output.hidden_states[kwargs['layer_to_quant']]
+            return values.mean(dim=1) if kwargs['emb_mode']=='cell' else values[:,0]
+        tokenizer=types.SimpleNamespace(model_input_size=4096,special_token=True,gene_token_dict={'<pad>':0,'ENSG1':3})
+        with patch.dict(sys.modules,{'geneformer':types.ModuleType('geneformer'),'geneformer.emb_extractor':types.SimpleNamespace(get_embs=native)}):
+            result=extract_native_geneformer(model,Rows([3,4,5]),tokenizer,'V2',batch_size=2,layer_offsets=(0,-1))
+        self.assertEqual(len(calls),2);self.assertEqual(set(result),{'mean-last','cls-last','mean-penultimate','cls-penultimate'})
+        with torch.no_grad():
+            reference=model(input_ids=torch.tensor([[3,2],[4,2],[5,2]]),attention_mask=torch.ones((3,2),dtype=torch.long))
+        torch.testing.assert_close(torch.from_numpy(result['mean-penultimate']),reference.hidden_states[1].mean(dim=1),atol=1e-6,rtol=1e-6)
+        cache=_SingleNativeBatch(model);cache(input_ids=torch.tensor([[3,2]]))
+        with self.assertRaisesRegex(ValueError,'same batch'):cache(input_ids=torch.tensor([[4,2]]))
+        hook.remove()

@@ -167,3 +167,6 @@
 - 2026-12-04T14:45:14.000+08:00 更正3121状态：durable exit0不能证明完成，v35在completed缺失处拒绝采用并未形成bundle；重跑helper先因旧0保护退出，没有新job，须先核实scheduler err。实际重现旧wrapper信号时误记0，新增HUP/INT/TERM退出码，三wrapper9场景通过。原生OpenSSH 2MiB/108.594秒随后服务器完整SHA通过，已移动canonical V1 part0，旧Paramiko partial保留；全模型仍不完整。3131新镜像全timeout，停止该路线重试。两项预算数学/角色检查已过，完整入口仍在本地待验。所有已采用科学结果仍要求独立exit+completed+全部SHA，未把3121假0当胜负。
 - 2026-12-04T14:52:00.000+08:00 v36新增29文件SFTP全SHA采用，累计1858，3121 own err明确TIME LIMIT，重跑全部8fold新3134/3h已提交，旧partial及假0原样保留。独立600M完整适配3125六fold均选1步、原生差0/base不变/存档重放成功，RMSE0.027532 vs本入口冻结0.027601，EM0.019126仍更好；2136.77秒/峰CUDA17.53GB。CellBench600M3126继续，GF仍无模型推理。校准预算同信息/同label的完整入口3合成验收通过，准备真实CPU曲线；不假设单控制真实必胜，也不把seed当生物CI。
 - 2026-12-04T15:12:09.000+08:00 预算3135/3136真实提交，完整结果尚未取回；v37在并发native传输期间超150秒，无本地bundle，远端可能已创建需先查再去重。Native整文件34635也255/server not responding，保留whole staging，不重启健康56026、不把它当成功。incoming临时单片/多片可安全供Slurm全SHA后正式采用的兼容入口5测试通过。接下来管理/上传/SFTP下载严格串行做控制，避免继续把并发因素带进诊断；并发是否根因尚未证实。完整目标active。
+# 2026-12-04T16:10:00+08:00 Geneformer两层原生表示与成本修正
+
+保留作者默认倒数第二层及最后层，V2保留mean/CLS，原生池化不变；每批只计算一次BERT backbone，复用前逐项检查输入一致，完整MLM权重继续严格保留。GPU集成对照改为作者完整MaskedLM直接调用原生get_embs，不与优化入口共享前向，验证全部视图。4项tiny真实Torch测试通过，真实权重/任务结果仍待服务器完整SHA及Slurm验收。AGENTS.md a50a8a6已核实仅传输相关差异；当前未修改该文件。1KiB官方资源两路线均206且SHA匹配，不能据此前缀采用完整模型，也不能据两条都成功判定HTTP代理是根因。

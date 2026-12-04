@@ -16,6 +16,7 @@ def main():
     import torch
     import geneformer
     from geneformer import perturber_utils
+    from geneformer.emb_extractor import get_embs
     from emfm.data.download import sha256_file
     from emfm.data.geneformer_inputs import verify_native_install,load_native_token_cache
     from emfm.models.geneformer_embedding import load_native_geneformer,extract_native_geneformer
@@ -27,9 +28,17 @@ def main():
     if (version=='V1')!=(manifest['variant']=='Geneformer-V1-10M'):raise ValueError('Exact matching model/tokenizer version required')
     torch.cuda.reset_peak_memory_stats();model,loading=load_native_geneformer(args.model_dir,args.asset_manifest)
     query=data.select(list(range(min(2,len(data)))))
-    actual=extract_native_geneformer(model,query,tokenizer,version,batch_size=1)
+    actual=extract_native_geneformer(model,query,tokenizer,version,batch_size=1,layer_offsets=(0,-1))
     oracle=perturber_utils.load_model('Pretrained',0,str(args.model_dir),mode='eval')
-    reference=extract_native_geneformer(oracle,query,tokenizer,version,batch_size=1)
+    reference={}
+    inverse={v:k for k,v in tokenizer.gene_token_dict.items()}
+    for offset in (0,-1):
+        for mode in (('cell',) if version=='V1' else ('cell','cls')):
+            values=get_embs(oracle,query,emb_mode=mode,layer_to_quant=oracle.config.num_hidden_layers+offset,
+                    pad_token_id=tokenizer.gene_token_dict['<pad>'],forward_batch_size=1,
+                    token_gene_dict=inverse,special_token=tokenizer.special_token,silent=True)
+            name=('mean' if mode=='cell' else 'cls')+('-last' if offset==0 else '-penultimate')
+            reference[name]=values.detach().cpu().numpy()
     differences={}
     for key in actual:
         np.testing.assert_allclose(actual[key],reference[key],atol=1e-4,rtol=1e-4)
