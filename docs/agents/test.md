@@ -528,3 +528,7 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T09:18:39+08:00 原生Geneformer包安装单元（实施前）：验证固定source ZIP大小/全SHA/精确成员与逐成员publisher SHA，拒绝越界/重复/symlink，全部验完后才解出独立cache。仅.venv-gf内pip --no-deps --no-build-isolation --no-index安装原setup（不改原源码）；验证所有已安装geneformer Python/PKL逐字节一致、原生导入及版本。State指纹必须不变，失败保留记录不冒称可运行模型。合成测试覆盖安全解包、错误摘要/路径在写入前拒绝、命令不触碰State/不解析依赖。
 
 - 2026-12-04T09:20:58+08:00 原生包实现验收：2项合成archive/命令测试0.077秒OK，覆盖大小/成员SHA/重复/越界及隔离离线nodeps；入口py_compile通过。首轮diff发现README末尾空行，已修正并重查。真实package尚未安装。3046/47固定接口全部48行已全SHA取回，3048只读计划七项3646872791B/环境不变/exit0；3049显式应用已提交，尚未验收。
+
+- 2026-12-04T09:22:35+08:00 独立GSE220605规范单元（实施前）：只恢复原表D列cell-count真值，严格Composition坐标/header/6×6唯一来源与每M总和1；E/F原值保留并不混作primary。36表达sample严格18纯+18混合命名及三个重复，明确唯一Thp1→THP1别名；全部外层六个composition整体留出、每折只用其他五composition及纯参考。准备缓存需核对3027独立exit/config与每artifact全SHA。并在Slurm审计混合gene轴的Ensembl/符号/未知比例与样例，不把未知ID猜成符号、不默改source assembly。测试用六源合成表覆盖错列/重复/缺失/负数/非和1、样本命名/重复与外层隔离。先只身份/真值/ID审计，无真实预测及外层结果参与选协议。
+
+- 2026-12-04T09:24:52+08:00 独立规范实际验收：4项source/truth合成测试0.131秒OK，包含新6×6真值列/坐标/完整性及36库命名/六折整体组成隔离；模块与入口py_compile、diff检查通过。实际36库仍仅服务器处理，尚未预测或用外层挑协议。

@@ -151,3 +151,8 @@ subset of the existing training pure-reference wells for inner readout tuning.
 It keeps at least three training and one validation pure well per source;
 outer wells never enter this operation. The final fit can then reuse all
 original training labels after selection, as specified by the protocol.
+`independent_mixture.cell_number_truth` reads the exact original GSE220605
+Composition sheet (column D primary cell-number target; flow/scRNA measurements
+kept separately). `independent_sample_axes` enforces all 36 exact library names,
+the explicit Thp1/THP1 alias, and six leave-whole-composition-out folds. Preparation
+audits mixed Ensembl/symbol identities without guessing unknown identifiers.

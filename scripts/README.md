@@ -261,3 +261,8 @@ archive and every member before installing unchanged source, offline and without
 dependency resolution, only in `.venv-gf`. It checks installed Python/dictionary
 bytes, native imports, and the unchanged State environment fingerprint. Use a
 Slurm CPU job; this is package validation, not a model prediction result.
+`prepare_independent_mixture.py --run-id NAME` runs only in Slurm, checks the
+independent source audit and every artifact, preserves original truth measurement
+types, prepares six composition-held-out folds, and audits exact gene identities.
+It produces no prediction scores; freeze the comparison after inspecting units
+and ID coverage.
