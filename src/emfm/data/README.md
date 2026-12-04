@@ -185,3 +185,7 @@ records the native tokenizer's final vocabulary separately. Unresolved IDs are
 reported, never guessed. `original_task_blocks` preserves every measured sample
 and creates only the original training-pure reference pools; it exports no target
 fractions to tokenizer metadata.
+Resource assembly also accepts the explicit `.bin.sftp-partial` input suffix;
+these staging files remain unadopted until all part and publisher hashes pass.
+A whole resource may be a single temporary part with its publisher SHA. Source
+staging files are preserved and no intermediate verified filename is assumed.

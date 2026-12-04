@@ -8,9 +8,11 @@ import tempfile
 from .download import sha256_file
 
 
-def assemble_checked_parts(directory, destination, asset):
+def assemble_checked_parts(directory, destination, asset, part_suffix='.bin'):
     directory, destination = Path(directory), Path(destination)
     name = asset['filename']
+    if part_suffix not in ('.bin','.bin.sftp-partial'):
+        raise ValueError('Exact formal-part or temporary-incoming filename suffix required')
     if (Path(name).name != name or name in ('.', '..') or destination.name != name
             or type(asset['size']) is not int or asset['size'] <= 0
             or len(asset['sha256']) != 64 or any(c not in '0123456789abcdef' for c in asset['sha256'])):
@@ -37,7 +39,7 @@ def assemble_checked_parts(directory, destination, asset):
         return {'filename': name, 'size': asset['size'], 'sha256': asset['sha256'], 'already_present': True,
                 'parts': len(plan['parts']), 'full_publisher_sha256_verified': True}
     for part in plan['parts']:
-        path = directory / f"part-{part['index']:05d}.bin"
+        path = directory / f"part-{part['index']:05d}{part_suffix}"
         if path.is_symlink() or not path.is_file() or path.stat().st_size != part['size']:
             raise ValueError('All complete, regular resource parts must exist before assembly')
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -48,7 +50,7 @@ def assemble_checked_parts(directory, destination, asset):
         with os.fdopen(descriptor, 'wb') as output:
             for part in plan['parts']:
                 digest, size = hashlib.sha256(), 0
-                with (directory / f"part-{part['index']:05d}.bin").open('rb') as source:
+                with (directory / f"part-{part['index']:05d}{part_suffix}").open('rb') as source:
                     while block := source.read(2**20):
                         size += len(block)
                         digest.update(block)

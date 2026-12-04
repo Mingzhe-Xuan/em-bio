@@ -62,6 +62,16 @@ class ResourcePartTests(unittest.TestCase):
             plan['source_asset']={**asset,'sha256':'0'*64};(root/'manifest.json').write_text(json.dumps(plan))
             with self.assertRaisesRegex(ValueError,'exact publisher'):assemble_checked_parts(root,target,asset)
 
+    def test_unadopted_partial_inputs_still_require_complete_hashes_and_are_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);asset,_,payload=self.fixture(root);target=root/'formal'/asset['filename']
+            for path in root.glob('part-*.bin'):path.rename(Path(str(path)+'.sftp-partial'))
+            before={p.name:p.read_bytes() for p in root.glob('*.sftp-partial')}
+            with self.assertRaisesRegex(ValueError,'suffix'):assemble_checked_parts(root,target,asset,part_suffix='../bad')
+            result=assemble_checked_parts(root,target,asset,part_suffix='.bin.sftp-partial')
+            self.assertTrue(result['full_publisher_sha256_verified']);self.assertEqual(target.read_bytes(),payload)
+            self.assertEqual(before,{p.name:p.read_bytes() for p in root.glob('*.sftp-partial')})
+
     def test_slurm_entry_validates_metadata_before_adopting_and_records_resource_scope(self):
         path=Path(__file__).resolve().parents[1]/'scripts/assemble_model_parts.py'
         spec=importlib.util.spec_from_file_location('assemble_resource_entry',path)
@@ -83,4 +93,10 @@ class ResourcePartTests(unittest.TestCase):
                 done=json.loads(Path('runs/resource-adoption/tiny/completed.json').read_text())
                 self.assertEqual(done['commit'],'synthetic');self.assertEqual((model/asset['filename']).read_bytes(),payload)
                 self.assertTrue(done['model']['full_publisher_sha256_verified']);self.assertIn('no model loading',done['scope'])
+                for path in root.glob('part-*.bin'):path.rename(Path(str(path)+'.sftp-partial'))
+                second=Path('models/tiny-incoming');second.mkdir();(second/'config.json').write_bytes(metadata)
+                argv=['assemble','--parts-directory','parts','--model-dir',str(second),'--asset-manifest','assets.json','--run-id','incoming','--incoming-parts']
+                with patch.dict(os.environ,SLURM_JOB_ID='synthetic',EMFM_JOB_SOURCE_COMMIT='synthetic'),patch('sys.argv',argv),contextlib.redirect_stdout(io.StringIO()):entry.main()
+                done=json.loads(Path('runs/resource-adoption/incoming/completed.json').read_text())
+                self.assertTrue(done['incoming_parts']);self.assertEqual((second/asset['filename']).read_bytes(),payload)
             finally:os.chdir(previous)

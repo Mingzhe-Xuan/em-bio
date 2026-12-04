@@ -330,3 +330,6 @@ hyperparameter grid. Original 15-label count and native/raw predictions must
 reproduce before completion. Selected native checkpoints are saved/replayed;
 other fixed-space predictions and full selection recipes are preserved.
 Run via Slurm CPU; allocation seeds are not biological confidence intervals.
+For unadopted SFTP staging files use `assemble_model_parts.py --incoming-parts`.
+The same per-part and complete publisher checks apply before formal publication;
+the flag changes only the accepted temporary input filename suffix.
