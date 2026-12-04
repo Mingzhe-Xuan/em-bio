@@ -16,6 +16,16 @@ def calibration_prefix(rows, groups, sample_ids, budget, seed):
     return np.asarray(ordered[:budget],dtype=int)
 
 
+def calibration_composition_prefix(rows, groups, sample_ids, budget, seed):
+    """Select complete recipe groups in the same metadata order as library budgets."""
+    rows=np.asarray(rows,dtype=int);groups=np.asarray(groups)
+    ordered=calibration_prefix(rows,groups,sample_ids,len(rows),seed)
+    names=list(dict.fromkeys(groups[ordered].tolist()))
+    if type(budget) is not int or not 1<=budget<=len(names):
+        raise ValueError('Positive permitted composition budget required')
+    return ordered[np.isin(groups[ordered],names[:budget])]
+
+
 def allocation_predictions(weights, spaces, labels, fold, groups, selected, plan):
     from emfm.data.independent_task import logratio_source_yields
     from .count_mixture import rna_fractions_from_read_weights

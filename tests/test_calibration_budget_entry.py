@@ -44,21 +44,33 @@ class BudgetEntryTests(unittest.TestCase):
                             (readout,'source-readout',['readout','--run-id','readout-anchor','--representation-cache','fake-native'])]:
                         with patch.dict(os.environ,SLURM_JOB_ID=job),patch('sys.argv',argv):module.main()
                         Path('logs/job-'+job+'-status.json').write_text(json.dumps({'exit_code':0,'source_commit':'synthetic'}))
-                    argv=['budget','--run-id','budget-fixture','--protocol','budget.json','--representation-cache','fake-native',
-                          '--count-anchor','runs/independent-comparison/count-anchor','--readout-anchor','runs/independent-comparison/readout-anchor']
-                    with patch.dict(os.environ,SLURM_JOB_ID='fixture-budget'),patch('sys.argv',argv):entry.main()
-                    folder=Path('runs/calibration-budget/budget-fixture');done=json.loads((folder/'completed.json').read_text())
-                    self.assertEqual(done['full_budget_prediction_anchors_verified'],sorted(axes['folds']))
-                    rows=[json.loads(r) for r in (folder/'metrics.jsonl').read_text().splitlines()];self.assertEqual(len(rows),168)
-                    allocations=[json.loads(r) for r in (folder/'allocations.jsonl').read_text().splitlines()]
-                    self.assertEqual(len(allocations),24);self.assertEqual(done['unique_allocations_fitted'],len({a['case'] for a in allocations}))
-                    for a in allocations:
-                        self.assertEqual(len(a['selected_mixture_ids']),a['mixed_labels'])
-                        self.assertFalse(set(a['query_ids'])&(set(a['reference_ids'])|set(a['selected_mixture_ids'])))
-                    for name in axes['folds']:
-                        self.assertEqual(len({a['case'] for a in allocations if a['fold']==name and a['mixed_labels']==15}),1)
+                    for unit in ('library','composition'):
+                        if unit=='composition':
+                            group_plan=json.loads((ROOT/'configs/independent-composition-budget-v2.json').read_text())
+                            group_plan.update(composition_label_budgets=[1,5],allocation_seeds=[0,1])
+                            Path('budget.json').write_text(json.dumps(group_plan))
+                        run='budget-fixture-'+unit
+                        argv=['budget','--run-id',run,'--protocol','budget.json','--representation-cache','fake-native',
+                              '--count-anchor','runs/independent-comparison/count-anchor','--readout-anchor','runs/independent-comparison/readout-anchor']
+                        with patch.dict(os.environ,SLURM_JOB_ID='fixture-budget'),patch('sys.argv',argv):entry.main()
+                        folder=Path('runs/calibration-budget')/run;done=json.loads((folder/'completed.json').read_text())
+                        self.assertEqual(done['full_budget_prediction_anchors_verified'],sorted(axes['folds']))
+                        rows=[json.loads(r) for r in (folder/'metrics.jsonl').read_text().splitlines()];self.assertEqual(len(rows),168)
+                        allocations=[json.loads(r) for r in (folder/'allocations.jsonl').read_text().splitlines()]
+                        self.assertEqual(len(allocations),24);self.assertEqual(done['unique_allocations_fitted'],len({a['case'] for a in allocations}))
+                        for a in allocations:
+                            self.assertEqual(a['budget_unit'],unit)
+                            self.assertEqual(len(a['selected_mixture_ids']),a['calibration_libraries'])
+                            self.assertEqual(a['calibration_libraries'],a['mixed_labels'])
+                            if unit=='library':self.assertEqual(a['distinct_calibration_compositions'],min(a['mixed_labels'],5))
+                            else:
+                                self.assertEqual(a['calibration_libraries'],3*a['budget_value'])
+                                self.assertEqual(a['distinct_calibration_compositions'],a['budget_value'])
+                            self.assertFalse(set(a['query_ids'])&(set(a['reference_ids'])|set(a['selected_mixture_ids'])))
+                        for name in axes['folds']:
+                            self.assertEqual(len({a['case'] for a in allocations if a['fold']==name and a['mixed_labels']==15}),1)
                     broken=Path('runs/independent-comparison/count-anchor/M1/predictions.npz');broken.write_bytes(broken.read_bytes()+b'corrupt')
-                    argv[argv.index('budget-fixture')]='must-refuse'
+                    argv[argv.index(run)]='must-refuse'
                     with patch.dict(os.environ,SLURM_JOB_ID='fixture-budget'),patch('sys.argv',argv), \
                          patch('emfm.models.count_mixture.fit_count_mixture',side_effect=AssertionError('Anchor corruption must fail before fitting')):
                         with self.assertRaisesRegex(ValueError,'anchor artifact integrity'):entry.main()

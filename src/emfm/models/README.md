@@ -174,9 +174,15 @@ fill Safetensors omitted tied keys. Older publisher position/type buffers are
 registered persistently only after exact comparison to the native values.
 Native `get_embs` extracts the actual final layer, with original mean pooling
 and V2 CLS reported separately; no layer number from a larger variant is reused.
-`calibration_budget` allocates only permitted mixed training labels using nested
-composition-balanced SHA prefixes. It fits the unchanged count-yield correction
-and parent nested native/raw kernel readouts under identical label budgets.
+`calibration_budget` allocates only permitted mixed training libraries using nested
+composition-balanced SHA prefixes. The frozen v1 protocol counts measured libraries;
+three libraries sharing one known recipe are one composition annotation. The v2
+composition protocol selects whole recipe groups, retaining all three measured
+libraries for each selected composition in the same metadata-only group order.
+Outputs state both the library and distinct-composition counts. Legacy `mixed_labels`
+always means selected libraries, while `budget_value` uses the explicit `budget_unit`.
+It fits the unchanged count-yield correction and parent nested native/raw kernel
+readouts under identical available measurements and annotations.
 Even a one-composition budget uses inner validation and final refitting; outer
 labels never select samples or hyperparameters. Seeds measure allocation
 sensitivity, not biological replication. Full-budget predictions must reproduce

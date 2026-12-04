@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "parent_protocol": "configs/independent-cellmix-v1.json",
+  "budget_unit": "composition",
+  "composition_label_budgets": [1, 2, 3, 5],
+  "allocation_seeds": [0, 1, 2, 3, 4],
+  "allocation": "Same training-only SHA group order as library-budget v1; reveal all three measured libraries for each selected recipe; nested group prefixes",
+  "readout": "Unchanged parent linear/RBF and inner composition CV; final 18 pure references plus all libraries from the selected recipes",
+  "count": "Unchanged all-gene SQUAREM likelihood and group-balanced log-ratio yields fitted only from selected recipe measurements",
+  "full_budget_gate": "All five training compositions comprise the same 15 libraries and must reproduce exact successful original count and representation predictions",
+  "scope": "Post-pilot composition-label budget diagnostic; all six outer folds, five allocations and budgets. Repeated libraries sharing a recipe are not independent annotations or biological replicates. Compared with frozen library-budget v1 to distinguish recipe diversity from repeated measurements. No new EM algorithm claim."
+}

@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 import numpy as np
 from emfm.data.independent_mixture import cell_number_truth,independent_sample_axes
-from emfm.models.calibration_budget import calibration_prefix,allocation_predictions
+from emfm.models.calibration_budget import calibration_prefix,calibration_composition_prefix,allocation_predictions
 from test_independent_truth import synthetic_table
 
 
@@ -45,3 +45,21 @@ class BudgetTests(unittest.TestCase):
                 for key in model:np.testing.assert_array_equal(model[key],after_models[name][key])
             self.assertEqual(selections,after_selection)
             for key in gain:np.testing.assert_array_equal(gain[key],after_gain[key])
+
+    def test_composition_budget_keeps_all_repeats_and_distinguishes_three_library_designs(self):
+        ids,axes,_=self.fixture();fold=axes['folds']['M1'];rows=fold['training_mixture'];groups=axes['groups']
+        one=calibration_composition_prefix(rows,groups,ids,1,0)
+        three_libraries=calibration_prefix(rows,groups,ids,3,0)
+        self.assertEqual(len(one),3);self.assertEqual(len(np.unique(groups[one])),1)
+        self.assertEqual(len(three_libraries),3);self.assertEqual(len(np.unique(groups[three_libraries])),3)
+        previous=set()
+        changed=ids.copy();changed[fold['evaluation']]=['new-a','new-b','new-c']
+        for n in (1,2,3,5):
+            chosen=calibration_composition_prefix(rows,groups,ids,n,0)
+            self.assertEqual(len(chosen),3*n);self.assertEqual(len(np.unique(groups[chosen])),n)
+            self.assertTrue(previous<=set(chosen));previous=set(chosen)
+            np.testing.assert_array_equal(chosen,calibration_composition_prefix(rows[::-1],groups,changed,n,0))
+            for group in np.unique(groups[chosen]):self.assertEqual(set(chosen[groups[chosen]==group]),set(rows[groups[rows]==group]))
+        self.assertEqual(set(chosen),set(rows))
+        for n in (0,6,True):
+            with self.assertRaises(ValueError):calibration_composition_prefix(rows,groups,ids,n,0)

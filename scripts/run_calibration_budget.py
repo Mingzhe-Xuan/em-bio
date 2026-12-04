@@ -1,4 +1,4 @@
-"""Matched calibration-label budgets on the unchanged independent mixture task."""
+"""Matched calibration-library or composition budgets on the independent task."""
 import argparse
 import hashlib
 import json
@@ -32,12 +32,17 @@ def main():
     from emfm.data.independent_embedding import load_independent_representation
     from emfm.models.count_mixture import fit_count_mixture
     from emfm.models.deconvolution_baselines import log_library_counts,fraction_mse,predict_ridge,predict_rbf
-    from emfm.models.calibration_budget import calibration_prefix,allocation_predictions
+    from emfm.models.calibration_budget import calibration_prefix,calibration_composition_prefix,allocation_predictions
     started=perf_counter();plan=json.loads(args.protocol.read_text());parent_path=Path(plan['parent_protocol']);parent=json.loads(parent_path.read_text())
-    if (plan['schema_version']!=1 or plan['mixture_label_budgets']!=sorted(set(plan['mixture_label_budgets']))
-            or plan['mixture_label_budgets'][0]<1 or plan['mixture_label_budgets'][-1]!=15
+    if plan['schema_version']==1:
+        unit='library';budgets=plan['mixture_label_budgets'];full_budget=15;allocate=calibration_prefix
+    elif plan['schema_version']==2 and plan.get('budget_unit')=='composition':
+        unit='composition';budgets=plan['composition_label_budgets'];full_budget=5;allocate=calibration_composition_prefix
+    else:raise ValueError('Explicit supported calibration budget unit required')
+    if (not budgets or any(type(n) is not int for n in budgets) or budgets!=sorted(set(budgets))
+            or budgets[0]<1 or budgets[-1]!=full_budget
             or not plan['allocation_seeds'] or len(set(plan['allocation_seeds']))!=len(plan['allocation_seeds'])):
-        raise ValueError('Complete fixed calibration budgets including original15-label anchor required')
+        raise ValueError('Complete fixed calibration budgets including original15-library anchor required')
     data,folds,source=load_independent_cache(parent);labels=data['labels'];ids=data['sample_ids'];groups=data['groups']
     arrays,_,rep_config,rep=load_independent_representation(args.representation_cache,sha256_file(parent_path),ids)
     count_config,count_done=successful_run(args.count_anchor);anchor_config,anchor_done=successful_run(args.readout_anchor)
@@ -65,8 +70,11 @@ def main():
     serialize=lambda v:v.tolist() if hasattr(v,'tolist') else v
     for name,fold in folds.items():
         for seed in plan['allocation_seeds']:
-            for budget in plan['mixture_label_budgets']:
-                selected=calibration_prefix(fold['training_mixture'],groups,ids,budget,seed);key=(name,tuple(sorted(selected)))
+            for budget in budgets:
+                selected=allocate(fold['training_mixture'],groups,ids,budget,seed);key=(name,tuple(sorted(selected)))
+                allocation_size={'budget_unit':unit,'budget_value':budget,'calibration_libraries':len(selected),
+                                 'distinct_calibration_compositions':len(np.unique(groups[selected])),
+                                 'mixed_labels':len(selected)}
                 if key not in cache:
                     one=perf_counter();predictions,gain,selections,models=allocation_predictions(weights,spaces,labels,fold,groups,selected,parent)
                     case=hashlib.sha256((name+':'+','.join(str(i) for i in sorted(selected))).encode()).hexdigest()[:20]
@@ -80,7 +88,7 @@ def main():
                     (folder/'calibration.json').write_text(json.dumps(gain,default=serialize,indent=2))
                     cache[key]=(case,predictions,perf_counter()-one)
                 case,predictions,seconds=cache[key]
-                if budget==15 and name not in anchors:
+                if budget==full_budget and name not in anchors:
                     with np.load(args.count_anchor/name/'predictions.npz',allow_pickle=False) as old:
                         np.testing.assert_array_equal(old['cell_ids'],ids[fold['evaluation']])
                         np.testing.assert_allclose(old['squarem_cell_calibrated'],predictions['count-calibrated'],atol=1e-8,rtol=1e-8)
@@ -89,11 +97,11 @@ def main():
                         for feature in spaces:np.testing.assert_allclose(old[feature],predictions[feature],atol=1e-8,rtol=1e-8)
                         np.testing.assert_allclose(old['native-inner-selected'],predictions['native-inner-selected'],atol=1e-8,rtol=1e-8)
                     anchors.add(name)
-                allocations.append({'fold':name,'allocation_seed':seed,'mixed_labels':budget,'case':case,
+                allocations.append({'fold':name,'allocation_seed':seed,**allocation_size,'case':case,
                     'reference_ids':ids[fold['reference']].tolist(),'selected_mixture_ids':ids[selected].tolist(),'query_ids':ids[fold['evaluation']].tolist()})
                 for model,prediction in predictions.items():
                     mse=fraction_mse(prediction,labels[fold['evaluation']],groups[fold['evaluation']])
-                    metrics.append({'fold':name,'allocation_seed':seed,'mixed_labels':budget,'model':model,'nominal_fraction_macro_mse':mse,
+                    metrics.append({'fold':name,'allocation_seed':seed,**allocation_size,'model':model,'nominal_fraction_macro_mse':mse,
                         'nominal_fraction_macro_rmse':float(np.sqrt(mse)),'case':case,'cached_unique_fit_seconds':seconds,'scope':plan['scope']})
         print('budget_outer_fold_complete='+name,flush=True)
     if anchors!=set(folds):raise ValueError('Every original full-budget anchor must reproduce')
