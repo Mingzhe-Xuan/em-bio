@@ -199,3 +199,7 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T15:35Z：持久空间保护阻止v2提交（无receipt），实际盘6.60GB而tmpfs135.11GB，进入相同完整审计的私有RAM输出阶段；c1e28ad已测试发布，待限定可取回的节点Slurm运行及全部SHA取回。
 
 - 2026-12-04T15:48Z Slurm3231 full evidence adopted; original159 GSM_rna-to-Subject matches verified159 unique donors, only156 FACS. Strict reference label-table support now passes5 native-R synthetic/controller tests, pending published source and Slurm re-audit. Real target denominator and class coverage still uncertified; original goal active.
+
+- 2026-12-04T15:54Z Clinical3232 exit0 and all29 SFTP audit records adopted; explicit114 labels map one-to-one across6 classes (B20/Mono20/NK14/Neutrophils20/CD4T20/CD8T20). Missing mDC and non-equivalence of Granulocytes vs Neutrophils remain explicit;156 real paired donors not model result. Enter second-family encoding implementation while exact-prefix V1 SFTP resumes; no native model yet.
+
+- 2026-12-04T16:03Z Full Geneformer encoding entry and verified cache unit complete locally:4 provenance/controller plus4 existing strict native-view tests passed, all original rows/pools and fixed last/penultimate views required. It does not establish real GPU or task accuracy. Clinical v3 fully adopted; reference/gating limitations now recorded. Next publish source, inspect system SFTP outcome, then only on full bytes submit publisher assembly and native integration via Slurm; retain original cancer104M and real-blood evaluation scope.

@@ -223,3 +223,5 @@ original Subject/GSM/SRR metadata. It accepts only complete unambiguous literal
 joins, records repeated donors as groups, and reports original nested flow
 totals without rescaling them. Matching donor identifiers does not certify flow
 denominators or a model evaluation split. Prefix guessing is not performed.
+
+`geneformer_embeddings` verifies independently successful native integration and complete label-free embedding caches. All artifacts are hashed; replay binds exact token-input config and publisher manifest. V1 mean and V2 mean/CLS views retain last and penultimate layers and original explicit row order, including interleaved reference pools. Incomplete, extra, nonfinite views or duplicate axes are rejected. This certifies representation integrity, not task accuracy.

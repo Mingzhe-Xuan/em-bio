@@ -408,3 +408,5 @@ This preserves persistent disk scratch. Record the actual output path from
 `config.json`/submission, retrieve every artifact with full SHA before scientific
 adoption, and then remove only that exact task-owned run. Source matrices stay
 unchanged in task data; no existing output is overwritten.
+
+`encode_geneformer.py --input-dir <native-input> --model-dir <publisher-model> --asset-manifest <pinned-assets> --integration-dir <successful-native-integration> --run-id <unique-id>` runs via `scripts/slurm_gf.sh` with one allocated GPU. Same-input native replay must independently succeed first. It encodes every measured row and pure pool with fixed native last/penultimate mean (plus V2 CLS) views, preserves explicit axes, verifies replay rows at1e-4 and records synchronized GPU time, peak allocation and full artifact hashes. Batch size defaults to4. No labels, task fitting or accuracy claims are involved.
