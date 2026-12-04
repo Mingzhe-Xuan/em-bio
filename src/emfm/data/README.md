@@ -178,3 +178,10 @@ publishes with an atomic link that refuses to overwrite an existing target.
 Existing valid targets are fully reverified. Failures preserve all source parts
 and existing formal files; only this call's temporary assembly file is removed.
 Use `scripts/assemble_model_parts.py` in Slurm for real model assets.
+`geneformer_inputs` verifies the pinned installed native code/dictionaries before
+tokenizer construction. It converts exact symbols/versioned Ensembl IDs into
+original Ensembl IDs, merges shared columns, keeps original library totals, and
+records the native tokenizer's final vocabulary separately. Unresolved IDs are
+reported, never guessed. `original_task_blocks` preserves every measured sample
+and creates only the original training-pure reference pools; it exports no target
+fractions to tokenizer metadata.

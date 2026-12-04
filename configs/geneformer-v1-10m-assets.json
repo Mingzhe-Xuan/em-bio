@@ -1,0 +1,27 @@
+{
+  "repository": "ctheodoris/Geneformer",
+  "revision": "1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+  "variant": "Geneformer-V1-10M",
+  "hash_source": "Pinned official HF API; full publisher LFS SHA for weights, config Git blob verification",
+  "assets": [
+    {
+      "filename": "config.json",
+      "size": 565,
+      "sha256": "9cf69ca3bdb0215c4188b54c451b6f02adfe68b8f66011a57d0f32845133fd4b",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V1-10M/config.json",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V1-10M/config.json",
+      "publisher_git_blob_sha1": "d131b7026d684013f988cc9e3dcae2e5a284bc0e",
+      "publisher_lfs_sha256": null
+    },
+    {
+      "filename": "model.safetensors",
+      "size": 41183536,
+      "sha256": "a5e33a757431643b3697de7ef6127950cdc49e06e58d4266b3a3ab191b683f14",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V1-10M/model.safetensors",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V1-10M/model.safetensors",
+      "publisher_git_blob_sha1": "c06bc0c9f7517d5db759187f65d27bacc76eb631",
+      "publisher_lfs_sha256": "a5e33a757431643b3697de7ef6127950cdc49e06e58d4266b3a3ab191b683f14"
+    }
+  ],
+  "scope": "Original V1; excludes malignant/immortalized pretraining. Additional family control, cancer 104M remains required. Resource-only local work."
+}

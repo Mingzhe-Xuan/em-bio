@@ -312,3 +312,9 @@ ordinary synthetic signature tests remain offline and independent of that cache.
 ... --run-id ...` verifies small publisher metadata and assembles all SFTP model
 parts against both part hashes and the full publisher SHA256. Run through Slurm
 CPU; resource adoption does not count as model inference or a comparison result.
+`prepare_geneformer_inputs.py --dataset cellbench|gse220605 --model-version V1|V2
+--run-id NAME` runs the fixed original Geneformer tokenizer and saves all exact
+sample IDs, pure-reference pool IDs, native vocabulary mapping and token datasets.
+Run with `sbatch scripts/slurm_gf.sh ...` in the existing isolated `.venv-gf`;
+this wrapper requests CPU by default and writes durable exit/source records.
+Tokenization is preparation, not model inference or a scientific comparison.
