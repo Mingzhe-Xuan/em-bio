@@ -1,0 +1,9 @@
+{
+  "purpose": "One bounded new-domain availability probe after stage-logged SFTP byte-window stalls; full publisher SHA remains mandatory for future adoption",
+  "mirror_documentation": "https://hf-mirror.com/",
+  "requests": [
+    {"name":"hfmirror_v1_config", "url":"https://hf-mirror.com/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V1-10M/config.json"},
+    {"name":"hfmirror_v1_weights_range", "url":"https://hf-mirror.com/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V1-10M/model.safetensors"},
+    {"name":"hfmirror_cancer_weights_range", "url":"https://hf-mirror.com/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/model.safetensors"}
+  ]
+}

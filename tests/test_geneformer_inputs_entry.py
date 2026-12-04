@@ -60,6 +60,15 @@ class NativeInputEntryTests(unittest.TestCase):
                         data=load_from_disk(str(folder/'tokens.dataset'));self.assertEqual(data['sample_id'],sum((b['sample_ids'] for b in blocks),[]))
                         self.assertEqual(set(data.column_names),{'sample_id','kind','input_ids','length'})
                         self.assertEqual(done['tokenizer']['model_input_size'],2048 if version=='V1' else 4096)
+                        Path('logs').mkdir(exist_ok=True)
+                        Path('logs/job-synthetic-status.json').write_text(json.dumps({'exit_code':0,'source_commit':'synthetic'}))
+                        from emfm.data.geneformer_inputs import load_native_token_cache
+                        loaded,axes,_,_=load_native_token_cache(folder)
+                        self.assertEqual(loaded['sample_id'],axes['sample_ids'].tolist())
+                        artifact=folder/'axes.npz'
+                        artifact.write_bytes(artifact.read_bytes()+b'corrupt')
+                        with patch('datasets.load_from_disk',side_effect=AssertionError('Corruption must be rejected before Arrow parsing')):
+                            with self.assertRaisesRegex(ValueError,'integrity'):load_native_token_cache(folder)
                     Tokenizer.drop=True
                     with patch('sys.argv',['entry','--dataset','cellbench','--model-version','V2','--run-id','dropped']):
                         with self.assertRaisesRegex(ValueError,'survive'):entry.main()

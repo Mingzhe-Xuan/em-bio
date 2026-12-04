@@ -318,3 +318,8 @@ sample IDs, pure-reference pool IDs, native vocabulary mapping and token dataset
 Run with `sbatch scripts/slurm_gf.sh ...` in the existing isolated `.venv-gf`;
 this wrapper requests CPU by default and writes durable exit/source records.
 Tokenization is preparation, not model inference or a scientific comparison.
+`check_geneformer_native.py --input-dir ... --model-dir ... --asset-manifest ...
+--run-id ...` validates complete published assets, strict retained tensors and
+two unsupervised native input rows against the author's original loader and
+extractor at tolerance 1e-4. Submit with `sbatch --gpus=1 scripts/slurm_gf.sh ...`.
+Keep this integration gate separate from full cache construction and evaluation.

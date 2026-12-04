@@ -52,3 +52,5 @@
 - 2026-12-04T09:47:04+08:00 Windows资源父helper可能在已communicate等待子结束后因GBK输出U+FFFD而抛错，不能将父输出失败误判为远端文件损坏或盲重启代理。父/child显式PYTHONIOENCODING=utf-8与stdout errors=backslashreplace，并保存失败输出再恢复同SHA断点。修改下一子进程脚本必须用临时文件原子replace，避免活跃父循环启动时读取半写代码。
 - 2026-12-04T12:53:42.000+08:00 PowerShell默认不因外部python非零退出而终止后续命令，最后git diff --check成功会掩盖前面SyntaxError。文档追加优先使用UTF8 apply_patch；外部命令必须逐项检查退出码再执行依赖的commit/push，不能用整段shell最后exit_code推断每条命令成功。本次未导致错误代码发布，但验收记录需补记。
 - 2026-12-04T13:24:00+08:00 数值型作者DWLS原实现含1e-6预测floor和绝对迭代tol，签名与query应显式使用相同CPM尺度，不能无说明把单位和为1的概率传入再声称复现。本项目将未改作者四函数隔离在models/author_dwls，资源完整性在执行前验证；原R包与作者Python实现分别标注。任务控制器的科学有效性（训练角色、校准及query隔离）独立于作者函数数学测试检查。
+- 2026-12-04T14:13:03.000+08:00 Geneformer V1发布含bert.embeddings.position_ids，新版Transformers默认将此buffer排除state_dict；必须核对与原架构arange值/shape/dtype完全一致后保留为persistent，而非丢弃所有unexpected keys。Safetensors共享decoder别名缺失只能由模型对象真实共享storage证明，不能按名字猜测/随机初始化补独立权重。固定原生BERT及作者extractor须经GPU原生loader重放，tiny本地兼容测试不等于服务器已验。
+- 2026-12-04T14:13:03.000+08:00 Windows打开的HF Arrow数据通常被memory-map，不能原地写坏作为负测试；可损坏同一manifest中的未映射轴文件，验证在任何Arrow解析前拒绝。科研Arrow输出保持只读。SFTP窗口ACK可能远慢于登录/metadata，阶段时间必须分开记录，不能把大传输慢误归因于1080未绑定或重复重启健康代理。

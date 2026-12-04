@@ -168,3 +168,9 @@ publisher Git blob, then compiles four unchanged author FunctionDef nodes. This
 is the author's Python implementation, distinct from the original DWLS R package.
 It keeps original defaults and uses explicit CPM-scale pure-reference signatures,
 avoiding numerical floors being applied to unit-sum probabilities by accident.
+`geneformer_embedding` instantiates the exact publisher BERT architecture and
+loads every serialized tensor strictly. Only actual shared-storage aliases may
+fill Safetensors omitted tied keys. Older publisher position/type buffers are
+registered persistently only after exact comparison to the native values.
+Native `get_embs` extracts the actual final layer, with original mean pooling
+and V2 CLS reported separately; no layer number from a larger variant is reused.

@@ -84,3 +84,27 @@ def original_task_blocks(dataset):
                        'sample_ids':ids+pool_ids,'kinds':['measured']*len(ids)+['reference-pooled']*len(pool_ids)})
     else:raise ValueError('Original frozen mixture task required')
     return blocks,{'protocol_sha256':sha256_file(path),'source_config_sha256':done['config_sha256']}
+
+
+def load_native_token_cache(directory):
+    from datasets import load_from_disk
+    directory=Path(directory);c=json.loads((directory/'config.json').read_text());d=json.loads((directory/'completed.json').read_text())
+    status=json.loads(Path('logs/job-'+d['job_id']+'-status.json').read_text())
+    if (status['exit_code']!=0 or status['source_commit']!=d['commit'] or c['commit']!=d['commit']
+            or c['job_id']!=d['job_id'] or sha256_file(directory/'config.json')!=d['config_sha256']
+            or c['model_version'] not in ('V1','V2') or not {'axes.npz','coverage.json'}<=set(d['artifacts'])):
+        raise ValueError('Exact independently successful native tokenizer cache required')
+    for name,r in d['artifacts'].items():
+        relative=Path(name)
+        if relative.is_absolute() or '..' in relative.parts:raise ValueError('Safe native cache artifacts required')
+        p=directory/relative
+        if p.is_symlink() or p.stat().st_size!=r['size'] or sha256_file(p)!=r['sha256']:
+            raise ValueError('Full native token cache integrity required')
+    with np.load(directory/'axes.npz',allow_pickle=False) as z:axes={k:z[k] for k in z.files}
+    data=load_from_disk(str(directory/'tokens.dataset'));ids=axes['sample_ids'].tolist();kinds=axes['kinds'].tolist()
+    if (set(data.column_names)!={'sample_id','kind','input_ids','length'} or data['sample_id']!=ids or data['kind']!=kinds
+            or len(set(ids))!=len(ids) or len(ids)!=d['total_samples'] or kinds.count('measured')!=d['measured_samples']
+            or kinds.count('reference-pooled')!=d['pure_reference_pools']
+            or any(n!=len(t) or n<1 or n>c['tokenizer']['model_input_size'] for n,t in zip(data['length'],data['input_ids']))):
+        raise ValueError('Complete exact label-free native token row axes required')
+    return data,axes,c,d
