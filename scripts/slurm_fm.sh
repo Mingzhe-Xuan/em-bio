@@ -34,4 +34,7 @@ task_finish() {
   exit "$task_exit"
 }
 trap task_finish EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 .venv-fm/bin/python "$@"
