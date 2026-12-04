@@ -1,0 +1,22 @@
+{
+  "schema_version":1,
+  "datasets":["cellbench","gse220605"],
+  "models":["state-se100m","state-se600m"],
+  "rank":8,
+  "alpha":8,
+  "ridge_alphas":[0.01,0.1,1,10,100,1000],
+  "adapter_learning_rates":[0.0001,0.001],
+  "head_learning_rate":0.01,
+  "steps":[25,100],
+  "include_zero_step":true,
+  "batch_size":8,
+  "gradient_clip":1.0,
+  "weight_decay":0.0001,
+  "seed":0,
+  "initialization":"Same frozen native full representation; training-only standardized ridge, alpha selected on inner validation; use its coefficients/target mean to initialize a differentiable simplex-projected linear head. Zero residual adapters leave original model unchanged.",
+  "cellbench_inner":"Same SHA pure-reference split as strong readout: remaining pure+mix1 training; held pure+mix2 validation; final refit all original pure+mix1+2. Original eight amount/platform folds retained.",
+  "independent_inner":"Per source, reserve one of three pure libraries by SHA. Reserve one complete composition among the five outer-training mixtures by SHA. Inner training uses remaining pure+other four compositions; validation uses reserved pure+whole composition. Final all18 pure+15 mixture labels. Retain original five-inner-composition kernel baseline too.",
+  "selection":"Equal-composition validation MSE only; 0-step first then fixed LR/step candidates. Final refit resets original adapters, uses selected ridge alpha/LR/steps and all original final-training labels. Outer labels never select candidates.",
+  "training_sampler":"Uniform composition group, then uniform permitted training library within group; fixed seed and same minibatches for learning-rate candidates",
+  "scope":"Post-pilot finite-budget native LoRA task adaptation control, not novel method or full-parameter optimization. No pseudomixtures in this protocol. Preserve all original stronger frozen controls/negative results. Separate integration smoke must pass before actual scientific submission."
+}

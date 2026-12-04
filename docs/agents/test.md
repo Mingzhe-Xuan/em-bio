@@ -560,3 +560,9 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T11:54:41+08:00 小预算任务适配单元（实施前）：为挑战冻结表示不足，加入标准低秩权重适配（只作强baseline，不冒称新算法），原生SE strict全部base权重冻结，qkv/out_proj/feedforward/输入输出Linear上rank8残差，FP32适配器+任务simplex head，native BF16推理路径保持；不写全base副本以应对共享盘限制。先在tiny Torch Linear/attention夹具验初始与base逐值一致、base无grad/无修改、adapter真学习、保存增量/头部重放及目标路径/shape拒绝。真实GPU集成先1–2步scope=integration-smoke-only，不计胜负；正式再冻结同训练标签/内层选择LR及步数、全部外层、原baseline保留，额外伪混合另记。LoRA/有限步适配不能冒称全参数充分优化，后续是否需要full fine-tuning据证据处理。
 
 - 2026-12-04T12:02:40+08:00 低秩/原生输入适配实际验收：2项tiny Torch测试6.060秒OK，初始与原base逐值一致、100步合成学习/原weight与version无改变且无grad、完整adapter清单/weights-only存档重放、原生包装梯度/错axis拒绝；入口/两module py_compile、diff通过。真实两步GPU尚未提交，不记科研胜负。资源诊断配置先起草后补记计划（非预注册）：独立癌症104M对象此前未跑compute-direct，距正常316M路线故障已数小时，做一次≤1024B公开HTTPS探针并保留原class+reason，body/签名URL不输出。原probe2项0.691秒OK，不能把返回前缀当完整权重。
+
+- 2026-12-04T12:08:17+08:00 正式native适配单元（实施前）：保留原8/6外层及最终标签预算。CellBench沿用强pure/mix1内训、pure-held+mix2验证；独立每fold训练pure按固定SHA每源留1/3作验证，另五训练组成固定SHA选一完整组成验证，剩余训练，最终全部18+15refit。原全五折kernel对照保留。FP32标准rank8/alpha8 LoRA，冻结原base；以同内层最优ridge初始化线性simplex head，包含0步候选，LR1e-4/1e-3、检查25/100步、headLR1e-2、batch8、AdamW1e-4、clip1。只用内层选候选，最终从同初始adapter重新fit所有原标签，不按query调参；step0在验证最优可保留但不冒称微调有效。测试：分组/外层及训练统计隔离、Torch单纯形投影与NumPy一致和梯度、候选选择/最终重放及query标签改动不影响拟合。先真实2步integration成功再排正式；预算化适配不代表全参数充分优化。
+
+- 2026-12-04T12:11:28+08:00 资源连接复用实际验收：独立片68同一已gate连接继续写，2MiB完整SHA通过28.797秒（旧双连接常47–128秒），prefix/512KiB每handle确认及240秒硬上限未变。原父已退出，probe已结束，未来helper原子替换后从69完整断点恢复；无科学模型采用。正式adaptation role合成1项0.153秒通过：每fold24内训/9验证/33最终、每源2/1参考、整组成验证及query身份不影响选择。
+
+- 2026-12-04T12:25:07+08:00 正式适配实现验收：Torch投影/外层label变动不影响训练2项9.976秒OK；完整六fold控制器（真实GPU仅用tiny CPU stub模拟IO/选模，训练核另独立测试）1项1.973秒OK，12行、所有candidate/最终33-label预算/仅inner选25步与LR及存档重放通过；roles1项0.153秒OK，三模块/入口py_compile及diff检查。两真实GPU集成3094/95均全SHA验收exit0/原生差0/72张量更新/原base不变，仍非胜负。输入负控制四job全SHA采用，原native逐值相同而encoded好于bag核；文档撤回不受支持的编码信息损失归因。

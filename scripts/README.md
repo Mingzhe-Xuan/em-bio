@@ -289,3 +289,7 @@ not a new primary method or an assertion that encoding must lose information.
 training rows from one fold. It verifies native token replay, finite gradients,
 unchanged frozen weights and adapter-only checkpoint replay. Its explicit
 integration-smoke-only scope excludes it from scientific model comparisons.
+`run_native_proportion_adaptation.py` follows the frozen finite-budget protocol,
+requires a successful exact-input GPU integration record, retains zero-step
+adaptation as an inner-selected candidate, refits on the original final labels,
+and verifies adapter-only checkpoint replay on every original outer fold.

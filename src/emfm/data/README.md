@@ -168,3 +168,7 @@ full artifact checksums and exact sample order before any readout comparison.
 and actual quantized weights. It preserves zero-weight token presence/repetition
 and separates the learned CLS token. Repeated gene tokens must have the same
 weight. Original and recaptured native outputs are checked before attribution.
+`adaptation_roles` defines the independent native adaptation control's fixed
+training-only pure-library and whole-composition validation split. Its final
+label budget remains all 18 pure references plus 15 permitted mixtures; the
+original five-inner-composition kernel protocol remains a separate strong control.

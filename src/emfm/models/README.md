@@ -159,3 +159,7 @@ State Linear layout. It freezes every original weight, installs FP32 low-rank
 residuals initialized to exactly zero output, and verifies complete adapter-only
 checkpoints before restoring any tensor. It does not replace strict initial
 publisher-weight loading or represent full-parameter fine-tuning as completed.
+`proportion_adaptation` initializes a simplex-projected native head from a
+training-only ridge readout, trains standard adapters/head with composition-balanced
+batches, and keeps validation selection separate from final refitting. No query
+labels enter the fitting engine. The original frozen controls remain available.
