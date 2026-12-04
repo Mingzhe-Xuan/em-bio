@@ -570,3 +570,5 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T12:34:49+08:00 独立冷启动成本单元（实施前）：新增squarem-only flag，默认完整66行/原solver/HPO保留；flag只加速EM和同六fold校准/评分18行（uniform/raw/cal），记录包括imports/cache校验/保存的main秒及Linux RSS。合成验证默认66/flag18、相同预测、flag不调用其他solver/ridge；真实仅Slurm，all-original/native-vocabulary三support分别新run，不把共享solver秒冒称完整单管线成本。上轮最后工具被续接中断，此计划以实际文件追加为准。
 
 - 2026-12-04T12:42:25+08:00 独立单管线成本实际检查：合成完整入口1项14.862秒OK，默认66行保持、standalone恰18行、只18个squarem拟合且禁止调用readout/其他solver；两个模式全部共同预测逐值相同。入口py_compile/diff通过，实际冷启动新run尚未跑。v29新增52小文件SFTP全SHA采用，累计1594；3098/99各8/6fold全部exit0/重放成功，但14fold均选择0步且正步数内层误差饱和，不能当稳定微调基线成功。
+
+- 2026-12-04T12:43:50+08:00 稳定任务适配v2（实施前）：v1所有14fold在inner出现one-hot饱和，不能宣称FM已充分适配。保留v1与原best冻结管线，新v2训练使用未投影线性分数MSE（仅评价投影，避免角点零梯度），adapterLR1e-6/1e-5/1e-4×headLR1e-5/1e-4/1e-3，检查1/5/25/100步且保留0步，其他标签/outer/初始化不变。先仅首个固定fold做inner-only GPU诊断，不输出query预测或outer分数；确认梯度有限/训练loss下降/val不饱和，再全fold比较，不能用外层选超参。测试证明错误饱和投影训练梯度为0但raw-MSE有恢复梯度；旧v1默认行为保留；headLR网格按inner选择/最终复位，inner-only明确无query预测文件。

@@ -25,17 +25,21 @@ class NativeFractionReadout(nn.Module):
         self.register_buffer('feature_mean',torch.as_tensor(ridge['feature_mean'],device=device,dtype=torch.float32))
         self.register_buffer('feature_scale',torch.as_tensor(ridge['feature_scale'],device=device,dtype=torch.float32))
 
-    def forward(self, ids, weights, masks):
+    def raw_scores(self, ids, weights, masks):
         embedding=native_token_embeddings(self.encoder,ids,weights,masks)
-        return project_simplex_torch(self.head((embedding-self.feature_mean)/self.feature_scale))
+        return self.head((embedding-self.feature_mean)/self.feature_scale)
+
+    def forward(self, ids, weights, masks):
+        return project_simplex_torch(self.raw_scores(ids,weights,masks))
 
 
-def predict_fraction_readout(model, tokens, rows, batch_size):
+def predict_fraction_readout(model, tokens, rows, batch_size, raw=False):
     model.eval();values=[];rows=np.asarray(rows,dtype=int)
     with torch.no_grad():
         for start in range(0,len(rows),batch_size):
             r=rows[start:start+batch_size]
-            values.append(model(tokens['token_ids'][r],tokens['weights'][r],tokens['masks'][r]).cpu().numpy())
+            function=model.raw_scores if raw else model
+            values.append(function(tokens['token_ids'][r],tokens['weights'][r],tokens['masks'][r]).cpu().numpy())
     return np.concatenate(values)
 
 
@@ -55,14 +59,21 @@ def train_fraction_readout(model, tokens, labels, groups, rows, plan, learning_r
     for step in range(1,steps+1):
         model.train();batch=rng.choice(rows,size=plan['batch_size'],replace=True,p=prob)
         optimizer.zero_grad(set_to_none=True)
-        predicted=model(tokens['token_ids'][batch],tokens['weights'][batch],tokens['masks'][batch])
+        raw_objective=plan.get('training_objective')=='unprojected-mse'
+        # Projected MSE can have zero gradient at an incorrect simplex vertex.
+        function=model.raw_scores if raw_objective else model
+        predicted=function(tokens['token_ids'][batch],tokens['weights'][batch],tokens['masks'][batch])
         truth=torch.as_tensor(labels[batch],device=device,dtype=torch.float32);loss=torch.mean((predicted-truth)**2)
         if not torch.isfinite(loss):raise FloatingPointError('Finite native adaptation loss required')
         loss.backward();norm=torch.nn.utils.clip_grad_norm_(parameters,plan['gradient_clip'])
         if not torch.isfinite(norm):raise FloatingPointError('Finite adaptation gradients required')
         optimizer.step()
         if step in plan['steps']:
-            record={'steps':step,'adapter_learning_rate':float(learning_rate),'training_loss_last_batch':float(loss.detach().cpu())}
+            record={'steps':step,'adapter_learning_rate':float(learning_rate),'head_learning_rate':float(plan['head_learning_rate']),
+                    'training_loss_last_batch':float(loss.detach().cpu()),'training_objective':plan.get('training_objective','projected-mse')}
+            if raw_objective:
+                raw_scores=predict_fraction_readout(model,tokens,rows,plan['batch_size'],raw=True)
+                record['training_macro_raw_mse']=fraction_mse(raw_scores,labels[rows],groups[rows])
             if validation is not None:
                 values=predict_fraction_readout(model,tokens,validation,plan['batch_size'])
                 record['validation_macro_mse']=fraction_mse(values,labels[validation],groups[validation])

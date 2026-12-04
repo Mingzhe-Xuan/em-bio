@@ -297,3 +297,8 @@ and verifies adapter-only checkpoint replay on every original outer fold.
 pipeline without changing its six-fold references/calibration/predictions. It
 skips other optimizers and supervised HPO, records full main-entry wall time and
 Linux process RSS, and retains the default complete 66-row comparison separately.
+The v2 native adaptation protocol addresses the v1 inner-optimization saturation:
+train unprojected linear-score MSE and project only at prediction, with smaller
+independent head/adapter rates. `--inner-only --first-fold-only` records only
+training/validation diagnostics and produces no fitted query predictions or outer
+metrics. This diagnostic never counts as a completed scientific comparison.
