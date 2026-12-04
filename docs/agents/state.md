@@ -12,7 +12,7 @@ HADACA3体外配对资源6文件41500262B已本地资源字节MD5/SHA完整验�
 
 # 当前计划
 
-手头实验和预算完整归档1fba4d9、EMixed审计/原生对照f990be5已发布。R前置确认标准路径/Conda登记环境无Rscript、无r-base缓存；544KB ZIP未full SHA采用，无真实EMixed。新6599B单成员传输已实现/7测试4.639秒通过：原完整publisher ZIP验证后提取未改6483B core，完整源SHA/transport SHA/唯一成员/来源链都验证，R输出与完整原包逐值一致。manifest和记录区分仅验证transport与本次重验原publisher完整ZIP，未降门禁。准备发布后SFTP tiny包，并轻量检查OS/compiler/headers/pkg-config/apt元数据以选隔离R安装路线；编译或配置测试须Slurm。当前无已知holder，17:39诊断1080空，不结束不明notty会话。原8GiB底线不变，资源就绪后跑两数据全8/6fold。
+fde08d4原样EMixed core6599B已服务器full SHA采用。R安装3196完整取得三份Ubuntu固定包（28.76MB）但系统Python缺ensurepip，创建venv失败、未解包R。改用无pip的Python venv，核实3196失败及精确目录后保留旧partial为任务failed-3196现场，再新建；不改系统、不覆盖其他环境。原生R ldd/矩阵求逆/作者tiny oracle及完整completed是启动真实8/6fold条件。holder66735持续健康复用，8GiB底线不变；尚无真实EMixed结果。
 
 HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双组学实验；不把数据下载/微型R对照当真实结果。额外DNA训练信息也必须给FM公平使用；原EMixed完整包/QN与RNA-core明确区分。临床SRP429744有138人原始FASTQ及流式metadata，处理后矩阵/资源尚未就绪，不默认一天可完成全预处理或发邮件联系。
 
@@ -168,3 +168,5 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T17:48:19+08:00：上一轮是实质进展；本轮tiny source已实现，6599B/原core逐字及两路径R输出逐值相同，7项4.639秒通过；不省略源SHA/来源链。无真实EMixed新分数，下一步发布后SFTP tiny与R OS/开发依赖前置。17:39诊断1080空，无杀任何server notty，完整目标active。
 
 - 2026-12-04T18:03+08:00：进入隔离R环境阶段；原样core6599B已服务器全SHA采用，元数据确认Ubuntu22.04、R缺失及BLAS/LAPACK缺失。改选精确OS二进制私有prefix避免编译头缺失；本地官方流中断后保留断点按2MiB明确Range续传，仅资源字节。原实验和创新结论未变，下一步Slurm安装/微型门禁后全8/6fold。
+
+- 2026-12-04T10:12Z：R3196完整3包SHA通过后在缺ensurepip时失败，真实native未执行；保留失败并修正仅venv创建方式，下一步Slurm重跑R后原8/6fold。sacct禁用已改scontrol/durable检查。

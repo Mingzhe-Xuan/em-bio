@@ -605,3 +605,6 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T18:03+08:00 独立Linux R runtime单元（实施前）：不改系统apt或原Python/FM环境；固定Ubuntu22.04 r-base-core4.1.2和缺失BLAS/LAPACK的publisher size/SHA。所有下载校验/解包/重定位及tiny native R检查通过Slurm。创建前验证任务路径、OS、磁盘8GiB底线，并先python -m venv；已有目标拒绝覆盖。生成仅task前缀wrapper及R配置路径，ldd无missing、base R矩阵乘法/solve/source原作者tiny夹具通过并记录R版本。tiny本地测试检查路径边界、配置重定位和wrapper引用；真实原8/6fold必须等runtime completed及SHA门禁，不把安装当科研结果。
 
 - 2026-12-04T18:06+08:00 隔离R安装入口本地验收：2项tiny路径/重定位/重复目标/意外launcher拒绝测试0.089秒OK；3文件py_compile、CLI --help、git diff --check通过。官方R .deb已完整26,022,488B及apt publisher SHA核实，本地只解压检查配置文本；初流两次IncompleteRead及USTC403后查lessons，2MiB Range累计完成。资源为zstd数据tar，首次tarfile不支持后用既有zstandard；stream getmembers消耗及输出过宽问题已修正为单次流仅配置/链接元数据。没有执行Linux二进制或本地真实生物矩阵。服务器实际安装/native门禁仍待Slurm，不能用这些tiny测试代替。
+
+- 2026-12-04T10:12Z ensurepip修复实施前：保持原既存目标拒绝门禁，只在独立管理连接核实失败3196及其精确partial目录后保存旧现场。入口增加venv --without-pip，不安装任何Python包；重新执行tiny重定位2测试、py_compile/CLI/diff，实际Slurm要求R ldd/4.1.2矩阵求逆及原作者tiny误差1e-10不变，不能放宽native阈值。
+- 2026-12-04T13:58Z：缺ensurepip修复的2项tiny测试0.116秒、py_compile/diff通过；CLI参数无变化，--help另核。3196资源完整、无真实EMixed结果。

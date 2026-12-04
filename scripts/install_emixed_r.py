@@ -51,10 +51,11 @@ def main():
             raise ValueError('Pinned Debian package integrity mismatch: ' + path.name)
         resources.append({**asset, 'verified': True})
         print('verified_package=' + path.name, flush=True)
-    subprocess.run([sys.executable, '-m', 'venv', str(target)], check=True, timeout=120)
+    subprocess.run([sys.executable, '-m', 'venv', '--without-pip', str(target)], check=True, timeout=120)
     record = {'source_commit': os.environ['EMFM_JOB_SOURCE_COMMIT'], 'job_id': os.environ['SLURM_JOB_ID'],
               'resources': resources, 'manifest_sha256': hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
-              'venv': str(target), 'python': sys.version, 'scope': spec['scope'], 'network_mode': 'explicit-compute-direct'}
+              'venv': str(target), 'python': sys.version, 'python_packages_installed': [],
+              'venv_without_pip': True, 'scope': spec['scope'], 'network_mode': 'explicit-compute-direct'}
     (target / 'bootstrap.json').write_text(json.dumps(record, indent=2))
     prefix = target / 'runtime'; prefix.mkdir()
     for asset in spec['packages']:

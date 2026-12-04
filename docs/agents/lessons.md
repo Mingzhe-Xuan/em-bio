@@ -61,3 +61,5 @@
 - 2026-12-04T18:01+08:00：R资源下载连续3失败后查阅本文件Range/代理经验。官方26MB流两次IncompleteRead但确认206续传，USTC实际URL403；不覆盖已落盘13MiB。改为每请求2MiB且严格验证Content-Range/长度，仅完整publisher SHA才采用；这是HTTP资源字节策略，不重启SSH代理或更换科研输入。
 
 - 2026-12-04T18:06+08:00 Ubuntu .deb的data.tar可以是zstd，Python3.12 tarfile默认不支持；仅资源元数据检查可用已有zstandard流读取，不能先getmembers后再extractfile回读同一流。R Debian包依赖post-install创建/etc/R/Renviron，私有解包必须从Renviron.ucf生成并修复其绝对etc链接；仅改R_HOME不足以重定位原shell launcher，需单独task RHOME启动器和原launcher私有路径调整，Slurm实际R才是验收。
+
+- 2026-12-04T10:12Z 任务.venv可能链接系统Python3.10且该系统未安装ensurepip；已存在venv不代表能用默认-m venv再建含pip的新环境。只托管非Python运行时时可明确--without-pip，遵守先创建venv且不需要系统apt。sacct accounting在本集群disabled，应scontrol+durable exit+completed联合验证，管理查询不能因sacct失败提前跳过实际记录。

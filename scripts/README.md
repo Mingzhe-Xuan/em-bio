@@ -365,7 +365,8 @@ adoption. This changes transport size, not source code or numerical behavior.
 `configs/emixed-r-runtime-v1.json`. Submit with
 `sbatch --cpus-per-task=2 --mem=2G --time=00:15:00 scripts/slurm_cpu.sh scripts/install_emixed_r.py`.
 It verifies each actual compute-node download over an explicit direct route,
-retains the 8 GiB disk floor, creates `.venv-emixed-r` with Python venv, extracts
+retains the 8 GiB disk floor, creates `.venv-emixed-r` with Python venv
+(`--without-pip`; no Python packages are installed in it), extracts
 without root, and relocates only private R configuration/launchers. It refuses
 an existing environment. Native library resolution, R 4.1.2 matrix algebra and
 an unchanged EMixed synthetic oracle must pass before `completed.json` appears.
