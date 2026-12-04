@@ -621,3 +621,6 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 
 - 2026-12-04T14:40Z 完整作者阶段验收：v41 ZIP89667B/SHA d6e43b945133c2fd1289df1ae16dd453ee6185bf5759a2acd872717bb0607680及66成员全SHA；3213独立exit0/06a8a6e/configSHA ac77e3fe88f9aa679922fc7dd37eb63c937c29ed347dddffb263d6ff78e514c5/全部8fold与artifact通过。只聚合原MSE标量：CB nativecal0.07663665739339234/converged0.07616972036031812，默认胜1/8；GSE0.019979659896483124/.01912577785055857，默认胜3/6。未本地真实矩阵计算。临床8资源12690208B全部发布MD5/长度/独立SHA通过；最后8.38MB两次IncompleteRead保留前缀，第三次余不足1MB完整成功，不降校验。HADACA ZIP无损资源封装41.16MB节省不足1%，不实施无效新管线。
 - 2026-12-04T14:41Z：阶段文档/新资源静态验收：4研究文档全部相对链接、state旧历史逐前缀保留、8临床资源/不可变ID/发布MD5/完整SHA及12,690,208字节总量、mirror canonical正斜线路径和全部官方asset字段一致、原8/6fold范围通过；mirror validate_manifest复验通过，git diff及AGENTS无改动通过。没有重跑未改动的科学模型。
+
+- 2026-12-04T14:46Z 收尾验收：六份durable终态小文件SFTP长度/SHA全通过，科学任务emfm队列0；精确代理进程关闭后Guqq21080监听为空，curl拒绝7符合预期，诊断helper exit0。仅文档微调补官方包500次与核心单独150次默认区别，实际原实验参数未改；需复验相对链接/state旧历史/diff/AGENTS无改动后提交。
+- 2026-12-04T14:47Z：收尾文档实际静态结果：4研究文档16相对链接、state旧历史完整前缀、8临床资源与原8/6fold/mirror完整性全部再次通过，git diff --check及AGENTS无diff通过。

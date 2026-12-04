@@ -609,3 +609,7 @@
 - 2026-12-04T14:26Z：恢复后普通连接：先端到端/locked pullc077e2a；前次gate71尚未执行mirror提交。去重提交新HFmirror direct Slurm路径并核实3213/3215，严格不重提未知writer。
 - 2026-12-04T14:31Z：作者8折/GF新镜像终态检查：复用holder44408，健康/locked pull后只读3213/3216 durable、短out/err、model-assets及仅emfm队列；不重提已知writer，不做登录节点模型或矩阵计算。
 - 2026-12-04T14:37Z：原生EMixed八折取回检查：健康/locked pull后先核实3213独立durable，未完成则零采用退出；完整时逐config/source/8fold/artifacts SHA，v41 ZIP经SFTP临时/full/逐成员SHA。包含原六折和R证据作为完整快照，文件数不是样本数，不在登录节点评估矩阵。
+- 2026-12-04T14:43Z：阶段结束前普通连接：健康/locked pull40a16a4后核实3211–3216全部独立durable（R/两原生比较成功，两个HADACA与mirror失败），只列本任务emfm活跃队列，SFTP核验取回六份小退出记录。确认无科学任务依赖代理后关闭精确本地holder44408及其已确认child，再用诊断例外验证1080释放；不取消或触碰其他任务。
+- 2026-12-04T14:44Z：收尾诊断例外连接：前次普通连接已确认全部emfm科学作业终态，六份durable SFTP SHA通过；已按PID2336/51744、创建22:26:34及父子关系精确关闭本任务holder44408。当前连接在pull前仅核实1080无监听与curl回环连接拒绝（期望7），不读业务结果或提交。
+
+- 2026-12-04T14:46Z 收尾实际结果：40a16a4健康/pull完成；3211/12/13 exit0、3214/15/16 exit1，6份durable各164B经SFTP size/SHA通过，emfm活跃0。仅关闭精确2336/51744及已确认父子/22:26:34创建身份；最后诊断1080 NONE、curl期望拒绝7均通过，helper exit0。无新holder、未结束未知SSH或其他作业。
