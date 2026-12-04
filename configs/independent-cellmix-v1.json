@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_cache": "runs/independent-prepared/gse220605_20261204_v1",
+  "source_config_sha256": "e9cdc8dd3d5086ac8734f7b89c619c5c90a0db46549db647188a3efba6cbd4a6",
+  "component_order": ["Jurkat", "THP1", "BT474", "MCF7", "T47D", "hMSC"],
+  "mixtures": ["M1", "M2", "M3", "M4", "M5", "M6"],
+  "primary_target": "Published Table S1 column D nominal cell-number fractions; RNA/read weights require training-only source-yield correction",
+  "split": "Each outer fold holds all three libraries of one physical composition; all18 pure references and other15 mixture libraries train. Inner five folds each hold one of the other compositions. No outer-composition labels or samples in fitted profiles/calibration/readout selection.",
+  "reference_pseudocount": 0.5,
+  "calibration": {"method": "group-balanced-centered-log-read-to-cell-ratio", "minimum_share": 1e-8, "gauge": "geometric mean source yield=1"},
+  "count_solvers": ["em", "squarem", "slsqp", "nnls"],
+  "count_max_iter": 2000,
+  "count_tolerance": 1e-10,
+  "ridge_alphas": [0.01, 0.1, 1, 10, 100, 1000],
+  "rbf_bandwidths": [0.3, 1, 3],
+  "feature_spaces": ["all-original-genes", "exact-native-vocabulary", "native-cell", "native-full", "native-dataset"],
+  "selection": "Mean MSE across five inner held compositions; ties retain candidate order, final refit uses all original training labels",
+  "metric": "RMSE=sqrt(equal-six-outer-fold mean of all-three-library/all-six-component MSE); report component/source and each composition too",
+  "units": "RSEM read counts are a working likelihood, not independent UMI molecules; primary labels are nominal cell-number proportions, and flow/scRNA labels remain separate measurements",
+  "scope": "Independent six-source real cell-mixture validation; frozen before any predictions on this source, after CellBench exploratory outcomes. Technical/experimental independence of source triplicates not asserted; no biological CI. Keep empirical, direct-MLE and all negative results; no novelty attributed to standard EM, calibration or kernel readouts."
+}

@@ -156,3 +156,7 @@ Composition sheet (column D primary cell-number target; flow/scRNA measurements
 kept separately). `independent_sample_axes` enforces all 36 exact library names,
 the explicit Thp1/THP1 alias, and six leave-whole-composition-out folds. Preparation
 audits mixed Ensembl/symbol identities without guessing unknown identifiers.
+`independent_task` checks the complete normalized cache and keeps all six outer
+compositions separate. Generic pure-reference profiles and group-balanced
+centered log-ratio source-yield calibration support six cell types. Calibration
+labels must be positive known cell fractions and come only from training mixtures.

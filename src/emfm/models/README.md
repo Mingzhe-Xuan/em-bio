@@ -150,3 +150,7 @@ a free intercept and training-only feature standardization. Kernel bandwidths
 scale squared distance by feature dimension; validation chooses bandwidth and
 ridge penalty, and predictions are projected to the probability simplex.
 This is a stronger frozen readout control, not task fine-tuning of the encoder.
+`composition_readout` selects linear/RBF hyperparameters by whole-composition
+inner folds and refits on exactly the original pure-reference/mixture labels.
+Query labels never enter model fitting or selection. This is a strong standard
+adaptation control, not a proposed new learning algorithm.

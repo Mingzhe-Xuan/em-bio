@@ -269,3 +269,6 @@ and ID coverage.
 `audit_cellbench_rounding.py --run-id NAME` verifies completed eight-fold
 predictions and audits shared nominal-label rounding across the original count
 and native fixed/readout controls. Run in Slurm; it performs no new fitting.
+`run_independent_counts.py --run-id NAME` applies the frozen six-source protocol:
+count EM/SQUAREM/direct-MLE/NNLS, training-only cell-yield calibration, raw nested
+linear/RBF readouts and simple baselines, with all six held compositions retained.
