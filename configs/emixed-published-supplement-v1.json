@@ -1,0 +1,33 @@
+{
+  "url": "https://jds-online.org/journal/JDS/article/1416/file/13651",
+  "size": 16828,
+  "sha256": "80c36fcdc6793ba1ce08bf954a2c8859918a0a9aa7d4d9f2e6f14eced8fef1a4",
+  "files": [
+    {
+      "path": "EMixed_code/.DS_Store",
+      "size": 6148,
+      "sha256": "a66621dffda1d093eb96bb55a45554d75407f30aa7a44fc92087f23277eb86f2"
+    },
+    {
+      "path": "EMixed_code/Fig3.RData",
+      "size": 62325,
+      "sha256": "e3f58f888b941a157c0ce0dea381580a8d167b35066bc52fe11bc4bc97e44f19"
+    },
+    {
+      "path": "EMixed_code/README.md",
+      "size": 1994,
+      "sha256": "793ce11bc5515d50da20197b25a6ee8fe9ac64f7104ffa95a4b9a33a7b1a80d4"
+    },
+    {
+      "path": "EMixed_code/scripts/Figure3_script.R",
+      "size": 10444,
+      "sha256": "0ed2f9edff06dd465a1fbe7228caa726dc2d46bc4fd3a65f35d652ea9af5f7f9"
+    },
+    {
+      "path": "EMixed_code/scripts/Figure4-7_script.R",
+      "size": 22437,
+      "sha256": "93e9bd06a3930aab4ec6c7a328eb859ecf4062ca6d7663b4ffa440d4c3c84616"
+    }
+  ],
+  "scope": "Official supplementary archive: cached Fig3 results and scripts; README explicitly withholds Figures4-7 proprietary EVA-PR data. Not original full RNA/DNAm inputs."
+}

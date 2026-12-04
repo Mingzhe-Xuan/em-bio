@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "implementation-and-source-audit; real EMixed comparisons not yet executed",
+  "author_source": "configs/emixed-source-v1.json",
+  "rna_core_control": {
+    "entry": "scripts/run_author_emixed.py",
+    "datasets": [
+      "cellbench",
+      "gse220605"
+    ],
+    "folds": {
+      "cellbench": 8,
+      "gse220605": 6
+    },
+    "native_settings": {
+      "iterations": 500,
+      "stopping": 0.0001
+    },
+    "outputs": [
+      "author native RNA/read fractions",
+      "same-training-information external paper yield correction",
+      "same likelihood converged strong controls"
+    ],
+    "input": "Exact original pure-reference pooled count signature and original calibration/query roles",
+    "limitation": "Author RNA-only base-R core with neutral required DNA arguments at omega0. Not measured DNA, full package/QN or original paper replication.",
+    "remaining": "Linux R interpreter discovery or isolated environment preparation; exact source resource SFTP and Slurm actual runs"
+  },
+  "paired_extension": {
+    "source": "configs/hadaca3-invitro-source-v1.json",
+    "status": "full resource bytes and header schema verified; analysis not yet run",
+    "original_train_half": 1,
+    "original_test_half": 2,
+    "samples_each_half": 15,
+    "components": 5,
+    "rna_features": 15908,
+    "methylation_probes": 23724,
+    "required_before_freeze": [
+      "Trace RNA source units/transforms; do not assume raw UMI",
+      "Exact sample/component/gene/CpG order validation under Slurm",
+      "Original holdout half2 unchanged",
+      "Separate RNA-only, DNA-only and paired information budgets",
+      "Prepare complete EMixed preprocessing/full-package control or label partial core explicitly"
+    ]
+  },
+  "original_paper_data": {
+    "evapr_220": "Official supplemental README explicitly withholds proprietary Figures4-7 data; not an available public benchmark",
+    "sorted_brain": "Public source candidates; DNA-only validation, cannot score RNA foundation models on DNA inputs",
+    "published_supplement": "configs/emixed-published-supplement-v1.json"
+  },
+  "novelty_gates": [
+    "RNA EM and cell-size correction already in EMixed",
+    "Learned modality-specific cell sizes also in MOADE",
+    "Fusion weighting/selective integration already benchmarked in HADACA3v2",
+    "Further missing-modality/calibration identifiability novelty remains to establish"
+  ],
+  "goal_preservation": "Existing full State controls, original negative drug results, remaining4 drug cases, additional pretrained family and clinical validity remain in scope."
+}

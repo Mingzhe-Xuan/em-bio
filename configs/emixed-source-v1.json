@@ -1,0 +1,57 @@
+{
+  "repository": "manqicai/EMixed",
+  "revision": "739456c597ca6a2902e295ed7e7ad4283d1ce03a",
+  "archive_url": "https://codeload.github.com/manqicai/EMixed/zip/739456c597ca6a2902e295ed7e7ad4283d1ce03a",
+  "archive_filename": "emixed-739456c597ca6a2902e295ed7e7ad4283d1ce03a-source.zip",
+  "archive_size": 544256,
+  "archive_sha256": "da4a31c4187b98b6840547cb6971f919cc131dc33309eafdd4e6d877d61416ef",
+  "archive_prefix": "EMixed-739456c597ca6a2902e295ed7e7ad4283d1ce03a/",
+  "files": [
+    {
+      "path": "DESCRIPTION",
+      "size": 930,
+      "sha256": "91b0e005862045d7311603a7449d6b9f3b576c15c9c3573193bc7e4a32b306f2"
+    },
+    {
+      "path": "NAMESPACE",
+      "size": 31,
+      "sha256": "736cb2c31c983b3a07d06d09b8ef93d89972f312c1db584ff253a0281d082bac"
+    },
+    {
+      "path": "R/EM_algo.R",
+      "size": 6483,
+      "sha256": "46ff72880198188316a1db6a3317adf78310943dbc47a269e633f717ee6ff119"
+    },
+    {
+      "path": "R/EM_wrap.R",
+      "size": 7432,
+      "sha256": "8e19aa74e2ebd3db72a3840199a5c848dce352e8138001504f675ee96c1b0f4b"
+    },
+    {
+      "path": "R/EMixed.R",
+      "size": 3538,
+      "sha256": "5e5d9766964aa0f9c638d02fad63a97a67abdb282fabb7ca25417fbda4b30424"
+    },
+    {
+      "path": "R/data.R",
+      "size": 1784,
+      "sha256": "2727e9324253933b9a9e3772cd3fa3612a909b349f4550fb5cedbfb5e254cf52"
+    },
+    {
+      "path": "README.md",
+      "size": 445,
+      "sha256": "5799c9ca9a2269968184840a5c57364b14fdbfa8934d6897f4d9de20b5419ac1"
+    },
+    {
+      "path": "vignettes/.gitignore",
+      "size": 11,
+      "sha256": "82ff465239de9c2af5f563626952e82e4a468030a7421f28938c39630e5751b0"
+    },
+    {
+      "path": "vignettes/EMixed.Rmd",
+      "size": 1127,
+      "sha256": "af6cbde58ff0a3a2fc5f8ecb68a5f1b3c07849bd2e0a5ae0a4072f7c913b11cd"
+    }
+  ],
+  "scope": "Exact published author R core and wrappers. RNA-only core uses neutral DNAm compatibility arrays with omega0; this is not a measured DNAm experiment or a full-package replication. Native and external paper cell-size correction must be reported separately."
+}

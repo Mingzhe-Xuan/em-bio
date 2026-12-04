@@ -189,3 +189,9 @@ Resource assembly also accepts the explicit `.bin.sftp-partial` input suffix;
 these staging files remain unadopted until all part and publisher hashes pass.
 A whole resource may be a single temporary part with its publisher SHA. Source
 staging files are preserved and no intermediate verified filename is assumed.
+`original_mixture_tasks` exposes the unchanged eight CellBench and six independent
+outer folds to author-core controls. It returns each count matrix, ordered
+reference/calibration/query indices, target units and the original smoothing and
+count-convergence settings. Query rows are excluded from references/calibration.
+RNA mass targets and cell-number targets stay distinct; it does not change the
+previous DWLS or representation entry points or construct missing omics data.

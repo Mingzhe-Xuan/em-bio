@@ -62,3 +62,5 @@ LoRA保留原标签预算，用内层选择九组学习率与0/1/5/25/100步，�
 标准EM、来源产率校准、已知混合数据集和embedding反卷积均不是新颖贡献；[DECONVersation](https://github.com/nygenome/DECONVersation)已使用同六来源数据。顶会故事必须增加经证据支持的边界或新知识，而不是把已有方法与数据重新组合。两种预算结果已有，reference shift仍未知，不预写成功结论。用户进一步指定EMixed为直接相关工作及必加对照；其重合度、原实验数据和协议需先审计，再决定相对改进。
 
 数值、来源与局限见[CellBench报告](cellbench-state-pilot.md)、[独立数据审计](independent-mixture-audit.md)及[当前论文状态](paper-status.md)。
+
+EMixed原实验、公开数据边界、已实测的原生R校正差异和直接对照方案见[EMixed审计](emixed-audit.md)。其RNA模型与当前核心相同；普通EM及cell-size修正不能作为新方法。HADACA3和MOADE进一步限制“修改融合权重/学习产率”作为创新的空间，下一步必须在完整公平对照和数据单位审计后再确定改进。

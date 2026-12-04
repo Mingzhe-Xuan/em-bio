@@ -195,3 +195,14 @@ recomputing the same batch. Source order and the old last-only call are retained
 The frozen BERT backbone skips only unused MLM logits; every publisher parameter
 is retained. Integration compares against the author's full original MLM forward
 and pooling, so both sides do not share the optimized forward implementation.
+`author_emixed` validates the full pinned original source ZIP and the exact R
+core bytes, then runs the unedited `EM_deconv` under a native R interpreter.
+The RNA-only compatibility caller uses neutral valid DNAm arrays with `omega=0`;
+these are explicitly not measured methylation or a full-package/QN reproduction.
+The published core's `cell_size` argument has no effect in the pinned version.
+Outputs keep native RNA fractions and the externally applied paper cell-size
+correction separate. Provide the same training-only calibration information to
+the EMixed control before attributing an accuracy difference to a new method.
+The tiny R oracle demonstrates equivalence to the existing multinomial count MLE;
+it does not count as a real-data EMixed benchmark. The R runtime is optional for
+other modules; source corruption is rejected before launching it.

@@ -333,3 +333,23 @@ Run via Slurm CPU; allocation seeds are not biological confidence intervals.
 For unadopted SFTP staging files use `assemble_model_parts.py --incoming-parts`.
 The same per-part and complete publisher checks apply before formal publication;
 the flag changes only the accepted temporary input filename suffix.
+`emixed_rna_core.R` is a base-R caller for the exact external author source.
+Use it through `emfm.models.author_emixed.author_emixed_rna`, which checks source
+integrity and input shapes before execution. Its eight positional arguments are
+source file, counts TSV (samples by genes), profiles TSV (genes by components),
+cell-size TSV, output TSV, iteration limit, stopping tolerance and neutral DNAm
+compatibility beta. No query labels are accepted. Synthetic native-R checks may
+run locally; all real biological inputs must run through Slurm. It bypasses the
+package's DNAm preprocessing wrapper for RNA-only comparisons and must be named
+as an author-core control, not an exact reproduction of the full paper pipeline.
+`run_author_emixed.py` evaluates all original eight or six folds, preserving
+reference profiles and training-only yield calibration. It records the unmodified
+R core's default 500-iteration/1e-4 output and same-information external paper
+correction, alongside a converged control for the same multinomial likelihood.
+Identical signature/expression/sample raw fits are reused without sharing labels.
+Supply an explicitly verified Linux `--rscript` path and the exact pinned source
+archive in `cache/foundation-source-archives`; real runs require Slurm. Example:
+`sbatch --cpus-per-task=2 --mem=8G --time=03:00:00 scripts/slurm_cpu.sh scripts/run_author_emixed.py --dataset gse220605 --run-id gse220605_author_emixed_v1 --rscript envs/emixed-r/bin/Rscript`.
+The example runtime path must exist before submission; its environment is not
+implicitly installed. This is a matched RNA author-core control, not a claim that
+the complete EMixed multi-omics paper has been reproduced.

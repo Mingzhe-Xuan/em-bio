@@ -1,0 +1,52 @@
+{
+  "zenodo_record": 19677979,
+  "record_created": "2026-04-30T14:26:28.692548+00:00",
+  "record_modified": "2026-04-30T14:26:32.003961+00:00",
+  "license": "cc-by-4.0",
+  "scope": "Complete public HADACA3 invitro resource bytes and HDF5 headers verified only. RNA reference described as units ~CPM/TPM; exact preprocessing, axis integrity and target units must be verified under Slurm before freezing experiments. Original halves1/2 retained; no local biological fitting.",
+  "schema_version": 1,
+  "assets": [
+    {
+      "filename": "ref.h5",
+      "size": 33092164,
+      "publisher_md5": "4a1d978895b13cf264db366990fc8d7a",
+      "sha256": "a054342856d4720a804577525b9c587cfbc7125f50119e3b50c0f67a58103dce",
+      "url": "https://zenodo.org/api/records/19677979/files/ref.h5/content"
+    },
+    {
+      "filename": "mixes1_invitro_pdac.h5",
+      "size": 4132110,
+      "publisher_md5": "7ed2cf93cb45f9d32ec92be1ec4008e6",
+      "sha256": "3c60f4a038eb7812d84a2530fbc56f2cc436cd2deace8ded37903b851a847513",
+      "url": "https://zenodo.org/api/records/19677979/files/mixes1_invitro_pdac.h5/content"
+    },
+    {
+      "filename": "mixes2_invitro_pdac.h5",
+      "size": 4129694,
+      "publisher_md5": "ffbf21410827eb770d714a6a88a09ed1",
+      "sha256": "22ff423159ed58ec8470634581ae571c6227a26267d654a4c1ca3b4e453c34bc",
+      "url": "https://zenodo.org/api/records/19677979/files/mixes2_invitro_pdac.h5/content"
+    },
+    {
+      "filename": "groundtruth1_invitro_pdac.h5",
+      "size": 10537,
+      "publisher_md5": "7884a0e3c7999e74e1b05380c13fd593",
+      "sha256": "c3d8818d168f7edac13a35b9a6f8e4f3c651ab119f331f5d21ddc95b69c8a3e8",
+      "url": "https://zenodo.org/api/records/19677979/files/groundtruth1_invitro_pdac.h5/content"
+    },
+    {
+      "filename": "groundtruth2_invitro_pdac.h5",
+      "size": 10534,
+      "publisher_md5": "4b84cafc990f205647dd4865c7c1d645",
+      "sha256": "14fb764aaef2f5a3885641e382dc1d94f3bc1877bb573f42f26e80b70d9157f3",
+      "url": "https://zenodo.org/api/records/19677979/files/groundtruth2_invitro_pdac.h5/content"
+    },
+    {
+      "filename": "croissant_pdac_deconvolution.json",
+      "size": 125223,
+      "publisher_md5": "afb0b4a3a445540bf53a2e71a059c71d",
+      "sha256": "c848250873943b54f7bfe5669918c6e2e6dd510cde97948c9bae5ec8a95a129f",
+      "url": "https://zenodo.org/api/records/19677979/files/croissant_pdac_deconvolution.json/content"
+    }
+  ]
+}
