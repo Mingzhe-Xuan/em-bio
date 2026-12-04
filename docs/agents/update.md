@@ -177,3 +177,5 @@
 - 2026-12-04T17:21:37.000+08:00 按用户追加指示处理EMixed：固定官方739456c/源码SHA并加入原生R桥和完整原8/6fold比较入口，5真实tiny R/控制器检查通过。审计原文及实际期刊补充ZIP，直接确认EVA-PR图4-7数据因保密未公开，Fig3提供预计算表与绘图脚本；公开repo示例明确artificial。公开R cell_size未应用已干预验证，但保留论文修正/同校准强版本，RNA E/M与当前同模型，不冒方法创新。HADACA3六个处理资源41.5MB完整MD5/SHA，RNA~CPM/TPM单位和全轴仍需Slurm审计；扩展清单区分已实现、资源已验和未运行。MOADE/HADACA3v2/MEAD进一步约束原创空间，下一步Linux R及真实对照，不把bug修复/换融合权重当顶会贡献。
 - 2026-12-04T17:33:45+08:00 EMixed前置核查收尾：发布f990be5已服务器健康pull；Linux R标准路径/唯一登记prefix及r-base缓存均为空，未安装其他环境或运行真实比较。source ZIP SFTP ACK超时且未full SHA采用，partial保留。下阶段隔离R和经原源码SHA验证的tiny传输包，完整比较入口/官方实验与重合度审计已具备但未冒充新结果。精确自有代理树关闭、Guqq21080空，所有其他项目作业不操作。完整研究目标active。
 - 2026-12-04T17:47:17+08:00 从原完整已验EMixed源码包构造6599B唯一原生core transport，原6483B R文件一字未改，完整publisher来源/SHA及当前transport/core SHA都保留；执行记录明确本次验证的是哪种包。新增腐坏/额外成员/非法路径/链接/来源链测试，全部7原生R与控制器回归4.639秒通过。此为传输前置改进，不计科学胜负；下一步服务器系统/开发headers元数据决定隔离R路线，真实计算仍Slurm。
+
+- 2026-12-04T18:06+08:00 实现隔离headless Linux R安装入口和固定Ubuntu22.04三包manifest，保持8GiB、Python venv先建、SHA/OS/旧目标拒绝和Slurm门禁。私有Debian配置重定位不修改作者算法或系统；2项tiny测试、编译/CLI/diff通过，准备发布后提交实际R安装，再跑EMixed原8/6fold。当前6599B原样core已SFTP全SHA采用，真实EMixed结果尚无。

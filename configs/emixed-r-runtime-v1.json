@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "os_id": "ubuntu",
+  "os_version": "22.04",
+  "architecture": "x86_64",
+  "r_version": "4.1.2",
+  "venv": ".venv-emixed-r",
+  "scope": "Private headless base R for unchanged EMixed core; not a system installation or a CRAN package environment. Tcl/Tk is not used or certified.",
+  "metadata_source": "Guqq2 Ubuntu apt-cache show on 2026-12-04; package SHA-256 pinned before download",
+  "base_urls": ["https://mirrors.ustc.edu.cn/ubuntu/", "https://archive.ubuntu.com/ubuntu/"],
+  "packages": [
+    {"filename": "r-base-core_4.1.2-1ubuntu2_amd64.deb", "path": "pool/universe/r/r-base/r-base-core_4.1.2-1ubuntu2_amd64.deb", "size": 26022488, "sha256": "2e698743f3ef84eeede0b9da07278baa74717a725863e626112acd1b2ddebea2"},
+    {"filename": "libblas3_3.10.0-2ubuntu1_amd64.deb", "path": "pool/main/l/lapack/libblas3_3.10.0-2ubuntu1_amd64.deb", "size": 228490, "sha256": "70783f07775e4f5297a364f5c1187c6f8103a8c42dff2c593448c6945610da19"},
+    {"filename": "liblapack3_3.10.0-2ubuntu1_amd64.deb", "path": "pool/main/l/lapack/liblapack3_3.10.0-2ubuntu1_amd64.deb", "size": 2504470, "sha256": "86f7179d7f8550acae14efa2f5b82c8f2b83dc9c658580115c91d37d20a43a72"}
+  ]
+}

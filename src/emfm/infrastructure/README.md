@@ -14,3 +14,14 @@ and uses a bounded wait. The class neither discovers nor terminates other SSH
 sessions, modifies SSH configuration, creates extra proxy holders, or bypasses
 the remote health/source synchronization gates. Paramiko is an optional local
 management dependency; model and data modules do not import this package.
+
+`r_runtime.runtime_target(root)` reserves only a new `.venv-emixed-r` task
+environment and refuses existing or linked targets. `relocate_r(venv)` operates
+only on the pinned Debian payload already extracted into that venv's `runtime`
+directory: it redirects R's configuration symlinks, relocates two shell launchers
+and writes a dedicated `bin/Rscript` wrapper. It does not edit author EMixed R
+code, the operating system, or other Python/R environments. Inputs are the
+verified OS-matched packages; output is a relocation record. Use only through
+the Slurm installer, which first creates the Python venv, checks shared-library
+resolution and executes both base-R linear algebra and the unchanged author's
+tiny oracle. Tcl/Tk and package compilation are outside this headless runtime.

@@ -360,3 +360,14 @@ only its unchanged R core into a deterministic stored ZIP. Run with
 The printed descriptor belongs in the source manifest; generated source ZIPs
 stay out of Git. Uploads still require SFTP temporary files and full SHA before
 adoption. This changes transport size, not source code or numerical behavior.
+
+`install_emixed_r.py` uses the pinned Ubuntu 22.04 package sizes/SHA-256 in
+`configs/emixed-r-runtime-v1.json`. Submit with
+`sbatch --cpus-per-task=2 --mem=2G --time=00:15:00 scripts/slurm_cpu.sh scripts/install_emixed_r.py`.
+It verifies each actual compute-node download over an explicit direct route,
+retains the 8 GiB disk floor, creates `.venv-emixed-r` with Python venv, extracts
+without root, and relocates only private R configuration/launchers. It refuses
+an existing environment. Native library resolution, R 4.1.2 matrix algebra and
+an unchanged EMixed synthetic oracle must pass before `completed.json` appears.
+Then use the absolute `.venv-emixed-r/bin/Rscript` path for real benchmarks.
+This is a headless base-R environment; no system apt/CRAN installation occurs.
