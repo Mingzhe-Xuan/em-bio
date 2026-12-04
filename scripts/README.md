@@ -308,3 +308,7 @@ references and all raw/calibrated outcomes. It validates the small source archiv
 first; use Slurm CPU jobs. This is not a claim of reproducing the original R package.
 The optional publisher-function test needs the manifest-pinned source archive;
 ordinary synthetic signature tests remain offline and independent of that cache.
+`assemble_model_parts.py --parts-directory ... --model-dir ... --asset-manifest
+... --run-id ...` verifies small publisher metadata and assembles all SFTP model
+parts against both part hashes and the full publisher SHA256. Run through Slurm
+CPU; resource adoption does not count as model inference or a comparison result.

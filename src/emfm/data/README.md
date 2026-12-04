@@ -172,3 +172,9 @@ weight. Original and recaptured native outputs are checked before attribution.
 training-only pure-library and whole-composition validation split. Its final
 label budget remains all 18 pure references plus 15 permitted mixtures; the
 original five-inner-composition kernel protocol remains a separate strong control.
+`resource_parts.assemble_checked_parts` streams ordered SFTP parts into a new
+temporary resource, checks each part and the complete publisher SHA256, and
+publishes with an atomic link that refuses to overwrite an existing target.
+Existing valid targets are fully reverified. Failures preserve all source parts
+and existing formal files; only this call's temporary assembly file is removed.
+Use `scripts/assemble_model_parts.py` in Slurm for real model assets.
