@@ -197,6 +197,12 @@ is retained. Integration compares against the author's full original MLM forward
 and pooling, so both sides do not share the optimized forward implementation.
 `author_emixed` validates the full pinned original source ZIP and the exact R
 core bytes, then runs the unedited `EM_deconv` under a native R interpreter.
+It also accepts an explicitly declared 6,599-byte single-member transport made
+from the full verified publisher ZIP. Both paths require the original core SHA;
+transport metadata must point back to the publisher archive hash. The execution
+record distinguishes the verified transport from a full publisher archive check.
+`package_emixed_core.py` reproduces this ZIP without compression-dependent bytes;
+extra members, source corruption, unsafe names and links are rejected.
 The RNA-only compatibility caller uses neutral valid DNAm arrays with `omega=0`;
 these are explicitly not measured methylation or a full-package/QN reproduction.
 The published core's `cell_size` argument has no effect in the pinned version.

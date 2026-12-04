@@ -12,7 +12,7 @@ HADACA3体外配对资源6文件41500262B已本地资源字节MD5/SHA完整验�
 
 # 当前计划
 
-手头实验和预算完整归档1fba4d9、EMixed审计/原生对照f990be5均已发布，服务器已健康pull到f990be5。R前置检查确认标准路径和唯一登记Conda环境均无Rscript、无r-base缓存；544KB source ZIP上传ACK超时，未full SHA采用，未提交真实EMixed。当前无普通连接/本任务proxy，已按精确PID关闭94696，Guqq21080空；最近盘9.834GB，原底线不变。下一阶段先准备task隔离Linux R；同时对从完整原ZIP提取未经修改6483B R core的小传输包做新的完整性测试/实现，避免无关图片占传输，不跳过原source SHA。资源就绪后Slurm运行原两数据全8/6fold，保留原生500/1e-4与同似然收敛强对照。
+手头实验和预算完整归档1fba4d9、EMixed审计/原生对照f990be5已发布。R前置确认标准路径/Conda登记环境无Rscript、无r-base缓存；544KB ZIP未full SHA采用，无真实EMixed。新6599B单成员传输已实现/7测试4.639秒通过：原完整publisher ZIP验证后提取未改6483B core，完整源SHA/transport SHA/唯一成员/来源链都验证，R输出与完整原包逐值一致。manifest和记录区分仅验证transport与本次重验原publisher完整ZIP，未降门禁。准备发布后SFTP tiny包，并轻量检查OS/compiler/headers/pkg-config/apt元数据以选隔离R安装路线；编译或配置测试须Slurm。当前无已知holder，17:39诊断1080空，不结束不明notty会话。原8GiB底线不变，资源就绪后跑两数据全8/6fold。
 
 HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双组学实验；不把数据下载/微型R对照当真实结果。额外DNA训练信息也必须给FM公平使用；原EMixed完整包/QN与RNA-core明确区分。临床SRP429744有138人原始FASTQ及流式metadata，处理后矩阵/资源尚未就绪，不默认一天可完成全预处理或发邮件联系。
 
@@ -164,3 +164,5 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T17:16:36+08:00：EMixed原native R桥/完整8或6fold控制器已通过5测试6.410秒，包含真实tiny R、完整六fold及query label隔离；真实baseline未跑，需Linux R。完成原文/源代码/数据审计，固定ZIP及HADACA6资源41.5MB全hash、只读H5头，RNA单位CPM/TPM仍需审计；原EVA220非仓库公开toy。更新MOADE/HADACA3v2/MEAD重合约束，原方法/新产率或融合不得冒创新，下一阶段服务端R/真实对照与输入单位。
 
 - 2026-12-04T17:33:45+08:00：EMixed前置服务器健康pull到f990be5，但标准R路径及唯一Conda prefix无R、无缓存；SFTP source544KB ACK timeout，未采用或提交真实job。隔离Linux R和tiny未改源传输包为下一阶段，不降校验。精确本地18312/53596代理树已按创建时刻/命令关闭，诊断1080空，无需结束任何服务器会话。原生实现/审计为实质进展，目标保持active，不把资源失败当EM科学负结果。
+
+- 2026-12-04T17:48:19+08:00：上一轮是实质进展；本轮tiny source已实现，6599B/原core逐字及两路径R输出逐值相同，7项4.639秒通过；不省略源SHA/来源链。无真实EMixed新分数，下一步发布后SFTP tiny与R OS/开发依赖前置。17:39诊断1080空，无杀任何server notty，完整目标active。

@@ -1,5 +1,6 @@
 """Run the checksum-pinned author R RNA core; keep paper corrections explicit."""
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -13,26 +14,56 @@ from emfm.data.download import sha256_file
 REVISION='739456c597ca6a2902e295ed7e7ad4283d1ce03a'
 
 
-def verified_emixed_core(archive_directory,manifest_path):
+def verified_emixed_core(archive_directory,manifest_path,*,prefer_transport=True):
     spec=json.loads(Path(manifest_path).read_text());name=spec['archive_filename']
     if (spec['repository']!='manqicai/EMixed' or spec['revision']!=REVISION
             or Path(name).name!=name or spec['archive_prefix']!='EMixed-'+REVISION+'/'):
         raise ValueError('Exact pinned EMixed author source required')
-    archive=Path(archive_directory)/name
-    if archive.is_symlink() or archive.stat().st_size!=spec['archive_size'] or sha256_file(archive)!=spec['archive_sha256']:
+    bundle=spec.get('source_bundle');use_bundle=False
+    if prefer_transport and bundle:
+        if bundle['filename']!='emixed-'+REVISION+'-core-only-v1.zip' or bundle['member']!='EM_algo.R':
+            raise ValueError('Exact safe EMixed core transport names required')
+        candidate=Path(archive_directory)/bundle['filename']
+        use_bundle=candidate.exists() or candidate.is_symlink()
+    actual=bundle if use_bundle else {'filename':name,'size':spec['archive_size'],'sha256':spec['archive_sha256']}
+    archive=Path(archive_directory)/actual['filename']
+    if archive.is_symlink() or archive.stat().st_size!=actual['size'] or sha256_file(archive)!=actual['sha256']:
         raise ValueError('Complete EMixed source archive integrity required')
     entries=[r for r in spec['files'] if r['path']=='R/EM_algo.R']
     if len(entries)!=1:raise ValueError('One exact original author EM core required')
-    member=spec['archive_prefix']+'R/EM_algo.R'
+    member=bundle['member'] if use_bundle else spec['archive_prefix']+'R/EM_algo.R'
     with zipfile.ZipFile(archive) as z:
         if z.namelist().count(member)!=1:raise ValueError('Unique original author EM core member required')
+        if use_bundle and z.namelist()!=[member]:raise ValueError('Exact single core transport member required')
         payload=z.read(member)
     record=entries[0]
     if len(payload)!=record['size'] or hashlib.sha256(payload).hexdigest()!=record['sha256']:
         raise ValueError('Exact original EMixed R source bytes required')
-    return payload,{'repository':spec['repository'],'revision':REVISION,'archive_sha256':spec['archive_sha256'],
+    if use_bundle and (bundle['derived_from_full_publisher_archive_sha256']!=spec['archive_sha256']
+                       or bundle['unmodified_core_sha256']!=record['sha256']):
+        raise ValueError('Exact original EMixed R source provenance required')
+    return payload,{'repository':spec['repository'],'revision':REVISION,'archive_sha256':actual['sha256'],
+                    'integrity_archive':actual['filename'],'integrity_archive_kind':'core-only-transport' if use_bundle else 'publisher-full',
+                    'publisher_archive_sha256':spec['archive_sha256'],'publisher_full_archive_verified_this_load':not use_bundle,
                     'core_sha256':record['sha256'],'core_executed_without_edits':True,
                     'scope':'Author base-R EM_deconv omega0; neutral DNAm compatibility arrays, not measured DNAm or full EMixed package/QN'}
+
+
+def make_emixed_core_transport(archive_directory,manifest_path,output_directory):
+    payload,record=verified_emixed_core(archive_directory,manifest_path,prefer_transport=False)
+    info=zipfile.ZipInfo('EM_algo.R',date_time=(2000,1,1,0,0,0));info.create_system=3
+    info.compress_type=zipfile.ZIP_STORED;info.external_attr=0o100600<<16
+    buffer=io.BytesIO()
+    with zipfile.ZipFile(buffer,'w') as z:z.writestr(info,payload)
+    content=buffer.getvalue();target=Path(output_directory)/('emixed-'+REVISION+'-core-only-v1.zip')
+    if target.is_symlink():raise ValueError('Core transport target must not be a link')
+    if target.exists():
+        if target.read_bytes()!=content:raise ValueError('Existing core transport must not be overwritten')
+    else:
+        with target.open('xb') as f:f.write(content)
+    return {'filename':target.name,'size':len(content),'sha256':hashlib.sha256(content).hexdigest(),'member':'EM_algo.R',
+            'derived_from_full_publisher_archive_sha256':record['publisher_archive_sha256'],
+            'unmodified_core_sha256':record['core_sha256']}
 
 
 def author_emixed_rna(counts,profiles,archive_directory,rscript,manifest_path='configs/emixed-source-v1.json',

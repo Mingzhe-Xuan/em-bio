@@ -53,5 +53,13 @@
       "sha256": "af6cbde58ff0a3a2fc5f8ecb68a5f1b3c07849bd2e0a5ae0a4072f7c913b11cd"
     }
   ],
-  "scope": "Exact published author R core and wrappers. RNA-only core uses neutral DNAm compatibility arrays with omega0; this is not a measured DNAm experiment or a full-package replication. Native and external paper cell-size correction must be reported separately."
+  "scope": "Exact published author R core and wrappers. RNA-only core uses neutral DNAm compatibility arrays with omega0; this is not a measured DNAm experiment or a full-package replication. Native and external paper cell-size correction must be reported separately.",
+  "source_bundle": {
+    "filename": "emixed-739456c597ca6a2902e295ed7e7ad4283d1ce03a-core-only-v1.zip",
+    "size": 6599,
+    "sha256": "aae3b493137eca45eb0c7c6ce7cc9c5b282f9fa90cf71b8aa4144257d2380e92",
+    "member": "EM_algo.R",
+    "derived_from_full_publisher_archive_sha256": "da4a31c4187b98b6840547cb6971f919cc131dc33309eafdd4e6d877d61416ef",
+    "unmodified_core_sha256": "46ff72880198188316a1db6a3317adf78310943dbc47a269e633f717ee6ff119"
+  }
 }

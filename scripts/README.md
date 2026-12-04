@@ -353,3 +353,10 @@ archive in `cache/foundation-source-archives`; real runs require Slurm. Example:
 The example runtime path must exist before submission; its environment is not
 implicitly installed. This is a matched RNA author-core control, not a claim that
 the complete EMixed multi-omics paper has been reproduced.
+`package_emixed_core.py` verifies the complete publisher source ZIP, then writes
+only its unchanged R core into a deterministic stored ZIP. Run with
+`PYTHONPATH=src python scripts/package_emixed_core.py`; defaults use the ignored
+`cache/emixed-audit` source/output directory and the pinned EMixed manifest.
+The printed descriptor belongs in the source manifest; generated source ZIPs
+stay out of Git. Uploads still require SFTP temporary files and full SHA before
+adoption. This changes transport size, not source code or numerical behavior.
