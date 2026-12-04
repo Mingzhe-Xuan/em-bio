@@ -2,7 +2,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from emfm.infrastructure.audit_workspace import shared_audit_output
+from unittest.mock import patch
+import shutil
+from emfm.infrastructure.audit_workspace import shared_audit_output,shared_task_output
 
 
 class AuditWorkspaceTests(unittest.TestCase):
@@ -24,3 +26,17 @@ class AuditWorkspaceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'identity'):shared_audit_output(root,'x',shm_root=root,owner_id=uid)
             for value in ('..','../other','a/b'):
                 with self.assertRaises(ValueError):shared_audit_output(root,value,shm_root=root,owner_id=uid)
+
+    def test_task_category_identity_space_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);uid=root.stat().st_uid
+            out=shared_task_output(root,'one','platform-shift',shm_root=root,owner_id=uid);out.mkdir()
+            with self.assertRaises(FileExistsError):shared_task_output(root,'one','platform-shift',shm_root=root,owner_id=uid)
+            with self.assertRaises(ValueError):shared_task_output(root/'other','two','platform-shift',shm_root=root,owner_id=uid)
+            for category in ('../outside','a/b','..',''):
+                with self.assertRaises(ValueError):shared_task_output(root,'two',category,shm_root=root,owner_id=uid)
+            with self.assertRaises(ValueError):shared_task_output(root,'../two','platform-shift',shm_root=root,owner_id=uid)
+            with patch('shutil.disk_usage',return_value=shutil._ntuple_diskusage(1,1,0)):
+                with self.assertRaises(ValueError):shared_task_output(root,'two','platform-shift',shm_root=root,owner_id=uid)
+            other=shared_task_output(root,'two','evidence',shm_root=root,owner_id=uid)
+            self.assertNotEqual(other.parent,out.parent);self.assertFalse(other.exists())

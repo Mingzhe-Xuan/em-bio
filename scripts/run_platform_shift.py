@@ -15,6 +15,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--protocol',type=Path,default=Path('configs/cellbench-platform-shift-v1.json'))
     parser.add_argument('--family',required=True);parser.add_argument('--run-id',required=True)
+    parser.add_argument('--shared-memory-output',action='store_true',help='Private node-local volatile output; full SFTP adoption required')
     args=parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):parser.error('Real platform-transfer fitting requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):parser.error('Basename run ID required')
@@ -69,13 +70,21 @@ def main():
         views=measured_views(values,axes,ids);representation=record['config_sha256']
     # Keep the original persistent disk reserve plus an upper bound for this run's compact heads.
     expected_bytes=80*sum(8*(5*x.shape[1]+3*max(len(c['final']) for c in cases)) for x in views.values())+64*1024**2
-    if shutil.disk_usage('.').free<8*1024**3+expected_bytes:
-        raise RuntimeError('Insufficient persistent scratch above the original8GiB reserve')
-    output=Path('runs/platform-shift')/args.run_id;output.mkdir(parents=True,exist_ok=False)
+    if args.shared_memory_output:
+        from emfm.infrastructure.audit_workspace import shared_task_output
+        output=shared_task_output(Path.cwd(),args.run_id,'platform-shift',
+            minimum_free_bytes=max(128*1024**2,2*expected_bytes))
+    else:
+        if shutil.disk_usage('.').free<8*1024**3+expected_bytes:
+            raise RuntimeError('Insufficient persistent scratch above the original8GiB reserve')
+        output=Path('runs/platform-shift')/args.run_id
+    output.mkdir(parents=True,exist_ok=False)
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],'family':args.family,
         'protocol_sha256':sha256_file(args.protocol),'protocol':plan,'counts_protocol_sha256':sha256_file(counts_path),
         'source_config_sha256':source['config_sha256'],'design_audit_config_sha256':audit_done['config_sha256'],
         'representation_config_sha256':representation,'views':list(views),'trained_cases':80,'target_folds':160,
+        'output_directory':str(output.resolve()),'ephemeral_output':args.shared_memory_output,
+        'node':os.environ.get('SLURMD_NODENAME') or os.environ.get('SLURM_JOB_NODELIST'),
         'scope':'Matched technical platform stress, RNA-mass fractions, no biological-independent or new-algorithm claim'}
     write_json(output/'config.json',config);write_json(output/'allocation.json',allocation)
     np.savez_compressed(output/'axes.npz',sample_ids=ids,gene_ids=arrays['gene_ids'])

@@ -21,7 +21,7 @@ REPOSITORY=Path(__file__).resolve().parents[1]
 
 
 class PlatformShiftEntryTests(unittest.TestCase):
-    def run_fixture(self,family,fault=None):
+    def run_fixture(self,family,fault=None,volatile=False):
         spec=importlib.util.spec_from_file_location('tiny_platform_controller',REPOSITORY/'scripts/run_platform_shift.py')
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         data,original,matching=fixture();plan=json.loads((REPOSITORY/'configs/cellbench-platform-shift-v1.json').read_text())
@@ -55,6 +55,11 @@ class PlatformShiftEntryTests(unittest.TestCase):
                     'source_config_sha256':'tiny-source'},'asset_manifest_sha256':sha256_file(asset) if family.startswith('geneformer') else None}
                 if fault=='family':encoding['asset_manifest_sha256']='wrong'
                 args=['transfer','--protocol',str(protocol),'--family',family,'--run-id','tiny']
+                from emfm.infrastructure.audit_workspace import shared_task_output
+                ram=Path('ram');ram.mkdir()
+                def reserve(repo,run_id,category,**kwargs):
+                    return shared_task_output(repo,run_id,category,**kwargs,shm_root=ram,owner_id=ram.stat().st_uid)
+                if volatile:args.append('--shared-memory-output')
                 with patch.dict(os.environ,{'SLURM_JOB_ID':'tiny','EMFM_JOB_SOURCE_COMMIT':'b'*40}),\
                      patch('sys.argv',args),redirect_stdout(io.StringIO()),\
                      patch('emfm.data.cellbench_task.load_cellbench_cache',return_value=(data,
@@ -64,12 +69,16 @@ class PlatformShiftEntryTests(unittest.TestCase):
                      patch('emfm.data.cellbench_embedding.load_representation_cache',return_value=(
                         {'embeddings':features['mean-last']},None,{},
                         {'config_sha256':plan['families'].get(family,{}).get('config_sha256','tiny-representation')})),\
+                     patch('emfm.infrastructure.audit_workspace.shared_task_output',side_effect=reserve),\
                      patch('shutil.disk_usage',return_value=shutil._ntuple_diskusage(2**40,0,0 if fault=='space' else 2**40)):
                     if fault:
                         with self.assertRaises((ValueError,RuntimeError)):module.main()
                         self.assertFalse(Path('runs/platform-shift/tiny').exists());return
                     module.main()
-                output=Path('runs/platform-shift/tiny');done=json.loads((output/'completed.json').read_text())
+                output=ram/f'em-bio-{ram.stat().st_uid}-platform-shift/tiny' if volatile else Path('runs/platform-shift/tiny')
+                done=json.loads((output/'completed.json').read_text())
+                self.assertEqual(done['ephemeral_output'],volatile)
+                self.assertEqual(done['output_directory'],str(output.resolve()))
                 self.assertEqual(done['trained_cases'],80);self.assertEqual(done['target_folds'],160)
                 self.assertEqual(done['unique_count_reference_fits'],40 if family=='classical' else 0)
                 metrics=[json.loads(s) for s in (output/'metrics.jsonl').read_text().splitlines()]
@@ -88,7 +97,7 @@ class PlatformShiftEntryTests(unittest.TestCase):
 
     def test_all_classical_cases_deduplicate_counts_and_replay_compact_heads(self):self.run_fixture('classical')
 
-    def test_all_native_cases_keep_fixed_views_and_inner_selection(self):self.run_fixture('geneformer-v1')
+    def test_all_native_cases_keep_fixed_views_and_inner_selection(self):self.run_fixture('geneformer-v1',volatile=True)
 
     def test_all_state_cases_keep_cell_full_dataset_views_and_inner_selection(self):self.run_fixture('state-se600m')
 

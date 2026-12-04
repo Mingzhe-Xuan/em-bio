@@ -33,3 +33,7 @@ space and refuses unknown directories, links or any existing run. This is
 volatile scratch for small audits when persistent disk must retain its buffer;
 full artifacts must be transferred and SHA-verified before adopting results or
 removing the exact owned run. It does not delete or move any files itself.
+
+`audit_workspace.shared_task_output(repository, run_id, category)` reserves a separate owner/repository/category-marked private directory under `/dev/shm/em-bio-<uid>-<category>`. Unknown identities, links, existing runs, unsafe names and insufficient actual output space are refused. Node-local experiment outputs must record their node and volatile status, be retrieved with full SHA, and only then be removed by exact task scope. Existing clinical audit paths/identity remain unchanged.
+
+`evidence.bundle_platform_evidence(receipt, target)` requires all four declared80/160 platform-stress runs and independent successful matching Slurm statuses. It rehashes every config and artifact, streams opaque files into an exclusive ZIP_STORED archive with an internal source/size/SHA manifest, rechecks bytes while copying and reports the full archive SHA. Bulk validation and packaging run in Slurm; source files are never changed. Local SFTP archive and member hashes remain mandatory before adopting scientific outcomes.
