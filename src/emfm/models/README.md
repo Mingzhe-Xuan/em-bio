@@ -212,3 +212,5 @@ the EMixed control before attributing an accuracy difference to a new method.
 The tiny R oracle demonstrates equivalence to the existing multinomial count MLE;
 it does not count as a real-data EMixed benchmark. The R runtime is optional for
 other modules; source corruption is rejected before launching it.
+
+`native_view_readout.fit_native_views` jointly selects a frozen native layer/pooling view and linear/RBF regression hyperparameters using only declared inner training/validation splits. It refits on the original final reference/calibration rows, saves each per-view head and reports the validation-selected view. Query targets are never read during fitting; overlapping roles are rejected. This is a standard strong readout control, not a novel algorithm.

@@ -79,3 +79,15 @@ def load_embedding_cache(directory):
             or int(np.sum(axes['kinds']=='reference-pooled'))!=done['pure_reference_pools']):
         raise ValueError('Full fixed original task row scope required')
     return views,axes,config,done
+
+
+def measured_views(views,axes,expected_ids):
+    expected=list(expected_ids);ids=np.asarray(axes['sample_ids']);kinds=np.asarray(axes['kinds'])
+    observed=ids[kinds=='measured'].tolist()
+    if (len(set(expected))!=len(expected) or len(set(ids.tolist()))!=len(ids)
+            or len(observed)!=len(expected) or set(observed)!=set(expected)):
+        raise ValueError('Every original measured row must match by unique explicit ID')
+    index={value:i for i,value in enumerate(ids.tolist())};order=[index[value] for value in expected]
+    result={name:values[order] for name,values in views.items()}
+    result['concatenated-native-views']=np.concatenate([result[name] for name in sorted(result)],axis=1)
+    return result

@@ -1,39 +1,32 @@
 # 当前状态
 
-3231全8资源和原meta审计已exit0并SFTP完整采用：159个GSM精确对应159唯一Subject，仅156有流式标签；参考标签实际为sample/pure_cell_type表，原读取器未支持。先补严格显式ID读取并Slurm复验，类别/分母未经认证不冻结性能benchmark。
+完整研究目标仍为active：找到EM统计模型以显著更低资源、至少不差准确率取代foundation model的真实案例，再建立足以投稿顶会的研究问题与证据链。当前已有两个正向案例，但创新性、任务适配充分性和真实外部效度尚未完成，不能宣称顶会成果已经成立。
 
-目标active。两个真实测量case的校准计数EM优于已测State：CellBench RNA比例全8fold0.076170 vs最佳冻结SE600/100M0.084603/0.091688；独立细胞数比例全6fold0.019126 vs0.027975/0.031672。稳定有限预算LoRA四组合全部完成：CellBench100/600M0.097121/0.120557，独立0.032815/0.027532；600M独立小幅改善，CellBench恶化，原最好冻结对照仍保留。作者Python DWLS两数据完整raw/cal×两参考签名：最佳CellBench0.088251（3134）、独立0.038877，非原R包。旧3121 TIME LIMIT/假0且缺产物保留拒绝；信号退出码已修。SLSQP与EM同精度，不称优化器原创。EM冷入口3.43秒/157.5MB及1.02秒/91.8MB。
+原两组完整测量实验：CellBench RNA质量比例全8折，校准计数EM宏RMSE0.076170，最佳冻结State600M/100M为0.084603/0.091688；GSE220605细胞数量比例全6折，EM0.019126，State0.027975/0.031672。稳定有限预算LoRA四组合全部完成，最佳600M独立0.027532，CellBench未改善；原最佳结果及负结果保留。EM独立冷入口约3.43秒/157.5MB及1.02秒/91.8MB；与FM比较时必须注明计时边界。原作者Python DWLS最佳0.088251/0.038877，非原R包。SLSQP可重现EM精度，不能把优化器当创新。
 
-独立库预算3135/36和配方预算3155/56均完整6fold/5seed/4预算，full15库逐预测复现原anchors。15库仅5配方；一个配方3库EM宏RMSE分配中位数0.023163（0.018691–0.031100），State100/600M0.055239/0.053208。单个库分配敏感且raw中位数优于EM；同3库重复设计只在五分配中3套优于多配方，不做普适结论。v39 SFTP ZIP/1173成员全SHA，其中544新/变更，文件数非生物样本。
+用户指定的直接相关工作EMixed已经完成官方未改R核心全8/6折，同信息外校准宏RMSE0.07663666/0.01997966，也优于已测State。充分收敛后复现当前计数模型；普通E/M及cell-size校正与已有方法重合。原始EVA-PR个体数据未公开，不能声称复现原220人研究、完整包或双组学管线。原实验/可用数据/原生比较详见docs/research/emixed-audit.md及emixed-comparison.md。
 
-原药物S1030完整六条件负结果、原余16首12完成，最后4待空间，范围不删。GF隔离runtime及四个原生输入均完成，完整模型未采用，无第二家族胜负；服务器V1单片2MiB已SHA采用，癌症0–85/197198保留。bulk原SOCKS240秒266417B、链式HTTP17.63秒195740B/TLS EOF，fresh holder也Vlab断，停止盲重试。专用holder44408已按精确PID2336/51744及创建时间关闭，Guqq21080无监听/拒绝已确认；63625后续也自然断开，已诊断端口空且本地公网200再恢复；原生EMixed3212/3213全6/8fold完整完成，HADACA3214/3215及GFmirror3216已网络失败，其他ugnn/bulk作业不触碰。当前只读核实持久盘6.60GB、/dev/shm135.11GB，保留8GiB底线和正式权重。
+标注预算全6折/5种分配/4档预算均已完整采用；一个配方3库EM分配中位RMSE0.023163，但单个库时raw中位数更优。同3库重复设计只在五种分配的三种胜出，不做普适结论；技术重复和分配seed不是生物独立重复。药物S1030完整六条件为负结果，原余16条件首12完成、最后4尚未提交，范围保留。
 
-AGENTS.md a50a8a6仅SFTP传输修改已完成，当前未再改。用户指定EMixed为直接相关工作/必加对照，初步决定本题。官方739456c原RNA E/M及论文cell-size修正与当前核心重合；原生R4.5.2微型实测公开core的cell_size参数未使用，必须同时保留公开实现/按论文校正/同校准信息的强版本，不把实现差异当创新。原生桥已通过7项本地native测试；服务器R4.1.2/BLAS/LAPACK/未改作者tiny3211 exit0，误差8.14e-13。真实独立3212全六折已v40完整采用：native raw0.04582687、同信息cal0.01997966、同似然充分收敛cal0.01912578；同信息EMixed也优于已测State，进一步否定当前EM核心新颖性。CellBench3213全8fold已采用：native raw0.09710479、同信息cal0.07663666、同似然converged cal0.07616972，716raw fit/8R calls/1682.499秒。v41 ZIP89667B/66成员全SHA；两个作者baseline也胜所测State，重叠限制更明确。EMixed仓库为artificial示例非220人原数据；同EVA-PR研究明确不能直接公开个体组学，不能默认原实验公开可复现。
+真实血液8资源12.69MB及原Morandini metadata已服务器SFTP完整SHA采用。Slurm3231/3232真实R4.1.2审计exit0，全产物SFTP逐SHA取回；v3共29记录、ZIP345169B，SHA4005e8b859dcbf0d9b2b1d1a303c9289ee3699a17108330ee5c3c8a5afe02a26。159个RNA样本精确对应159唯一健康供体，仅156有FACS。114分选参考按显式sample列与标签一一配对，六类样本数B20/Mono20/NK14/Neutrophils20/CD4T20/CD8T20。Hoek原GEO证实2位供体各4时间点；Finotello9 RNA对12 FACS须按ID交集。参考含疾病/治疗背景且缺mDC等，父子门控和未覆盖细胞不能直接放同一simplex，尚未冻结真实血液benchmark或产生性能结果。两轮已采用RAM审计输出已逐SHA复验后精确清理，原数据与本地全部证据保留。
 
-HADACA3体外配对资源6文件41500262B已本地资源字节MD5/SHA完整验证，5类、RNA15908/DNAm23724、原半1/2各15库，未本地读取真实矩阵数值或拟合。已固定生成代码85789a5/8个blob：参考为edgeR normalized CPM逐类逐gene median，mix为DESeq normalized；上游私有中间RDS未逐值重建。3214真实轴/数值审计因Zenodo direct TCP超时失败，不能当raw UMI或宣称完整就绪。其2026-11 v2及MOADE分别已覆盖加权/选择融合及模态特异产率，进一步限制创新；MEAD识别/不确定性也需对照。当前有明确相关工作/benchmark扩展清单，但改进尚未有新结果或新颖性结论。
+Geneformer隔离runtime和V1/V2四个原生输入缓存已完成；全量编码/完整缓存及6/8折强读出入口已实现，必须先通过完整publisher权重SHA和同输入原生loader对照。当前仍无第二家族有效比较。V1暂存于node42私有RAM，已验证连续前缀22,118,400B，完整41,183,536B尚未采用；后续限速原生SFTP也超时，最终字节数待管理复验。癌症104M及正常316M原资源/分片范围保留，不以V1替代癌症域对照。不能把传输/编码准备当作模型负结果。
+
+HADACA3体外配对6资源41.50MB已本地完整资源SHA校验，固定生成代码证实RNA参考为CPM逐类中位数、mix为DESeq normalized，不能当raw UMI。服务器仅部分前缀，真实轴/原15/15划分审计尚未完成；MOADE、HADACA3 v2、MEAD及ReDeconv已覆盖多项拟议改进，尚无新方法贡献。完整原药物、双组学、第二家族和真实外部验证范围均不删。
 
 # 当前计划
 
-本阶段修复标签schema并复验完整审计；同时尝试将GF V1完整原权重通过已成功的压缩/窗口ACK SFTP暂存在独立RAM目录，后续组装/原生验证只Slurm。癌症104M比较范围保留，原持久盘缓冲线不降。
+1. 完成第二家族的资源、原生验证、全量编码和全部6/8折强读出；只在完整exit/config/artifact SHA及SFTP证据齐全后采用。V1是额外控制，癌症104M仍需完成。保留全部固定层/池化和训练内选择结果，不从outer表现选模型。
+2. 真实血液先冻结可解释的目标和来源角色：核对原门控图/分母、缺失细胞、Linsley供体与疾病/处理metadata、原QC和符号ID映射；供体整体拆分，所有方法获得相同参考/真实标签预算。任何条件化比例必须明确其分母，不能静默归一化制造完整真值。
+3. 加强任务适配，检验训练内伪混合、参考/平台/年龄偏移及校准预算的失效边界。既有原生EMixed也是强对照；若改进只来自已知校准、换优化器或补实现差异，不能作为创新。
+4. HADACA3保留原15/15划分，先完成真实轴/单位/类别覆盖审计，再检验少量配对模态能否改善RNA-only推断；FM必须获得相同额外训练信息。不能把甲基化或ATAC默认为无噪声细胞真值。
+5. 保留药物负结果及原未完成4条件，空间达到原缓冲后再决定提交。统计不确定性必须对应真实独立单位，不能用技术well、重复库或分配seed虚增样本量。
+6. 网络当前小管理/端到端健康可成功，大传输仍不稳定。已有确切前缀可保留续传；连续失败先查lessons并诊断，不盲重启健康holder、不放宽SHA或8GiB持久盘缓冲。私有RAM资源是节点本地且易失，须限定node42并记录；已采用产物精确清理，其他项目不触碰。
 
-完整EMixed作者RNA阶段3212/3213已结束并v41全SHA采用，接下来研究重点是强任务适配/第二家族、参考偏移和真实外部血液验证，不把默认停止误差当创新。HADACA3215在3MiB后Vlab/TLS断开；GF新mirror3216 direct权重TCP失败，不重复盲重试。全字节ZIP压缩HADACA41.50MB仅降到41.16MB，不值得新增封装管线；原本地完整副本及服务器3MiB prefix保留，后续SFTP可续传。holder44408已精确关闭，1080无监听且curl期望连接拒绝7，上一阶段结束时本任务科学作业0活跃；本轮先实现血液审计，再重新验证连接并提交Slurm。
+模块保持data（输入/来源/轴及缓存完整性）、models（测量模型、原生编码和读出）、evaluation/infrastructure及scripts/tests/docs边界，各模块README记录接口。真实处理、编码、拟合均Slurm；本地仅源编辑、合成测试和已校验标量汇总，发布后服务器锁pull，单普通连接。每次连接前记录gpu.md，阶段状态/测试/进度按规范追加；本阶段收尾应关闭本任务专用代理并确认1080释放。
 
-新deconvData真实血液公开8资源12.69MB全部publisher MD5/SHA，包含Morandini counts/FACS、Linsley分选参考及Hoek/Finotello CSV；未本地读矩阵。八份资源当前已服务器完整SFTP SHA采用；3227首次direct超时终态，等待新代码发布后用本地已存在资源离线复验。本轮进入Slurm轴/单位/类别/原供体重复审计，不能假定159样本=159患者。Altman counts/TPM发布MD5完全相同，单位待核，不根据性能排除。源manifest已固定Figshare v4/不可变file ID。
+AGENTS.md仅SFTP传输修改a50a8a6已完成，本阶段未改；用户docs/candidates.md现有44行新增保留，不代提交。
 
-HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双组学实验；不把数据下载/微型R对照当真实结果。额外DNA训练信息也必须给FM公平使用；原EMixed完整包/QN与RNA-core明确区分。临床SRP429744有138人原始FASTQ及流式metadata，处理后矩阵/资源尚未就绪，不默认一天可完成全预处理或发邮件联系。
-
-据EMixed明确重合和已知局限再定改进：优先参考失配/不完整模态下的可靠性、产率识别与校准预算；不能只是增加FM对照、改融合权重或换EM优化器。保留第二家族、强伪混合/任务适配、原药物余4与临床效度的原目标范围。所有真实计算Slurm；源码本地测试/提交/push后服务器锁pull，单普通连接，完整exit/completed/SHA再采用。
-
-完整目标：寻找EM拟合统计测量模型在有现实意义任务上以更低资源、至少不差准确率取代foundation model的case，并形成逻辑严密、可复现、具有新知识的顶会研究故事。当前有案例，创新性和普适性未达标，不保证录用、不缩减目标。模块维持src/emfm/data、models、evaluation/infrastructure及scripts/tests/docs，各模块README，生成物忽略，state历史仅追加。
-
-
-本轮模块保持data/models/evaluation/infrastructure边界；新增data/clinical_blood_audit汇总元数据及配对/类别覆盖，base-R脚本只检查RDS/CSV对象及数值摘要，Slurm CLI负责固定资源校验、调用和完整artifact记录，各模块README补接口。先审计、不拟合、不按表现选数据或静默修正真值分母。
-
-
-原始Morandini元数据meta.tsv30986B和3源码固定1b1b738，新增纯ID映射/嵌套flow原量审计及optional-source CLI，4元数据+4真实R tiny控制器通过，尚未运行真实审计。当前唯一holder46956，继续复用健康连接，前次SFTP断开后实际prefix SHA证明连续并成功完成全部12.69MB，不根据网络失败改数据范围。
-
-
-当前实际调整：持久盘低于原8GiB保留线，未提交v2；不删除其他任务或正式产物，采用c1e28ad新--shared-memory-output模式，保持完整8资源+原meta检查，仅在本任务UID/repo私有tmpfs输出，限定同可访问compute节点，128MiB实际空闲保护，全部SFTP SHA取回后精确清理。2+4合成检查通过，不是更改数据或降低科研门槛。
 
 # 变更记录
 
@@ -203,3 +196,5 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T15:54Z Clinical3232 exit0 and all29 SFTP audit records adopted; explicit114 labels map one-to-one across6 classes (B20/Mono20/NK14/Neutrophils20/CD4T20/CD8T20). Missing mDC and non-equivalence of Granulocytes vs Neutrophils remain explicit;156 real paired donors not model result. Enter second-family encoding implementation while exact-prefix V1 SFTP resumes; no native model yet.
 
 - 2026-12-04T16:03Z Full Geneformer encoding entry and verified cache unit complete locally:4 provenance/controller plus4 existing strict native-view tests passed, all original rows/pools and fixed last/penultimate views required. It does not establish real GPU or task accuracy. Clinical v3 fully adopted; reference/gating limitations now recorded. Next publish source, inspect system SFTP outcome, then only on full bytes submit publisher assembly and native integration via Slurm; retain original cancer104M and real-blood evaluation scope.
+
+- 2026-12-04T16:18Z Reconciled current snapshots without deleting prior change history; new GF6/8-fold native readout implementation tested, real weights/native replay and clinical target certification still pending. Original cases positive, ordinary EMixed overlap established, top-conference objective remains active and unachieved.
