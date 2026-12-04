@@ -174,3 +174,10 @@ fill Safetensors omitted tied keys. Older publisher position/type buffers are
 registered persistently only after exact comparison to the native values.
 Native `get_embs` extracts the actual final layer, with original mean pooling
 and V2 CLS reported separately; no layer number from a larger variant is reused.
+`calibration_budget` allocates only permitted mixed training labels using nested
+composition-balanced SHA prefixes. It fits the unchanged count-yield correction
+and parent nested native/raw kernel readouts under identical label budgets.
+Even a one-composition budget uses inner validation and final refitting; outer
+labels never select samples or hyperparameters. Seeds measure allocation
+sensitivity, not biological replication. Full-budget predictions must reproduce
+the original independently successful baselines in the scientific entry point.

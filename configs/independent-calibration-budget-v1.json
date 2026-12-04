@@ -1,0 +1,11 @@
+{
+  "schema_version":1,
+  "parent_protocol":"configs/independent-cellmix-v1.json",
+  "mixture_label_budgets":[1,3,5,15],
+  "allocation_seeds":[0,1,2,3,4],
+  "allocation":"Training-only SHA order of groups and sample IDs; round-robin composition coverage before a second sample per group; nested prefixes",
+  "readout":"Unchanged parent linear/RBF and inner composition CV on selected mixed labels, including single-group validation with pure-only inner training; final18+N labels",
+  "count":"Unchanged original-gene squarem likelihood and group-balanced log-ratio yields fitted only from selected calibration labels",
+  "full_budget_gate":"N15 must reproduce both exact successful count and representation readout baseline predictions before completion",
+  "scope":"Post-pilot calibration-budget diagnostic, all6 outer folds/all5 allocations/all budgets reported. Allocation seeds are not independent biological replicates or confidence intervals; no new algorithm claim."
+}

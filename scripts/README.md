@@ -323,3 +323,10 @@ Tokenization is preparation, not model inference or a scientific comparison.
 two unsupervised native input rows against the author's original loader and
 extractor at tolerance 1e-4. Submit with `sbatch --gpus=1 scripts/slurm_gf.sh ...`.
 Keep this integration gate separate from full cache construction and evaluation.
+`run_calibration_budget.py --representation-cache ... --count-anchor ...
+--readout-anchor ... --run-id ...` evaluates all fixed calibration allocations
+under matched label budgets, retaining every outer fold and original parent
+hyperparameter grid. Original 15-label count and native/raw predictions must
+reproduce before completion. Selected native checkpoints are saved/replayed;
+other fixed-space predictions and full selection recipes are preserved.
+Run via Slurm CPU; allocation seeds are not biological confidence intervals.
