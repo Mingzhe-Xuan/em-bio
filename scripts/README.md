@@ -242,3 +242,8 @@ all-human/native-vocabulary raw-expression controls. A fixed subset of training
 pure references supplements balanced inner validation. It selects only on that
 inner validation, refits every original training label, and verifies checkpoint
 replay. Existing eight outer folds and pilot outputs remain separate.
+Add --report-native-parts to the stronger readout entry to report each fixed
+cell/full/dataset subspace after selecting its own kernel parameters only on
+inner validation. The joint-selected and raw baselines remain; all six outputs
+are evaluated without outer-score selection. Candidate-selection cost is shared
+and must not be added across these diagnostic controls.

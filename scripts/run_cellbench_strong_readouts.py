@@ -13,6 +13,7 @@ def main():
     parser.add_argument('--protocol',type=Path,default=Path('configs/cellbench-strong-readout-v1.json'))
     parser.add_argument('--representation-cache',type=Path,required=True)
     parser.add_argument('--run-id',required=True)
+    parser.add_argument('--report-native-parts',action='store_true',help='Also evaluate each fixed native subspace with inner-selected hyperparameters')
     args=parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):parser.error('Real stronger readouts require Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):parser.error('Basename run ID required')
@@ -39,7 +40,7 @@ def main():
     config={'schema_version':1,'commit':commit,'job_id':os.environ['SLURM_JOB_ID'],
         'protocol_sha256':sha256_file(args.protocol),'protocol':plan,'counts_protocol_sha256':sha256_file(counts_path),
         'representation_cache':str(args.representation_cache),'representation_config_sha256':cache_done['config_sha256'],
-        'cache_config':cache_config,'scope':plan['stage']}
+        'cache_config':cache_config,'report_native_parts':args.report_native_parts,'scope':plan['stage']}
     (output/'config.json').write_text(json.dumps(config,indent=2));metrics=[];artifacts={};offset=0
     for tech in counts_plan['platforms']:
         item=data[tech];records=item['records'];features=arrays['embeddings'][offset:offset+len(records)];offset+=len(records)
@@ -80,22 +81,30 @@ def main():
                             score=fraction_mse(predict(x[validation],model),nominal[validation],fold['mix_ids'][validation])
                             choices.append({'feature_space':space,'kernel':kernel,'alpha':model['alpha'],
                                 'bandwidth':model.get('bandwidth'),'validation_macro_mse':score})
-                selected=min(choices,key=lambda r:r['validation_macro_mse']);x=spaces[selected['feature_space']]
-                if selected['kernel']=='linear':
-                    model=fit_ridge_path(x[final],nominal[final],[selected['alpha']])[0];predict=predict_ridge
-                else:
-                    model=fit_rbf_path(x[final],nominal[final],[selected['alpha']],[selected['bandwidth']])[0];predict=predict_rbf
-                name=family+'_validation_selected_readout';predictions[name]=predict(x[query],model)
-                model_path=folder/(family+'_model.npz');np.savez_compressed(model_path,**model)
-                with np.load(model_path,allow_pickle=False) as saved:
-                    replay=predict(x[query],{k:saved[k] for k in saved.files})
-                np.testing.assert_allclose(replay,predictions[name],atol=1e-10,rtol=1e-10)
-                seconds=perf_counter()-method_started;selections[family]={'choices':choices,'selected':selected}
-                mse=fraction_mse(predictions[name],nominal[query],fold['mix_ids'][query])
-                metrics.append({'fold':fold_id,'platform':tech,'held_amount_pg':amount,'model':name,
-                    'nominal_fraction_macro_mse':mse,'nominal_fraction_macro_rmse':float(np.sqrt(mse)),
-                    'task_seconds_including_selection_and_refit':seconds,'platform_feature_seconds_shared':shared_feature_seconds,
-                    'selected':selected,'checkpoint_replay_verified':True,'scope':plan['stage']})
+                outputs=[(family,choices)]
+                if args.report_native_parts and family=='native':
+                    outputs.extend(('native_'+space,[r for r in choices if r['feature_space']==space]) for space in space_names)
+                selection_seconds=perf_counter()-method_started
+                for output_family,subset in outputs:
+                    refit_started=perf_counter()
+                    selected=min(subset,key=lambda r:r['validation_macro_mse']);x=spaces[selected['feature_space']]
+                    if selected['kernel']=='linear':
+                        model=fit_ridge_path(x[final],nominal[final],[selected['alpha']])[0];predict=predict_ridge
+                    else:
+                        model=fit_rbf_path(x[final],nominal[final],[selected['alpha']],[selected['bandwidth']])[0];predict=predict_rbf
+                    name=output_family+'_validation_selected_readout';predictions[name]=predict(x[query],model)
+                    model_path=folder/(output_family+'_model.npz');np.savez_compressed(model_path,**model)
+                    with np.load(model_path,allow_pickle=False) as saved:
+                        replay=predict(x[query],{k:saved[k] for k in saved.files})
+                    np.testing.assert_allclose(replay,predictions[name],atol=1e-10,rtol=1e-10)
+                    seconds=selection_seconds+perf_counter()-refit_started
+                    selections[output_family]={'choices':subset,'selected':selected}
+                    mse=fraction_mse(predictions[name],nominal[query],fold['mix_ids'][query])
+                    metrics.append({'fold':fold_id,'platform':tech,'held_amount_pg':amount,'model':name,
+                        'nominal_fraction_macro_mse':mse,'nominal_fraction_macro_rmse':float(np.sqrt(mse)),
+                        'task_seconds_including_selection_and_refit':seconds,'platform_feature_seconds_shared':shared_feature_seconds,
+                        'selection_cost_scope':'Shared family candidate evaluation, not additive across fixed subspace controls',
+                        'selected':selected,'checkpoint_replay_verified':True,'scope':plan['stage']})
             (folder/'selection.json').write_text(json.dumps(selections,indent=2))
             np.savez_compressed(folder/'predictions.npz',**predictions,nominal_fractions=nominal[query],
                 cell_ids=np.asarray([records[i]['cell_id'] for i in query]),composition_groups=fold['mix_ids'][query])

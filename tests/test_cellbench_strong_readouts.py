@@ -46,6 +46,12 @@ class StrongReadoutTests(unittest.TestCase):
         with self.assertRaises(ValueError):reference_validation_split(np.r_[0:3,8:16,16:24],components,ids,.25)
 
     def test_full_eight_fold_selection_refits_original_labels_and_replays_models(self):
+        self._run_entry(False)
+
+    def test_fixed_native_parts_keep_joint_selection_and_do_not_choose_on_outer_scores(self):
+        self._run_entry(True)
+
+    def _run_entry(self,report_parts):
         with tempfile.TemporaryDirectory() as d,working_directory(d):
             root=Path(d);counts_plan=protocol();data,cache,_,_=make_cache(root,counts_plan,repeats=2)
             config=json.loads((cache/'config.json').read_text());config['model_dir']='models/fixture'
@@ -57,13 +63,14 @@ class StrongReadoutTests(unittest.TestCase):
             spec=importlib.util.spec_from_file_location('strong_entry_fixture',ROOT/'scripts/run_cellbench_strong_readouts.py')
             module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             argv=['entry','--protocol',str(path),'--representation-cache',str(cache),'--run-id','fixture']
+            if report_parts:argv.append('--report-native-parts')
             with patch('sys.argv',argv),patch.dict(os.environ,{'SLURM_JOB_ID':'unit','EMFM_JOB_SOURCE_COMMIT':'test'}),\
                     patch('emfm.data.cellbench_task.load_cellbench_cache',return_value=(data,{},{})),redirect_stdout(io.StringIO()):
                 module.main()
             output=root/'runs/deconvolution/fixture';done=json.loads((output/'completed.json').read_text())
             self.assertEqual(done['eligible_folds'],8)
             rows=[json.loads(x) for x in (output/'metrics.jsonl').read_text().splitlines()]
-            self.assertEqual(len(rows),24);self.assertTrue(all(r['checkpoint_replay_verified'] for r in rows))
+            self.assertEqual(len(rows),48 if report_parts else 24);self.assertTrue(all(r['checkpoint_replay_verified'] for r in rows))
             for folder in (p for p in output.iterdir() if p.is_dir()):
                 split=json.loads((folder/'split.json').read_text());roles=split['outer_roles']
                 self.assertFalse(set(split['inner_training'])&set(split['inner_validation']))
@@ -73,6 +80,11 @@ class StrongReadoutTests(unittest.TestCase):
                 self.assertEqual(len(selections['native']['choices']),18)
                 for s in selections.values():
                     self.assertEqual(s['selected']['validation_macro_mse'],min(r['validation_macro_mse'] for r in s['choices']))
+                if report_parts:
+                    part=selections['native']['selected']['feature_space']
+                    with np.load(folder/'predictions.npz',allow_pickle=False) as saved:
+                        np.testing.assert_allclose(saved['native_validation_selected_readout'],
+                            saved['native_'+part+'_validation_selected_readout'],atol=1e-10,rtol=1e-10)
 
 
 if __name__=='__main__':unittest.main()
