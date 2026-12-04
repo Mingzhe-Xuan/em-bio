@@ -50,3 +50,4 @@
 - 2026-12-04T04:12+08:00：镜像索引root的HEAD403不代表包不可安装；Slurm3022实测同站/simple/transformers/GET直连200/0.378秒，代理同页同SHA。健康门禁应针对实际操作端点/方法，并把显式direct或proxy限制于进程环境。原生SFTP远端命令若需先pull，所有诊断必须走stderr，stdout只能为SFTP协议；失败不得继续启动服务。
 
 - 2026-12-04T09:47:04+08:00 Windows资源父helper可能在已communicate等待子结束后因GBK输出U+FFFD而抛错，不能将父输出失败误判为远端文件损坏或盲重启代理。父/child显式PYTHONIOENCODING=utf-8与stdout errors=backslashreplace，并保存失败输出再恢复同SHA断点。修改下一子进程脚本必须用临时文件原子replace，避免活跃父循环启动时读取半写代码。
+- 2026-12-04T12:53:42.000+08:00 PowerShell默认不因外部python非零退出而终止后续命令，最后git diff --check成功会掩盖前面SyntaxError。文档追加优先使用UTF8 apply_patch；外部命令必须逐项检查退出码再执行依赖的commit/push，不能用整段shell最后exit_code推断每条命令成功。本次未导致错误代码发布，但验收记录需补记。
