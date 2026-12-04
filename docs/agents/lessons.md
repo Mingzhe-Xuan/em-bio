@@ -48,3 +48,5 @@
 - 2026-12-04T02:10+08:00：GF资产3007 DNS失败、3008指定新鲜地址后TCP失败，不能再重提直连。Slurm代理探针3009的GitHub可达，HF返回302却因--max-filesize1024在重定向响应体处停止；这不证明最终权重域不可达，也不是完整文件。后续可用64KB有界范围容纳正常跳转体，仍须最终206/精确Content-Range/字节后才认为路线可用。管理末尾du缺路径导致exit1不撤销先前已收到的3009，作业状态必须独立核实。
 
 - 2026-12-04T04:12+08:00：镜像索引root的HEAD403不代表包不可安装；Slurm3022实测同站/simple/transformers/GET直连200/0.378秒，代理同页同SHA。健康门禁应针对实际操作端点/方法，并把显式direct或proxy限制于进程环境。原生SFTP远端命令若需先pull，所有诊断必须走stderr，stdout只能为SFTP协议；失败不得继续启动服务。
+
+- 2026-12-04T09:47:04+08:00 Windows资源父helper可能在已communicate等待子结束后因GBK输出U+FFFD而抛错，不能将父输出失败误判为远端文件损坏或盲重启代理。父/child显式PYTHONIOENCODING=utf-8与stdout errors=backslashreplace，并保存失败输出再恢复同SHA断点。修改下一子进程脚本必须用临时文件原子replace，避免活跃父循环启动时读取半写代码。

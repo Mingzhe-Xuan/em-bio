@@ -548,3 +548,7 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T09:39:08+08:00 独立原生SE比较单元（实施前）：沿用刚冻结独立协议，不看外层分数设计。混合gene轴按精确原symbol或唯一native候选ID对齐，未知/多候选drop、多个source映射到一个native symbol sum，并保存完整index供common计数控制；合成测试验证保守映射/同symbol聚合/覆盖率。bulk库超过5M使用官方raw分支（不伪造log分支），原生36库+6纯pool编码，无label入encoder；强读出仍每个固定cell/full/dataset五层composition内选kernel，原始all/common同格。严格已完成source/rep缓存全SHA、原生strict全部权重；与count完整六fold同label预算。只GPU Slurm编码，无本地模型加载。
 
 - 2026-12-04T09:45:06+08:00 独立原生比较验收：9项相关合成测试2.031秒OK，完整强读出六fold36行/全部保存重放/联合输出等于内层所选固定空间；实际缓存大小SHA/错序/篡改拒绝。混合ID测试首轮分母手算写66而真实合成为56，修正期望32/56后通过，未改实现门槛。三个入口及module py_compile/diff通过。真实3066计数及3064舍入全SHA验收，v25新增68，累计1244；尚无新独立FM结果。
+
+- 2026-12-04T11:39:17+08:00 源码同步串行化（实施前）：资源66在bootstrap git pull返回Cannot fast-forward to multiple branches，停止且未写片；与研究管理同时pull可能竞争FETCH_HEAD。仅在任务cache/source-sync.lock上用flock -w45串行化git pull --ff-only origin main，显式远端/分支；失败不执行业务，保留stderr/stdout界限及健康门禁。AGENTS.md保持不变。检查bash -n和门禁命令结构，下一次连接核实flock可用及成功同步；不重启健康代理，不更改系统/其他项目。
+
+- 2026-12-04T11:41:24+08:00 同步串行化检查：bash -n scripts/sftp_server_gate.sh和三个管理helper py_compile通过；只增加task缓存锁及明确origin main，stdout SFTP协议/健康门禁保持。1368已验小文件中v26新124成员全SHA一致；独立3067–3072全部exit0，表格从原标量重算。99035明确退出，公网GH/HF200，远端仅诊断在途，未重启未知代理。
