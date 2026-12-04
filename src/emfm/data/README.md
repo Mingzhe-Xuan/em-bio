@@ -225,3 +225,5 @@ totals without rescaling them. Matching donor identifiers does not certify flow
 denominators or a model evaluation split. Prefix guessing is not performed.
 
 `geneformer_embeddings` verifies independently successful native integration and complete label-free embedding caches. All artifacts are hashed; replay binds exact token-input config and publisher manifest. V1 mean and V2 mean/CLS views retain last and penultimate layers and original explicit row order, including interleaved reference pools. Incomplete, extra, nonfinite views or duplicate axes are rejected. This certifies representation integrity, not task accuracy.
+
+`cross_platform.audit_platform_design(data, plan)` audits both original CellBench platforms and all four held amounts before shifted model evaluation. It records exact common gene support/hash, original fold eligibility and measured-well counts by RNA amount/composition, including unequal availability and matched per-group minima. It does not sample references, fit models or freeze a benchmark; shared RNA stocks remain technical replication.

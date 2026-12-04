@@ -28,6 +28,9 @@ HADACA3体外配对6资源41.50MB已本地完整资源SHA校验，固定生成�
 AGENTS.md仅SFTP传输修改a50a8a6已完成，本阶段未改；用户docs/candidates.md现有44行新增保留，不代提交。
 
 
+
+This goal turn: previous turn classified as progress (real V1 second-family full6/8fold evidence, original donor audit and canonical weight adoption). Enter cross-platform-reference stress design: first Slurm audit exact shared genes and source/amount/composition well availability before freezing matched reference/label budgets; no shifted performance observed. In parallel inspect existing cancer104M resource parts and recover only task-owned verified bytes, using proven capped SFTP sessions, one ordinary connection and unchanged SHA/buffer gates. Module boundaries remain data/cross_platform, models/readouts and Slurm scripts with existing README files.
+
 # 变更记录
 
 - 2026-12-03 02:11 +08:00：进入自动研究启动阶段。确认已有数据审计证据、读取新增 AGENTS.md；发现 Git 远端尚未配置。下一步并行推进原始数据溯源与本地实现准备，并验证真实 SSH 配置。未运行远程计算。
@@ -200,3 +203,7 @@ AGENTS.md仅SFTP传输修改a50a8a6已完成，本阶段未改；用户docs/cand
 - 2026-12-04T16:18Z Reconciled current snapshots without deleting prior change history; new GF6/8-fold native readout implementation tested, real weights/native replay and clinical target certification still pending. Original cases positive, ordinary EMixed overlap established, top-conference objective remains active and unachieved.
 
 - 2026-12-04T16:55Z Finished V1 resource/native/encoding/full-readout stage and adopted all116 records plus3240 persistent proof. Seven successful capped SFTP deltas and one interrupted131072B delta completed officialV1 bytes without relaxing SHA. Source7f853a3 real6/8fold control now available; V1 cancer-domain mismatch and timer limits recorded, cancer104M/316M and full adaptation still required. Clinical3231/3232 evidence adopted and owned RAM removed. Closed exact holder21152/8996, verified1080empty/curl7 and taskqueue0; next stage reference shift/strong-domain FM/true blood target certification, goal active.
+
+- 2026-12-04T17:02Z Progress audit: prior goal turn produced authoritative native V1/allfold and real donor evidence, not a repeated blocker. New phase is reference/platform shift plus cancer-domain baseline completion; data-design audit precedes protocol freeze and no model scores are used to choose samples. Goal remains active and unchanged.
+
+- 2026-12-04T17:05Z Cross-platform source-design audit implementation complete and locally verified, not yet executed on real data.3 synthetic tests0.404s plus5 existing tiny regressions passed; no shifted scores observed. Publish then Slurm source availability audit and light native-cache/cancer-part inventory; freeze matched budgets only after this evidence.
