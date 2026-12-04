@@ -25,5 +25,5 @@
   ],
   "scope": "Original V1; excludes malignant/immortalized pretraining. Additional family control, cancer 104M remains required. Resource-only local work.",
   "transport": "hf-mirror-public-https; canonical publisher URL and full SHA unchanged",
-  "canonical_asset_manifest": "configs\\geneformer-v1-10m-assets.json"
+  "canonical_asset_manifest": "configs/geneformer-v1-10m-assets.json"
 }

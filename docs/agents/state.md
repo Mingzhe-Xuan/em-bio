@@ -4,15 +4,17 @@
 
 独立库预算3135/36和配方预算3155/56均完整6fold/5seed/4预算，full15库逐预测复现原anchors。15库仅5配方；一个配方3库EM宏RMSE分配中位数0.023163（0.018691–0.031100），State100/600M0.055239/0.053208。单个库分配敏感且raw中位数优于EM；同3库重复设计只在五分配中3套优于多配方，不做普适结论。v39 SFTP ZIP/1173成员全SHA，其中544新/变更，文件数非生物样本。
 
-原药物S1030完整六条件负结果、原余16首12完成，最后4待空间，范围不删。GF隔离runtime及四个原生输入均完成，完整模型未采用，无第二家族胜负；服务器V1单片2MiB已SHA采用，癌症0–85/197198保留。bulk原SOCKS240秒266417B、链式HTTP17.63秒195740B/TLS EOF，fresh holder也Vlab断，停止盲重试。当前专用holder63625健康复用，旧66735自然断开后确认1080空再启动；原生EMixed3213运行，3212已完整完成，HADACA3214获取失败，其他ugnn/bulk作业不触碰。最近可用盘9.70GB，保留8GiB底线和正式权重。
+原药物S1030完整六条件负结果、原余16首12完成，最后4待空间，范围不删。GF隔离runtime及四个原生输入均完成，完整模型未采用，无第二家族胜负；服务器V1单片2MiB已SHA采用，癌症0–85/197198保留。bulk原SOCKS240秒266417B、链式HTTP17.63秒195740B/TLS EOF，fresh holder也Vlab断，停止盲重试。专用holder44408当前持有；63625后续也自然断开，已诊断端口空且本地公网200再恢复；原生EMixed3212/3213全6/8fold完整完成，HADACA3214/3215及GFmirror3216已网络失败，其他ugnn/bulk作业不触碰。最近可用盘9.69GB，保留8GiB底线和正式权重。
 
-AGENTS.md a50a8a6仅SFTP传输修改已完成，当前未再改。用户指定EMixed为直接相关工作/必加对照，初步决定本题。官方739456c原RNA E/M及论文cell-size修正与当前核心重合；原生R4.5.2微型实测公开core的cell_size参数未使用，必须同时保留公开实现/按论文校正/同校准信息的强版本，不把实现差异当创新。原生桥已通过7项本地native测试；服务器R4.1.2/BLAS/LAPACK/未改作者tiny3211 exit0，误差8.14e-13。真实独立3212全六折已v40完整采用：native raw0.04582687、同信息cal0.01997966、同似然充分收敛cal0.01912578；同信息EMixed也优于已测State，进一步否定当前EM核心新颖性。CellBench3213仍运行。EMixed仓库为artificial示例非220人原数据；同EVA-PR研究明确不能直接公开个体组学，不能默认原实验公开可复现。
+AGENTS.md a50a8a6仅SFTP传输修改已完成，当前未再改。用户指定EMixed为直接相关工作/必加对照，初步决定本题。官方739456c原RNA E/M及论文cell-size修正与当前核心重合；原生R4.5.2微型实测公开core的cell_size参数未使用，必须同时保留公开实现/按论文校正/同校准信息的强版本，不把实现差异当创新。原生桥已通过7项本地native测试；服务器R4.1.2/BLAS/LAPACK/未改作者tiny3211 exit0，误差8.14e-13。真实独立3212全六折已v40完整采用：native raw0.04582687、同信息cal0.01997966、同似然充分收敛cal0.01912578；同信息EMixed也优于已测State，进一步否定当前EM核心新颖性。CellBench3213全8fold已采用：native raw0.09710479、同信息cal0.07663666、同似然converged cal0.07616972，716raw fit/8R calls/1682.499秒。v41 ZIP89667B/66成员全SHA；两个作者baseline也胜所测State，重叠限制更明确。EMixed仓库为artificial示例非220人原数据；同EVA-PR研究明确不能直接公开个体组学，不能默认原实验公开可复现。
 
 HADACA3体外配对资源6文件41500262B已本地资源字节MD5/SHA完整验证，5类、RNA15908/DNAm23724、原半1/2各15库，未本地读取真实矩阵数值或拟合。已固定生成代码85789a5/8个blob：参考为edgeR normalized CPM逐类逐gene median，mix为DESeq normalized；上游私有中间RDS未逐值重建。3214真实轴/数值审计因Zenodo direct TCP超时失败，不能当raw UMI或宣称完整就绪。其2026-11 v2及MOADE分别已覆盖加权/选择融合及模态特异产率，进一步限制创新；MEAD识别/不确定性也需对照。当前有明确相关工作/benchmark扩展清单，但改进尚未有新结果或新颖性结论。
 
 # 当前计划
 
-先收齐CellBench3213原八折、全source/exit/completed/SHA后采用，不改变数据或默认作者停止标准。独立3212及R3211已v40 SFTP ZIP32162B/37成员完整采用。新HADACA获取选项先在实际Slurm作业内验证loopback SOCKS健康，再逐范围/完整MD5/SHA，失败则保留本地完整副本SFTP备用。8GiB底线及唯一holder63625复用不变，未完成任何真实双组学比较。
+完整EMixed作者RNA阶段3212/3213已结束并v41全SHA采用，接下来研究重点是强任务适配/第二家族、参考偏移和真实外部血液验证，不把默认停止误差当创新。HADACA3215在3MiB后Vlab/TLS断开；GF新mirror3216 direct权重TCP失败，不重复盲重试。全字节ZIP压缩HADACA41.50MB仅降到41.16MB，不值得新增封装管线；原本地完整副本及服务器3MiB prefix保留，后续SFTP可续传。当前holder44408应收尾关闭并确认1080释放。
+
+新deconvData真实血液公开8资源12.69MB全部publisher MD5/SHA，包含Morandini counts/FACS、Linsley分选参考及Hoek/Finotello CSV；未本地读矩阵。下一轮先Slurm轴/单位/类别/原供体重复审计，不能假定159样本=159患者。Altman counts/TPM发布MD5完全相同，单位待核，不根据性能排除。源manifest已固定Figshare v4/不可变file ID。
 
 HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双组学实验；不把数据下载/微型R对照当真实结果。额外DNA训练信息也必须给FM公平使用；原EMixed完整包/QN与RNA-core明确区分。临床SRP429744有138人原始FASTQ及流式metadata，处理后矩阵/资源尚未就绪，不默认一天可完成全预处理或发邮件联系。
 
@@ -172,3 +174,5 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T10:12Z：R3196完整3包SHA通过后在缺ensurepip时失败，真实native未执行；保留失败并修正仅venv创建方式，下一步Slurm重跑R后原8/6fold。sacct禁用已改scontrol/durable检查。
 
 - 2026-12-04T14:17Z：独立EMixed3212全六折/18原生fit/115.951秒已SFTP v40全37成员SHA采用，同信息cal0.01997966也胜已测State；充分收敛0.01912578复现原基线，不当算法创新。3213仍跑，HADACA3214直连TCP失败；追溯生成脚本明确CPM-reference/DESeq-mix，新增显式计算作业代理验证，下一步全八折与真实轴审计。
+
+- 2026-12-04T14:40Z：完成EMixed全8/6fold并v41 SFTP89667B/66成员全SHA采用；native同信息cal0.076637/0.019980也胜State，同似然收敛复现原统计baseline，不能写新算法。网络3215/3216已终止，prefix保留；新真实血液处理后8资源12.69MB完整取得，下一步Slurm供体/轴/单位审计及强FM/参考偏移。完整研究目标active，顶会创新未成立。

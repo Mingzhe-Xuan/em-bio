@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "Native author RNA core complete on original GSE220605 six folds; original CellBench eight folds running; paired audit acquisition failed, not benchmark-ready.",
+  "status": "Native author RNA core complete on original GSE220605 six folds and CellBench eight folds, fully adopted in v41; paired real matrix audit not complete.",
   "author_source": "configs/emixed-source-v1.json",
   "rna_core_control": {
     "entry": "scripts/run_author_emixed.py",
@@ -23,11 +23,11 @@
     ],
     "input": "Exact original pure-reference pooled count signature and original calibration/query roles",
     "limitation": "Author RNA-only base-R core with neutral required DNA arguments at omega0. Not measured DNA, full package/QN or original paper replication.",
-    "remaining": "CellBench3213 complete artifacts; independent3212 adopted in v40; full package/QN remains separate."
+    "remaining": "Original RNA core complete3212/3213. Full package/QN multi-omics remains separate; no new method claim from default stopping differences."
   },
   "paired_extension": {
     "source": "configs/hadaca3-invitro-source-v1.json",
-    "status": "Public generating scripts traced: reference normalized CPM median, mixtures DESeq normalized; real matrix axes not yet audited because3214 Zenodo direct timed out.",
+    "status": "Source text traced; audit3214 direct TCP failed;3215 proxy verified3MiB then Vlab/TLS interrupted. Complete local resources remain; no biological axis/fit result.",
     "original_train_half": 1,
     "original_test_half": 2,
     "samples_each_half": 15,

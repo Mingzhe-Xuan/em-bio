@@ -603,3 +603,9 @@
 - 2026-12-04T14:10Z：4b29f15首次push因本地直连GitHub超时失败，前次服务器expected HEAD门禁正确拒绝，未提交HADACA作业。现同提交已通过进程级http.proxy7897 push成功，不改全局Git；本连接重新健康/locked pull后再去重提交审计并查3212/3213。
 - 2026-12-04T14:13Z：EMixed v40完整证据取回连接：健康/locked pull后短时核实3212/3213/3214独立退出及所有completed artifact/config SHA，只有全6/8fold合格者打包采用；连同R3211完整环境记录，经SFTP临时文件/全ZIP SHA/逐成员SHA取回。运行中作业只记状态，不采用不完整预测，不做登录节点拟合/评估。
 - 2026-12-04T14:20Z：配对资源代理路径实际提交：健康/locked pull74d9bf2，核实3214失败后去重提交HADACA v2（Slurm内部先SOCKS健康，再资源范围及完整校验，1h）；同时只读3213短日志/durable，不改变其他作业。holder63625整段持有。
+- 2026-12-04T14:24Z：第二家族mirror新路线提交/既有工作检查：健康/locked pullc077e2a，核实无本任务GF活跃writer及8GiB+64MiB后去重Slurm direct下载固定V1（30min/2CPU2G），只传输域名变化、保留官方完整SHA。同步只读3213/3215 durable和短日志，不提前提交native GPU或判断不完整资源成功。
+- 2026-12-04T14:25Z：网络诊断例外：holder63625明确Vlab remote host closed，普通gate HTTP000/timeout且未执行任何业务/GF提交；本地HTTP7897到GitHub200、Get-Process无ssh，排除本地公网代理全断。连接只检查远端1080/本用户sshd/代理端到端，禁止先读3213/3215或提交，旧未知会话不结束。
+- 2026-12-04T14:26Z：旧63625已自然退出、CIM无本地SSH，22:25诊断Guqq21080空/连接拒绝，仅剩该诊断自身sshd。重新启动唯一专用holder，普通连接仍须健康200/locked pull；本地HTTP公网200，不结束任何未知会话。
+- 2026-12-04T14:26Z：恢复后普通连接：先端到端/locked pullc077e2a；前次gate71尚未执行mirror提交。去重提交新HFmirror direct Slurm路径并核实3213/3215，严格不重提未知writer。
+- 2026-12-04T14:31Z：作者8折/GF新镜像终态检查：复用holder44408，健康/locked pull后只读3213/3216 durable、短out/err、model-assets及仅emfm队列；不重提已知writer，不做登录节点模型或矩阵计算。
+- 2026-12-04T14:37Z：原生EMixed八折取回检查：健康/locked pull后先核实3213独立durable，未完成则零采用退出；完整时逐config/source/8fold/artifacts SHA，v41 ZIP经SFTP临时/full/逐成员SHA。包含原六折和R证据作为完整快照，文件数不是样本数，不在登录节点评估矩阵。

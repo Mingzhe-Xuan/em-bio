@@ -63,3 +63,5 @@
 - 2026-12-04T18:06+08:00 Ubuntu .deb的data.tar可以是zstd，Python3.12 tarfile默认不支持；仅资源元数据检查可用已有zstandard流读取，不能先getmembers后再extractfile回读同一流。R Debian包依赖post-install创建/etc/R/Renviron，私有解包必须从Renviron.ucf生成并修复其绝对etc链接；仅改R_HOME不足以重定位原shell launcher，需单独task RHOME启动器和原launcher私有路径调整，Slurm实际R才是验收。
 
 - 2026-12-04T10:12Z 任务.venv可能链接系统Python3.10且该系统未安装ensurepip；已存在venv不代表能用默认-m venv再建含pip的新环境。只托管非Python运行时时可明确--without-pip，遵守先创建venv且不需要系统apt。sacct accounting在本集群disabled，应scontrol+durable exit+completed联合验证，管理查询不能因sacct失败提前跳过实际记录。
+
+- 2026-12-04T14:40Z Zenodo计算节点direct首范围超时，实际job代理路径可通过健康并完整取得3MiB，但随后Vlab断开/TLS EOF；这证明短范围不是整段bulk稳定性，不能盲重启同路线。hf-mirror新域direct首权重TCP也超时，config完整不代表模型完成。HDF5内部已压缩，整资源ZIP仅41.50->41.16MB，先测传输收益再新增封装实现。临床deconvData提供处理后counts/flow，优先找已公开派生资源避免全FASTQ；同时counts/TPM相同发布MD5是需审计的输入单位问题，不能单凭文件名认证。

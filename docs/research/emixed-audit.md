@@ -24,7 +24,7 @@ EMixed是本题的直接相关工作和必加基线。当前普通RNA计数模�
 2. 按论文外加cell-size校正的强版本。
 3. 获得与我们相同训练校准信息的版本；在同签名、同产率、充分收敛时，预期应与现有计数模型一致。
 
-新增[Python调用模块](../../src/emfm/models/author_emixed.py)、[base-R caller](../../scripts/emixed_rna_core.R)及[完整8/6fold控制器](../../scripts/run_author_emixed.py)，验证完整源码摘要后执行未经修改的作者函数。纯RNA情景的neutral DNA只是兼容其必填接口，不是测量数据；该入口不冒称完整包、QN或原论文复现。5项检查6.410秒全部通过，包括真实R微型独立MLE等价/论文校正/源腐坏、完整六fold控制器及只18次去重raw拟合、改变outer labels不改变该fold预测、CellBench八fold角色。**独立数据3212完整六折已运行并全SHA取回**：同训练校准原生EMixed宏RMSE0.01997966，充分收敛同似然0.01912578；两者均优于已测State。CellBench3213仍运行。服务器独立R4.1.2的ldd/矩阵运算/作者tiny已实际通过，见[完整比较](emixed-comparison.md)。[benchmark扩展清单](../../configs/benchmark-emixed-extension-v1.json)明确列出已实施/尚未运行部分。
+新增[Python调用模块](../../src/emfm/models/author_emixed.py)、[base-R caller](../../scripts/emixed_rna_core.R)及[完整8/6fold控制器](../../scripts/run_author_emixed.py)，验证完整源码摘要后执行未经修改的作者函数。纯RNA情景的neutral DNA只是兼容其必填接口，不是测量数据；该入口不冒称完整包、QN或原论文复现。5项检查6.410秒全部通过，包括真实R微型独立MLE等价/论文校正/源腐坏、完整六fold控制器及只18次去重raw拟合、改变outer labels不改变该fold预测、CellBench八fold角色。**两数据3212/3213完整六/八折均已运行并全SHA取回**：同训练校准原生EMixed宏RMSE独立0.01997966、CellBench0.07663666；充分收敛同似然分别0.01912578/0.07616972，重现已有基线，均优于已测State。服务器独立R4.1.2的ldd/矩阵运算/作者tiny已实际通过，见[完整比较](emixed-comparison.md)。[benchmark扩展清单](../../configs/benchmark-emixed-extension-v1.json)明确列出已实施/尚未运行部分。
 
 ## 哪些数据现在能加入
 
@@ -57,3 +57,5 @@ HADACA3的2026-11-12 v2已比较常见早/晚融合、误差加权平均和细�
 公开生成代码固定到`85789a549e71284307a47f698edac36ffaa0b748`，8个文本资源按Git blob SHA和独立SHA256验证。[来源清单](../../configs/hadaca3-preprocessing-provenance-v1.json)记录：参考脚本对原计数作edgeR归一化CPM，再按细胞类别逐基因取median；体外混合脚本明确读入DESeq-normalized RNA。原始九种细胞中的免疫子类合并后得到五类，再以seed20240分为15/15；HDF5写入函数只保存传入矩阵和轴。不能把这些发布值当原始测序深度或用原始count似然给出精确不确定性。尚未从上游私有中间文件逐值重建Zenodo，保留此来源验证边界。[参考生成脚本](https://github.com/bioinfo-LIG/hadaca3_framework/blob/85789a549e71284307a47f698edac36ffaa0b748/00_paper_reproducibility/1_data_simulations/data_creation/01.1_ref_pdac.Rmd)、[体外混合脚本](https://github.com/bioinfo-LIG/hadaca3_framework/blob/85789a549e71284307a47f698edac36ffaa0b748/00_paper_reproducibility/1_data_simulations/data_creation/01.2_dataset/01.2_dataset_invitro.Rmd)。
 
 真实矩阵轴/数值审计3214因Zenodo direct首范围TCP超时失败，尚无轴完整性结论。新增显式计算作业内SOCKS健康验证获取路径；不能假设登录节点回环可用，下载或审计失败不构成方法负结果。既有本地完整资源副本仍可经SFTP校验传输。
+
+真实人类血液验证已发现更快的处理后矩阵路径：omnideconv/deconvData的8份资源12.69MB已完整MD5/SHA取得，尚未做真实轴/供体拆分，见[临床血液来源审计](clinical-blood-audit.md)。此外[ReDeconv](https://www.nature.com/articles/s41467-025-56623-1)已处理细胞转录本量、基因长度及参考表达变异，也使用六来源18混合数据；这些都不能作为我们的原创方法或新数据。

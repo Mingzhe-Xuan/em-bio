@@ -1,0 +1,80 @@
+{
+  "article": 25347757,
+  "article_version": 4,
+  "article_modified": "2026-11-29T16:47:00Z",
+  "metadata_url": "https://api.figshare.com/v2/articles/25347757",
+  "paper": "https://doi.org/10.1186/s13059-026-03955-w",
+  "license_metadata": {
+    "value": null,
+    "name": null,
+    "url": null
+  },
+  "assets": [
+    {
+      "filename": "finotello_counts.csv",
+      "file_id": 44877517,
+      "url": "https://ndownloader.figshare.com/files/44877517",
+      "size": 804808,
+      "publisher_md5": "df474ba1840689e4e28959d01e21a894",
+      "sha256": "e41ee51e88f691c6dc1c6b2375fce3a8bf69809d99bf7d09b1fa4f56b53ef806"
+    },
+    {
+      "filename": "finotello_facs.csv",
+      "file_id": 44877526,
+      "url": "https://ndownloader.figshare.com/files/44877526",
+      "size": 917,
+      "publisher_md5": "72c89bc6e27410766f20514100254fe6",
+      "sha256": "6b9a89c97f8b8044d09115ce1137dc400d1be084b007ad39fdda0a7547266eb0"
+    },
+    {
+      "filename": "hoek_counts.csv",
+      "file_id": 44877541,
+      "url": "https://ndownloader.figshare.com/files/44877541",
+      "size": 679404,
+      "publisher_md5": "2ac0bd46487b7407a3b02b26ddb4b9b0",
+      "sha256": "97982457f59d5ec8c2c6869b2b80e5d3dccef08f138904127d14026e9e26eb7e"
+    },
+    {
+      "filename": "hoek_facs.csv",
+      "file_id": 44877544,
+      "url": "https://ndownloader.figshare.com/files/44877544",
+      "size": 380,
+      "publisher_md5": "7cc922d0f7c3b8bfff5990c61970e549",
+      "sha256": "e8d5391e323f1c7b4c4adecc206232e98ad2be4d5bbe48d27b17b0eee16748d9"
+    },
+    {
+      "filename": "linsley_purified_pure_cell_type.rds",
+      "file_id": 55499234,
+      "url": "https://ndownloader.figshare.com/files/55499234",
+      "size": 512,
+      "publisher_md5": "c3bcb6864de9afba4af39a0bc1a571bc",
+      "sha256": "4ff102a0b2d7939d5b978c596c35522ad4ee6491ed13610f14b1ef7b842aafa0"
+    },
+    {
+      "filename": "linsley_purified_counts.rds",
+      "file_id": 55499249,
+      "url": "https://ndownloader.figshare.com/files/55499249",
+      "size": 2820899,
+      "publisher_md5": "455fe1d97198e7094144bb9b898ca899",
+      "sha256": "68e512c8a31d21504836b57b17a8e8d8f496b932b4d6f5bfcababc814e69fb67"
+    },
+    {
+      "filename": "morandini_facs.rds",
+      "file_id": 55499252,
+      "url": "https://ndownloader.figshare.com/files/55499252",
+      "size": 6025,
+      "publisher_md5": "2a578101d55fd95314082c864c4ff239",
+      "sha256": "3c90ed83adbc20b0d9a1b0f9e02003cbdbd99227b768514525e7342f2ca9676c"
+    },
+    {
+      "filename": "morandini_counts.rds",
+      "file_id": 72013357,
+      "url": "https://ndownloader.figshare.com/files/72013357",
+      "size": 8377263,
+      "publisher_md5": "0c91af167d7054a21bfc76207d6c3033",
+      "sha256": "754fb0c6fb2cdcca2359f6dd3b14739447ae78b5202b97bf831914acbb34d507"
+    }
+  ],
+  "scope": "Public byte resources only; donor/sample/component axes and numeric units not yet audited; no real local matrix processing or modeling.",
+  "known_metadata_issue": "altman_counts.rds and altman_tpm.rds have identical 14435079 byte size and MD5 6c28bace29371c9ca1cc3b498b7d1d82; exclude count-unit certification until clarified, not a performance-based exclusion."
+}
