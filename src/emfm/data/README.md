@@ -203,3 +203,12 @@ numeric ranges, fraction totals and cross-half duplicate samples/profiles.
 It fits no parameters and never certifies raw-count provenance from integer
 values. Output is a JSON-compatible audit; no benchmark is frozen by this step.
 Real matrices and resource hashes are processed only in Slurm.
+
+`clinical_blood_audit` calls the base-R resource inspector for immutable CSV/RDS
+objects. It returns original object metadata, axis identifiers and numeric
+summaries, then checks exact or partial sample joins without changing values.
+Ambiguous/duplicate axes are reported, never guessed. Reference cell classes,
+exact shared genes and observed fraction totals are recorded; donor grouping,
+count provenance and biological class mapping remain explicitly uncertified.
+Full original axes stay in inspection TSV artifacts, while the JSON report is
+compact. Use the Slurm CLI for real resources; local fixtures are synthetic.

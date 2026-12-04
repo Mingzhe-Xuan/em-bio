@@ -624,3 +624,6 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 
 - 2026-12-04T14:46Z 收尾验收：六份durable终态小文件SFTP长度/SHA全通过，科学任务emfm队列0；精确代理进程关闭后Guqq21080监听为空，curl拒绝7符合预期，诊断helper exit0。仅文档微调补官方包500次与核心单独150次默认区别，实际原实验参数未改；需复验相对链接/state旧历史/diff/AGENTS无改动后提交。
 - 2026-12-04T14:47Z：收尾文档实际静态结果：4研究文档16相对链接、state旧历史完整前缀、8临床资源与原8/6fold/mirror完整性全部再次通过，git diff --check及AGENTS无diff通过。
+
+- 2026-12-04T14:51Z 真实血液审计单元（实施前）：固定8资源原MD5/SHA，不修改文件；RDS/CSV检查采用base R（原私有R4.1.2，微型本地用既有4.5.2），导出对象class/type/dim、原row/column axes、数值finite/negative/noninteger及两方向total范围，标签vector保留names/position。Python仅元数据配对，要求方向唯一，报告缺失/重复轴、未匹配样本及原参考类别，不猜基因/类别/供体或静默重归一化FACS。tiny真实R测试矩阵/data.frame/vector、CSV样本乱序和两种方向、重复/无匹配/方向歧义及百分比/NaN诊断；完整synthetic CLI验证所有8asset/报告SHA，不接触真实本地矩阵。真实获取与审计Slurm，完整exit/config/artifact/SFTP后采用；供体/单位未核实不冻结benchmark。
+- 2026-12-04T14:57Z：真实血液审计入口本地验收：3项tiny真实R/元数据配对/完整8资源控制器测试8.991秒OK、无skip，检查原data.frame/矩阵/vector names、FACS两方向和百分数、不匹配/重复/歧义轴、NaN/负值/非整数诊断、所有artifact SHA、源腐坏在输出前拒绝；既有R4.5.2仅合成夹具，无本地真实矩阵处理。3文件py_compile、CLI帮助及diff通过。首轮apply_patch因README结尾上下文不匹配整体未落盘，核实后修正上下文成功，不影响科学实现。实际R4.1.2及真实资源尚待Slurm。

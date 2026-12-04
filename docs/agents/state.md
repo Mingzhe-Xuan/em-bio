@@ -12,15 +12,18 @@ HADACA3体外配对资源6文件41500262B已本地资源字节MD5/SHA完整验�
 
 # 当前计划
 
-完整EMixed作者RNA阶段3212/3213已结束并v41全SHA采用，接下来研究重点是强任务适配/第二家族、参考偏移和真实外部血液验证，不把默认停止误差当创新。HADACA3215在3MiB后Vlab/TLS断开；GF新mirror3216 direct权重TCP失败，不重复盲重试。全字节ZIP压缩HADACA41.50MB仅降到41.16MB，不值得新增封装管线；原本地完整副本及服务器3MiB prefix保留，后续SFTP可续传。holder44408已精确关闭，1080无监听且curl期望连接拒绝7，当前本任务科学作业0活跃。
+完整EMixed作者RNA阶段3212/3213已结束并v41全SHA采用，接下来研究重点是强任务适配/第二家族、参考偏移和真实外部血液验证，不把默认停止误差当创新。HADACA3215在3MiB后Vlab/TLS断开；GF新mirror3216 direct权重TCP失败，不重复盲重试。全字节ZIP压缩HADACA41.50MB仅降到41.16MB，不值得新增封装管线；原本地完整副本及服务器3MiB prefix保留，后续SFTP可续传。holder44408已精确关闭，1080无监听且curl期望连接拒绝7，上一阶段结束时本任务科学作业0活跃；本轮先实现血液审计，再重新验证连接并提交Slurm。
 
-新deconvData真实血液公开8资源12.69MB全部publisher MD5/SHA，包含Morandini counts/FACS、Linsley分选参考及Hoek/Finotello CSV；未本地读矩阵。下一轮先Slurm轴/单位/类别/原供体重复审计，不能假定159样本=159患者。Altman counts/TPM发布MD5完全相同，单位待核，不根据性能排除。源manifest已固定Figshare v4/不可变file ID。
+新deconvData真实血液公开8资源12.69MB全部publisher MD5/SHA，包含Morandini counts/FACS、Linsley分选参考及Hoek/Finotello CSV；未本地读矩阵。本轮进入Slurm轴/单位/类别/原供体重复审计，不能假定159样本=159患者。Altman counts/TPM发布MD5完全相同，单位待核，不根据性能排除。源manifest已固定Figshare v4/不可变file ID。
 
 HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双组学实验；不把数据下载/微型R对照当真实结果。额外DNA训练信息也必须给FM公平使用；原EMixed完整包/QN与RNA-core明确区分。临床SRP429744有138人原始FASTQ及流式metadata，处理后矩阵/资源尚未就绪，不默认一天可完成全预处理或发邮件联系。
 
 据EMixed明确重合和已知局限再定改进：优先参考失配/不完整模态下的可靠性、产率识别与校准预算；不能只是增加FM对照、改融合权重或换EM优化器。保留第二家族、强伪混合/任务适配、原药物余4与临床效度的原目标范围。所有真实计算Slurm；源码本地测试/提交/push后服务器锁pull，单普通连接，完整exit/completed/SHA再采用。
 
 完整目标：寻找EM拟合统计测量模型在有现实意义任务上以更低资源、至少不差准确率取代foundation model的case，并形成逻辑严密、可复现、具有新知识的顶会研究故事。当前有案例，创新性和普适性未达标，不保证录用、不缩减目标。模块维持src/emfm/data、models、evaluation/infrastructure及scripts/tests/docs，各模块README，生成物忽略，state历史仅追加。
+
+
+本轮模块保持data/models/evaluation/infrastructure边界；新增data/clinical_blood_audit汇总元数据及配对/类别覆盖，base-R脚本只检查RDS/CSV对象及数值摘要，Slurm CLI负责固定资源校验、调用和完整artifact记录，各模块README补接口。先审计、不拟合、不按表现选数据或静默修正真值分母。
 
 # 变更记录
 
@@ -178,3 +181,5 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T14:40Z：完成EMixed全8/6fold并v41 SFTP89667B/66成员全SHA采用；native同信息cal0.076637/0.019980也胜State，同似然收敛复现原统计baseline，不能写新算法。网络3215/3216已终止，prefix保留；新真实血液处理后8资源12.69MB完整取得，下一步Slurm供体/轴/单位审计及强FM/参考偏移。完整研究目标active，顶会创新未成立。
 
 - 2026-12-04T14:46Z：EMixed作者阶段结束收尾：服务器已locked pull40a16a4，3211–3216全独立终态，六份退出经SFTP SHA取回、emfm队列0活跃。精确关闭本地holder2336及child51744（同22:26:34创建/父子关系核验），诊断确认1080空和curl7，不碰其他任务。当前状态可从下一轮真实血液/强FM阶段继续，完整研究目标仍active，未取得新方法或顶会完成结论。
+
+- 2026-12-04T14:51Z：上一目标轮为实质进展（完整EMixed全8/6fold及新资源）。本轮进入真实血液数据准备：先base R/CSV审计对象、轴/单位/比例分母和类别覆盖，供体分组尚待原 metadata，准备资源Slurm获取/核验。完整目标不变，强FM和新颖性仍待。

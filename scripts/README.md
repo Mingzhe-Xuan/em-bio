@@ -384,3 +384,13 @@ units. Duplicate axes are rejected; missing numerical values are reported.
 An explicit `--network-mode loopback-socks` first checks the proxy end to end
 inside the computation job, then verifies each real resource range and complete
 checksum. Failure of either route stops acquisition; it does not change data.
+
+`audit_clinical_blood.py --rscript /home/xmz/projects/em-bio/.venv-emixed-r/bin/Rscript --run-id clinical_blood_audit_v1`
+verifies the eight pinned Figshare resources and invokes
+`inspect_clinical_resource.R` with base R. Submit through `scripts/slurm_cpu.sh`
+with 2 CPUs, 4G RAM and a one-hour limit. Direct networking is explicit; optional
+`--network-mode loopback-socks` first probes the actual compute-node proxy.
+Existing complete resources are reverified. Original matrices are not
+normalized or fitted; all axes and numeric summaries remain in hashed output
+artifacts. Sample-axis ambiguity, absent classes and unverified donor grouping
+prevent treating the inspection as a frozen benchmark.
