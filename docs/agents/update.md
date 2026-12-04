@@ -183,3 +183,4 @@
 - 2026-12-04T14:06Z：R环境已实际验证并提交原生EMixed全范围3212/3213；同时实现公开HADACA3资源完整/轴/单位诊断单元，3测试与静态检查通过，准备Slurm真实审计，尚未冻结或预测。
 
 - 2026-12-04T14:17Z 采用首个真实原生EMixed比较3212，全六折同信息cal0.019980优于已测State，充分收敛重现原EM；新比较文档明确重叠和默认停止差异非创新。CellBench3213仍跑；HADACA公开预处理8份源文本SHA固定，参考CPM/混合DESeq，实际轴审计3214网络失败后新增Slurm内SOCKS门禁。11+3回归、compile/CLI/diff通过。
+- 2026-12-04T14:23Z：准备第二预训练家族的新独立下载路径：hf-mirror公开HTTPS仅transport清单，保留原官方publisher/full SHA。已有HF两bulk路线未成功，不盲重连；实际Slurm direct逐范围/full hash才采用。原癌症104M/正常316M范围保留，V1是额外控制。

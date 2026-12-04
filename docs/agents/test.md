@@ -614,3 +614,5 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 
 - 2026-12-04T14:17Z 获取路径/证据文档验收：11项下载range/代理/双摘要/provenance回归0.519秒，3项H5审计0.229秒，CLI/py_compile/diff通过。v40 ZIP32162B SHA0d1a62f67c480866a2b7877e31ca7639ee8d61bb860198a55cb57a4dbcfc7fad及37成员全校验；3212完整六折、config/source/exit/artifacts通过，仅聚合MSE标量得native-cal0.019979659896483124及converged-cal0.01912577785055857。3214明确首范围TCP超时exit1，无H5审计结果，不改数据或校验要求。
 - 2026-12-04T14:18Z：对应文档静态检查：3研究文档全部相对链接、2JSON、8源文本逐Git blob/size/SHA、state唯一历史标题、默认停止逐折胜3/6及diff/AGENTS无改动通过。先前草稿手计误写4/6，实际逐折比较纠正为3/6，正式结果不受影响。
+- 2026-12-04T14:21Z：GF第二家族替代资源路径单元（实施前）：原官方HF bulk+已有代理链均未完成，保留所有本地/服务器片段，不重复同一路线；新增hf-mirror HTTPS只作transport的配置副本，canonical publisher URL/revision及完整LFS SHA/size逐字段不变。复用现有Slurm资产入口direct逐范围校验，最终仍用原官方manifest做native loader验收。静态检查两个资源除url外与原manifest逐字段一致、validate_manifest/URL精确替换、JSON/diff；不新增模型参数/缩小癌症104M范围、不把完整权重下载当推理成功。
+- 2026-12-04T14:23Z：GF mirror transport配置验收：既有validate_manifest实际通过，两资源除url外逐字段与冻结canonical相同，模型revision/LFS SHA/size/publisher Git blob全部不变，JSON/diff通过。未修改下载实现、HF环境变量、模型架构或原tokenizer；实际bulk/strict native GPU仍待。

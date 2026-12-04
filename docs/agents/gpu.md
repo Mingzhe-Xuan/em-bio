@@ -602,3 +602,4 @@
 - 2026-12-04T14:08Z：HADACA3实际审计提交/EMixed进展连接：复用63625，健康/locked pull4b29f15后去重Slurm提交公开六资源全MD5/SHA/轴/数值诊断（2CPU4G1h，明确direct）；同时只读3212/3213 durable/completed/短日志与squeue，不在登录节点拟合或读取表达矩阵。
 - 2026-12-04T14:10Z：4b29f15首次push因本地直连GitHub超时失败，前次服务器expected HEAD门禁正确拒绝，未提交HADACA作业。现同提交已通过进程级http.proxy7897 push成功，不改全局Git；本连接重新健康/locked pull后再去重提交审计并查3212/3213。
 - 2026-12-04T14:13Z：EMixed v40完整证据取回连接：健康/locked pull后短时核实3212/3213/3214独立退出及所有completed artifact/config SHA，只有全6/8fold合格者打包采用；连同R3211完整环境记录，经SFTP临时文件/全ZIP SHA/逐成员SHA取回。运行中作业只记状态，不采用不完整预测，不做登录节点拟合/评估。
+- 2026-12-04T14:20Z：配对资源代理路径实际提交：健康/locked pull74d9bf2，核实3214失败后去重提交HADACA v2（Slurm内部先SOCKS健康，再资源范围及完整校验，1h）；同时只读3213短日志/durable，不改变其他作业。holder63625整段持有。
