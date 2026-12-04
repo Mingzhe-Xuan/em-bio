@@ -160,3 +160,7 @@ audits mixed Ensembl/symbol identities without guessing unknown identifiers.
 compositions separate. Generic pure-reference profiles and group-balanced
 centered log-ratio source-yield calibration support six cell types. Calibration
 labels must be positive known cell fractions and come only from training mixtures.
+`independent_embedding` maps mixed original gene symbols/Ensembl IDs without
+using fractions, retains exact native symbols, drops unknown/ambiguous mappings,
+and sums shared native columns. It verifies completed native-cache provenance,
+full artifact checksums and exact sample order before any readout comparison.

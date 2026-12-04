@@ -9,7 +9,9 @@ from time import perf_counter
 def main():
     entry=perf_counter();p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--protocol',type=Path,default=Path('configs/independent-cellmix-v1.json'))
-    p.add_argument('--run-id',required=True);args=p.parse_args()
+    p.add_argument('--run-id',required=True)
+    p.add_argument('--representation-cache',type=Path,help='Optional exact native visible-count control')
+    args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real independent fitting requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):p.error('Basename run ID required')
     import numpy as np
@@ -23,6 +25,14 @@ def main():
     output=Path('runs/independent-comparison')/args.run_id;output.mkdir(parents=True,exist_ok=False)
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],'protocol_sha256':sha256_file(args.protocol),
             'protocol':plan,'source_config_sha256':source['config_sha256'],'scope':plan['scope']}
+    if args.representation_cache is not None:
+        from emfm.data.independent_embedding import load_independent_representation
+        from emfm.data.cellbench_embedding import aggregate_visible_counts
+        _,vocabulary,_,rep_done=load_independent_representation(args.representation_cache,sha256_file(args.protocol),data['sample_ids'])
+        data['values']=aggregate_visible_counts(data['values'],data['gene_ids'],vocabulary).toarray()
+        data['gene_ids']=vocabulary['symbols']
+        config['support_control']={'representation_cache':str(args.representation_cache),'representation_config_sha256':rep_done['config_sha256'],
+            'scope':'Exact native vocabulary before per-sample token selection; not equal final token information'}
     (output/'config.json').write_text(json.dumps(config,indent=2))
     x=data['values'];labels=data['labels'];groups=data['groups'];components=len(plan['component_order'])
     reference=folds[plan['mixtures'][0]]['reference'];mixed=np.flatnonzero(data['pure_components']<0)

@@ -83,3 +83,5 @@ ST 依赖追加计划：复用已记录 .venv-fm，通过 install_fm_runtime.py 
 - 2026-12-04T04:10+08:00：3022实际包端点实测USTC direct 200/142084字节/0.378秒，与代理页SHA相同；USTC root HEAD403不能证明安装不可用。下一隔离安装改为显式 `--network-mode direct --index-url https://mirrors.ustc.edu.cn/pypi/simple/`，进程内清继承代理/NO_PROXY=*，创建前仍验证实际包页。`.venv-gf`固定Python/Torch/18依赖、hardlink缓存、磁盘/旧State前后指纹和bootstrap门禁不变；新失败不覆盖部分环境，凭确切bootstrap恢复。旧计划PyPI代理未提交，不因其root检查重复占联网作业。
 
 - 2026-12-04T05:23:45+08:00：GF runtime3025已独立exit0，源码14a12d6、16.9225秒；direct USTC创建Python3.12.16 .venv-gf，Torch2.7.1+cu128/Transformers4.46.0/tokenizers0.20.3/NumPy2.2.6/SciPy1.15.3/pandas2.2.3/scanpy1.10.4/datasets3.1.0/peft0.13.2/bitsandbytes0.48.2，pip check/freeze及旧State完整freeze+六核心指纹均通过。原生GF package/source安装、模型加载和GPU输出仍未验收；没有就地改State环境。
+
+- 2026-12-04T09:45:06+08:00 原生Geneformer包3050成功（原setup离线nodeps/no-build-isolation/no-index），版本0.1.0、26个安装Python/PKL逐成员源SHA相同，原生TranscriptomeTokenizer/EmbExtractor导入通过；State完整freeze/核心源码指纹不变。运行记录config SHA121bc9a0c1aaea82f3a956ea9e542ca1d99b2ccf4c058441fc7f74852f748aaa。癌症104M权重仍SFTP分片，未全模型采用或推理。

@@ -272,3 +272,9 @@ and native fixed/readout controls. Run in Slurm; it performs no new fitting.
 `run_independent_counts.py --run-id NAME` applies the frozen six-source protocol:
 count EM/SQUAREM/direct-MLE/NNLS, training-only cell-yield calibration, raw nested
 linear/RBF readouts and simple baselines, with all six held compositions retained.
+`encode_independent_state.py` caches the strict native State model outputs for
+36 measured bulk libraries and six pure reference pools. It uses the unambiguous
+raw-input branch, reports token capacity, and stores label-free mixed gene-ID
+alignment for common-count controls. `run_independent_representations.py` applies
+the frozen five-inner-composition kernel grid to every fixed native subspace and
+both raw feature supports; all saved readouts are replayed before completion.
