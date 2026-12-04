@@ -14,7 +14,7 @@ HADACA3体外配对资源6文件41500262B已本地资源字节MD5/SHA完整验�
 
 完整EMixed作者RNA阶段3212/3213已结束并v41全SHA采用，接下来研究重点是强任务适配/第二家族、参考偏移和真实外部血液验证，不把默认停止误差当创新。HADACA3215在3MiB后Vlab/TLS断开；GF新mirror3216 direct权重TCP失败，不重复盲重试。全字节ZIP压缩HADACA41.50MB仅降到41.16MB，不值得新增封装管线；原本地完整副本及服务器3MiB prefix保留，后续SFTP可续传。holder44408已精确关闭，1080无监听且curl期望连接拒绝7，上一阶段结束时本任务科学作业0活跃；本轮先实现血液审计，再重新验证连接并提交Slurm。
 
-新deconvData真实血液公开8资源12.69MB全部publisher MD5/SHA，包含Morandini counts/FACS、Linsley分选参考及Hoek/Finotello CSV；未本地读矩阵。本轮进入Slurm轴/单位/类别/原供体重复审计，不能假定159样本=159患者。Altman counts/TPM发布MD5完全相同，单位待核，不根据性能排除。源manifest已固定Figshare v4/不可变file ID。
+新deconvData真实血液公开8资源12.69MB全部publisher MD5/SHA，包含Morandini counts/FACS、Linsley分选参考及Hoek/Finotello CSV；未本地读矩阵。八份资源当前已服务器完整SFTP SHA采用；3227首次direct超时终态，等待新代码发布后用本地已存在资源离线复验。本轮进入Slurm轴/单位/类别/原供体重复审计，不能假定159样本=159患者。Altman counts/TPM发布MD5完全相同，单位待核，不根据性能排除。源manifest已固定Figshare v4/不可变file ID。
 
 HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双组学实验；不把数据下载/微型R对照当真实结果。额外DNA训练信息也必须给FM公平使用；原EMixed完整包/QN与RNA-core明确区分。临床SRP429744有138人原始FASTQ及流式metadata，处理后矩阵/资源尚未就绪，不默认一天可完成全预处理或发邮件联系。
 
@@ -24,6 +24,9 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 
 
 本轮模块保持data/models/evaluation/infrastructure边界；新增data/clinical_blood_audit汇总元数据及配对/类别覆盖，base-R脚本只检查RDS/CSV对象及数值摘要，Slurm CLI负责固定资源校验、调用和完整artifact记录，各模块README补接口。先审计、不拟合、不按表现选数据或静默修正真值分母。
+
+
+原始Morandini元数据meta.tsv30986B和3源码固定1b1b738，新增纯ID映射/嵌套flow原量审计及optional-source CLI，4元数据+4真实R tiny控制器通过，尚未运行真实审计。当前唯一holder46956，继续复用健康连接，前次SFTP断开后实际prefix SHA证明连续并成功完成全部12.69MB，不根据网络失败改数据范围。
 
 # 变更记录
 
@@ -183,3 +186,5 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T14:46Z：EMixed作者阶段结束收尾：服务器已locked pull40a16a4，3211–3216全独立终态，六份退出经SFTP SHA取回、emfm队列0活跃。精确关闭本地holder2336及child51744（同22:26:34创建/父子关系核验），诊断确认1080空和curl7，不碰其他任务。当前状态可从下一轮真实血液/强FM阶段继续，完整研究目标仍active，未取得新方法或顶会完成结论。
 
 - 2026-12-04T14:51Z：上一目标轮为实质进展（完整EMixed全8/6fold及新资源）。本轮进入真实血液数据准备：先base R/CSV审计对象、轴/单位/比例分母和类别覆盖，供体分组尚待原 metadata，准备资源Slurm获取/核验。完整目标不变，强FM和新颖性仍待。
+
+- 2026-12-04T15:21Z：3227 direct Figshare TCP失败；6份已完整小资源和Linsley1310720B prefix续传，SSH zlib/256KiB ACK窗口后现全8资源12.69MB完成SHA采用。原作者证据确认159健康供体及flow父子门控，新增固定元数据ID审计8tiny测试通过，下一步发布/小metadata SFTP/Slurm实际轴与分母审计。

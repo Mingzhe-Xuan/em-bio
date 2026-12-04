@@ -1,4 +1,5 @@
 from contextlib import redirect_stdout
+import csv
 import hashlib
 import importlib.util
 import io
@@ -94,4 +95,34 @@ saveRDS(x,file.path(p,"linsley_purified_counts.rds"));saveRDS(setNames(c("B","T"
                 with patch.dict(os.environ,{'SLURM_JOB_ID':'synthetic','EMFM_JOB_SOURCE_COMMIT':'a'*40}),patch('sys.argv',argv[:-1]+['bad']),redirect_stdout(io.StringIO()):
                     with self.assertRaises(ValueError):module.main()
                 self.assertFalse(Path('runs/data-audits/bad').exists())
+            finally:os.chdir(previous)
+
+    def test_optional_original_metadata_is_checked_before_R_and_keeps_repeated_donor_groups(self):
+        spec=importlib.util.spec_from_file_location('clinical_metadata_cli',ROOT/'scripts/audit_clinical_blood.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);data,manifest=self.fixture(root);previous=Path.cwd()
+            metadata=data/'morandini_meta.tsv';fields=['Subject','Age','Sex','GSM_rna','SRR_rna','Monocytes','Granulocytes','Lymphocytes','B_Cells','NK_Cells','T_Cells','CD4_T_Cells','CD8_T_Cells']
+            with metadata.open('w',newline='') as handle:
+                writer=csv.DictWriter(handle,fieldnames=fields,delimiter='\t');writer.writeheader()
+                for number in (1,2):writer.writerow({**{name:'10' for name in fields},'Subject':'same-donor','Age':'35','Sex':'M','GSM_rna':f'morandini{number}','SRR_rna':f'run{number}'})
+            source={'revision':'a'*40,'asset':{'filename':metadata.name,'url':'https://raw.githubusercontent.com/SunScript0/ATAC-clock/'+'a'*40+'/data/meta.tsv',
+                    'size':metadata.stat().st_size,'sha256':hashlib.sha256(metadata.read_bytes()).hexdigest()}}
+            source_path=root/'metadata-source.json';source_path.write_text(json.dumps(source))
+            try:
+                os.chdir(root)
+                argv=['audit','--manifest',str(manifest),'--rscript',self.rscript(),'--run-id','metadata','--original-metadata-manifest',str(source_path)]
+                with patch.dict(os.environ,{'SLURM_JOB_ID':'synthetic','EMFM_JOB_SOURCE_COMMIT':'a'*40}),patch('sys.argv',argv),redirect_stdout(io.StringIO()):
+                    with patch('emfm.data.download.curl_chunk',side_effect=AssertionError('No actual network for tiny fixtures')):module.main()
+                report=json.loads(Path('runs/data-audits/metadata/audit.json').read_text())
+                self.assertTrue(report['cohorts']['morandini']['donor_grouping_verified'])
+                self.assertEqual(report['morandini_original_metadata']['unique_donors'],1)
+                self.assertEqual(report['morandini_original_metadata']['repeated_donor_ids'],['same-donor'])
+                self.assertFalse(report['donor_grouping_verified']);self.assertFalse(report['benchmark_frozen'])
+                metadata.write_bytes(b'x'*metadata.stat().st_size)
+                argv[argv.index('metadata')]='bad-metadata'
+                with patch.dict(os.environ,{'SLURM_JOB_ID':'synthetic','EMFM_JOB_SOURCE_COMMIT':'a'*40}),patch('sys.argv',argv),redirect_stdout(io.StringIO()):
+                    with patch('emfm.data.clinical_blood_audit.inspect_resource',side_effect=AssertionError('No R before metadata integrity')):
+                        with self.assertRaises(ValueError):module.main()
+                self.assertFalse(Path('runs/data-audits/bad-metadata').exists())
             finally:os.chdir(previous)

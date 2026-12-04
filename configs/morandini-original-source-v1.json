@@ -1,0 +1,39 @@
+{
+  "repository": "SunScript0/ATAC-clock",
+  "revision": "1b1b73881a435baeade20606823f26ef9e4a0f08",
+  "files": [
+    {
+      "path": "data/meta.tsv",
+      "git_blob": "a240396943b641b0162e71b584f22a3b90e0d2ac",
+      "size": 30986,
+      "sha256": "2ac7493089b740ba2e946ad58352c89d31314df2d6680bf2ba4e0c6209bb9852"
+    },
+    {
+      "path": "download_data.sh",
+      "git_blob": "f4de8ea91987ed031df570224153f7f7135be65e",
+      "size": 2121,
+      "sha256": "430ec6f8ffb56805402a027854a65e8893ec6c5577ef0a8514ae62d3c93f36cd"
+    },
+    {
+      "path": "scripts/analysis_main.R",
+      "git_blob": "bb1101ef34817727c31b9f65354de3318c9ceb31",
+      "size": 61406,
+      "sha256": "3344217168b0ccf53bed408fac66f00a3a217d97146cf1a690fe1756a3a18f78"
+    },
+    {
+      "path": "scripts/clean_data_rna.R",
+      "git_blob": "2e78eb910a4f94970bbbd4376d8c287b9b96229e",
+      "size": 2987,
+      "sha256": "31c4ed3bb743152fc827a42f9244385b3cd9314c854811012db9cd63c3d47943"
+    }
+  ],
+  "paper": "https://doi.org/10.1007/s11357-023-00986-0",
+  "scope": "Public original donor/accession and unchanged gating metadata; no expression matrix processing locally.",
+  "asset": {
+    "filename": "morandini_meta.tsv",
+    "size": 30986,
+    "sha256": "2ac7493089b740ba2e946ad58352c89d31314df2d6680bf2ba4e0c6209bb9852",
+    "publisher_git_blob_sha1": "a240396943b641b0162e71b584f22a3b90e0d2ac",
+    "url": "https://raw.githubusercontent.com/SunScript0/ATAC-clock/1b1b73881a435baeade20606823f26ef9e4a0f08/data/meta.tsv"
+  }
+}

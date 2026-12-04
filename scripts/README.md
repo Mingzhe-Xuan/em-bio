@@ -394,3 +394,8 @@ Existing complete resources are reverified. Original matrices are not
 normalized or fitted; all axes and numeric summaries remain in hashed output
 artifacts. Sample-axis ambiguity, absent classes and unverified donor grouping
 prevent treating the inspection as a frozen benchmark.
+Optional `--original-metadata-manifest configs/morandini-original-source-v1.json`
+adds the pinned original subject/accession and nested-gating audit. It verifies
+the additional metadata bytes, performs literal identifier joins and records
+the source hash separately. The original eight-resource scope is unchanged;
+matching metadata never silently normalizes the FACS targets.

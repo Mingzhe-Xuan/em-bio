@@ -212,3 +212,9 @@ exact shared genes and observed fraction totals are recorded; donor grouping,
 count provenance and biological class mapping remain explicitly uncertified.
 Full original axes stay in inspection TSV artifacts, while the JSON report is
 compact. Use the Slurm CLI for real resources; local fixtures are synthetic.
+
+`morandini_metadata.audit_morandini_metadata(path, sample_ids)` reads the pinned
+original Subject/GSM/SRR metadata. It accepts only complete unambiguous literal
+joins, records repeated donors as groups, and reports original nested flow
+totals without rescaling them. Matching donor identifiers does not certify flow
+denominators or a model evaluation split. Prefix guessing is not performed.

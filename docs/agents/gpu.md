@@ -613,3 +613,10 @@
 - 2026-12-04T14:44Z：收尾诊断例外连接：前次普通连接已确认全部emfm科学作业终态，六份durable SFTP SHA通过；已按PID2336/51744、创建22:26:34及父子关系精确关闭本任务holder44408。当前连接在pull前仅核实1080无监听与curl回环连接拒绝（期望7），不读业务结果或提交。
 
 - 2026-12-04T14:46Z 收尾实际结果：40a16a4健康/pull完成；3211/12/13 exit0、3214/15/16 exit1，6份durable各164B经SFTP size/SHA通过，emfm活跃0。仅关闭精确2336/51744及已确认父子/22:26:34创建身份；最后诊断1080 NONE、curl期望拒绝7均通过，helper exit0。无新holder、未结束未知SSH或其他作业。
+- 2026-12-04T14:58Z：真实血液阶段首次服务器诊断：上一阶段已关闭精确holder且1080释放，现重新核验当前本地SSH及远端1080/当前用户SSH/端到端代理。允许pull前仅诊断，无结果读取或作业提交；若端口空才启动唯一holder，源码9f69985发布后再普通连接健康/locked pull。
+- 2026-12-04T14:59Z：血液阶段唯一holder启动：刚才诊断当前1080无监听且curl7，本地无ssh.exe残留。按规范只启动一个-N -T专用持有会话，不用于普通命令；后续端到端200/locked pull9f69985后才业务。
+- 2026-12-04T15:00Z：血液SFTP小资源连接：普通健康/locked pull9f69985后，在本任务data/clinical-blood独立临时名续传6个小于1MiB原资源（总约1.49MB），标准SFTP流水写、源SHA已验证；轻量全目标SHA/size匹配后才正式rename，不覆盖现有正式文件，不执行生物矩阵读取/评估。没有活跃clinical writer，提交Slurm前先结束传输。
+- 2026-12-04T15:05Z：完整血液审计实际提交连接：前次SFTP管理helper180s硬截止已终态，4份小FACS/标签完整SHA采用，679404B counts仅sftp-partial未采用。复用46956，健康/locked pull9f69985后检查实际资源元数据、R3211记录和8GiB底线，去重Slurm完整8资源direct获取/校验/审计（2CPU4G1h），不同临时名不覆盖SFTP前缀。无登录节点真实矩阵处理。
+- 2026-12-04T15:10Z：3227首次实际状态检查：复用holder46956，普通健康/locked pull后只读独立durable、短日志、完整审计（若有）和本任务资源size/剩余盘。保留SFTP589824B前缀，不重启或重提活跃作业，不在登录节点RDS解析。
+- 2026-12-04T15:14Z：完整临床资源SFTP续传连接：已核实3227 direct TCP失败/终态，无同路径活跃writer。复用46956，普通健康/locked pull后用SSH进程级compress=True（记录实际协商值）、256KiB有界窗口逐窗口close/ACK/stat；既有589824B prefix先完整SHA对照本地同前缀，全部源/正式文件均复验，全文件SHA才rename、不覆盖。保留原8资源范围，不执行矩阵/RDS解析；管理helper最多900s，期间不并行其他普通SSH连接。
+- 2026-12-04T15:15Z：上一SFTP已明确SSH EOF终态，实际zlib@openssh.com协商，原Hoek589824B prefix SHA一致并补到679404B全SHA采用，Finotello804808B全SHA采用，Linsley参考已有1310720B ACK（最后未确认窗口不当成功）。现不重启仍在运行的46956，先健康/locked pull，同原helper从远端实际size并完整prefix SHA复核后继续余量；不是重传或取消未知活跃writer。
