@@ -35,7 +35,7 @@ def probe_resource(resource, timeout=15, opener=None):
                           content_range=response.headers.get("Content-Range"),
                           content_type=response.headers.get("Content-Type"))
     except Exception as error:
-        result.update(accessible=False, error=type(error).__name__)
+        result.update(accessible=False, error=type(error).__name__, error_message=str(getattr(error,'reason',error))[:500])
     result["seconds"] = time.perf_counter() - started
     return result
 

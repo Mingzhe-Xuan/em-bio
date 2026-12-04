@@ -154,3 +154,8 @@ This is a stronger frozen readout control, not task fine-tuning of the encoder.
 inner folds and refits on exactly the original pure-reference/mixture labels.
 Query labels never enter model fitting or selection. This is a strong standard
 adaptation control, not a proposed new learning algorithm.
+`lowrank_adaptation` is a standard task-adaptation baseline for the pinned native
+State Linear layout. It freezes every original weight, installs FP32 low-rank
+residuals initialized to exactly zero output, and verifies complete adapter-only
+checkpoints before restoring any tensor. It does not replace strict initial
+publisher-weight loading or represent full-parameter fine-tuning as completed.

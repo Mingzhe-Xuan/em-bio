@@ -1,0 +1,8 @@
+{
+  "purpose": "One bounded compute-direct probe of the distinct cancer-104M object after hours of SFTP instability; availability only, no complete artifact adoption",
+  "requests": [
+    {"name":"github_control", "url":"https://github.com/"},
+    {"name":"gf_cancer_config", "url":"https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/config.json"},
+    {"name":"gf_cancer_weights_range", "url":"https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-104M_CLcancer/model.safetensors"}
+  ]
+}
