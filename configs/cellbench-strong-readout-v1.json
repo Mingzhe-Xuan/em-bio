@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "counts_protocol": "configs/cellbench-counts-pilot-v1.json",
+  "stage": "Post-pilot stronger adaptation check; initial native SE and count outcomes already observed. Retain all original results and all eight outer folds.",
+  "layouts": {"state-se600m": {"cell":2048,"dataset":10}, "state-se100m": {"cell":1024,"dataset":10}},
+  "native_feature_spaces": ["cell", "full", "dataset"],
+  "raw_feature_spaces": ["all-human", "native-vocabulary"],
+  "inner_validation_pure_fraction": 0.25,
+  "minimum_inner_pure_wells": {"training_per_source":3,"validation_per_source":1},
+  "inner_split": "SHA256-stratified 25% of original training pure references plus original mixture2 validation; inner training uses remaining pure references and original mixture1. No outer wells enter selection. Final refit uses every original training reference and mixtures1+2.",
+  "validation_metric": "Equal-composition MSE across held pure types and mixture2, not only balanced mixture2; same for native and raw-expression candidates",
+  "kernels": ["linear", "rbf"],
+  "alphas": [0.01,0.1,1.0,10.0,100.0,1000.0],
+  "rbf_bandwidths": [0.3,1.0,3.0],
+  "standardization": "Training rows only, centered kernel ridge with free intercept; Euclidean simplex projection",
+  "selection": "Choose native feature space and kernel hyperparameters only by inner validation. Each raw feature space selects its kernel with the same alpha/bandwidth grid. No external-fold oracle selection.",
+  "interpretation": "Native cell-only excludes the auxiliary dataset representation; dataset-only is a technical feature control. More readout tuning favors the FM relative to the initial pilot. This still does not replace task fine-tuning, train-only pseudomixtures, another family, token-information controls, or independent study."
+}

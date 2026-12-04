@@ -146,3 +146,8 @@ duplicate genes/samples and unmapped sample identities. Fractional bulk expressi
 is preserved and never silently recast as raw UMI counts or RNA-mass truth.
 `scripts/audit_independent_mixture.py` runs all real-data parsing in Slurm after
 source archive/member checksum checks; prediction requires a separate protocol.
+`reference_validation_split` deterministically reserves a stratified SHA-256
+subset of the existing training pure-reference wells for inner readout tuning.
+It keeps at least three training and one validation pure well per source;
+outer wells never enter this operation. The final fit can then reuse all
+original training labels after selection, as specified by the protocol.

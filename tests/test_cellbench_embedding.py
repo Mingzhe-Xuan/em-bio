@@ -32,8 +32,16 @@ def working_directory(path):
     finally:os.chdir(previous)
 
 
-def make_cache(root,plan):
+def make_cache(root,plan,repeats=1):
     records,raw,counts=fixture_data();data={}
+    if repeats>1:
+        repeated=[]
+        for record in records:
+            for k in range(repeats):
+                cell=record['cell_id']+'_repeat'+str(k)
+                repeated.append({**record,'cell_id':cell,'source_metadata':{**record['source_metadata'],'cell_name':cell}})
+        records=repeated;raw=np.repeat(raw,repeats,axis=0)
+        counts=sparse.csr_matrix(np.repeat(counts.toarray(),repeats,axis=0))
     cache=root/'cache';cache.mkdir();(root/'logs').mkdir()
     ids=[];embeddings=[];pooled=[];pooled_ids=[]
     for tech in plan['platforms']:

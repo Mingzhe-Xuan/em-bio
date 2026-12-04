@@ -101,3 +101,46 @@ def reference_embedding_weights(queries, references, solver):
             trace = {'converged':bool(result.success),'iterations':int(result.nit),'message':str(result.message)}
         weights.append(w);diagnostics.append(trace)
     return np.asarray(weights), {'solver':solver,'seconds':perf_counter()-started,'fits':diagnostics}
+
+
+def _rbf_matrix(left, right, bandwidth):
+    distances=np.sum(left*left,axis=1)[:,None]+np.sum(right*right,axis=1)[None,:]-2*left@right.T
+    return np.exp(-np.maximum(distances,0)/(2*left.shape[1]*bandwidth**2))
+
+
+def fit_rbf_path(features, labels, alphas, bandwidths):
+    """Centered kernel ridge with a free intercept and training-only feature scales."""
+    x,y=np.asarray(features,dtype=float),np.asarray(labels,dtype=float)
+    alphas,bandwidths=np.asarray(alphas,dtype=float),np.asarray(bandwidths,dtype=float)
+    if (x.ndim!=2 or not x.shape[1] or y.ndim!=2 or len(x)!=len(y) or len(x)<2
+            or not np.isfinite(x).all() or not np.isfinite(y).all()
+            or alphas.ndim!=1 or bandwidths.ndim!=1 or not len(alphas) or not len(bandwidths)
+            or not np.isfinite(alphas).all() or not np.isfinite(bandwidths).all()
+            or np.any(alphas<=0) or np.any(bandwidths<=0)):
+        raise ValueError('Finite supervised rows and positive kernel penalties/bandwidths required')
+    mean,scale,target_mean=x.mean(axis=0),x.std(axis=0),y.mean(axis=0);scale[scale==0]=1
+    z=(x-mean)/scale;models=[]
+    for bandwidth in bandwidths:
+        kernel=_rbf_matrix(z,z,bandwidth);columns=kernel.mean(axis=0);grand=float(kernel.mean())
+        centered=kernel-columns[None,:]-columns[:,None]+grand
+        eigenvalues,eigenvectors=np.linalg.eigh(centered)
+        if eigenvalues.min() < -1e-7*max(1,eigenvalues.max()):
+            raise FloatingPointError('Centered RBF training kernel is not numerically PSD')
+        eigenvalues=np.maximum(eigenvalues,0);targets=eigenvectors.T@(y-target_mean)
+        for alpha in alphas:
+            coefficients=eigenvectors@(targets/(eigenvalues[:,None]+alpha))
+            models.append({'alpha':float(alpha),'bandwidth':float(bandwidth),
+                'feature_mean':mean,'feature_scale':scale,'target_mean':target_mean,
+                'training_features_standardized':z,'kernel_column_mean':columns,'kernel_grand_mean':grand,
+                'coefficients':coefficients})
+    return models
+
+
+def predict_rbf(features, model):
+    x=np.asarray(features,dtype=float)
+    if x.ndim!=2 or x.shape[1]!=len(model['feature_mean']) or not np.isfinite(x).all():
+        raise ValueError('Finite features aligned with the training kernel required')
+    z=(x-model['feature_mean'])/model['feature_scale']
+    kernel=_rbf_matrix(z,model['training_features_standardized'],model['bandwidth'])
+    centered=kernel-kernel.mean(axis=1)[:,None]-model['kernel_column_mean'][None,:]+model['kernel_grand_mean']
+    return project_simplex(centered@model['coefficients']+model['target_mean'])

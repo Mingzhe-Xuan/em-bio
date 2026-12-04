@@ -145,3 +145,8 @@ Its budget counts every EM map including rejected stabilization trials; stopping
 uses an ordinary EM fixed-point residual. The vanilla EM/direct controls stay
 available. All fits now report a convex Frank-Wolfe objective-gap diagnostic.
 This is an optimization baseline, not a proposed new statistical model.
+`fit_rbf_path` / `predict_rbf` provide centered Gaussian-kernel regression with
+a free intercept and training-only feature standardization. Kernel bandwidths
+scale squared distance by feature dimension; validation chooses bandwidth and
+ridge penalty, and predictions are projected to the probability simplex.
+This is a stronger frozen readout control, not task fine-tuning of the encoder.

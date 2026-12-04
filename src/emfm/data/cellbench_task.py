@@ -1,6 +1,7 @@
 """Verified CellBench cache and amount/whole-composition-separated RNA tasks."""
 
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -108,3 +109,20 @@ def reference_profiles(counts, reference_rows, pure_components, pseudocount):
         values = np.asarray(counts[rows].sum(axis=0)).ravel().astype(float) + pseudocount
         columns.append(values / values.sum())
     return np.column_stack(columns)
+
+
+def reference_validation_split(reference_rows, pure_components, cell_ids, fraction):
+    """Reserve labeled pure references for inner validation without touching outer wells."""
+    rows=np.asarray(reference_rows,dtype=int);components=np.asarray(pure_components);ids=np.asarray(cell_ids,dtype=str)
+    if (rows.ndim!=1 or len(set(rows))!=len(rows) or np.any(rows<0) or np.any(rows>=len(ids))
+            or len(components)!=len(ids) or len(set(ids))!=len(ids) or not 0<fraction<1):
+        raise ValueError('Exact reference rows and positive inner validation fraction required')
+    training=[];validation=[]
+    for k in range(3):
+        selected=rows[components[rows]==k]
+        if len(selected)<4:raise ValueError('Every source needs at least three inner training and one validation pure well')
+        ordered=sorted(selected,key=lambda i:hashlib.sha256(('cellbench-pure-validation-v1:'+ids[i]).encode()).digest())
+        n=min(len(ordered)-3,max(1,int(np.ceil(len(ordered)*fraction))))
+        validation.extend(ordered[:n]);training.extend(ordered[n:])
+    if len(training)+len(validation)!=len(rows):raise ValueError('Only verified pure source references may be split')
+    return np.asarray(sorted(training),dtype=int),np.asarray(sorted(validation),dtype=int)

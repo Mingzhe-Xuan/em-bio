@@ -235,3 +235,10 @@ For an isolated accelerated-EM pipeline cost, add `--squarem-only` together with
 data integrity checks, omits unrelated optimizers and supervised readouts, and
 reports time from entry plus Linux process RSS. Complete comparisons remain
 the default. Cached FM readout and native cache construction are separate costs.
+`run_cellbench_strong_readouts.py --representation-cache ... --run-id NAME`
+uses the post-pilot `configs/cellbench-strong-readout-v1.json`: native cell-only,
+full and auxiliary-dataset features, centered linear/RBF readouts, and matched
+all-human/native-vocabulary raw-expression controls. A fixed subset of training
+pure references supplements balanced inner validation. It selects only on that
+inner validation, refits every original training label, and verifies checkpoint
+replay. Existing eight outer folds and pilot outputs remain separate.
