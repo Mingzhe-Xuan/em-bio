@@ -45,3 +45,8 @@ biological confidence intervals or independence of source labels. Legacy
 payloads without replicate labels retain their original metric outputs. The
 statistical and State adaptation entry points share `selection_score`; choose
 `--selection-metric replicate-macro` explicitly for new labeled protocols.
+`rounding.shared_rounding_mse_bounds` gives exact MSE-difference extrema for
+three-part nominal labels with a shared per-composition, sum-zero perturbation
+bounded by delta. Wells and folds share the physical composition truth. This
+evaluation-only sensitivity keeps predictions/calibration fixed and does not
+estimate biological or pipetting uncertainty.

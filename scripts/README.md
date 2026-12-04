@@ -266,3 +266,6 @@ independent source audit and every artifact, preserves original truth measuremen
 types, prepares six composition-held-out folds, and audits exact gene identities.
 It produces no prediction scores; freeze the comparison after inspecting units
 and ID coverage.
+`audit_cellbench_rounding.py --run-id NAME` verifies completed eight-fold
+predictions and audits shared nominal-label rounding across the original count
+and native fixed/readout controls. Run in Slurm; it performs no new fitting.
