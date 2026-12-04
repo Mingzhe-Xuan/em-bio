@@ -212,6 +212,11 @@ exact shared genes and observed fraction totals are recorded; donor grouping,
 count provenance and biological class mapping remain explicitly uncertified.
 Full original axes stay in inspection TSV artifacts, while the JSON report is
 compact. Use the Slurm CLI for real resources; local fixtures are synthetic.
+The inspector supports named label vectors and the explicit two-column
+`sample/pure_cell_type` label table, preserving its sample column instead of
+automatic data-frame row names. Label pairing requires unique, complete IDs
+and nonmissing labels; this verifies sample alignment, not biological class
+equivalence. Per-class sample counts are emitted only after alignment passes.
 
 `morandini_metadata.audit_morandini_metadata(path, sample_ids)` reads the pinned
 original Subject/GSM/SRR metadata. It accepts only complete unambiguous literal

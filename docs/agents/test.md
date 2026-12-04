@@ -633,3 +633,7 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T15:23Z：元数据单元提交前文档静态检查：原元数据manifest重建Git blob/size/SHA正确、4研究文档新增相对链接及完整旧state历史/8资源source检查通过，git diff与AGENTS无改动通过。当前只有可复现实例和数据准备，无新临床模型结果。
 - 2026-12-04T15:31Z：实际存储适配单元（实施前）：只读证明root及/tmp仅6599823360B、低于8GiB线，/dev/shm尚余135113035776B；不删除其他项目或正式结果、不降低持久盘缓冲。新增仅审计用--shared-memory-output，在/dev/shm/em-bio-<uid>-clinical独立0700目录，owner/repo marker核验、run ID不可覆盖；完整原8资源+metadata/R检查不变，写入前校验该tmpfs真实空间，durable Slurm日志仍少量持久化。完整产物必须SFTP全SHA取回后才采用/清理该精确run。tiny测试owner marker/其他repo/已有输出/非法run拒绝、实际合成全8-R入口默认和RAM路径两模式artifact一致性；业务模型/原8GiB门禁不放宽。
 - 2026-12-04T15:33Z：内存审计输出验收：2项owner/repo marker/已有目标/非法run保护测试0.038秒OK；原4项真实R tiny控制器9.781秒OK，默认持久输出与optional metadata+RAM输出都完整SHA检查，重复供体/源腐坏门禁保留；2文件py_compile/diff通过。没有降低原持久盘保留线、删结果或改变8资源/元数据/模型标准；实际Slurm必须检查计算节点tmpfs及完整SFTP取回。
+
+- 2026-12-04T15:47Z 真实标签表支持单元（实施前）：3231 exit0实际发现Linsley标签为sample/pure_cell_type两列data.frame，原vector-only读取不支持。新增仅精确schema标签表读取，保留原顺序、显式sample值和缺失标记；不依赖自动行名或按位置猜配对。tiny真实R测试乱序表、factor、NA/空/重复sample/label与未识别schema；Python汇总严格一一配对并导出每类样本数，类别语义仍待来源认证。完整原8asset/metadata/RAM控制器回归，实际Slurm重审计全部资源，不本地读取真实矩阵。
+
+- 2026-12-04T15:48Z Label-table implementation passed 5 native-R tiny/controller tests in 14.547s, no skip. Explicit shuffled sample IDs override automatic row names; factor labels retained; duplicate/missing IDs, missing/empty labels and unknown schema do not certify alignment. Existing eight-asset, metadata, RAM-output and corruption gates passed. py_compile and git diff --check passed; no local real biological matrix processing.

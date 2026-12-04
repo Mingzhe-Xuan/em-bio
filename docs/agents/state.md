@@ -1,16 +1,20 @@
 # 当前状态
 
+3231全8资源和原meta审计已exit0并SFTP完整采用：159个GSM精确对应159唯一Subject，仅156有流式标签；参考标签实际为sample/pure_cell_type表，原读取器未支持。先补严格显式ID读取并Slurm复验，类别/分母未经认证不冻结性能benchmark。
+
 目标active。两个真实测量case的校准计数EM优于已测State：CellBench RNA比例全8fold0.076170 vs最佳冻结SE600/100M0.084603/0.091688；独立细胞数比例全6fold0.019126 vs0.027975/0.031672。稳定有限预算LoRA四组合全部完成：CellBench100/600M0.097121/0.120557，独立0.032815/0.027532；600M独立小幅改善，CellBench恶化，原最好冻结对照仍保留。作者Python DWLS两数据完整raw/cal×两参考签名：最佳CellBench0.088251（3134）、独立0.038877，非原R包。旧3121 TIME LIMIT/假0且缺产物保留拒绝；信号退出码已修。SLSQP与EM同精度，不称优化器原创。EM冷入口3.43秒/157.5MB及1.02秒/91.8MB。
 
 独立库预算3135/36和配方预算3155/56均完整6fold/5seed/4预算，full15库逐预测复现原anchors。15库仅5配方；一个配方3库EM宏RMSE分配中位数0.023163（0.018691–0.031100），State100/600M0.055239/0.053208。单个库分配敏感且raw中位数优于EM；同3库重复设计只在五分配中3套优于多配方，不做普适结论。v39 SFTP ZIP/1173成员全SHA，其中544新/变更，文件数非生物样本。
 
-原药物S1030完整六条件负结果、原余16首12完成，最后4待空间，范围不删。GF隔离runtime及四个原生输入均完成，完整模型未采用，无第二家族胜负；服务器V1单片2MiB已SHA采用，癌症0–85/197198保留。bulk原SOCKS240秒266417B、链式HTTP17.63秒195740B/TLS EOF，fresh holder也Vlab断，停止盲重试。专用holder44408已按精确PID2336/51744及创建时间关闭，Guqq21080无监听/拒绝已确认；63625后续也自然断开，已诊断端口空且本地公网200再恢复；原生EMixed3212/3213全6/8fold完整完成，HADACA3214/3215及GFmirror3216已网络失败，其他ugnn/bulk作业不触碰。最近可用盘9.69GB，保留8GiB底线和正式权重。
+原药物S1030完整六条件负结果、原余16首12完成，最后4待空间，范围不删。GF隔离runtime及四个原生输入均完成，完整模型未采用，无第二家族胜负；服务器V1单片2MiB已SHA采用，癌症0–85/197198保留。bulk原SOCKS240秒266417B、链式HTTP17.63秒195740B/TLS EOF，fresh holder也Vlab断，停止盲重试。专用holder44408已按精确PID2336/51744及创建时间关闭，Guqq21080无监听/拒绝已确认；63625后续也自然断开，已诊断端口空且本地公网200再恢复；原生EMixed3212/3213全6/8fold完整完成，HADACA3214/3215及GFmirror3216已网络失败，其他ugnn/bulk作业不触碰。当前只读核实持久盘6.60GB、/dev/shm135.11GB，保留8GiB底线和正式权重。
 
 AGENTS.md a50a8a6仅SFTP传输修改已完成，当前未再改。用户指定EMixed为直接相关工作/必加对照，初步决定本题。官方739456c原RNA E/M及论文cell-size修正与当前核心重合；原生R4.5.2微型实测公开core的cell_size参数未使用，必须同时保留公开实现/按论文校正/同校准信息的强版本，不把实现差异当创新。原生桥已通过7项本地native测试；服务器R4.1.2/BLAS/LAPACK/未改作者tiny3211 exit0，误差8.14e-13。真实独立3212全六折已v40完整采用：native raw0.04582687、同信息cal0.01997966、同似然充分收敛cal0.01912578；同信息EMixed也优于已测State，进一步否定当前EM核心新颖性。CellBench3213全8fold已采用：native raw0.09710479、同信息cal0.07663666、同似然converged cal0.07616972，716raw fit/8R calls/1682.499秒。v41 ZIP89667B/66成员全SHA；两个作者baseline也胜所测State，重叠限制更明确。EMixed仓库为artificial示例非220人原数据；同EVA-PR研究明确不能直接公开个体组学，不能默认原实验公开可复现。
 
 HADACA3体外配对资源6文件41500262B已本地资源字节MD5/SHA完整验证，5类、RNA15908/DNAm23724、原半1/2各15库，未本地读取真实矩阵数值或拟合。已固定生成代码85789a5/8个blob：参考为edgeR normalized CPM逐类逐gene median，mix为DESeq normalized；上游私有中间RDS未逐值重建。3214真实轴/数值审计因Zenodo direct TCP超时失败，不能当raw UMI或宣称完整就绪。其2026-11 v2及MOADE分别已覆盖加权/选择融合及模态特异产率，进一步限制创新；MEAD识别/不确定性也需对照。当前有明确相关工作/benchmark扩展清单，但改进尚未有新结果或新颖性结论。
 
 # 当前计划
+
+本阶段修复标签schema并复验完整审计；同时尝试将GF V1完整原权重通过已成功的压缩/窗口ACK SFTP暂存在独立RAM目录，后续组装/原生验证只Slurm。癌症104M比较范围保留，原持久盘缓冲线不降。
 
 完整EMixed作者RNA阶段3212/3213已结束并v41全SHA采用，接下来研究重点是强任务适配/第二家族、参考偏移和真实外部血液验证，不把默认停止误差当创新。HADACA3215在3MiB后Vlab/TLS断开；GF新mirror3216 direct权重TCP失败，不重复盲重试。全字节ZIP压缩HADACA41.50MB仅降到41.16MB，不值得新增封装管线；原本地完整副本及服务器3MiB prefix保留，后续SFTP可续传。holder44408已精确关闭，1080无监听且curl期望连接拒绝7，上一阶段结束时本任务科学作业0活跃；本轮先实现血液审计，再重新验证连接并提交Slurm。
 
@@ -27,6 +31,9 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 
 
 原始Morandini元数据meta.tsv30986B和3源码固定1b1b738，新增纯ID映射/嵌套flow原量审计及optional-source CLI，4元数据+4真实R tiny控制器通过，尚未运行真实审计。当前唯一holder46956，继续复用健康连接，前次SFTP断开后实际prefix SHA证明连续并成功完成全部12.69MB，不根据网络失败改数据范围。
+
+
+当前实际调整：持久盘低于原8GiB保留线，未提交v2；不删除其他任务或正式产物，采用c1e28ad新--shared-memory-output模式，保持完整8资源+原meta检查，仅在本任务UID/repo私有tmpfs输出，限定同可访问compute节点，128MiB实际空闲保护，全部SFTP SHA取回后精确清理。2+4合成检查通过，不是更改数据或降低科研门槛。
 
 # 变更记录
 
@@ -188,3 +195,7 @@ HADACA先确认原RNA单位、ID/组件/样本轴和原半划分，再冻结双�
 - 2026-12-04T14:51Z：上一目标轮为实质进展（完整EMixed全8/6fold及新资源）。本轮进入真实血液数据准备：先base R/CSV审计对象、轴/单位/比例分母和类别覆盖，供体分组尚待原 metadata，准备资源Slurm获取/核验。完整目标不变，强FM和新颖性仍待。
 
 - 2026-12-04T15:21Z：3227 direct Figshare TCP失败；6份已完整小资源和Linsley1310720B prefix续传，SSH zlib/256KiB ACK窗口后现全8资源12.69MB完成SHA采用。原作者证据确认159健康供体及flow父子门控，新增固定元数据ID审计8tiny测试通过，下一步发布/小metadata SFTP/Slurm实际轴与分母审计。
+
+- 2026-12-04T15:35Z：持久空间保护阻止v2提交（无receipt），实际盘6.60GB而tmpfs135.11GB，进入相同完整审计的私有RAM输出阶段；c1e28ad已测试发布，待限定可取回的节点Slurm运行及全部SHA取回。
+
+- 2026-12-04T15:48Z Slurm3231 full evidence adopted; original159 GSM_rna-to-Subject matches verified159 unique donors, only156 FACS. Strict reference label-table support now passes5 native-R synthetic/controller tests, pending published source and Slurm re-audit. Real target denominator and class coverage still uncertified; original goal active.

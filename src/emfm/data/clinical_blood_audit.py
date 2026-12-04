@@ -1,5 +1,6 @@
 """Inspect raw source objects and pair axes without inferring biological labels."""
 import csv
+from collections import Counter
 import os
 from pathlib import Path
 import re
@@ -76,10 +77,16 @@ def summarize_clinical_inspections(items):
     reference=items['linsley_purified_counts.rds'];labels=items['linsley_purified_pure_cell_type.rds']
     reference_genes=set(reference['axes'].get('rows',[]));reference_ids=reference['axes'].get('columns',[])
     label_values=labels['axes'].get('labels',[]);label_names=labels['axes'].get('names',[])
+    label_pairing=(matrix_axes_valid(reference) and _valid_axis(label_names,len(reference_ids))
+        and len(label_values)==len(reference_ids) and set(label_names)==set(reference_ids)
+        and labels['summary'].get('missing_label_values')=='0'
+        and labels['summary'].get('missing_label_ids')=='0' and all(value.strip() for value in label_values))
     report['reference']={'matrix_axes_valid':matrix_axes_valid(reference),'samples':len(reference_ids),
         'label_length':len(label_values),'label_names_match_samples':bool(label_names) and set(label_names)==set(reference_ids),
         'label_position_length_matches':len(label_values)==len(reference_ids),
         'label_names_available':bool(label_names),'original_classes':sorted(set(label_values)),
+        'label_sample_pairing_verified':label_pairing,
+        'class_sample_counts':dict(sorted(Counter(label_values).items())) if label_pairing else {},
         'class_mapping_verified':False}
     for cohort in ('morandini','hoek','finotello'):
         extension='rds' if cohort=='morandini' else 'csv'

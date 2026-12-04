@@ -1,6 +1,6 @@
 # 真实血液数据：已公开的处理后矩阵与流式真值
 
-2026年的omnideconv论文提供已处理的bulk count/TPM矩阵及流式比例，因而有比重做原始FASTQ更快的外部验证路径。当前只完成资源取得，尚未运行生物学轴/供体拆分或模型比较。[论文数据说明](https://link.springer.com/article/10.1186/s13059-026-03955-w)、[deconvData项目](https://figshare.com/projects/deconvData/197794)。
+2026年的omnideconv论文提供已处理的bulk count/TPM矩阵及流式比例，因而有比重做原始FASTQ更快的外部验证路径。已完成首轮Slurm对象、轴和供体审计，尚未运行模型比较。[论文数据说明](https://link.springer.com/article/10.1186/s13059-026-03955-w)、[deconvData项目](https://figshare.com/projects/deconvData/197794)。
 
 固定Figshare `Validation_real`文章25347757版本4，元数据更新于2026-11-29。已取得8个原资源共12,690,208字节，每个通过发布MD5、长度和独立SHA256；[清单](../../configs/clinical-blood-source-v1.json)保留不可变file ID和下载URL。未在本地解析真实矩阵或拟合参数。
 
@@ -21,4 +21,10 @@ Altman的`counts.rds`与`TPM.rds`在发布元数据中具有相同长度14,435,0
 
 流式字段同时含Monocytes、Granulocytes、Lymphocytes和T/B/NK、CD4/CD8，包含父子门控。已有EPIC-ATAC研究明确对该队列逐层缩放再得到总和为1的比例，因此不能把不同分母的原始百分数直接拼成独立叶类别。[已发布处理说明](https://elifesciences.org/reviewed-preprints/94833)。本轮新入口只报告原量和父子总量，不进行自动校正或把总和1视为生物学分母验证。
 
-服务器3227的direct获取首次TCP超时。随后原8资源12.69MB已通过SFTP逐前缀/窗口ACK与全SHA全部采用，尚未进行真实RDS/轴/门控审计；接下来Slurm复验已落盘资源并与原始元数据做严格字面ID join。不存在完整对应关系、供体重复未分组或类别/分母未核实的情况均不进入模型评价。
+服务器3227的direct获取首次TCP超时。随后原8资源12.69MB通过SFTP逐前缀、窗口ACK与全SHA全部采用；3231在私有RAM目录完成全部资源及原metadata审计，exit0，2026-12-04T15:35:47Z至15:35:49Z。记录已通过SFTP和所有artifact SHA取回，位于忽略的`results/native-task-records/20261204_clinical_v2`。这只是数据审计成功，不是模型效果。
+
+实际Morandini为39,374基因×159 RNA样本，原GSM_rna逐一映射159唯一Subject；年龄20–74，女42/男117。FACS仅156份；缺失GSM6102377、GSM6102382、GSM6102408，不填补或当作零。8列同时有父类/子类，列总量1.5239–2.43941，不能放在同一simplex中。参考计数为20,558基因×114分选样本，标签是显式`sample/pure_cell_type`两列表，原vector-only读取器未支持；补支持后须重新Slurm复验类别与配对。
+
+Hoek的8个RNA/FACS ID精确匹配，但ID为HD30/HD31各四个时间点，需原来源核实供体后分组，不能作为8位独立供体。其已测5类总量0.9121–0.9523，不静默强制归一化。Finotello有9个RNA、12个FACS，按ID精确交集为9个；不能按位置截取前9列。缺RNA的pbmc_3、pbmc_8、pbmc_11保持在审计记录。三个队列与分选参考精确共享基因分别20,558、9,691、9,691，均为符号，尚未准备原生FM基因ID输入。
+
+2026 omnideconv论文方法报告统一STAR/Salmon处理为read counts/TPM，因此整数矩阵不等于UMI观测。其正文Morandini评估样本数与方法/本次v4资源不同，必须注明我们固定的版本和实际156配对范围，不能把论文评估样本数或性能直接移植过来。该论文也已研究RNA产率、缺失来源、细粒度标签和跨参考偏差，这些本身不能作为新贡献。Linsley在原文中用于纯样本spillover验证；我们若将其用作独立分选参考，属于不同评估协议，需要明确参考角色、细胞覆盖和全模型公平性。[处理与评估方法](https://link.springer.com/article/10.1186/s13059-026-03955-w)。

@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
-from emfm.data.clinical_blood_audit import inspect_resource,pair_sample_axes
+from emfm.data.clinical_blood_audit import inspect_resource,pair_sample_axes,summarize_clinical_inspections
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -96,6 +96,35 @@ saveRDS(x,file.path(p,"linsley_purified_counts.rds"));saveRDS(setNames(c("B","T"
                     with self.assertRaises(ValueError):module.main()
                 self.assertFalse(Path('runs/data-audits/bad').exists())
             finally:os.chdir(previous)
+
+    def test_explicit_label_table_uses_sample_column_and_rejects_missing_or_duplicate_ids(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);data,_=self.fixture(root)
+            script=root/'tables.R'
+            script.write_text('''args<-commandArgs(TRUE);p<-args[1]
+x<-data.frame(sample=c("pure2","pure1"),pure_cell_type=factor(c("T","B")),row.names=c("ignored1","ignored2"))
+saveRDS(x,file.path(p,"table.rds"))
+x$sample<-c("pure1","pure1");saveRDS(x,file.path(p,"duplicate.rds"))
+x$sample<-c("pure1",NA);saveRDS(x,file.path(p,"missing_id.rds"))
+x$sample<-c("pure1","pure2");x$pure_cell_type<-c("B",NA);saveRDS(x,file.path(p,"missing_label.rds"))
+x$pure_cell_type<-c("B","");saveRDS(x,file.path(p,"empty_label.rds"))
+names(x)<-c("unknown_id","unknown_label");saveRDS(x,file.path(p,"unknown.rds"))
+''')
+            subprocess.run([self.rscript(),'--vanilla',str(script),str(root)],check=True,capture_output=True)
+            items={path.name:inspect_resource(path,self.rscript(),root/('inspect-'+path.name)) for path in data.iterdir()}
+            for name in ('table','duplicate','missing_id','missing_label','empty_label','unknown'):
+                item=inspect_resource(root/(name+'.rds'),self.rscript(),root/('inspect-'+name))
+                items['linsley_purified_pure_cell_type.rds']=item
+                report=summarize_clinical_inspections(items)['reference']
+                self.assertEqual(report['label_sample_pairing_verified'],name=='table',name)
+                self.assertFalse(report['class_mapping_verified'])
+                if name=='table':
+                    self.assertEqual(item['summary']['kind'],'label_table')
+                    self.assertEqual(item['axes']['names'],['pure2','pure1'])
+                    self.assertEqual(item['axes']['labels'],['T','B'])
+                    self.assertEqual(report['class_sample_counts'],{'B':1,'T':1})
+                elif name=='unknown':self.assertEqual(item['summary']['kind'],'unsupported_object')
+                else:self.assertEqual(report['class_sample_counts'],{})
 
     def test_optional_original_metadata_is_checked_before_R_and_keeps_repeated_donor_groups(self):
         spec=importlib.util.spec_from_file_location('clinical_metadata_cli',ROOT/'scripts/audit_clinical_blood.py')

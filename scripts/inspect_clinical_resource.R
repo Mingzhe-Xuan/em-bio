@@ -28,8 +28,18 @@ if ((is.matrix(x) && is.numeric(x)) ||
     summary[[paste0(axis,"_total_max")]] <- if (ok) max(totals) else NA_real_
   }
   write_axis(rownames(values),"rows.tsv"); write_axis(colnames(values),"columns.tsv")
+} else if (is.data.frame(x) && identical(names(x),c("sample","pure_cell_type")) &&
+           all(vapply(x,function(v) is.character(v) || is.factor(v),logical(1)))) {
+  summary$supported <- TRUE; summary$kind <- "label_table"
+  summary$label_id_field <- "sample"; summary$label_value_field <- "pure_cell_type"
+  summary$label_rows <- nrow(x)
+  summary$missing_label_ids <- sum(is.na(x$sample) | !nzchar(trimws(as.character(x$sample))))
+  summary$missing_label_values <- sum(is.na(x$pure_cell_type) | !nzchar(trimws(as.character(x$pure_cell_type))))
+  write_axis(as.character(x$pure_cell_type),"labels.tsv"); write_axis(as.character(x$sample),"names.tsv")
 } else if ((is.atomic(x) || is.factor(x)) && is.null(dim(x))) {
   summary$supported <- TRUE; summary$kind <- "label_vector"
+  summary$missing_label_values <- sum(is.na(x) | !nzchar(trimws(as.character(x))))
+  summary$missing_label_ids <- if (is.null(names(x))) length(x) else sum(is.na(names(x)) | !nzchar(trimws(names(x))))
   write_axis(as.character(x),"labels.tsv"); write_axis(names(x),"names.tsv")
 } else {
   summary$kind <- "unsupported_object"

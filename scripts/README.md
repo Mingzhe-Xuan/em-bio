@@ -399,6 +399,9 @@ adds the pinned original subject/accession and nested-gating audit. It verifies
 the additional metadata bytes, performs literal identifier joins and records
 the source hash separately. The original eight-resource scope is unchanged;
 matching metadata never silently normalizes the FACS targets.
+The base-R inspector also accepts the original explicit `sample/pure_cell_type`
+label table; unknown schemas remain unsupported. Table order and sample IDs
+are retained, and missing/duplicate IDs cannot certify reference alignment.
 `--shared-memory-output` writes the complete same audit into a private,
 owner/repository-checked `/dev/shm/em-bio-<uid>-clinical/<run-id>` directory.
 This preserves persistent disk scratch. Record the actual output path from

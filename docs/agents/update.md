@@ -192,3 +192,5 @@
 
 - 2026-12-04T15:21Z 完成原Morandini Subject/GSM/SRR精确配对和流式原量审计实现，4+4tiny测试通过；实际SFTP已把全部8公开资源12.69MB送达并全SHA采用，解决本轮首个获取障碍。3227 direct失败记录保留，准备metadata31k SFTP和新版Slurm完整审计，不把数据传输当科学比较成功。
 - 2026-12-04T15:33Z：共享盘仅6.60GB使v2提交保护拒绝（无submission）；实际/dev/shm余135.11GB。新增任务私有内存目录输出，完整原审计不变、owner/repo/不可覆盖和128MiB真实空间门禁、volatile标记，2+4tiny测试及compile/diff通过。准备同登录compute节点Slurm执行并全产物SFTP后清理，不触碰其他项目或降低盘线。
+
+- 2026-12-04T15:48Z Adopted full Slurm3231 audit: exact159 donor joins,156 paired FACS, nested gates, partial Finotello axes and unsupported explicit reference label schema. Added exact-schema label-table support and strict complete one-to-one sample alignment with class counts; 5 native-R synthetic tests passed. Preparing full-resource Slurm re-audit; no clinical model result or novelty claim.
