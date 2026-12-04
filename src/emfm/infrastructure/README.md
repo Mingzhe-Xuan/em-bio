@@ -25,3 +25,11 @@ verified OS-matched packages; output is a relocation record. Use only through
 the Slurm installer, which first creates the Python venv, checks shared-library
 resolution and executes both base-R linear algebra and the unchanged author's
 tiny oracle. Tcl/Tk and package compilation are outside this headless runtime.
+
+`audit_workspace.shared_audit_output(repository, run_id)` reserves an output
+under `/dev/shm/em-bio-<uid>-clinical` with an exact owner/repository marker and
+private parent permissions. It checks the actual output filesystem's free
+space and refuses unknown directories, links or any existing run. This is
+volatile scratch for small audits when persistent disk must retain its buffer;
+full artifacts must be transferred and SHA-verified before adopting results or
+removing the exact owned run. It does not delete or move any files itself.

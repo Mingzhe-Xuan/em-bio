@@ -67,3 +67,5 @@
 - 2026-12-04T14:40Z Zenodo计算节点direct首范围超时，实际job代理路径可通过健康并完整取得3MiB，但随后Vlab断开/TLS EOF；这证明短范围不是整段bulk稳定性，不能盲重启同路线。hf-mirror新域direct首权重TCP也超时，config完整不代表模型完成。HDF5内部已压缩，整资源ZIP仅41.50->41.16MB，先测传输收益再新增封装实现。临床deconvData提供处理后counts/flow，优先找已公开派生资源避免全FASTQ；同时counts/TPM相同发布MD5是需审计的输入单位问题，不能单凭文件名认证。
 
 - 2026-12-04T15:21Z 本轮SFTP旧589824B计数前缀先全SHA对照本地同前缀后续传，临时窗口close/ACK/stat及全文件SHA才发布。SSH内compress=True实际协商zlib@openssh.com；一次EOF后已确认1310720B参考前缀，下一连接同样验证后完成剩余参考和8.38MB Morandini。只能据此确认本次传输成功，不能据此认定已定位链路根因或长期bulk稳定；保留大权重同SHA/ACK/不可覆盖门禁。原meta含Subject、GSM_rna、SRR_rna及多个父子flow字段，分母不同，供体ID配对和比例校正是两项独立验证。
+- 2026-12-04T15:25Z：Paramiko同一SSH连接的各exec channel不共享cd；首次健康/pull channel的cwd不能传递给后续channel。后续若使用相对任务路径必须再次显式cd（仍沿用同连接已完成的source门禁），否则相对logs FileNotFound不能解释成作业记录丢失。
+- 2026-12-04T15:33Z：为只写数MiB的原资源审计使用/dev/shm时，仍须在实际Slurm作业内检查空间、仅任务UID/repo私有目录和明确volatile输出；/dev/shm是节点本地，提交必须限定到可经已授权Guqq2取回的相同compute节点并记录NodeList。原盘不足不能靠移除8GiB保护或删除他人数据解决；全部输出SFTP完整SHA采用后才清理精确run，未取回不算科研结果。

@@ -16,6 +16,7 @@ def main():
     p.add_argument('--run-id',required=True)
     p.add_argument('--network-mode',choices=('direct','loopback-socks'),default='direct')
     p.add_argument('--original-metadata-manifest',type=Path)
+    p.add_argument('--shared-memory-output',action='store_true')
     args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real resources and inspections require Slurm')
     if args.directory.is_absolute() or '..' in args.directory.parts or args.directory.parts[:1]!=('data',):p.error('Task data directory required')
@@ -48,10 +49,15 @@ def main():
         download_file(metadata_asset['url'],metadata_path,metadata_asset['size'],metadata_asset['sha256'],chunk_bytes=2**20,
             fetch=partial(curl_chunk,direct=args.network_mode=='direct',proxy_url='socks5h://127.0.0.1:1080' if args.network_mode=='loopback-socks' else None),
             progress=lambda value:print(value,flush=True))
-    output=Path('runs/data-audits')/args.run_id;output.mkdir(parents=True,exist_ok=False)
+    if args.shared_memory_output:
+        from emfm.infrastructure.audit_workspace import shared_audit_output
+        output=shared_audit_output(Path.cwd(),args.run_id)
+    else:output=Path('runs/data-audits')/args.run_id
+    output.mkdir(parents=True,exist_ok=False)
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],
         'manifest_sha256':sha256_file(args.manifest),'rscript':str(args.rscript),'network_mode':args.network_mode,
         'source_resources':assets,'original_metadata_source':original_metadata,
+        'output_directory':str(output),'ephemeral_output':args.shared_memory_output,
         'original_metadata_manifest_sha256':sha256_file(args.original_metadata_manifest) if args.original_metadata_manifest is not None else None,
         'scope':'Real blood resource inspection only, not model fitting or donor-independent evaluation.'}
     (output/'config.json').write_text(json.dumps(config,indent=2));items={}

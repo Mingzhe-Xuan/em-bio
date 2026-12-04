@@ -112,9 +112,13 @@ saveRDS(x,file.path(p,"linsley_purified_counts.rds"));saveRDS(setNames(c("B","T"
             try:
                 os.chdir(root)
                 argv=['audit','--manifest',str(manifest),'--rscript',self.rscript(),'--run-id','metadata','--original-metadata-manifest',str(source_path)]
-                with patch.dict(os.environ,{'SLURM_JOB_ID':'synthetic','EMFM_JOB_SOURCE_COMMIT':'a'*40}),patch('sys.argv',argv),redirect_stdout(io.StringIO()):
-                    with patch('emfm.data.download.curl_chunk',side_effect=AssertionError('No actual network for tiny fixtures')):module.main()
-                report=json.loads(Path('runs/data-audits/metadata/audit.json').read_text())
+                volatile=root/'mock-shared-memory'/'metadata'
+                with patch.dict(os.environ,{'SLURM_JOB_ID':'synthetic','EMFM_JOB_SOURCE_COMMIT':'a'*40}),patch('sys.argv',argv+['--shared-memory-output']),redirect_stdout(io.StringIO()):
+                    with patch('emfm.infrastructure.audit_workspace.shared_audit_output',return_value=volatile),patch('emfm.data.download.curl_chunk',side_effect=AssertionError('No actual network for tiny fixtures')):module.main()
+                report=json.loads((volatile/'audit.json').read_text())
+                done=json.loads((volatile/'completed.json').read_text());self.assertTrue(done['ephemeral_output'])
+                for name,asset in done['artifacts'].items():
+                    value=(volatile/name).read_bytes();self.assertEqual(hashlib.sha256(value).hexdigest(),asset['sha256'])
                 self.assertTrue(report['cohorts']['morandini']['donor_grouping_verified'])
                 self.assertEqual(report['morandini_original_metadata']['unique_donors'],1)
                 self.assertEqual(report['morandini_original_metadata']['repeated_donor_ids'],['same-donor'])

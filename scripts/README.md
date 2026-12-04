@@ -399,3 +399,9 @@ adds the pinned original subject/accession and nested-gating audit. It verifies
 the additional metadata bytes, performs literal identifier joins and records
 the source hash separately. The original eight-resource scope is unchanged;
 matching metadata never silently normalizes the FACS targets.
+`--shared-memory-output` writes the complete same audit into a private,
+owner/repository-checked `/dev/shm/em-bio-<uid>-clinical/<run-id>` directory.
+This preserves persistent disk scratch. Record the actual output path from
+`config.json`/submission, retrieve every artifact with full SHA before scientific
+adoption, and then remove only that exact task-owned run. Source matrices stay
+unchanged in task data; no existing output is overwritten.

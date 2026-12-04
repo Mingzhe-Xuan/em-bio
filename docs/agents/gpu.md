@@ -620,3 +620,6 @@
 - 2026-12-04T15:10Z：3227首次实际状态检查：复用holder46956，普通健康/locked pull后只读独立durable、短日志、完整审计（若有）和本任务资源size/剩余盘。保留SFTP589824B前缀，不重启或重提活跃作业，不在登录节点RDS解析。
 - 2026-12-04T15:14Z：完整临床资源SFTP续传连接：已核实3227 direct TCP失败/终态，无同路径活跃writer。复用46956，普通健康/locked pull后用SSH进程级compress=True（记录实际协商值）、256KiB有界窗口逐窗口close/ACK/stat；既有589824B prefix先完整SHA对照本地同前缀，全部源/正式文件均复验，全文件SHA才rename、不覆盖。保留原8资源范围，不执行矩阵/RDS解析；管理helper最多900s，期间不并行其他普通SSH连接。
 - 2026-12-04T15:15Z：上一SFTP已明确SSH EOF终态，实际zlib@openssh.com协商，原Hoek589824B prefix SHA一致并补到679404B全SHA采用，Finotello804808B全SHA采用，Linsley参考已有1310720B ACK（最后未确认窗口不当成功）。现不重启仍在运行的46956，先健康/locked pull，同原helper从远端实际size并完整prefix SHA复核后继续余量；不是重传或取消未知活跃writer。
+- 2026-12-04T15:24Z：完整血液v2审计连接：复用46956，普通健康/locked pulle752ac3；8资源已全SHA采用且3227终态，SFTP原meta30986B并逐SHA256/Git blob复验才正式名。随后去重Slurm提交全8资源+原metadata、2CPU4G30min，已有文件离线完整MD5/SHA再RDS/轴/单位/供体join；不改源数据，不在登录节点解析矩阵。
+- 2026-12-04T15:25Z：v2提交管理检查上次在metadata全SHA/Git blob采用后，后续exec channel回到HOME导致相对logs路径不存在，未提交作业。已核实属于管理cwd问题，修复每个后续channel显式cd任务仓库；新连接仍先健康/locked pull并以submission去重，不重复或修改任何数据。
+- 2026-12-04T15:27Z：存储保护只读诊断连接：元数据全SHA完成，v2随后8GiB+64MiB guard拒绝、尚无submission；复用46956健康/locked pull后仅查看当前task、/tmp、/dev/shm空间及本任务已知缓存的du/首层名称，判断可回收自有临时副本，不删文件、不读取生物矩阵、不削弱底线、不触碰其他任务。

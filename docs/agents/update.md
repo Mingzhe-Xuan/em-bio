@@ -191,3 +191,4 @@
 - 2026-12-04T14:57Z：实现真实血液RDS/CSV对象/轴/单位审计，原值不变、方向歧义和供体/类别未核实明确保留；3项微型真实R及完整8资源控制器通过。准备发布后Slurm首次实际Figshare路径验证和全资源审计，完整研究目标active。
 
 - 2026-12-04T15:21Z 完成原Morandini Subject/GSM/SRR精确配对和流式原量审计实现，4+4tiny测试通过；实际SFTP已把全部8公开资源12.69MB送达并全SHA采用，解决本轮首个获取障碍。3227 direct失败记录保留，准备metadata31k SFTP和新版Slurm完整审计，不把数据传输当科学比较成功。
+- 2026-12-04T15:33Z：共享盘仅6.60GB使v2提交保护拒绝（无submission）；实际/dev/shm余135.11GB。新增任务私有内存目录输出，完整原审计不变、owner/repo/不可覆盖和128MiB真实空间门禁、volatile标记，2+4tiny测试及compile/diff通过。准备同登录compute节点Slurm执行并全产物SFTP后清理，不触碰其他项目或降低盘线。
