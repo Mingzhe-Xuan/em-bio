@@ -524,3 +524,7 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T09:08:42.000+08:00 临时缓存回收单元（实施前）：挂载检查仅root ext4无数据盘，六个精确命名旧run均scope=integration-smoke-only、steps1/2、独立exit0。新增默认dry-run入口，仅收这六run中完成且重放已验证的task_state.pt，以及GF/State安装已完成后不再需要的单个官方Torch wheel缓存；正式科学run/所有预测/日志/源码/环境不纳入。Slurm先输出全SHA/源config/status指纹的计划，再显式apply-plan重验完整同一集合后才逐文件unlink，路径必须位于已解析任务根、禁止symlink、无递归删除。微型测试验证作用域/步骤/状态、篡改及越界计划拒绝、dry不删/仅白名单候选可删；主入口比较State/GF安装指纹不变。许可来自AGENTS已明确允许本任务checkpoint/缓存创建修改删除，不触碰他人文件。
 
 - 2026-12-04T09:15:29+08:00 ???????????3???????0.172???????????????????/??????????????????????????py_compile?git diff --check??????????????Slurm???dry-run?
+
+- 2026-12-04T09:18:39+08:00 原生Geneformer包安装单元（实施前）：验证固定source ZIP大小/全SHA/精确成员与逐成员publisher SHA，拒绝越界/重复/symlink，全部验完后才解出独立cache。仅.venv-gf内pip --no-deps --no-build-isolation --no-index安装原setup（不改原源码）；验证所有已安装geneformer Python/PKL逐字节一致、原生导入及版本。State指纹必须不变，失败保留记录不冒称可运行模型。合成测试覆盖安全解包、错误摘要/路径在写入前拒绝、命令不触碰State/不解析依赖。
+
+- 2026-12-04T09:20:58+08:00 原生包实现验收：2项合成archive/命令测试0.077秒OK，覆盖大小/成员SHA/重复/越界及隔离离线nodeps；入口py_compile通过。首轮diff发现README末尾空行，已修正并重查。真实package尚未安装。3046/47固定接口全部48行已全SHA取回，3048只读计划七项3646872791B/环境不变/exit0；3049显式应用已提交，尚未验收。
