@@ -19,7 +19,7 @@ Slurm3242先逐SHA重校并将88个癌症104M分片复制到私有RAM；随后SF
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；维持持久盘8GiB底线，不覆盖其他任务环境、数据或结果。
-6. 本阶段专用代理74453当前仍在运行、科学队列已结束；发布/同步后精确关闭并确认1080释放。源码本地测试/提交/push后服务器pull；每次连接事前记gpu.md。已采用的RAM实验/证据副本暂保留供按精确allowlist清理，癌症未完成分片不得删除；持久盘最后实测约8.55GB，低于8GiB，继续用已验证私有RAM输出。
+6. 本阶段代理74453及精确本地PID58664/child55612已关闭，Guqq2的1080无监听/curl拒绝7已验证，emfm队列0。科学源码与报告e296fc1已发布且服务器pull；此次结束记录仅文档再提交，下阶段业务前必须pull最新。已采用的RAM实验/证据副本暂保留供精确allowlist清理，癌症未完成分片不得删除。持久盘最后实测8,319,201,280B、RAM130,138,443,776B，继续用已验证私有RAM输出，不降低8GiB默认保护。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
@@ -211,3 +211,5 @@ Slurm3242先逐SHA重校并将88个癌症104M分片复制到私有RAM；随后SF
 - 2026-12-04T18:07:02.639552+00:00 Full platform stress submitted after locked pullfccd836:3243classical ->3244State600M ->3245State100M ->3246GFV1 ->3247full evidence package, serial CPU onnode42. Each source family80 trained cases/160 targets, privateRAM output; original protocolsha00abb50d04e39509518223fbf1b75b8c6154ec26b4bace2d43c3a0a492c4b560 unchanged. No outcome adopted yet; continue resource SFTP only with closed-session yield so one ordinary connection.
 
 - 2026-12-04T18:50:59.574309+00:00 Completed/adopted all3243-3247 real platform cases:84,921,392B ZIP c7064668a71c85308c740352cc10bbce7f96ae5485a927e3b2fd9edc3fc776c5 and1985 members full SHA,2880 scores; EM0.077344-0.083250 vs stronger fixed-full600M0.088296-0.095765, directional/per-fold negatives retained.6920 fits all converged. New scalar-only summary unit4tests passed; figure visually checked.102 cancer parts verified formal, first missing100/zero prefix. Added fixed-code clinical source audit and honest story/novelty limits; no new EM contribution or top-conference completion claim.
+
+- 2026-12-04T18:57:08.585481+00:00 Phase closed with real progress, objective remainsactive/incomplete. Published/server-pulle296fc1 contains full comparison/report/scalar evaluator/storyline. All3243-3247 independentexit0 and emfmqueue0. Exact holder58664/child55612 stopped after PID-parent-starttime confirmation;74453 intentionallyexit1, diagnostic1080empty/curl7 confirms release. Owned adoptedRAM copies and102 cancer parts retained; no unknown/userSSH or other-project data touched. Next complete domain-matched GF/strong adaptation and genuine external target validation.
