@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "implementation-and-source-audit; real EMixed comparisons not yet executed",
+  "status": "Native author RNA core complete on original GSE220605 six folds; original CellBench eight folds running; paired audit acquisition failed, not benchmark-ready.",
   "author_source": "configs/emixed-source-v1.json",
   "rna_core_control": {
     "entry": "scripts/run_author_emixed.py",
@@ -23,11 +23,11 @@
     ],
     "input": "Exact original pure-reference pooled count signature and original calibration/query roles",
     "limitation": "Author RNA-only base-R core with neutral required DNA arguments at omega0. Not measured DNA, full package/QN or original paper replication.",
-    "remaining": "Linux R interpreter discovery or isolated environment preparation; exact source resource SFTP and Slurm actual runs"
+    "remaining": "CellBench3213 complete artifacts; independent3212 adopted in v40; full package/QN remains separate."
   },
   "paired_extension": {
     "source": "configs/hadaca3-invitro-source-v1.json",
-    "status": "full resource bytes and header schema verified; analysis not yet run",
+    "status": "Public generating scripts traced: reference normalized CPM median, mixtures DESeq normalized; real matrix axes not yet audited because3214 Zenodo direct timed out.",
     "original_train_half": 1,
     "original_test_half": 2,
     "samples_each_half": 15,
@@ -40,7 +40,8 @@
       "Original holdout half2 unchanged",
       "Separate RNA-only, DNA-only and paired information budgets",
       "Prepare complete EMixed preprocessing/full-package control or label partial core explicitly"
-    ]
+    ],
+    "preprocessing_source": "configs/hadaca3-preprocessing-provenance-v1.json"
   },
   "original_paper_data": {
     "evapr_220": "Official supplemental README explicitly withholds proprietary Figures4-7 data; not an available public benchmark",

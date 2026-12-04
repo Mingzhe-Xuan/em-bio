@@ -610,3 +610,7 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-04T13:58Z：缺ensurepip修复的2项tiny测试0.116秒、py_compile/diff通过；CLI参数无变化，--help另核。3196资源完整、无真实EMixed结果。
 - 2026-12-04T14:05Z：HADACA3公开双组学轴/单位审计单元（实施前）：新增data/hadaca3读取原HDF5 bulk RNA/DNAm及truth，严格唯一非空轴/同集合重排并显式记录原次序，检查原halves样本和表达是否重合，不跨halves调参或拟合。报告有限/缺失、RNA非整数/总量范围、DNAm beta及truth simplex，数值形状不能证明raw-count来源。tiny H5夹具验证正确重排、重复/丢样本/错基因轴拒绝、非整数与缺失诊断及halves交叉；真实下载/全SHA/矩阵读取均Slurm，原15/15保留、source units未解决则禁止声称raw UMI benchmark。
 - 2026-12-04T14:06Z：HADACA3审计入口验收：3项tiny H5测试0.409秒全通过，显式样本/基因/细胞类型重排、重复/丢样本/错轴拒绝、NaN及原halves相同RNA行诊断；数值非整数不认证raw counts，未拟合。3文件py_compile、CLI帮助和diff检查通过。真实六资源下载及轴/单位审计待发布后Slurm。
+- 2026-12-04T14:14Z：HADACA获取路径修复（实施前）：3214明确direct Zenodo TCP首范围三次20s超时，exit1且无审计。现有curl_chunk已支持精确loopback SOCKS，给审计增加显式选项，必须先在实际计算作业内端到端GitHub健康，再验每个Zenodo范围和完整MD5/SHA；原direct默认、样本/数值审计不变，失败不采用。运行既有download/provenance全部tiny回归、H5审计3测试、CLI/compile/diff；备用本地完整副本仍可SFTP，不能把1KB成功当bulk路径健康。
+
+- 2026-12-04T14:17Z 获取路径/证据文档验收：11项下载range/代理/双摘要/provenance回归0.519秒，3项H5审计0.229秒，CLI/py_compile/diff通过。v40 ZIP32162B SHA0d1a62f67c480866a2b7877e31ca7639ee8d61bb860198a55cb57a4dbcfc7fad及37成员全校验；3212完整六折、config/source/exit/artifacts通过，仅聚合MSE标量得native-cal0.019979659896483124及converged-cal0.01912577785055857。3214明确首范围TCP超时exit1，无H5审计结果，不改数据或校验要求。
+- 2026-12-04T14:18Z：对应文档静态检查：3研究文档全部相对链接、2JSON、8源文本逐Git blob/size/SHA、state唯一历史标题、默认停止逐折胜3/6及diff/AGENTS无改动通过。先前草稿手计误写4/6，实际逐折比较纠正为3/6，正式结果不受影响。

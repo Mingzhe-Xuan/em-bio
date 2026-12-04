@@ -24,7 +24,7 @@ EMixed是本题的直接相关工作和必加基线。当前普通RNA计数模�
 2. 按论文外加cell-size校正的强版本。
 3. 获得与我们相同训练校准信息的版本；在同签名、同产率、充分收敛时，预期应与现有计数模型一致。
 
-新增[Python调用模块](../../src/emfm/models/author_emixed.py)、[base-R caller](../../scripts/emixed_rna_core.R)及[完整8/6fold控制器](../../scripts/run_author_emixed.py)，验证完整源码摘要后执行未经修改的作者函数。纯RNA情景的neutral DNA只是兼容其必填接口，不是测量数据；该入口不冒称完整包、QN或原论文复现。5项检查6.410秒全部通过，包括真实R微型独立MLE等价/论文校正/源腐坏、完整六fold控制器及只18次去重raw拟合、改变outer labels不改变该fold预测、CellBench八fold角色。**真实两数据EMixed全范围比较尚未运行**；服务器R运行时仍需准备。[benchmark扩展清单](../../configs/benchmark-emixed-extension-v1.json)明确列出已实施/尚未运行部分。
+新增[Python调用模块](../../src/emfm/models/author_emixed.py)、[base-R caller](../../scripts/emixed_rna_core.R)及[完整8/6fold控制器](../../scripts/run_author_emixed.py)，验证完整源码摘要后执行未经修改的作者函数。纯RNA情景的neutral DNA只是兼容其必填接口，不是测量数据；该入口不冒称完整包、QN或原论文复现。5项检查6.410秒全部通过，包括真实R微型独立MLE等价/论文校正/源腐坏、完整六fold控制器及只18次去重raw拟合、改变outer labels不改变该fold预测、CellBench八fold角色。**独立数据3212完整六折已运行并全SHA取回**：同训练校准原生EMixed宏RMSE0.01997966，充分收敛同似然0.01912578；两者均优于已测State。CellBench3213仍运行。服务器独立R4.1.2的ldd/矩阵运算/作者tiny已实际通过，见[完整比较](emixed-comparison.md)。[benchmark扩展清单](../../configs/benchmark-emixed-extension-v1.json)明确列出已实施/尚未运行部分。
 
 ## 哪些数据现在能加入
 
@@ -51,3 +51,9 @@ HADACA3的2026-11-12 v2已比较常见早/晚融合、误差加权平均和细�
 拟检验的模型写成`q_RNA = normalize(a ⊙ theta)`，DNA提供关于共同细胞比例theta的带噪信息；RNA读数来源和未知theta是隐变量，a是待估共享产率。测试样本无DNAm时不允许使用该信息。仅这套模型形式尚不新颖；需要证明或反驳低配对预算下的可识别条件、参考偏移后的失效诊断以及误差/资源收益，才能决定有无方法贡献。DNAm在肿瘤中也可能受拷贝数和参考偏差影响，不能默认为无误差的细胞真值。
 
 对照至少包括原EMixed、按论文校正的EMixed、同预算校准EMixed、DNAm-only、简单平均、训练内选择的融合、相关MOADE/MEAD及任务匹配FM。若我们的训练使用额外DNAm，FM和其他方法也必须获得同等训练信息；不能用双模态统计模型对RNA-only FM制造胜负。增益只来自已知校准信息或实现修正时，应如实归因，不包装成新算法。当前尚无该新问题的真实结果或顶会级创新结论。
+
+## 后续核实：RNA单位与原生对照
+
+公开生成代码固定到`85789a549e71284307a47f698edac36ffaa0b748`，8个文本资源按Git blob SHA和独立SHA256验证。[来源清单](../../configs/hadaca3-preprocessing-provenance-v1.json)记录：参考脚本对原计数作edgeR归一化CPM，再按细胞类别逐基因取median；体外混合脚本明确读入DESeq-normalized RNA。原始九种细胞中的免疫子类合并后得到五类，再以seed20240分为15/15；HDF5写入函数只保存传入矩阵和轴。不能把这些发布值当原始测序深度或用原始count似然给出精确不确定性。尚未从上游私有中间文件逐值重建Zenodo，保留此来源验证边界。[参考生成脚本](https://github.com/bioinfo-LIG/hadaca3_framework/blob/85789a549e71284307a47f698edac36ffaa0b748/00_paper_reproducibility/1_data_simulations/data_creation/01.1_ref_pdac.Rmd)、[体外混合脚本](https://github.com/bioinfo-LIG/hadaca3_framework/blob/85789a549e71284307a47f698edac36ffaa0b748/00_paper_reproducibility/1_data_simulations/data_creation/01.2_dataset/01.2_dataset_invitro.Rmd)。
+
+真实矩阵轴/数值审计3214因Zenodo direct首范围TCP超时失败，尚无轴完整性结论。新增显式计算作业内SOCKS健康验证获取路径；不能假设登录节点回环可用，下载或审计失败不构成方法负结果。既有本地完整资源副本仍可经SFTP校验传输。

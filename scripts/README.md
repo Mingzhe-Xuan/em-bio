@@ -349,7 +349,7 @@ correction, alongside a converged control for the same multinomial likelihood.
 Identical signature/expression/sample raw fits are reused without sharing labels.
 Supply an explicitly verified Linux `--rscript` path and the exact pinned source
 archive in `cache/foundation-source-archives`; real runs require Slurm. Example:
-`sbatch --cpus-per-task=2 --mem=8G --time=03:00:00 scripts/slurm_cpu.sh scripts/run_author_emixed.py --dataset gse220605 --run-id gse220605_author_emixed_v1 --rscript envs/emixed-r/bin/Rscript`.
+`sbatch --cpus-per-task=2 --mem=8G --time=03:00:00 scripts/slurm_cpu.sh scripts/run_author_emixed.py --dataset gse220605 --run-id gse220605_author_emixed_v1 --rscript /home/xmz/projects/em-bio/.venv-emixed-r/bin/Rscript`.
 The example runtime path must exist before submission; its environment is not
 implicitly installed. This is a matched RNA author-core control, not a claim that
 the complete EMixed multi-omics paper has been reproduced.
@@ -381,3 +381,6 @@ it does not assume the login node's loopback proxy works there. Original halves
 remain separate. The output is `runs/data-audits/<run-id>/audit.json` plus a
 hashed completion record, and is not a biological prediction or proof of count
 units. Duplicate axes are rejected; missing numerical values are reported.
+An explicit `--network-mode loopback-socks` first checks the proxy end to end
+inside the computation job, then verifies each real resource range and complete
+checksum. Failure of either route stops acquisition; it does not change data.

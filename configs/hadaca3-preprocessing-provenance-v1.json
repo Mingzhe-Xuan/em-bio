@@ -1,0 +1,60 @@
+{
+  "revision": "85789a549e71284307a47f698edac36ffaa0b748",
+  "files": [
+    {
+      "path": "00_paper_reproducibility/1_data_simulations/data_creation/00_run_pipeline.smk",
+      "git_blob": "ad20a39f038bed0401f4a6686481649a5d57cb44",
+      "sha256": "6f5137917a698764cf70151912d49fe33e1bc741764e57302c5818f9208d1308",
+      "size": 5697
+    },
+    {
+      "path": "00_paper_reproducibility/1_data_simulations/data_creation/01.1_ref_pdac.Rmd",
+      "git_blob": "fec9ab43ab7c7ecaf35747e2561879fcd2cecc9e",
+      "sha256": "cfd21a48629cdc74773d9e43fe7a1ccda99a80a32be8743dad94df34d4f6f473",
+      "size": 22682
+    },
+    {
+      "path": "00_paper_reproducibility/1_data_simulations/data_creation/01.1_ref_pdachadaca3.Rmd",
+      "git_blob": "cdab17880c326df1924aa8a08279f98fd951882e",
+      "sha256": "e42d2d5c9879cde2a63496c2c84899b564d2cf95280ee8084eb52f92fbca6514",
+      "size": 8376
+    },
+    {
+      "path": "00_paper_reproducibility/1_data_simulations/data_creation/01.2_dataset/01.2_dataset_invitro.Rmd",
+      "git_blob": "8e7ea61572132f31312ca62f7a5d0e7e0b44a36e",
+      "sha256": "cf786ba785b5bcdcd7389c5fa6ede3806cea7d2d89aa152c599965a708eebbf2",
+      "size": 3280
+    },
+    {
+      "path": "00_paper_reproducibility/1_data_simulations/data_creation/01.2_filterdataset.Rmd",
+      "git_blob": "47607ae07676053138b5c537c2c0da77fc8ac832",
+      "sha256": "db4ff6356e5191c0d216bb77d6eaf83c3f261bc13b23d2e518643cb123244884",
+      "size": 857
+    },
+    {
+      "path": "00_paper_reproducibility/1_data_simulations/data_creation/01.2_filterreference.Rmd",
+      "git_blob": "d2985a0a572ccafa66a657d91d6ea99ae6ec17f3",
+      "sha256": "5a90d78103cf9219a6e0d12ee70a9a69266f764b633d4543a307fa2b1f2e2067",
+      "size": 1757
+    },
+    {
+      "path": "utils/data_processing.R",
+      "git_blob": "4b500e22c8e0bf61474d8c9b0d5b1909e3a58b47",
+      "sha256": "393157507aa7551388559a5768e9e462dec2f4559830570f990ce8e4675a483b",
+      "size": 15132
+    },
+    {
+      "path": "utils/rds2h5.R",
+      "git_blob": "cf4154b78f7a7c3588d870884b72530ebe37c90b",
+      "sha256": "1d265378d754a8b767b7d43816f88fb3fd1d9e359985556263d4ec57964f56f2",
+      "size": 1766
+    }
+  ],
+  "repository": "bioinfo-LIG/hadaca3_framework",
+  "scope": "Verified public source text, not a byte-for-byte reconstruction of Zenodo from original private intermediate RDS inputs.",
+  "rna_reference": "01.1_ref_pdac.Rmd: edgeR calcNormFactors, CPM with normalized library sizes and log=FALSE, then per-cell-type gene-wise median.",
+  "rna_invitro_mixtures": "01.2_dataset_invitro.Rmd: loads gene_counts_normalised.txt explicitly described as DESeq normalized; no raw count claim.",
+  "half_split": "Original seed20240 sample split; immune subtypes aggregated into five components before 15/15 split.",
+  "hdf5_writer": "utils/data_processing.R stores supplied matrices and axes with h5write; no count reconstruction.",
+  "raw_count_provenance_verified": false
+}
