@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "stage": "Post original matched-platform pilot, before any shifted predictions. Source availability audit only was observed.",
+  "counts_protocol": "configs/cellbench-counts-pilot-v1.json",
+  "counts_protocol_sha256": "7863cf30300b0dd2769b3c976466fcd8b99cfe7e4c9cfdd5b73d2e8f7807c851",
+  "design_audit": {
+    "directory": "runs/data-audits/cellbench_cross_platform_design_20261204_v1",
+    "config_sha256": "eca37441013215e6e1d9374b89b27cd5cd7e744fe72c87190f6f28cdfd986687",
+    "report_sha256": "4e00bf45f0f7f070b98d2b16f20c8d98ab31038b72d19726ece1327b6070dea8"
+  },
+  "common_gene_axis": {
+    "genes": 13880,
+    "sorted_exact_ids_sha256": "d1920a22f2462abce61cae3b67900efee0ced30ed7cfeee143fb47ea48329928"
+  },
+  "allocation_seeds": [0,1,2,3,4],
+  "selection": "For each seed, amount and mixture, select the minimum available count across the two platforms using SHA256('cellbench-platform-match-v1:'+seed+':'+platform+':'+amount+':'+mix+':'+global_id). Equal matched pure-reference and balanced-calibration budgets. Preserve every original evaluation well; do not select evaluation by seed.",
+  "missing_group": "SORTseq 15pg mixture4 has zero H1975 pure wells: use zero in the matched CELseq2 group, never fill or use query as reference.",
+  "cases": "Every seed x four held amounts x two reference platforms x two calibration platforms. One fit is evaluated on both query platforms: 80 trained cases and160 target folds.",
+  "inner_validation_pure_fraction": 0.25,
+  "inner_split": "Reference-platform pure wells split by original deterministic stratified25%; training uses other75% plus calibration-platform mixture1, validation uses reserved pure wells plus calibration-platform mixture2. No held-amount row or skewed mixture enters training/selection.",
+  "final_split": "All matched reference pure wells plus matched calibration-platform mixtures1+2 from the other three amounts; predictions cover all original held-amount mixtures6/7/8 on both platforms.",
+  "kernels": ["linear","rbf"],
+  "alphas": [0.01,0.1,1.0,10.0,100.0,1000.0],
+  "rbf_bandwidths": [0.3,1.0,3.0],
+  "classical": {"solver":"squarem","max_iter":2000,"tolerance":1e-10,"reference_pseudocount":0.5,"calibration_floor":1e-8},
+  "families": {
+    "classical": {"views":["raw-common-genes"],"controls":["uniform","count-em-raw","count-em-calibrated","count-nnls-raw","count-nnls-calibrated"]},
+    "state-se600m": {"cache":"runs/deconvolution/cellbench_state_se600m_tokens_20261204_v1","config_sha256":"0ed27a5b732e8ea6d1128df6cb5ec47309a379f755525db54ce4620574b7c80b","cell_width":2048,"dataset_width":10},
+    "state-se100m": {"cache":"runs/deconvolution/cellbench_state_se100m_tokens_20261204_v1","config_sha256":"968c2880ca0de97689445706f555bb3217ccce7979b628b0ea3ee6d5bfb1066d","cell_width":1024,"dataset_width":10},
+    "geneformer-v1": {"cache":"runs/geneformer-embeddings/cellbench_geneformer_v1_ram_encode_20261204_v1","config_sha256":"c39ddb8d498d471a27a5f917289983ffa6531bcb594c3e8b20a0490ce1926ff7","model_version":"V1","asset_manifest":"configs/geneformer-v1-10m-assets.json"},
+    "geneformer-cancer104m": {"cache":"runs/geneformer-embeddings/cellbench_geneformer_cancer104_ram_encode_20261205_v1","model_version":"V2","asset_manifest":"configs/geneformer-v2-104m-cancer-assets.json","availability":"Pending full publisher model assembly and native-gated label-free encoding; retain planned scope"}
+  },
+  "count_model_interpretation": "The converged multinomial objective is shared with EMixed RNA-only core, not a new model or optimizer. Earlier native EMixed full8/6-fold comparisons remain primary author controls. Shifted native default sensitivity is separate and not inferred from equivalence at convergence.",
+  "feature_policy": "Count/raw models use the pinned exact common gene axis; frozen native encoders retain original full native inputs/vocabularies, potentially more genes. No attribution solely to pretraining without common-input controls.",
+  "primary_metric": "Equal-composition MSE per held amount/query platform, then equal-fold MSE and square root. Report all four reference/calibration match conditions, every allocation and fixed view; choose views/kernels only inside training. Compare reference-platform effect at fixed calibration and query.",
+  "uncertainty": "Seeds describe matched-well allocation sensitivity, not independent biological confidence intervals. Shared original RNA stocks and technical wells do not establish clinical generalization.",
+  "interpretation": "Stress test of biological measurement assumptions, not evidence of a new algorithm. Retain adverse results. Native104M, original316M, adaptation, donor-level clinical and unfinished drug scope remain open."
+}

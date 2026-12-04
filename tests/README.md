@@ -18,3 +18,5 @@ Gene-alignment fixtures verify model column order, preserved cell rows and
 values, sparse/dense consistency, explicit missing-gene padding, and rejection
 of ambiguous or reused source mappings. They validate an interface contract;
 gene-annotation proposals and scientific outcomes need separate evidence.
+
+Platform-shift fixtures preserve complete original query roles while matching reference/calibration availability, including an empty pure group and permuted common gene axes. Complete tiny controllers cover80 training cases/160 targets for classical, State and Geneformer views, exact source/audit checks and the persistent-space guard. Compact readout tests verify source-row/feature hashes, both kernel replay and invariance to outer targets; they do not establish real-data accuracy or biological independence.

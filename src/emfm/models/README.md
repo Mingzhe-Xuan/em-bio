@@ -214,3 +214,5 @@ it does not count as a real-data EMixed benchmark. The R runtime is optional for
 other modules; source corruption is rejected before launching it.
 
 `native_view_readout.fit_native_views` jointly selects a frozen native layer/pooling view and linear/RBF regression hyperparameters using only declared inner training/validation splits. It refits on the original final reference/calibration rows, saves each per-view head and reports the validation-selected view. Query targets are never read during fitting; overlapping roles are rejected. This is a standard strong readout control, not a novel algorithm.
+
+`compact_readout.pack_readout/restore_readout` retains every learned standard linear/RBF parameter, exact training row indices and a canonical standardized-training-feature SHA. RBF source rows are reconstructed from independently verified feature caches instead of duplicating large training arrays per head. Restoring requires the independently declared row order and exact feature hash; saved heads are replayed before adoption. This changes storage only, not fitting or predictions.

@@ -1,35 +1,27 @@
 # 当前状态
 
-完整研究目标仍为active：找到EM统计模型以显著更低资源、至少不差准确率取代foundation model的真实案例，再建立足以投稿顶会的研究问题与证据链。当前已有两个正向案例，但创新性、任务适配充分性和真实外部效度尚未完成，不能宣称顶会成果已经成立。
+完整研究目标仍为 active：寻找现有 EM 统计模型以更低资源、至少不差的准确率替代基础模型的真实案例，并建立足以支持顶会投稿的研究问题与证据。目前有正向实验案例，但创新性、强任务适配与外部效度尚未完成，不能宣称顶会成果成立。
 
-原两组完整测量实验：CellBench RNA质量比例全8折，校准计数EM宏RMSE0.076170，最佳冻结State600M/100M为0.084603/0.091688；GSE220605细胞数量比例全6折，EM0.019126，State0.027975/0.031672。稳定有限预算LoRA四组合全部完成，最佳600M独立0.027532，CellBench未改善；原最佳结果及负结果保留。EM独立冷入口约3.43秒/157.5MB及1.02秒/91.8MB；与FM比较时必须注明计时边界。原作者Python DWLS最佳0.088251/0.038877，非原R包。SLSQP可重现EM精度，不能把优化器当创新。
+原完整 CellBench 8折/GSE220605 6折中，校准计数EM宏RMSE为0.076170/0.019126，最佳冻结State600M为0.084603/0.027975；稳定有限预算LoRA未逆转比较，独立任务600M改善到0.027532。原生EMixed全8/6折同信息校准为0.076637/0.019980，也优于State；充分收敛后复现当前计数目标。普通EM、源RNA产量校正与优化加速均不能作为新方法贡献。原作者实验、可用数据及范围限制见研究文档。
 
-用户指定的直接相关工作EMixed已经完成官方未改R核心全8/6折，同信息外校准宏RMSE0.07663666/0.01997966，也优于已测State。充分收敛后复现当前计数模型；普通E/M及cell-size校正与已有方法重合。原始EVA-PR个体数据未公开，不能声称复现原220人研究、完整包或双组学管线。原实验/可用数据/原生比较详见docs/research/emixed-audit.md及emixed-comparison.md。
+GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.134907，CellBench固定拼接更好0.155973也保留。V1预训练排除恶性/永生化细胞，不能替代癌症104M或原316M。全部116记录/7,883,922B结果ZIP和完整权重SHA已核验；V1权重已持久化，旧私有RAM副本已精确清理。细小模型计时与EM冷入口口径不同，不能声称所有FM效率都差。
 
-标注预算全6折/5种分配/4档预算均已完整采用；一个配方3库EM分配中位RMSE0.023163，但单个库时raw中位数更优。同3库重复设计只在五种分配的三种胜出，不做普适结论；技术重复和分配seed不是生物独立重复。药物S1030完整六条件为负结果，原余16条件首12完成、最后4尚未提交，范围保留。
+当前阶段检验跨平台参考/校准偏移。Slurm3241源审计已完整采用：CELseq2有340库、SORTseq有296库，精确共有13,880基因；SORTseq的15pg/H1975纯样本组缺失。新协议在跨平台预测结果出现前固定五种匹配分配、80训练案例/160目标折。匹配参考与校准库数量、保留全部原评测库，分别改变参考平台和校准平台；不把技术库或seed当生物独立重复。实现和合成验收已完成，真实比较待发布后Slurm执行。
 
-真实血液8资源12.69MB及原Morandini metadata已服务器SFTP完整SHA采用。Slurm3231/3232真实R4.1.2审计exit0，全产物SFTP逐SHA取回；v3共29记录、ZIP345169B，SHA4005e8b859dcbf0d9b2b1d1a303c9289ee3699a17108330ee5c3c8a5afe02a26。159个RNA样本精确对应159唯一健康供体，仅156有FACS。114分选参考按显式sample列与标签一一配对，六类样本数B20/Mono20/NK14/Neutrophils20/CD4T20/CD8T20。Hoek原GEO证实2位供体各4时间点；Finotello9 RNA对12 FACS须按ID交集。参考含疾病/治疗背景且缺mDC等，父子门控和未覆盖细胞不能直接放同一simplex，尚未冻结真实血液benchmark或产生性能结果。两轮已采用RAM审计输出已逐SHA复验后精确清理，原数据与本地全部证据保留。
+Slurm3242已逐SHA重校并将88个完整癌症104M分片、184,549,376B复制到任务私有RAM；原缓存和部分前缀保留。修正首次上传必须put而非reput的问题后，已有99/200正式分片，97号正在传输时为让出单普通工作连接结束了本任务精确PID18072树；下一次先核验前缀再续传。曾有一次健康HTTP403，诊断恢复200后复用了原代理，未盲重启。整个417,571,156B模型仍未采用，必须Slurm组装及publisher SHA和原生oracle后才能编码。
 
-Geneformer V1完整第二家族控制已采用：Slurm3233–3239全exit0、官方41,183,536B权重完整SHA、两数据各2行作者原生oracle及全量编码重放差0，全部8/6fold内选RMSE0.160205/0.134907。固定拼接CellBench0.155973更好也保留，不用outer替换主结果。116记录/ZIP7,883,922B及全部成员SHA通过。V1预训练排除恶性/永生化细胞，不能代替癌症104M、原版316M或更强任务适配；小模型成本也不能与EM冷入口混口径宣称全面效率优势。3240将同publisher权重持久采用到models/geneformer-v1-10m，4记录全SHA取回，随后精确清理全部已采用私有RAM副本。原V2资源/分片和四个原生输入范围保留。
-
-HADACA3体外配对6资源41.50MB已本地完整资源SHA校验，固定生成代码证实RNA参考为CPM逐类中位数、mix为DESeq normalized，不能当raw UMI。服务器仅部分前缀，真实轴/原15/15划分审计尚未完成；MOADE、HADACA3 v2、MEAD及ReDeconv已覆盖多项拟议改进，尚无新方法贡献。完整原药物、双组学、第二家族和真实外部验证范围均不删。
+真实血液8资源及原供体metadata完整审计已采用：159 RNA供体中156有FACS；原父子门控不是同一simplex，参考含疾病/处理且缺部分细胞；Hoek仅2供体×4时间点。未冻结临床benchmark，不能靠归一化制造完整真值。HADACA3本地完整资源与原单位来源已核验，服务器尚不完整。原药物负结果、未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。现有相关工作重合仍限制新颖性。
 
 # 当前计划
 
-1. 已完成并采用V1原生全6/8fold控制；继续癌症104M、原版316M及更强任务适配，保留全部固定层/池化和训练内选择结果。真实数据已展示V1域局限，不能从它的失败外推所有GF。保持完整exit/config/artifact SHA及SFTP门禁。
-2. 真实血液先冻结可解释的目标和来源角色：核对原门控图/分母、缺失细胞、Linsley供体与疾病/处理metadata、原QC和符号ID映射；供体整体拆分，所有方法获得相同参考/真实标签预算。任何条件化比例必须明确其分母，不能静默归一化制造完整真值。
-3. 加强任务适配，检验训练内伪混合、参考/平台/年龄偏移及校准预算的失效边界。既有原生EMixed也是强对照；若改进只来自已知校准、换优化器或补实现差异，不能作为创新。
-4. HADACA3保留原15/15划分，先完成真实轴/单位/类别覆盖审计，再检验少量配对模态能否改善RNA-only推断；FM必须获得相同额外训练信息。不能把甲基化或ATAC默认为无噪声细胞真值。
-5. 保留药物负结果及原未完成4条件，空间达到原缓冲后再决定提交。统计不确定性必须对应真实独立单位，不能用技术well、重复库或分配seed虚增样本量。
-6. 网络当前小管理/端到端健康可成功，大传输仍不稳定。已有确切前缀可保留续传；连续失败先查lessons并诊断，不盲重启健康holder、不放宽SHA或8GiB持久盘缓冲。私有RAM资源是节点本地且易失，须限定node42并记录；已采用产物精确清理，其他项目不触碰。
+1. 发布已验收的跨平台协议与代码，服务器锁定pull后串行提交classical、State600M/100M及GeneformerV1全部80/160案例。完整退出/config/artifact SHA与SFTP采用后再分析；结果不利也保留。
+2. 恢复癌症104M的单连接分片续传，保留全模型SHA/原生oracle门禁；原316M与更强适配继续保留。GPU任务两数据集间最多一个并发，所有实际矩阵处理、编码、拟合均Slurm。
+3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
+4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
+5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；维持持久盘8GiB底线，不覆盖其他任务环境、数据或结果。
+6. 复用专用代理74453，保持一个普通工作连接；结束本阶段时精确关闭本任务holder并确认1080释放。源码本地测试/提交/push后服务器pull；每次连接事前记gpu.md。
 
-模块保持data（输入/来源/轴及缓存完整性）、models（测量模型、原生编码和读出）、evaluation/infrastructure及scripts/tests/docs边界，各模块README记录接口。真实处理、编码、拟合均Slurm；本地仅源编辑、合成测试和已校验标量汇总，发布后服务器锁pull，单普通连接。每次连接前记录gpu.md，阶段状态/测试/进度按规范追加。本阶段专用代理21152及child8996已按创建时间和父子关系精确关闭，Guqq21080无监听/curl拒绝7已确认，emfm队列0。持久盘最后实测9,076,228,096B，仍保留8GiB底线。
-
-AGENTS.md仅SFTP传输修改a50a8a6已完成，本阶段未改；用户docs/candidates.md现有44行新增保留，不代提交。
-
-
-
-This goal turn: previous turn classified as progress (real V1 second-family full6/8fold evidence, original donor audit and canonical weight adoption). Enter cross-platform-reference stress design: first Slurm audit exact shared genes and source/amount/composition well availability before freezing matched reference/label budgets; no shifted performance observed. In parallel inspect existing cancer104M resource parts and recover only task-owned verified bytes, using proven capped SFTP sessions, one ordinary connection and unchanged SHA/buffer gates. Module boundaries remain data/cross_platform, models/readouts and Slurm scripts with existing README files.
+模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
 # 变更记录
 
@@ -209,3 +201,7 @@ This goal turn: previous turn classified as progress (real V1 second-family full
 - 2026-12-04T17:05Z Cross-platform source-design audit implementation complete and locally verified, not yet executed on real data.3 synthetic tests0.404s plus5 existing tiny regressions passed; no shifted scores observed. Publish then Slurm source availability audit and light native-cache/cancer-part inventory; freeze matched budgets only after this evidence.
 
 - 2026-12-04T17:21Z 3241 design audit5metadata records fully SFTP SHA adopted; no shifted performance. Missing SORTseq15pgH1975reference and exact13880sharedgenes now authoritative. Resource staging code tested; next publish/Slurm rehash88 complete-sized parts into separateRAM cache, then continue only missing112 parts by single short SFTP sessions while freezing matched cross-platform protocol.
+
+- 2026-12-04T17:46Z Enter matched cross-platform stress implementation after3241 full source audit. Fixed5 allocations x4 amounts x2 reference x2 calibration =80 trained cases/160 target folds, equal per-group budgets and all original query wells. No shifted outcomes observed. Existing EMixed/count model remains prior art; use stress failure to motivate any later improvement. Cancer resource staging3242 adopted; corrected native transfer first bytes progressed, new403 health failure stopped upload for diagnosis.
+
+- 2026-12-04T17:55:26.105049+00:00 Matched transfer implementation and frozen protocol complete; all7 new synthetic tests plus8 targeted native/design regressions passed (15 total across two runs, including State controller). Next publish, locked pull, all80/160 Slurm cases and full SFTP adoption.99 cancer parts formal; task-owned uploader tree stopped by exact PID/parent/starttime to preserve single ordinary connection.
