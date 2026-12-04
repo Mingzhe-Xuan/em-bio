@@ -372,3 +372,12 @@ an existing environment. Native library resolution, R 4.1.2 matrix algebra and
 an unchanged EMixed synthetic oracle must pass before `completed.json` appears.
 Then use the absolute `.venv-emixed-r/bin/Rscript` path for real benchmarks.
 This is a headless base-R environment; no system apt/CRAN installation occurs.
+
+`audit_hadaca3.py` verifies the six pinned Zenodo resources with both publisher
+MD5 and SHA-256 before checking bulk axes, within-half pairing and numeric units.
+Submit with `sbatch --cpus-per-task=2 --mem=4G --time=01:00:00 scripts/slurm_cpu.sh scripts/audit_hadaca3.py`.
+Its actual resource requests explicitly test the compute-node direct route;
+it does not assume the login node's loopback proxy works there. Original halves
+remain separate. The output is `runs/data-audits/<run-id>/audit.json` plus a
+hashed completion record, and is not a biological prediction or proof of count
+units. Duplicate axes are rejected; missing numerical values are reported.

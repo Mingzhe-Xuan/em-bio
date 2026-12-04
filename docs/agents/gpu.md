@@ -594,3 +594,8 @@
 - 2026-12-04T18:07+08:00：实际R安装提交连接：复用holder66735，普通健康/locked pull d5898bb后仅检查本任务R目标及既有submission去重；以2CPU/2G/15min提交scripts/install_emixed_r.py到Slurm，禁止登录节点解包/native计算。新环境按env.md计划，direct只在计算作业内逐资源验证。
 - 2026-12-04T18:10+08:00：R作业3196终态检查连接：复用holder，健康/locked pull后仅查sacct、durable exit、本任务stdout/err及私有R completed、空闲盘；不在登录节点测试R或读取生物矩阵。
 - 2026-12-04T10:10Z：上个只读检查因集群sacct accounting disabled在读任务记录前中止；本连接复用holder及健康/locked pull，改查scontrol并独立读取durable/native completed/自身日志，不重交3196。
+- 2026-12-04T13:59Z：网络恢复诊断连接：holder66735已明确自然退出（Vlab remote host closed），本地CIM无ssh.exe残留。按pull前诊断例外只查1080回环监听、当前用户sshd及端到端代理健康；不读结果、不提交任务、不杀来源不明会话。若1080空才启动唯一新holder。
+- 2026-12-04T14:00Z：专用代理启动：诊断已确认Guqq21080无监听且curl回环拒绝，本地无旧ssh.exe。仅启动一个-N -T holder并保活Vlab；随后普通连接必须再次端到端200/locked pull，不以监听代替健康。
+- 2026-12-04T14:00Z：R恢复提交连接：普通健康/locked pull 06a8a6e，核实3196 exit1/source/ensurepip日志及仅本任务partial venv，无runtime/bootstrap/completed才精确rename保留为.failed-3196（不删除）；去重提交v2 Slurm安装。
+- 2026-12-04T14:02Z：R3211复验连接：健康/locked pull后读取scontrol、durable exit、原生ldd/R4.1.2/作者tiny completed（若有）和自身日志；不在登录节点执行R，若未完成不重复提交。
+- 2026-12-04T14:03Z：完整真实EMixed提交连接：复用63625 holder，健康/locked pull后核验3211独立exit0、runtime completed SHA及manifest、tiny8.14e-13和作者源完整、空闲9.71GB。去重提交原GSE220605六折和CellBench八折，每项2CPU/8G/6h；只Slurm计算，原角色/参考/全部方法保留，不以默认停止差异当创新。

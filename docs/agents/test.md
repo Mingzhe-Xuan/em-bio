@@ -608,3 +608,5 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 
 - 2026-12-04T10:12Z ensurepip修复实施前：保持原既存目标拒绝门禁，只在独立管理连接核实失败3196及其精确partial目录后保存旧现场。入口增加venv --without-pip，不安装任何Python包；重新执行tiny重定位2测试、py_compile/CLI/diff，实际Slurm要求R ldd/4.1.2矩阵求逆及原作者tiny误差1e-10不变，不能放宽native阈值。
 - 2026-12-04T13:58Z：缺ensurepip修复的2项tiny测试0.116秒、py_compile/diff通过；CLI参数无变化，--help另核。3196资源完整、无真实EMixed结果。
+- 2026-12-04T14:05Z：HADACA3公开双组学轴/单位审计单元（实施前）：新增data/hadaca3读取原HDF5 bulk RNA/DNAm及truth，严格唯一非空轴/同集合重排并显式记录原次序，检查原halves样本和表达是否重合，不跨halves调参或拟合。报告有限/缺失、RNA非整数/总量范围、DNAm beta及truth simplex，数值形状不能证明raw-count来源。tiny H5夹具验证正确重排、重复/丢样本/错基因轴拒绝、非整数与缺失诊断及halves交叉；真实下载/全SHA/矩阵读取均Slurm，原15/15保留、source units未解决则禁止声称raw UMI benchmark。
+- 2026-12-04T14:06Z：HADACA3审计入口验收：3项tiny H5测试0.409秒全通过，显式样本/基因/细胞类型重排、重复/丢样本/错轴拒绝、NaN及原halves相同RNA行诊断；数值非整数不认证raw counts，未拟合。3文件py_compile、CLI帮助和diff检查通过。真实六资源下载及轴/单位审计待发布后Slurm。

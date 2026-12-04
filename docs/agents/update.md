@@ -180,3 +180,4 @@
 
 - 2026-12-04T18:06+08:00 实现隔离headless Linux R安装入口和固定Ubuntu22.04三包manifest，保持8GiB、Python venv先建、SHA/OS/旧目标拒绝和Slurm门禁。私有Debian配置重定位不修改作者算法或系统；2项tiny测试、编译/CLI/diff通过，准备发布后提交实际R安装，再跑EMixed原8/6fold。当前6599B原样core已SFTP全SHA采用，真实EMixed结果尚无。
 - 2026-12-04T13:58Z：修复私有R环境创建使用--without-pip；3196下载三包成功但创建失败，旧partial待精确保存。当前holder66735自然退出，先诊断释放后才恢复，不重复未知作业。
+- 2026-12-04T14:06Z：R环境已实际验证并提交原生EMixed全范围3212/3213；同时实现公开HADACA3资源完整/轴/单位诊断单元，3测试与静态检查通过，准备Slurm真实审计，尚未冻结或预测。

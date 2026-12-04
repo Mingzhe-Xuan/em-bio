@@ -195,3 +195,11 @@ reference/calibration/query indices, target units and the original smoothing and
 count-convergence settings. Query rows are excluded from references/calibration.
 RNA mass targets and cell-number targets stay distinct; it does not change the
 previous DWLS or representation entry points or construct missing omics data.
+
+`hadaca3.audit_hadaca3(directory)` checks only the published bulk reference,
+paired in-vitro halves and truth HDF5 files. It requires unique axes and exact
+sets, explicitly records any within-half reordering, and reports missing values,
+numeric ranges, fraction totals and cross-half duplicate samples/profiles.
+It fits no parameters and never certifies raw-count provenance from integer
+values. Output is a JSON-compatible audit; no benchmark is frozen by this step.
+Real matrices and resource hashes are processed only in Slurm.
