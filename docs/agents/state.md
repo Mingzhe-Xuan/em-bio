@@ -18,9 +18,9 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 # 当前计划
 
-当前有效步骤（2026-12-05 07:41 UTC）：3364 六折癌症104M伪混合与3366重放打包均已核实 exit0，正在SFTP取回62,318,543B/116成员完整部署重放包；采用前不得报告分数。已核实 `/data/users/xmz` 属于UID1010且可写，并创建私有 `/data/users/xmz/em-bio` 与精确项目标记，仅为空任务目录，尚未迁移科学数据。完成临床原始计数输入单元，再加入严格验证该持久目录的可选输出接口，保持默认路径、科学协议和原预算不变；随后Slurm处理156供体临床输入，并运行原CellBench八折强对照。原316M仍是未完成传输，不能声称模型或实验完成。
+当前有效步骤（2026-12-05 07:56 UTC）：3364/3366均exit0，62,318,543B/116成员完整预测重放包已全部SFTP/SHA采用；癌症104M伪混合内选0.039429601未改善较强冻结基线，全部视图与负结果保留。3369原CellBench八折在已验证私有 `/data/users/xmz/em-bio` 运行，保留8GiB空间预留、来源290d098。临床输入3368因CPU环境缺pandas在导入时失败，正修复为标准库读取后重提，未产生临床分数。之后实现与原仪器独立八读出匹配的回归控制及原生FM特征，不投影到simplex。原316M仍是未完成传输。
 
-当前执行阶段：强适配与真实外部验证。3353仅清理288个冗余正式传输分片602,120,532B，六份完整证据采用，模型、清单、前缀及科学产物保留。原316M在3354–3357通过全前缀SHA，已推进到35,258,368B；11327因Vlab断连/bannerEOF终止，保留全部前缀，不再盲试，也没有316M科学结果。现有代理31819端到端200复用，3364癌症104M原六折伪混合监督已实际RUNNING，协议与代码来源363f112未变；原CellBench八折仍待预算与执行。3365临床原始流式156×8身份门禁已通过，七份全部证据采用、六折角色冻结，预测器尚未实现/运行。
+当前执行阶段：强适配与真实外部验证。3353仅清理288个冗余正式传输分片602,120,532B，模型、清单、前缀和全部科学产物保留。原316M在3354–3357全前缀SHA通过至35,258,368B，原传输已停止，不能视为模型完成。唯一代理31819端到端健康后复用；3364/3366已全验，3369运行中。3365临床156×8原始读出身份门禁已通过，七份证据和六折角色已采用；临床计数输入正修复最小环境兼容，尚无临床预测器结果。新持久目录的实际UID/标记/权限/8GiB输出预算已在3369验证。
 
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
 2. 癌症104M模型和完整冻结8/6比较已全部采用；继续癌症训练内伪混合/作者适配及原316M范围。已冻结伪混合预算1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准，不能拿EM当教师。raw/V1控制已完成，新的实际输出须先核查逐字节存储预算、减少冗余传输缓存，不能写RAM避开门禁。两数据集最多一个GPU并发，实际矩阵处理均Slurm。
@@ -289,3 +289,5 @@ Current phase:3353pruning and3354-3357prefix proofs adopted; original31635258368
 - 2026-12-05T07:43:10.331441+00:00 Recovered terminal/source evidence:3364 completed07:17:09Z and3366 completed07:17:14Z exit0. Former missing local terminal file was failed helper before SSH config assertion under sandbox account; authorized escalated helper reused actual user identity and same healthy31819. Exact /data/users/xmz owned1010/private/writable; new empty em-bio root/marker created without sudo. Source freeze1159 released after independent terminal verification. Complete62MB/116-member replay adoption pending; no scores inferred.
 
 - 2026-12-05T07:46:58.984719+00:00 Completed local optional persistent output implementation while immutable3366 replay transfers. Exact marker/currentUID/private/no-link checks, actual filesystem8GiB reserve and exclusive runs added in infrastructure; clinical input prep/native pseudo/compact packager preserve default paths and scientific protocols. Native root/output acceptance still requires Slurm; only empty owned root exists remotely at this point. Source3364/3366 terminal resolved, no pending-head publication freeze remains.
+
+- 2026-12-05T07:55:19.751308+00:00 3368 clinical-input job failed immediately ModuleNotFoundError:pandas, no scientific cache/predictor created.3369 CB original8fold is RUNNINGsource290d098 and config records exact private external root with8589934592B reserve; source publication freeze can release for independent fixes. Fix count TSV reader to use existing stdlib/NumPy rather than modify environment; re-run tests, publish and submit a distinct v2 receipt/run.3364/3366 full116-member replay adopted, all6fixed/selected scores retained; pseudo does not improve strongest frozen cancer baseline.

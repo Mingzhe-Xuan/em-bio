@@ -48,10 +48,18 @@ class ClinicalFlowInputTests(unittest.TestCase):
             np.testing.assert_array_equal(loaded['counts'].toarray(),rna['counts'].toarray())
 
     def test_invalid_count_values_duplicate_gene_and_duplicate_sample_axes_refuse(self):
-        for text in ('gene_id\ta\ta\ng\t1\t2\n','gene_id\ta\ng\t1\ng\t2\n','gene_id\ta\ng\t-1\n','gene_id\ta\ng\t1.5\n','gene_id\ta\ng\tNaN\n'):
+        for text in ('gene_id\ta\ta\ng\t1\t2\n','gene_id\ta\ng\t1\ng\t2\n','gene_id\ta\ng\t-1\n','gene_id\ta\ng\t1.5\n','gene_id\ta\ng\tNaN\n',
+                     'gene_id\ta\tb\ng\t1\n','gene_id\ta\ng\t9007199254740992\n',''):
             with self.subTest(text=text),tempfile.TemporaryDirectory() as directory:
                 path=Path(directory)/'bad.tsv';path.write_text(text)
                 with self.assertRaises(ValueError):read_count_export(path)
+
+    def test_r_integer_scientific_notation_and_literal_ids_without_dataframe_dependency(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'counts.tsv';path.write_text('"gene_id"\t"sample"\n"NA"\t1e+06\n"001"\t0\n')
+            result=read_count_export(path)
+            self.assertEqual(result['gene_ids'].tolist(),['NA','001'])
+            np.testing.assert_array_equal(result['counts'].toarray(),[[1000000,0]])
 
     def test_exact_reference_classes_common_gene_features_and_query_target_independence(self):
         rna,reference,labels,metadata,plan=fixture()

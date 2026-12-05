@@ -4,18 +4,22 @@ import csv
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 from scipy import sparse
 
 from .clinical_flow import identifier_hash,prospective_donor_roles
 
 
 def read_count_export(path):
-    with Path(path).open(encoding='utf-8',newline='') as f:header=next(csv.reader(f,delimiter='\t'))
-    if len(header)<2 or header[0]!='gene_id' or len(set(header))!=len(header) or any(not s.strip() for s in header):
-        raise ValueError('Unique literal gene and sample export header required')
-    frame=pd.read_csv(path,sep='\t',index_col=0,keep_default_na=False,dtype={'gene_id':str})
-    genes=frame.index.to_numpy(dtype=str);ids=frame.columns.to_numpy(dtype=str);values=frame.to_numpy(dtype=float)
+    genes=[];rows=[]
+    with Path(path).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f,delimiter='\t');header=next(reader,[])
+        if len(header)<2 or header[0]!='gene_id' or len(set(header))!=len(header) or any(not s.strip() for s in header):
+            raise ValueError('Unique literal gene and sample export header required')
+        for row in reader:
+            if len(row)!=len(header):raise ValueError('Complete exact source count row width required')
+            genes.append(row[0]);rows.append(np.asarray(row[1:],dtype=float))
+    genes=np.asarray(genes,dtype=str);ids=np.asarray(header[1:],dtype=str)
+    values=np.vstack(rows) if rows else np.empty((0,len(ids)))
     if (not len(genes) or len(set(genes))!=len(genes) or any(not g.strip() for g in genes)
             or ids.tolist()!=header[1:] or not np.isfinite(values).all() or np.any(values<0)
             or np.any(values!=np.rint(values)) or np.any(values>2**53-1)):
