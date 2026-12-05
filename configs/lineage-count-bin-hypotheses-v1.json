@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "Optional exact-moment prototype motivated after3500; finite diagnostic integration and power unverified.",
+  "variants": [
+    {"id": "shifted-count-bins-1-2-3plus", "settings": {"bins": [[1, 1], [2, 2], [3, null]], "gram_bin_rule": "leave_one_out"}},
+    {"id": "same-bin-negative-control", "settings": {"bins": [[1, 1], [2, 2], [3, null]], "gram_bin_rule": "unshifted_negative_control"}}
+  ],
+  "old_smooth_functions_and_diagnostic_defaults": "unchanged",
+  "selection_policy": "Fixed bins from count-proxy motivation; original130data reused onlyasexploration, independent seeds needed before confirmation claims.",
+  "next_validation": "Keep original smooth diagnostic and all failures; compare fixed bin family and unshifted control with identical bootstrap budgets; new source-pinned Slurm protocol required.",
+  "method_novelty_established": false
+}
