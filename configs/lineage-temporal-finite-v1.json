@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "Independent optional three-time pilot; all two-time protocols remain frozen.",
+  "seed": 61206001,
+  "clone_counts": [2000, 10000],
+  "replicates": 5,
+  "initial_compositions": [[4, 0], [0, 4], [2, 2]],
+  "initial_probabilities": [0.25, 0.25, 0.5],
+  "intervals": [1.0, 1.0],
+  "harvest": [0.5, 0.3, 1.0],
+  "cases": [
+    {"id": "equal-diagonal-scalar", "rates": {"birth": [0.8, 0.8], "death": [0.6176784432060454, 0.6176784432060454], "switch": [0.34657359027997264, 0.34657359027997264]}, "capture": [[0.4, 0.4], [0.4, 0.4], [0.4, 0.4]], "constant_bidirectional_model_valid": true},
+    {"id": "general-type-drift", "rates": {"birth": [0.9, 0.55], "death": [0.3, 0.45], "switch": [0.25, 0.5]}, "capture": [[0.65, 0.25], [0.25, 0.8], [0.8, 0.15]], "constant_bidirectional_model_valid": true},
+    {"id": "weak-coupling", "rates": {"birth": [0.7, 0.5], "death": [0.3, 0.35], "switch": [0.015, 0.025]}, "capture": [[0.4, 0.4], [0.4, 0.4], [0.4, 0.4]], "constant_bidirectional_model_valid": true},
+    {"id": "one-way-negative-control", "rates": {"birth": [0.7, 0.5], "death": [0.3, 0.35], "switch": [0.3, 0.0]}, "capture": [[0.4, 0.4], [0.4, 0.4], [0.4, 0.4]], "constant_bidirectional_model_valid": false, "scope": "Finite noise may produce spurious reverse coupling; numerical success is not model certification."},
+    {"id": "changing-A-negative-control", "rates": {"birth": [0.9, 0.55], "death": [0.3, 0.45], "switch": [0.25, 0.5]}, "second_interval_rates": {"birth": [0.9, 0.55], "death": [0.3, 0.45], "switch": [0.8, 0.1]}, "capture": [[0.65, 0.25], [0.25, 0.8], [0.8, 0.15]], "constant_bidirectional_model_valid": false, "scope": "No single constant-generator truth target; do not score against first-interval gap."}
+  ],
+  "methods": [
+    {"id": "corrected-union", "self_pair_correction": true, "clone_selection": "all_observed_union"},
+    {"id": "ordinary-regression-union", "self_pair_correction": false, "clone_selection": "all_observed_union"},
+    {"id": "corrected-intersection", "self_pair_correction": true, "clone_selection": "observed_at_both_times"}
+  ],
+  "readouts": ["first_lag_spectrum", "two_lag_invariant", "full_operator_moment_control", "known_capture_oracle_spectrum"],
+  "oracle_scope": "Known capture is extra information, a diagnostic oracle rather than a fair baseline.",
+  "planned_datasets": 50,
+  "planned_method_attempts": 150,
+  "planned_readout_attempts": 600,
+  "runtime_budget_seconds": 600,
+  "uncertainty": "Pilot point-estimate/failure study, no calibrated confidence interval or statistical rejection threshold."
+}

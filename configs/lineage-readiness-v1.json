@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source_protocol": "configs/lineage-inputs-v1.json",
+  "source": "larry_invitro",
+  "input_sha256": {
+    "clone.mtx.gz": "26258702f8ccb7c98884d4f91bdcd1d6f552d7f2dd5125358efe7ade2fdcc50d",
+    "metadata.txt.gz": "c88e02cc512205e7033e28bf512f5d0dd43b98ba547fdd4a196b4bd9b62d7c07"
+  },
+  "cohort_rules": [
+    {"id": "LSK-prefix", "regex": "^LSK_"},
+    {"id": "LK-prefix", "regex": "^LK_"},
+    {"id": "unprefixed-d", "regex": "^d[246](?:_|$)"}
+  ],
+  "cohort_scope": "Explicit library-name partitions only; independent biological cohort identity is NOT verified.",
+  "minimum_clone_filter": null,
+  "clone_selection": "all_released_columns",
+  "state_basis": "all_author_annotations_across_times",
+  "rank_relative_tolerance": 1e-10,
+  "pair_times": [[2, 4], [2, 6], [4, 6]],
+  "path_rules": "Earlier Well0 to later Well1/2, or identical Well1/2 across later times. Random split and technical pooling are unverified; all pairs are conditional diagnostics.",
+  "unknown_library_policy": "inventory_without_assigning_cohort",
+  "missing_annotation_policy": "inventory_and_skip_state_pair_diagnostics_for_affected_groups",
+  "RNA_matrix_read": false,
+  "dynamic_fit": false,
+  "truth_accuracy": false
+}
