@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "dataset": "morandini-raw-flow-observables",
+  "source_manifest": "configs/clinical-blood-source-v1.json",
+  "source_manifest_sha256": "57fd65bb7fe2c9db44cabc033dc5acebf211ac0303109013ea5dc98a206b8fbf",
+  "original_metadata_manifest": "configs/morandini-original-source-v1.json",
+  "audit_job_id": "3232",
+  "audit_source_commit": "c44a38510e47f8192aa321a685f949e8d570a940",
+  "audit_config_sha256": "78d4c9940f389a6ef6d8da4cd91f729345fb3888b564fe2f71995fbfcea2fa9e",
+  "resources": [
+    "morandini_counts.rds",
+    "morandini_facs.rds",
+    "linsley_purified_counts.rds",
+    "linsley_purified_pure_cell_type.rds",
+    "morandini_meta.tsv"
+  ],
+  "expected_counts": {
+    "rna_samples": 159,
+    "paired_subjects": 156,
+    "reference_libraries": 114,
+    "raw_genes": 39374,
+    "reference_genes": 20558
+  },
+  "id_hash_rule": "SHA256 of UTF-8 newline-joined lexicographically sorted literal GSM IDs, no terminal newline",
+  "expected_rna_id_sha256": "384b717d081959ef11ee99b5355e3e4b0a076fae37f2436ed656a8230c9364a9",
+  "expected_facs_id_sha256": "89b2020ead042a9a45bc768a1a2d27a87d40a570e5fd4af522622f2583130229",
+  "unpaired_rna_excluded_from_supervised_evaluation": [
+    "GSM6102377",
+    "GSM6102382",
+    "GSM6102408"
+  ],
+  "targets": [
+    "Monocytes",
+    "Granulocytes",
+    "Lymphocytes",
+    "B cells",
+    "NK cells",
+    "T cells",
+    "T cells CD4",
+    "T cells CD8"
+  ],
+  "original_metadata_flow_fields": [
+    "Monocytes",
+    "Granulocytes",
+    "Lymphocytes",
+    "B_Cells",
+    "NK_Cells",
+    "T_Cells",
+    "CD4_T_Cells",
+    "CD8_T_Cells"
+  ],
+  "target_gate": {
+    "require_exact_literal_GSM_Subject_join": true,
+    "require_one_unique_subject_per_paired_RNA": true,
+    "processed_facs_equals_original_metadata_divided_by": 100,
+    "absolute_tolerance": 1e-12,
+    "if_identity_or_target_link_fails": "Stop; do not silently normalize, impute or change the target",
+    "scope": "Predict each recorded assay percentage in its original units. Unknown parent denominators and incomplete source coverage are not certified cell-fraction truth."
+  },
+  "target_transform": "Divide original percentage units by100 only after exact source-link validation. Independent bounds[0,1], no simplex projection, hierarchy rescaling, Unknown residual or missing-to-zero.",
+  "qc_scope": "Primary all156 observed paired subjects, including published lowQC entries; retain original QC flags when authenticated, no performance-driven exclusion. No clinical-validity certification.",
+  "outer_split": {
+    "unit": "original literal Subject",
+    "folds": 6,
+    "namespace": "clinical-flow-observables-v1|outer|",
+    "rule": "Sort paired subjects by SHA256(namespace+Subject).hexdigest(), then assign rank modulo6",
+    "expected_query_subjects_per_fold": 26
+  },
+  "inner_split": {
+    "folds": 3,
+    "namespace": "clinical-flow-observables-v1|inner|",
+    "rule": "Within selected outer-training subjects only, sort by SHA256(namespace+Subject), assign rank modulo3"
+  },
+  "label_budget": {
+    "primary": 130,
+    "secondary": [
+      32,
+      64
+    ],
+    "unit": "Subjects with all eight originally observed readouts; report also scalar count",
+    "namespace": "clinical-flow-observables-v1|budget|",
+    "rule": "Take first budget subjects in SHA256(namespace+Subject) order within original outer-training subjects; all inner selection confined to those subjects"
+  },
+  "predictor_metadata_exclusions": [
+    "Age",
+    "Sex",
+    "Subject",
+    "GSM_rna",
+    "SRR_rna",
+    "sample identifiers",
+    "held-out assay labels",
+    "test-age-conditioned preprocessing"
+  ],
+  "external_reference": {
+    "dataset": "Linsley GSE60424",
+    "all_libraries": 114,
+    "class_sample_counts": {
+      "B cells": 20,
+      "Monocytes": 20,
+      "NK cells": 14,
+      "Neutrophils": 20,
+      "T cells CD4": 20,
+      "T cells CD8": 20
+    },
+    "policy": "All external reference libraries and six source labels available to all methods. Do not equate Neutrophils with measured Granulocytes or synthesize an eight-readout one-hot target. Preserve disease/treatment heterogeneity.",
+    "primary_count_signature": "Per-library normalized profiles on exact shared genes, averaged within each named reference class; fixed positive floor, exact gene support retained"
+  },
+  "primary_families": [
+    "training-mean",
+    "raw-expression-linear/RBF",
+    "count-EM-read-weights-linear/RBF",
+    "author-native-EMixed-RNA-read-weights-linear/RBF",
+    "State-SE100M-native-views",
+    "State-SE600M-native-views",
+    "Geneformer-original316M-native-views"
+  ],
+  "prespecified_additional_controls": [
+    "Geneformer-V1-native-views",
+    "Geneformer-cancer104M-native-views",
+    "reference-aware native-centroid features with identical reference labels",
+    "same-objective direct count optimization",
+    "shared native-vocabulary count features",
+    "strong task adaptation with identical observed subject labels"
+  ],
+  "head": {
+    "target": "Eight raw observed readouts independently",
+    "feature_standardization": "Training rows only; floor1e-8",
+    "intercept": "Training-target mean only",
+    "prediction_projection": "clip each output independently to[0,1]",
+    "kernels": [
+      "linear",
+      "rbf"
+    ],
+    "ridge_alphas": [
+      1e-06,
+      0.0001,
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "rbf_bandwidths": [
+      0.25,
+      1,
+      4
+    ],
+    "selection": "Same inner training/validation MSE per permitted label budget; no outer selection. Retain every fixed native view plus training-inner-selected view."
+  },
+  "metrics": {
+    "primary": "sqrt(mean over all156 held-out subjects and8 original readouts of squared error)",
+    "secondary": [
+      "per-readout RMSE",
+      "per-readout Pearson",
+      "per-readout Spearman",
+      "training-mean-relative errors"
+    ],
+    "uncertainty": "Paired bootstrap of original held-out donor error vectors in Slurm, not seeds or technical libraries as biological N"
+  },
+  "cost": "Shared label-free representations/reference fits encoded once when valid; report complete cold setup separately from all-fold heads, warm query and task adaptation. No repeated unnecessary backbone loading to inflate cost.",
+  "novelty_scope": "A prospective external observable-prediction benchmark, not a new EM algorithm or a claim that unknown flow gates form complete leaf fractions. Relation to existing immunophenotyping/deconvolution benchmarks and strong adaptation remains to be established.",
+  "audit_output_reservation": {
+    "reserve_bytes": 4823859200,
+    "maximum_output_bytes": 1048576,
+    "scratch_bytes": 67108864,
+    "scope": "Only immutable existing-resource/target-link audit and donor roles; no model fit, new dataset, environment or model. Retain prior phase absolute free floor."
+  },
+  "status_at_freeze": "Prospective protocol; target-link audit implemented and microtested; native audit and prediction outcomes not yet run"
+}
