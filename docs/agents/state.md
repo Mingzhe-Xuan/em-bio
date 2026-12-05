@@ -12,7 +12,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
-训练内伪混合原始表达控制已完整采用：3270/3271/3272在6523906全部exit0，8/6折RMSE0.13143805997/0.24836464429，controller146.36/133.75秒；297566840B/135成员ZIP及每个SHA完整通过，见docs/research/pseudomixture-controls.md。旧RAM丢失结果不采用。原生V1伪混合3274/3275在bd82e49均exit0，分别22分21秒/25分44秒；完整证据待打包取回，暂不采用分数。新增固定作者NNLS函数与原生视图控制已通过完整微型8/6测试，不等于316M/分类微调复现；持久阶段仅增加此原缓存控制的输出种类，空间底线/上限不变。
+训练内伪混合控制已全部采用：raw3270/3271/3272全8/6折0.13143805997/0.24836464429，135成员全SHA；原生V1的3274/3275在bd82e49全8/6折内选0.1518069611/0.1015433044，所有固定视图保留，更好的固定CellBenchmean-last0.1422570368、GSE拼接0.0909115945也报告。3321无损包163895796B/237成员已全SFTP/SHA，oracle最大差0。V1监督得到改善，但仍弱于计数EM/State，域与微调局限保留。作者NNLS全12方案/65成员也已采用，不等于316M/分类微调复现。见docs/research/pseudomixture-controls.md及作者控制报告。
 
 # 当前计划
 
@@ -21,7 +21,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 唯一专用代理已换为5878：旧57347确实exit1/Vlabclose，确认本地旧进程不在、远端1080空/curl7及本地公网200后才替换。原生伪混合3321无损完整包163895796B/237成员，约126MB已取回；旧109608960B断点经恢复继续，尚未全采用。3319作者NNLS全65成员已采用。新部分门控校准仅完成推导/理想有理数例子与相关工作核查，未实现或跑新实验、未证明新颖性，见docs/research/partial-gate-calibration-hypothesis.md；主线仍优先强模型/完整证据。网络诊断与恢复均已记gpu.md，无未知会话被终止。
+6. 唯一专用代理5878复用中，原生证据SFTP96856已exit0并全部采用，无普通连接。旧57347确实exit1且端口释放后才替换；诊断、HTTP/1.1源门禁与恢复已记gpu.md。下一步发布本轮完整结果，再续传剩余癌症104M分片；严格全模型SHA和原生oracle仍必需。新部分门控校准仅有推导/有理数例子与相关工作核查，未实现或跑新实验、未证明新颖性；主线仍优先强模型/完整证据。
 
 7. 在强模型补齐后再评估候选问题：不完整父/子门控能否识别RNA到细胞数的共享产率；先固定部分标签面板与可识别/不可识别控制，使用完整六来源真值仅作最终评价。基本秩条件不是新定理，需排除EMixed、MEAD、CSsingle等重合，且真实血液分母/覆盖未认证前不得进入真实叶比例benchmark。
 
@@ -247,3 +247,5 @@ Current phase: raw3270/3271/3272 full135-member evidence SFTP/SHA adopted. Nativ
 - 2026-12-05T03:48:14.554533+00:00 Completed full authorNNLS8/6 adoption:65members767824B/allSHA and independent source/exit/checkpoint replay; all12fixed protocols reported, no substitution for stronger supervised/fine-tuned316 pipeline. Native pseudo outputs complete but237member archive notyetadopted. Added tested explicit lossless compression for repeated metadata without changing science.165formal cancerparts remain after third persistent writerEOF; next publish/pull, Slurm lossless native repackage and resume native bounded2MiB SFTP only. Goalactive, no newEM or top-conference completion claim.
 
 - 2026-12-05T04:50:32.450521+00:00 Prospective partial-gate hypothesis documented and exact tiny rational example checked; no new fit or verified novelty. Related-work audit confirms Syto already includes multiclassMLE and strongCelFiE, MEAD covers platform identifiability, CSsingle covers cell size; avoid repackaging them. Source2310669 full native deflate163895796B has126MB local prefix, adoptionpending. Sole5878 replacesactuallydead57347 only afterempty1080/curl7/local200; current ordinary96856 onlyimmutableSFTP. Next complete237member adoption/report, resume remaining native cancer bytes withHTTP/1.1 source gate, preserve all prior scope.
+
+- 2026-12-05T04:55:54.455334+00:00 Completed full native pseudo phase:237members163895796B/allSHA, exactsourcebd82e49, original8/6 and same-token oracle0; scalar aggregates/report updated, fixed strong views retained. Current sole5878 healthy, SFTP96856 exited0 with fulladoption, no ordinary connection remains. Cancer169formal+complete167 pendingpromotion; next publish report then resume native2MiB SFTP and onlyafterall200 submit exact7step fullpublisher/native6/8 chain. Prospective partialgate idea remains unimplemented/unprovennovel; goalactive.

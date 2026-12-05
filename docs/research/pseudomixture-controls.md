@@ -25,11 +25,24 @@
 
 Slurm3272对全部产物校验并打包。297,566,840字节ZIP、135成员已完整SFTP取回，每个成员size/SHA均通过；整包SHA为`f538d8d9958b7062f5417d5105b1ca7de71e123cae805bfe42e4b7275c8aca30`。忽略目录中的证据路径为`results/native-task-records/20261205_raw_pseudo_durable/`，标量摘要为`results/raw-pseudomixture-scalar-summary.json`。生成物不进入普通Git。
 
-## 原生Geneformer控制：实际运行完成，等待完整采用
+## 原生Geneformer控制：完整采用
 
 Slurm3274/3275在`bd82e491fd19fdb54c8dfc71d54bd7cfad68f219`分别完成六来源及CellBench，均exit0，单GPU串行运行。使用原作者tokenizer、完整V1权重、last/penultimate mean及拼接视图；首批生成token还与作者提取器逐值核对。各固定视图分别训练内选头，同时保存整体训练内选视图，不能根据外层结果只挑一个有利视图。
 
-完整原生伪混合特征、配方、头和预测尚待Slurm打包及全量SFTP/SHA采用，本处暂不报告分数。冻结backbone的伪混合读出训练不是作者的参考细胞分类微调；V1预训练排除了恶性/永生化细胞，不能取代癌症104M或原论文316M的对照。
+| 固定原生视图或训练内选择，全部8/6折 | CellBench宏RMSE | GSE220605宏RMSE |
+|---|---:|---:|
+| last mean＋伪混合MLP | 0.142257 | 0.110863 |
+| penultimate mean＋伪混合MLP | 0.174323 | 0.099213 |
+| 两层拼接＋伪混合MLP | 0.142572 | 0.090912 |
+| 训练内选择视图和头 | 0.151807 | 0.101543 |
+
+新增训练内选择结果较原冻结V1的0.160205/0.134907改善，仍弱于当前计数EM和State。所有固定视图保留，不能隐藏更好的固定视图，也不能把外层最小值描述成已训练好的自适应选择器。原始表达MLP在六来源任务更差，而原生表示配合相同伪混合监督改善，说明本轮结果不支持“预训练没有用”。它只限定了这个具体训练预算下的定量预测表现。
+
+控制器完整运行分别1542.4358/1339.5578秒，峰值CUDA allocated分别284982272/278973952字节。计时含main入口imports、模型加载、原生伪混合编码、所有候选拟合及落盘，排除解释器启动、原测量缓存构建及预训练。这个控制器包括多个视图的搜索，不能冒称单次查询成本或与不同边界的EM入口直接计算速度比。
+
+Slurm3321在`2310669ea23614dca267ef86ece96ae0d9c69abf`对原始产物重新全验并无损打包：163,895,796字节、237成员，SHA`fe04f09f167632e506c23b9fcf57150fecadd40654fea75a2a4aad3b7d1cc342`。整个ZIP、全部成员、独立producer退出/config/source、相同协议/publisher、原作者同token重放和全部头重放声明均完成核验；两层pseudo oracle最大差均0。完整证据在忽略目录`results/native-task-records/20261205_native_pseudo_full/`，标量摘要为`results/native-pseudomixture-scalar-summary.json`。本地未解析特征/预测矩阵或重新拟合。
+
+冻结backbone的伪混合读出训练不是作者的参考细胞分类微调；V1预训练排除了恶性/永生化细胞，不能取代癌症104M或原论文316M的对照。
 
 ## 与相关工作的边界
 
