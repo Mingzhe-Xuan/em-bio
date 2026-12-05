@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "repository": "https://bitbucket.org/dittmerlab/scrnaseq_bcbl1",
+  "commit": "031275c0eadd8e5afb7146c0c6b19f92cb3cebc6",
+  "primary_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8725583/",
+  "nominal_design": {"plate7_cells_per_well": 1, "plate8_cells_per_well": 2, "wells_per_plate": 96, "empty_control_wells_per_plate": 4},
+  "assets": [
+    {"name": "plate7.csv", "size": 11953948, "path": "data/counts/raw_MolecularIndexCounts_Plate7.csv"},
+    {"name": "plate8.csv", "size": 11935292, "path": "data/counts/raw_MolecularIndexCounts_Plate8.csv"},
+    {"name": "metadata.rds", "size": 62779, "path": "data/metaData.rds"}
+  ],
+  "raw_base_url": "https://api.bitbucket.org/2.0/repositories/dittmerlab/scrnaseq_bcbl1/src/031275c0eadd8e5afb7146c0c6b19f92cb3cebc6/",
+  "scope": "Input-contract audit, not composition ground truth. Nominal FACS occupancy is not independent proof of actual cells per retained well. No well is filtered or transformed."
+}

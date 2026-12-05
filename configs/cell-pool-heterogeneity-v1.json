@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "parent_protocol": "configs/cell-pool-hypotheses-v1.json",
+  "scope": "Exact tiny population checks for cell-specific RNA variation. Known calibration is supplied oracle information in these checks; no biological/finite-sample superiority claimed.",
+  "reference": [[0.85, 0.2], [0.15, 0.8]],
+  "pool_size": 2,
+  "depths": [3, 12],
+  "mean_relative_yields": [4.0, 1.0],
+  "load_distribution": {"relative_loads": [[0.25, 1.75], [1.0]], "probabilities": [[0.5, 0.5], [1.0]]},
+  "populations": [
+    {"id": "iid", "type_count_probabilities": [0.64, 0.32, 0.04]},
+    {"id": "clumped", "type_count_probabilities": [0.56, 0.28, 0.16]}
+  ],
+  "variants": [
+    {"id": "shared-iid", "settings": {}},
+    {"id": "shared-free", "settings": {"cell_count_prior": "unrestricted"}},
+    {"id": "calibrated-cell-load-iid", "settings": {"rna_yield_variation": "cell_specific"}},
+    {"id": "calibrated-cell-load-free", "settings": {"rna_yield_variation": "cell_specific", "cell_count_prior": "unrestricted"}},
+    {"id": "calibrated-moment-start-iid", "initialization": "calibrated_pair_moments", "settings": {"rna_yield_variation": "cell_specific"}},
+    {"id": "calibrated-moment-start-free", "initialization": "calibrated_pair_moments", "settings": {"rna_yield_variation": "cell_specific", "cell_count_prior": "unrestricted"}}
+  ],
+  "optimizer": {"max_iterations": 2000, "tolerance": 1e-10, "log_yield_bound": 12.0, "max_states": 50000},
+  "moment_initialization": {"grid_points": 129, "include_uniform": false, "equivalent_tolerance": 1e-8},
+  "required_negative_controls": [
+    "Depth3 complete observation equivalence with a wrong shared yield and a different count law; excellent fit does not prove correct cell proportions.",
+    "Fourth-order population variance is zero for a deterministic mixed-pair RNA share and positive under the frozen heterogeneous load law.",
+    "A degenerate one-point load calibration reduces to the retained shared-yield branch.",
+    "Unknown cell-level load law remains unsupported; calibrated load recovery is not a nonparametric identifiability guarantee.",
+    "A fourth-moment signal can also reflect occupancy, reference or read-sampling errors; no biological attribution or finite-sample p-value is automatic.",
+    "Uniform shallow-depth EM local optima and iteration-limit failures are retained; model-derived initialization is an independent optional branch.",
+    "Extreme but calibrated RNA variation can have multiple depth3 moment-equivalent physical solutions; report ambiguity, do not select by true parameters."
+  ]
+}

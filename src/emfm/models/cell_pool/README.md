@@ -27,10 +27,38 @@ fractions rely on its prescribed yield conversion. It does not infer yields.
 The versioned five-variant matrix is
 [`configs/cell-pool-hypotheses-v1.json`](../../../../configs/cell-pool-hypotheses-v1.json).
 All fits retain their settings. Uncertain occupancy, variable reference states,
-cell-specific yields, overdispersed reads, correlated pools, donor-specific
+unknown cell-specific yield laws, overdispersed reads, correlated pools, donor-specific
 parameters, RNA-dependent depth and yield-selected library inclusion are
 registered alternatives, with explicit `NotImplementedError` until implemented
 and validated. A registered alternative is not an available scientific result.
+
+The v1 manifest retains its original development-stage alternatives. The
+extension in [`cell-pool-heterogeneity-v1.json`](../../../../configs/cell-pool-heterogeneity-v1.json)
+adds an explicitly calibrated `rna_yield_variation="cell_specific"` branch;
+the unchanged default remains `shared`. It requires `DiscreteCellLoads` with a
+positive, mean-one load distribution for every type. The latent variables now
+count cells in each type/load class. Type abundances use expected cell numbers;
+mean yields are tied across a type's load classes. The conditional load law is
+assumed independent across cells and is supplied, not learned. Unknown load
+calibration remains unsupported. With one load value of one, the extension
+reduces to the shared-yield branch. Existing reference, occupancy and selection
+assumptions still apply.
+
+`two_cell_fourth_moments` is a separate optional diagnostic. Under the model,
+U_kkkl/M_kl - (T_kkl/M_kl)^2 is a pair-weighted variance of RNA shares: zero
+under a deterministic share and positive under varying shares. It reports raw
+values without clipping or a p-value. Other model errors can cause a signal.
+Three-read observations can match a wrong shared-yield model exactly, so a good
+likelihood or three-moment fit alone cannot validate the shared-yield assumption.
+
+`calibrated_pair_starts` optionally derives two-type/two-cell initial values by
+solving the calibration-implied moment equation. The finite sign-change scan
+does not certify all roots or uniqueness. `fit_calibrated_pair_from_moments`
+retains every candidate fit and uses only analyzed-data likelihood for selection.
+If materially different candidates have equivalent likelihood, it returns
+`selected_fit=None` with an ambiguity flag. No silent uniform fallback is used;
+an additional uniform start requires explicit `include_uniform=True`.
+The original uniform/default EM branches remain available.
 
 The separate `two_cell_read_moments` / `recover_two_cell_parameters` entry points
 are opt-in diagnostics and never change or filter the EM fit. They use distinct
@@ -108,3 +136,13 @@ python scripts/check_cell_pool_hypothesis.py
 
 It reads only the small hypothesis configuration, writes an ignored scalar JSON
 record, and does not load biological data. It is not a Monte Carlo experiment.
+
+The broader heterogeneity replication now requires Slurm. It checkpoints after
+each row and records source/config hashes in a private persistent run directory:
+
+```text
+python scripts/check_cell_load_hypothesis.py --help
+```
+
+The earlier complete sixteen-row local development record is retained including
+local-optimum and iteration-limit failures. No further case batch runs locally.

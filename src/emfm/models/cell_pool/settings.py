@@ -7,7 +7,7 @@ ASSUMPTION_OPTIONS = {
     "cell_count_prior": {"multinomial": True, "unrestricted": True},
     "pool_occupancy": {"known": True, "uncertain": False},
     "reference_model": {"fixed": True, "state_variable": False},
-    "rna_yield_variation": {"shared": True, "cell_specific": False},
+    "rna_yield_variation": {"shared": True, "cell_specific": True, "cell_specific_unknown": False},
     "read_sampling": {"multinomial": True, "overdispersed": False},
     "pool_dependence": {"independent": True, "correlated": False},
     "population_model": {"shared": True, "donor_specific": False},

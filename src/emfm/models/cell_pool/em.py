@@ -162,9 +162,17 @@ def _expectation(data: _Input, p, alpha, count_probabilities=None) -> EStep:
 
 def expectation_step(counts, reference, pool_sizes, cell_fractions, log_yields,
                      *, weights=None, max_states=50_000, settings=None,
-                     count_probabilities=None) -> EStep:
+                     count_probabilities=None, load_distribution=None) -> EStep:
     """Posterior cell/read counts; optional weights allow tiny population checks."""
     settings = (CellPoolSettings() if settings is None else settings).validate()
+    if settings.rna_yield_variation == 'cell_specific':
+        from .cell_loads import cell_load_expectation_step
+        return cell_load_expectation_step(counts, reference, pool_sizes, cell_fractions, log_yields,
+                                           weights=weights, max_states=max_states, settings=settings,
+                                           count_probabilities=count_probabilities,
+                                           load_distribution=load_distribution)
+    if load_distribution is not None:
+        raise ValueError("Load calibration requires explicit cell_specific settings")
     if settings.observation_model != "finite_cells":
         raise ValueError("Mean-only control has no latent-cell expectation step")
     data = _prepare(counts, reference, pool_sizes, weights, max_states)
@@ -193,7 +201,7 @@ def fit_cell_pool_em(counts, reference, pool_sizes, *, weights=None,
                      initial_cell_fractions=None, initial_log_yields=None,
                      max_iterations=2_000, tolerance=1e-10,
                      log_yield_bound=12., max_states=50_000, settings=None,
-                     initial_count_probabilities=None) -> PoolEMResult:
+                     initial_count_probabilities=None, load_distribution=None) -> PoolEMResult:
     """Exact-enumeration EM for a fixed reference and shared within-type yields.
 
     The last type has relative yield one. The explicit log-yield box is a
@@ -201,6 +209,17 @@ def fit_cell_pool_em(counts, reference, pool_sizes, *, weights=None,
     EM guarantees local optimization behavior, not unique global likelihood.
     """
     settings = (CellPoolSettings() if settings is None else settings).validate()
+    if settings.rna_yield_variation == 'cell_specific':
+        from .cell_loads import fit_cell_specific_pool_em
+        return fit_cell_specific_pool_em(counts, reference, pool_sizes, weights=weights,
+                                         initial_cell_fractions=initial_cell_fractions,
+                                         initial_log_yields=initial_log_yields,
+                                         max_iterations=max_iterations, tolerance=tolerance,
+                                         log_yield_bound=log_yield_bound, max_states=max_states,
+                                         settings=settings, initial_count_probabilities=initial_count_probabilities,
+                                         load_distribution=load_distribution)
+    if load_distribution is not None:
+        raise ValueError("Load calibration requires explicit cell_specific settings")
     data = _prepare(counts, reference, pool_sizes, weights, max_states,
                     enumerate_states=settings.observation_model == "finite_cells")
     types = data.reference.shape[1]
