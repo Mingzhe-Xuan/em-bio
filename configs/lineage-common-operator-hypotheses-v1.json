@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "Optional mathematical diagnostic prototype; finite calibration and biological interpretation unverified.",
+  "null": "One unrestricted shared mean operator for all fixed leave-one-out instruments within a time pair.",
+  "settings": {"offsets": [0, 1, 4], "bootstrap_replicates": 199, "bootstrap_seed": 612060901, "alpha": 0.05,
+    "minimum_active_clones": 20, "rank_tolerance": 1e-9, "maximum_condition": 1000000},
+  "optional_controls": {
+    "gram_denominator": ["leave_one_out", "shared_count_negative_control"],
+    "clone_selection": ["all_observed_union", "intersection_negative_control"],
+    "capture_assumption": ["exogenous_by_time_and_type", "endogenous_negative_control"],
+    "physical_harvest": ["state_uniform_independent", "state_dependent_negative_control"],
+    "catalogue": ["global_zero_singleton_omission_only", "unknown_filter_negative_control"],
+    "independence": ["independent_barcode_clusters", "dependence_negative_control"]
+  },
+  "failure_policy": "Retain rank/condition/sample-size and every failed bootstrap denominator; no significance by model/offset selection.",
+  "next_validation": "Freeze a separate Slurm study of common propagation nulls under capture drift and clone-size-correlated propagation alternatives; do not call rejection biological memory.",
+  "old_implementations_and_defaults": "unchanged"
+}
