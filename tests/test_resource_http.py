@@ -76,7 +76,7 @@ class ResourceHTTPTests(unittest.TestCase):
                 Path('assets.json').write_text(json.dumps({'assets':[asset]}))
                 Path('configs/geneformer-cancer-recovery-v1.json').write_text(json.dumps({'asset_manifest':'assets.json','parts_directory':'parts'}))
                 def fetch(url,start,end,total,**kwargs):
-                    self.assertEqual(kwargs,{'proxy_url':'socks5h://127.0.0.1:1080','max_time':40,'retries':0})
+                    self.assertEqual(kwargs,{'proxy_url':'socks5h://127.0.0.1:1080','max_time':40,'retries':0,'limit_rate':'256K'})
                     return payload[start:end+1]
                 probe=types.SimpleNamespace(probe_loopback_proxy=lambda proxy:{'http_status':'200','proxy':proxy})
                 with patch.dict(os.environ,{'SLURM_JOB_ID':'tiny','EMFM_JOB_SOURCE_COMMIT':'a'*40}), \
@@ -87,7 +87,8 @@ class ResourceHTTPTests(unittest.TestCase):
                     module.main()
                 done=json.loads(Path('runs/resource-staging/tiny/completed.json').read_text())
                 self.assertTrue(done['all_part_hashes_verified']);self.assertFalse(done['full_model_adopted'])
-                self.assertEqual(done['workers'],4);self.assertEqual(done['request_retries'],0)
+                self.assertEqual(done['workers'],1);self.assertEqual(done['request_retries'],0)
+                self.assertEqual(done['per_request_rate_limit'],'256K')
             finally:os.chdir(previous)
 
 

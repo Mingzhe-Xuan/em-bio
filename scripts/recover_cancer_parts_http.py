@@ -9,7 +9,8 @@ from time import perf_counter
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-id',required=True);args=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-id',required=True)
+    p.add_argument('--workers',type=int,choices=(1,2,4),default=1);args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real HTTP resource recovery requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):p.error('Basename run ID required')
     from emfm.data.download import sha256_file,curl_chunk
@@ -24,11 +25,12 @@ def main():
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],
         'recovery_plan_sha256':sha256_file(path),'publisher_manifest_sha256':sha256_file(manifest),
         'parts_manifest_sha256':sha256_file(Path(plan['parts_directory'])/'manifest.json'),
-        'budget':budget,'proxy_health':health,'workers':4,'range_max_seconds':40,'request_retries':0,
+        'budget':budget,'proxy_health':health,'workers':args.workers,'range_max_seconds':40,'request_retries':0,
+        'per_request_rate_limit':'256K',
         'scope':'Resource bytes only, no whole model adoption or inference'}
     (output/'config.json').write_text(json.dumps(config,indent=2))
     result=download_missing_parts(plan['parts_directory'],asset,
-        partial(curl_chunk,proxy_url='socks5h://127.0.0.1:1080',max_time=40,retries=0),workers=4)
+        partial(curl_chunk,proxy_url='socks5h://127.0.0.1:1080',max_time=40,retries=0,limit_rate='256K'),workers=args.workers)
     done={**config,**result,'config_sha256':sha256_file(output/'config.json'),'seconds':perf_counter()-started}
     (output/'completed.json').write_text(json.dumps(done,indent=2));print(json.dumps(done),flush=True)
 
