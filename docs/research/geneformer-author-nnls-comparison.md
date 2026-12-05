@@ -33,4 +33,4 @@ Slurm3301/3302在`ff9b1ea6eab86f6f00de373e2dcbd863249bd942`均exit0，所有签�
 
 767,824字节、65成员的全ZIP已经完整SFTP采用，每个成员size/SHA均通过；整包SHA`00c2126395a0a94fcbba6f73743a58694da554317dfd57bb60e3c97fc34764e0`。忽略目录为`results/native-task-records/20261205_author_nnls_full/`，标量汇总为`results/author-nnls-scalar-summary.json`。本地只核验字节与JSON标量，实际矩阵拟合在Slurm。
 
-癌症104M、原316M和作者完整微调仍待实际比较。普通EM的模型与校准同[EMixed已有工作](emixed-comparison.md)重合，因此该控制加强比较的可审查性，不产生新算法贡献，也不构成顶会就绪证明。
+癌症104M冻结读出已完成[完整原生比较](geneformer-cancer104-comparison.md)，原316M、癌症作者NNLS及完整微调仍待实际比较。普通EM的模型与校准同[EMixed已有工作](emixed-comparison.md)重合，因此该控制加强比较的可审查性，不产生新算法贡献，也不构成顶会就绪证明。

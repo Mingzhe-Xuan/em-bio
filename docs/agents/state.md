@@ -8,7 +8,9 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 跨平台参考/校准偏移阶段已完成并采用。Slurm3241审计确认636库、13,880共同基因及缺失的SORTseq15pg/H1975纯组；3243–3247在fccd836全部exit0，四组方法各80训练/160目标折及全证据打包完成。SFTP84,921,392B/1,985成员全部SHA通过，2,880标量分数完整。四条件校准EM宏RMSE0.077344–0.083250，State600M固定full0.088296–0.095765、内选0.094992–0.101582。个别技术折会输，参考变化具有方向性；匹配库数未匹配分子深度，不能当因果或独立生物学结论。6,920个EM拟合全部收敛，最大FW gap2.168e-9。固定强视图、全部控制和负结果保留；本轮未重跑作者默认EMixed80/160，RNA目标重合不当新算法。
 
-癌症104M完整200分片已SFTP，3338全417,571,156B publisher SHA通过，3339–3344原生作者校验、编码和完整6/8折读出均exit0，全部来源3c1a00c。3347完整证据包23,524,313B/147成员已完成，尚待完整SFTP及逐成员SHA后采用分数。3337在原始135科学文件和本地完整备份逐项SHA通过后，仅删除冗余raw证据ZIP297566840B；原结果全部保留，存储保护未降低。网络失败不作模型结论，HTTP/1.1仅用于现有pull门禁。
+癌症104M完整200分片已SFTP，3338全417,571,156B publisher SHA通过，3339–3344原生作者校验、编码和完整6/8折读出均exit0，全部来源3c1a00c。3347证据包23,524,313B/147成员已完整SFTP及逐成员SHA采用。内选RMSE0.135686/0.028542，固定拼接0.134761/0.027582；域匹配明显改善V1，仍弱于计数EM/EMixed。原316M、癌症伪混合及分类微调待验证。3337仅删除已全备份冗余raw证据ZIP，原135科学文件保留、存储保护不降。
+
+部分门控首轮3348/3349在eb760e7全部exit0，356177B/335成员完整SFTP采用，24组/144评分全六折、无失败。真正不完整聚合面板均弱于完整校准；层级5个标量可还原6叶比例，与完整监督等价，不是少标签收益。两种来源均有类似结果，标准残差校准不作新算法贡献，真实临床认证和同信息FM部分标签对照未完成。见docs/research/partial-gate-screen-v1.md。
 
 真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
@@ -17,17 +19,17 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 # 当前计划
 
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
-2. 从新持久缓存继续恢复癌症104M分片，保留全模型SHA/原生oracle门禁；补齐训练内伪混合强基线及原316M范围。已冻结伪混合预算：1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准；不得拿EM输出当教师。先验收完整8/6折原表达控制，再接原生编码。两数据集间最多一个GPU并发，实际矩阵生成、编码、拟合均Slurm。
+2. 癌症104M模型和完整冻结8/6比较已全部采用；继续癌症训练内伪混合/作者适配及原316M范围。已冻结伪混合预算1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准，不能拿EM当教师。raw/V1控制已完成，新的实际输出须先核查逐字节存储预算、减少冗余传输缓存，不能写RAM避开门禁。两数据集最多一个GPU并发，实际矩阵处理均Slurm。
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 唯一专用代理5878复用中，普通上传器58880已exit0；3338–3344及3347全部exit0，原冻结源码门禁已完成，可发布新单元。下一步完整SFTP癌症证据147成员，采用后更新两数据集所有固定视图，保留较强旧方法。旧57347确实exit1且端口释放后才替换；诊断及恢复已记gpu.md。
+6. 唯一专用代理5878复用中，普通连接全部关闭；3338–3344、3347–3349全部exit0，147/335成员结果全采用，没有本任务待运行作业。发布本轮报告后下一阶段再安排资源或在阶段结束按精确持有PID关闭并验证1080释放。原生权重、作者重放及较强旧方法都保留，恢复诊断已记gpu.md。
 
-7. 部分父/子门控候选的固定协议、可重放实现和完整来源打包已完成，本地14项微型测试25.231s通过；编译、CLI、JSON、文档相对路径及diff检查通过。真实六折尚未运行；发布后复用原生EMixed与充分收敛读数权重，报告全部144行、失败折和原完整校准重放；没有同信息FM部分标签对照前不宣称替代优势。基本秩条件不是新定理，真实血液分母/覆盖未认证前不得进入真实叶比例benchmark。
+7. 部分门控固定协议/完整六折已完成，14项微型测试25.231s及完整结果报告校验通过。保留原EMixed/充分收敛权重与原完整校准重放；下一步若继续，应研究真实不完整监督下的噪声敏感性、可识别范围和拒绝点估计，而不是挑完整信息面板。基本秩条件不是新定理，没有同信息FM对照或真实分母/覆盖认证前不作新优势/临床结论。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current phase: raw135/native-pseudo237/authorNNLS65 full-member evidence adopted. Soleholder5878; cancer3338-3344 and3347 all0/source3c1a00c, complete147member evidence SFTP pending. Partial-gate14tinychecks pass, real screen not run; ready to publish prospective implementation after source-bound jobs completed. No completed top-conference/new-EM claim.
+Current phase: raw135/native-pseudo237/authorNNLS65/cancer104147/partialgate335 complete evidence adopted. Cancer-domain frozen comparison strengthens controls; incomplete-gate panels fail, hierarchical5 ratios equal full6class information. No active ordinary connection or pending experiment, sole5878 still held until nextphase/clean close. Goalactive; original316, strongtaskadaptation, externalbiology and novelty unresolved.
 
 # 变更记录
 
@@ -259,3 +261,5 @@ Current phase: raw135/native-pseudo237/authorNNLS65 full-member evidence adopted
 - 2026-12-05T05:37:29.946699+00:00 Partial-gate implementation phase completed locally:13 tiny checks pass, exact original read-cache roles/artifacts verified, all fixed panels and failure-preserving6fold aggregates implemented. Real screen remains pending. Keep publishedHEAD3c1a00c until upcoming cancer native jobs resolve; latest uploader193formal parts. OriginalEMixed overlap and clinical gate/coverage prerequisites retained; next complete model transfer/native evidence then publish and run CPU feasibility.
 
 - 2026-12-05T05:43:21.677493+00:00 Cancer104 native phase completed: all200parts retained;3338-3344 all0 underone source3c1a00c, both originalnative loader/encoding gates and full6/8readouts completed05:41:45UTC.3347 completeevidence package submitted; wholeZIP/memberSHA adoption pending. Partial-gate complete localunit14tinychecks25.231s pass; sourcepublication waitsuntilqueuedpackage sourcecaptured/completed. Next adopt104fullproof, publishprospectiveprotocol, then CPU6foldscreen and strongerdomainadaptation.
+
+- 2026-12-05T05:55:20.989431+00:00 Both research phases completed/adopted:147cancer and335partial fullrecords/SFTP/memberSHA. Domain104 strongerthanV1 butnotcountEM; real partialaggregatelabels fail, fullinformationhierarchicalpanel cannotjustify labelreduction. Exactfractioncheck andall scalar/reportlinks pass. No queued own jobs or ordinary connection; publishreports then pursue strongeradaptation/original316 and externalvalidation with explicitstorage gates. Fullgoalremainsactive.
