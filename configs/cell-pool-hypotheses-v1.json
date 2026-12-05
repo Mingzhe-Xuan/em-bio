@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "scope": "Independent experimental cell-pool model and tiny synthetic ablations; no original model default changed or real-data result claimed.",
+  "settings_defaults": {
+    "observation_model": "finite_cells",
+    "cell_count_prior": "multinomial",
+    "learn_rna_yields": true,
+    "pool_occupancy": "known",
+    "reference_model": "fixed",
+    "rna_yield_variation": "shared",
+    "read_sampling": "multinomial",
+    "pool_dependence": "independent",
+    "population_model": "shared",
+    "library_depth_model": "conditioned_design",
+    "pool_inclusion": "unselected"
+  },
+  "implemented_variants": [
+    {
+      "id": "original-mean-fixed-yield",
+      "overrides": {"observation_model": "mean_only", "learn_rna_yields": false},
+      "purpose": "Call existing count_mixture EM unchanged, retaining a mean-only observation control. Fixed yields are supplied independently or default to one."
+    },
+    {
+      "id": "finite-iid-fixed-yield",
+      "overrides": {"learn_rna_yields": false},
+      "purpose": "Test shared finite latent cell counts without estimating RNA yields."
+    },
+    {
+      "id": "finite-iid-learn-yield",
+      "overrides": {},
+      "purpose": "Test both latent cell counts and a concave complete-data RNA-yield M step under iid cell sampling."
+    },
+    {
+      "id": "finite-free-counts-fixed-yield",
+      "overrides": {"cell_count_prior": "unrestricted", "learn_rna_yields": false},
+      "purpose": "Learn the finite cell-count distribution instead of assuming independent cells, while fixing yields. One common known pool size is currently required."
+    },
+    {
+      "id": "finite-free-counts-learn-yield",
+      "overrides": {"cell_count_prior": "unrestricted"},
+      "purpose": "Alternative to iid cell sampling when cells aggregate; estimate count distribution and yields jointly, report marginal cell frequency."
+    }
+  ],
+  "registered_unimplemented_alternatives": {
+    "pool_occupancy": "uncertain",
+    "reference_model": "state_variable",
+    "rna_yield_variation": "cell_specific",
+    "read_sampling": "overdispersed",
+    "pool_dependence": "correlated",
+    "population_model": "donor_specific",
+    "library_depth_model": "rna_dependent",
+    "pool_inclusion": "yield_selected"
+  },
+  "oracle_controls": [
+    {
+      "id": "original-mean-oracle-yield",
+      "overrides": {"observation_model": "mean_only", "learn_rna_yields": false},
+      "initial_relative_yields": [4.0, 1.0],
+      "scope": "Synthetic oracle only; supplies true RNA yield to check whether finite-pool normalization still differs from the ordinary mean model."
+    },
+    {
+      "id": "finite-iid-oracle-yield",
+      "overrides": {"learn_rna_yields": false},
+      "initial_relative_yields": [4.0, 1.0],
+      "scope": "Synthetic oracle only; separate known-yield control, not a deployable label-free competitor."
+    }
+  ],
+  "unsupported_policy": "Registered alternatives raise NotImplementedError; invalid or unidentified combinations raise explicit errors. No silent fallback or claim that a hypothesis has been ablated.",
+  "optional_diagnostics": {
+    "two_cell_distinct_read_moments": {
+      "enabled_by_default": false,
+      "entry_points": ["two_cell_read_moments", "recover_two_cell_parameters"],
+      "requirements": "Known m=2, at least three reads per pool, full-column-rank fixed reference and the same conditioned-depth/unselected-pool assumptions.",
+      "scope": "Unbiased empirical moments and exact-population model identities/necessary checks; no finite-sample test threshold, safe confidence interval or automatic EM data filtering."
+    }
+  },
+  "prospective_tests": [
+    "Keep exact population and finite-sample evidence separate.",
+    "Freeze clumped two-cell population omega=(0.56,0.28,0.16), relative A yield=4; retain the iid failure and free-prior alternative.",
+    "Vary pool cell number, read depth and cell-type reference overlap independently in later Slurm-only simulation batches.",
+    "Test within-type RNA variability and uncertain occupancy before claiming biological applicability.",
+    "Use donor-level inference for disease questions; cell pools never increase independent donor count.",
+    "Constructed pools must be reported as constructed; ordinary large bulk is not an admissible substitute for known-size random pools."
+  ]
+}

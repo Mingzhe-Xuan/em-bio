@@ -1,5 +1,10 @@
 # Conditional distribution models
 
+The independently derived [finite-cell-pool prototype](cell_pool/README.md) is
+an optional research module. Its hypothesis settings and ablations preserve the
+existing count-mixture EM implementation and defaults. It requires known-size
+random small pools; it must not be substituted into conventional bulk tasks.
+
 `mixture_regression.py` implements a finite mixture of dose regressions with
 diagonal component covariance and dose-dependent softmax gating. It uses exact
 responsibilities, weighted least squares, constrained variance updates, and a
