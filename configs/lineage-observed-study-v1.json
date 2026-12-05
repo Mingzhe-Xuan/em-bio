@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "input_manifest_sha256": "effc5e1de40442e79750c84ba120553c5e116e523bbdc259d23b2e775c5d201d",
+  "expected_input_source": "6801adc33bb6b2d55b0560a5ec558538396b9a31",
+  "expected_input_protocol_sha256": "bb91b9c1b65088c327ab33d68a2995f948d44b2fc0aabd187486df8a17ff5a71",
+  "task_ids": ["LSK-prefix--wellset1", "LSK-prefix--wellset2", "LK-prefix--wellset1", "LK-prefix--wellset2", "unprefixed-d--wellset1", "unprefixed-d--wellset2"],
+  "components": [1, 2, 4],
+  "optimizers": ["em", "direct"],
+  "prediction_modes": ["transport", "ignore_retention"],
+  "regression_kinds": ["nb", "hurdle_geometric"],
+  "model_settings": {"minimum_early_count": 2, "minimum_probability": 0.00001},
+  "fit_settings": {"start_seeds": [101, 202, 303], "max_iterations": 1500, "score_tolerance": 0.00001, "loglik_tolerance": 1e-10, "monotonic_tolerance": 1e-9, "empty_positive_policy": "retain_previous_and_flag"},
+  "regression_settings": {"parameter_bound": 12.0, "minimum_shape": 0.1, "maximum_shape": 100.0, "shape_starts": [0.5, 5.0], "max_iterations": 1000, "score_tolerance": 0.00001},
+  "keep_probabilities": [1.0, 0.75, 0.5, 0.25], "mask_replicates": 5,
+  "augmentation_weighting": "Equal retention levels, then masks within level, then eligible training barcode rows; baseline retention1 counted once. Technical repeats do not increase biological replication.",
+  "collapse_regression_patterns": true,
+  "model_selection": "For each optimizer choose valid K by validation-only mean of four level-mean NLLs; each level averages its saved technical masks. Tie chooses smaller K. Ignore-retention ablation reuses that exact fit and selected K.",
+  "planned_fit_calls": 48, "planned_start_attempts": 132,
+  "planned_prediction_group_rows": 2688,
+  "save_point_predictions": true,
+  "scope": "Released-cohort recorded late count forecast. Known extra independent early-cell masking only; no original physical capture/rates identified. Global barcode folds inherited unchanged from input audit. Every task/K/optimizer/failure retained. No RNA/FM input or originality claim."
+}
