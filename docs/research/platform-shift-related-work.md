@@ -15,3 +15,7 @@ Singh等的真实GeoMx/mIF部分包含已处理的B/T细胞计数及RNA输入，
 Zhao等作者仓库提供新的外部数据线索：GSE174188为狼疮/健康PBMC单细胞来源，GSE107011为真实PBMC bulk/流式来源。它与当前Finotello的GSE107572不同。仓库不含processed数据，尚未逐资源验证轴、流式分母、供体及原RNA单位，不能标记为已经可直接运行，也不能照搬作者分数。另一个processed数据包的[固定源码审计](quasar-source-audit.md)确认了资源线索与局限：GEO公开Monaco处理文件为TPM，包有12个bulk及合并类别，参考还排除树突细胞；不能凭下载方便而跳过目标认证。
 
 当前可信的问题仍是：在相同参考与标签预算下，利用测量模型的统计推断何时能替代经过恰当适配的预训练模型，何时失效。现有两组技术混合实验与新压力测试是证据的组成部分；尚不足以支持新算法或顶会完成结论。任何改进必须明确超越EMixed、DeMixSC、参考适配与现代基础模型强对照。
+
+补充核查：当前[DECONVersation作者仓库](https://github.com/nygenome/DECONVersation)明确使用Cobos六细胞系数据，正是[GSE220605](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220605)。它与CellBench来源不同，但不是基础模型反卷积文献未使用的新数据。其论文主干为316M并包含参考细胞分类微调；本项目V1和固定NNLS函数控制不得称作完整复现。固定`a777bf2`源码中的`run_deconv`默认`solver="nnls", normalize=True`；本轮直接提取未经修改的函数，在相同原生特征上补对照。
+
+当前作者源码也已有embedding线性重建诊断及signature条件数检查，因此这两项本身不能作为本项目新机制。计数混合、RNA/细胞比例、参考生成及encoder非线性之间的差异必须分开检验，不能先将拟合误差归因于表示破坏信息。

@@ -22,7 +22,7 @@ def cancer_recovery_budget(plan,asset,free_bytes):
 
 def bounded_output_reservation(plan,kind,estimated_bytes,free_bytes):
     fields=('reserve_bytes','baseline_free_bytes','maximum_phase_growth_bytes','maximum_single_output_bytes','scratch_bytes')
-    allowed={'pseudomixture-control','native-pseudomixture-control','pseudomixture-evidence','cancer-evidence'}
+    allowed={'pseudomixture-control','native-pseudomixture-control','native-reference-control','pseudomixture-evidence','cancer-evidence'}
     if (plan['schema_version']!=1 or any(type(plan[k]) is not int or plan[k]<1 for k in fields)
             or set(plan['allowed_kinds'])!=allowed or kind not in allowed
             or plan['reserve_bytes']<4*1024**3 or plan['scratch_bytes']<64*1024**2

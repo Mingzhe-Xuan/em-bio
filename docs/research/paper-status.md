@@ -4,6 +4,8 @@
 
 当前有两个真实、边界明确的案例，完整目标仍active；后文保留阶段核验记录，其中“待完成”描述以本快照及各专题最新报告为准。
 
+新增[训练内伪混合控制](pseudomixture-controls.md)：原始表达MLP完整8/6折为0.131438/0.248365，全部135成员/297,566,840字节证据已完整SFTP/SHA采用，未改善原较强基线。原生GeneformerV1伪混合训练3274/3275已exit0，等待完整产物采用，不从原始表达控制推断其结果。另准备固定作者NNLS函数控制；它不等于完整DECONVersation微调/316M复现。
+
 新增[跨平台完整比较](platform-shift-comparison.md)已完成并SFTP全SHA采用：四组方法各80训练/160目标折，四条件下EM0.077344–0.083250，State600M固定full0.088296–0.095765；单独技术折和两个方向的差异全部保留。原生EMixed本轮未重跑80/160，不能冒称作者默认R结果。新的[故事线与验收标准](storyline-v1.md)区分有限替代案例、相关工作重合及尚缺的机制/强适配/临床证据；新增[平台相关工作](platform-shift-related-work.md)及[临床候选源码审计](quasar-source-audit.md)。
 
 | 全部外层fold的宏RMSE | CellBench，RNA比例，8折 | GSE220605，细胞数比例，6折 |

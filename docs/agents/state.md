@@ -8,11 +8,11 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 跨平台参考/校准偏移阶段已完成并采用。Slurm3241审计确认636库、13,880共同基因及缺失的SORTseq15pg/H1975纯组；3243–3247在fccd836全部exit0，四组方法各80训练/160目标折及全证据打包完成。SFTP84,921,392B/1,985成员全部SHA通过，2,880标量分数完整。四条件校准EM宏RMSE0.077344–0.083250，State600M固定full0.088296–0.095765、内选0.094992–0.101582。个别技术折会输，参考变化具有方向性；匹配库数未匹配分子深度，不能当因果或独立生物学结论。6,920个EM拟合全部收敛，最大FW gap2.168e-9。固定强视图、全部控制和负结果保留；本轮未重跑作者默认EMixed80/160，RNA目标重合不当新算法。
 
-癌症104M恢复阶段：Slurm3248校验并持久化原88分片，3254/3262的官方HTTP恢复实际推进至118/200正式分片后随Vlab代理断开停止。两条尚未运行的原生依赖链已按精确ID/名称/PENDING取消。完整417,571,156B模型仍未采用，须全模型publisher SHA与原生oracle。下一次改为已测试的单路256KiB/s下载；保留原缓存和全部已校验分片，不把小范围成功当作长期链路保证。
+癌症104M恢复阶段：Slurm3248持久化原88分片；官方HTTP的并发及单路策略均在Vlab中断时停止，后续只用本地完整权重SFTP。当前153/200正式分片，part151可能保留未ACK前缀，下一连接必须重新核对SHA；完整417,571,156B模型仍未采用，须Slurm全publisher SHA与原生oracle。此前未运行的依赖链均按精确ID/名称/PENDING取消。单连接小块append已实际推进12个完整分片后EOF，保留进度，不把小范围成功当长期稳定保证。
 
 真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
-训练内伪混合原始表达控制已持久重跑：3270/3271/3272在6523906全部exit0，完整8/6折仍为0.13143805997/0.24836464429，controller146.36/133.75秒。13个源/结果包元数据文件已SFTP/SHA，完整297566840B/135成员ZIP尚在取回，当前120455168B前缀保留，尚不算全科学证据采用。旧3249/3250源RAM及3252包约20分钟后消失，历史预览不冒充可重放结果。原较强控制保留；原生伪混合完整控制器已实现并通过20测试，尚待实际GPU运行。持久阶段仍保留原空间底线/上限，没有因新增控制放宽预算。
+训练内伪混合原始表达控制已完整采用：3270/3271/3272在6523906全部exit0，8/6折RMSE0.13143805997/0.24836464429，controller146.36/133.75秒；297566840B/135成员ZIP及每个SHA完整通过，见docs/research/pseudomixture-controls.md。旧RAM丢失结果不采用。原生V1伪混合3274/3275在bd82e49均exit0，分别22分21秒/25分44秒；完整证据待打包取回，暂不采用分数。新增固定作者NNLS函数与原生视图控制已通过完整微型8/6测试，不等于316M/分类微调复现；持久阶段仅增加此原缓存控制的输出种类，空间底线/上限不变。
 
 # 当前计划
 
@@ -21,11 +21,11 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 当前唯一专用代理57347端到端根页/仓库/Git端点均200，复用它而不因短暂403重启；SFTP已让出、无普通连接或活跃emfm作业。3273单路远程HTTP也在Vlab断开时失败，模型实际120/200分片，停止该路线，后续用本地SFTP。最后持久盘7,435,239,424B。主机uptime约81.5天，排除整机重启，但RAM消失机制未证。发布本轮原生控制源码、pull并提交单GPU串行V1任务后继续全ZIP；旧域不匹配模型不能替代癌症104M/316M。
+6. 当前唯一专用代理57347仍运行，最近门禁200；普通SFTP52091已EOF并关闭，无活跃emfm作业。最后持久盘6,916,784,128B。发布本轮21测试通过的作者NNLS/原生证据扩展，pull后先串行打包3274/3275与运行作者CPU控制，再续传癌症104M。GSE220605已是DECONVersation数据，线性诊断亦有前人；据此收紧新颖性表述。原316M范围未取消。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current goal turn: durable raw3270/3271/3272 all0(source6523906),13 metadata recordsSFTP/SHA, fullZIP297566840B only120455168B locally retained(not fully adopted). Current soleholder57347 healthy, SFTP76502 gracefully yielded and all ordinary channels closed. Native pseudo full8/6 controller now implemented/tested20checks, all fixed/inner-selected native views retained; actualGPU runs next after publish. Cancer120/200 parts, remoteHTTP stopped after both transport strategies failed; use localSFTP and seven-job full publisher/native evidence. No completed top-conference/new-EM claim.
+Current phase: raw3270/3271/3272 full135-member evidence SFTP/SHA adopted. Native pseudo3274/3275 both0, full native adoption pending. AuthorNNLS/source/native package unit21tests passed. Soleholder57347 running; ordinary uploader52091 exitedEOF after153 formal parts, matching prefix resume next. Publish source, Slurm package/CPU controls, then complete cancerSFTP/native7-step evidence. No completed top-conference/new-EM claim.
 
 # 变更记录
 
@@ -235,3 +235,7 @@ Current goal turn: durable raw3270/3271/3272 all0(source6523906),13 metadata rec
 - 2026-12-05T01:48:38.408256+00:00 Storage phase changed from direct evidence: RAM output lifetime failed even within one active phase, so both old full raw results remain unadopted. Opt-in durable fixed-output reservation replaces only our own generic8GiB estimate, enforcing4GiB/minimum and stricter baseline-minus3GiB floor,1GiB single payload and double-output scratch.18checks passed; next publish/pull and rerun original8/6 with unchanged scientific protocol, then full durable ZIP/SFTP adoption. Preserve old source metadata and incomplete8MiB as historical failure evidence.
 
 - 2026-12-05T02:13:58.862710+00:00 Raw durable3270/3271/3272 all completed0 under6523906, exact earlier scalar results reproduced;13 small source/status/metric metadata recordsSFTP/SHA and new durableZIP297566840B/f538d8d9... adopted as metadata only. Full ZIP prefix120455168B safely retained after graceful yield; no ordinary connection active. Serial remoteHTTP3273 failed after120/200 parts during57347 predecessor close; STOP that route, use localSFTP resources. Existing57347 is healthy(root/repository/git endpoint200 after transient403), no restart. Implemented/tested complete native pseudo controller20checks; next publish and actual V1 GPU runs, then finish full raw archive and cancer SFTP/model/native chain. Host uptime~81.5days disproves reboot, RAM cleanup mechanism unknown.
+
+- 2026-12-05T02:18:10.610520+00:00 Enter actual native pseudo-control stage:3274 GSEfull6 ->3275CellBenchfull8 submittedbd82e49 with oneGPUafterok, persistent original budget and all fixed/inner-selected views. Source/native oracle beforefitting remains mandatory; no results assumed before terminal/complete evidence. RawZIP120455168B retained, source13metadataverified, fullarchive/adoption pending. RemoteHFroute stopped, model120parts preserved.
+
+- 2026-12-05T03:16:17.318197+00:00 Phase completed: full raw pseudo135member/297566840B archive SFTP/SHA adopted. Native3274/3275 independently0 underbd82e49; source/native packaging and pinned authorNNLS unit21tests19.906s passed. Both old short and new persistentSFTP channels closed, current153formal cancerparts retained after one EOF; sole57347 live. Next publish/pull, sequential Slurm nativepackage/authorCPU controls, resume canonical cancer bytes. No reduced scientific scope or top-conference completion claim.

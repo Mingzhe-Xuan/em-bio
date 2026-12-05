@@ -48,7 +48,7 @@ def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_
         raise ValueError('Both complete sequential original pseudo-control jobs required')
     if target.exists() or target.is_symlink() or target.with_suffix(target.suffix+'.partial').exists():
         raise FileExistsError('Refuse to overwrite existing evidence or incoming package')
-    files={'submission.json':receipt};protocols=set()
+    files={'submission.json':receipt};protocols=set();families=set();publishers=set()
     for dataset,record in plan['jobs'].items():
         root=Path(record['output']);status=Path('logs/job-'+record['job_id']+'-status.json')
         config=json.loads((root/'config.json').read_text());done=json.loads((root/'completed.json').read_text())
@@ -58,10 +58,23 @@ def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_
                 or done['commit']!=plan['source_commit'] or job['job_id']!=record['job_id']
                 or config['job_id']!=record['job_id'] or done['job_id']!=record['job_id']
                 or sha256_file(root/'config.json')!=done['config_sha256'] or config['dataset']!=dataset
-                or done['dataset']!=dataset or config['family']!='raw-expression' or done['family']!='raw-expression'
+                or done['dataset']!=dataset or config['family']!=done['family']
+                or config['family'] not in ('raw-expression','geneformer-v1','geneformer-cancer104m')
                 or done['eligible_folds']!=expected or root.is_symlink() or not done['artifacts']
                 or done['protocol_sha256']!=config['protocol_sha256']):
             raise ValueError('Independent successful matching full8/6 pseudo-control evidence required')
+        family=config['family'];families.add(family)
+        if family!='raw-expression':
+            expected_variant={'geneformer-v1':'Geneformer-V1-10M','geneformer-cancer104m':'Geneformer-V2-104M_CLcancer'}[family]
+            if (config['publisher_variant']!=expected_variant or done['publisher_variant']!=expected_variant
+                    or config['publisher_manifest_sha256']!=done['publisher_manifest_sha256']
+                    or not done.get('native_pseudo_author_replay_verified')
+                    or not {'native_pseudo_gate.json','native_pseudo_author_replay.npz','metrics.json'}<=set(done['artifacts'])):
+                raise ValueError('Exact native publisher and successful pseudo author replay required')
+            native_gate=json.loads((root/'native_pseudo_gate.json').read_text())
+            if not native_gate.get('same_token_author_extractor_replay'):
+                raise ValueError('Same-token native author-extractor evidence required')
+            publishers.add(config['publisher_manifest_sha256'])
         protocols.add(config['protocol_sha256'])
         files[dataset+'/job-status.json']=status
         files[dataset+'/config.json']=root/'config.json';files[dataset+'/completed.json']=root/'completed.json'
@@ -75,6 +88,8 @@ def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_
                 raise ValueError('Exact full pseudo artifact size and SHA required')
             files[dataset+'/'+relative.as_posix()]=path
     if len(protocols)!=1:raise ValueError('Both datasets must use the same frozen pseudo protocol')
+    if len(families)!=1 or (publishers and len(publishers)!=1) or plan.get('family',next(iter(families))) not in families:
+        raise ValueError('Both complete datasets must use the same declared family and publisher')
     return _write_evidence(files,target,persistent_reserve,plan['source_commit'],maximum_payload_bytes)
 
 

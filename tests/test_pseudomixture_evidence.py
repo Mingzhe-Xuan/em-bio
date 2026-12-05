@@ -50,6 +50,37 @@ class PseudoEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'payload'):bundle_pseudomixture_evidence(receipt,target,maximum_payload_bytes=1)
             self.assertFalse(target.exists());self.assertFalse(target.with_suffix('.zip.partial').exists())
 
+    def test_native_full_scope_and_gate_family_publisher_faults(self):
+        for fault in (None,'gate','family','publisher','declared-family'):
+            with self.fixture() as (receipt,target):
+                plan=json.loads(receipt.read_text());plan['family']='geneformer-v1'
+                if fault=='declared-family':plan['family']='geneformer-cancer104m'
+                receipt.write_text(json.dumps(plan))
+                for dataset in ('cellbench','gse220605'):
+                    root=Path(dataset);config=json.loads((root/'config.json').read_text())
+                    config.update(family='geneformer-v1',publisher_variant='Geneformer-V1-10M',publisher_manifest_sha256='m'*64)
+                    if dataset=='gse220605' and fault=='family':config['family']='raw-expression'
+                    if dataset=='gse220605' and fault=='publisher':config['publisher_manifest_sha256']='x'*64
+                    (root/'config.json').write_text(json.dumps(config))
+                    gate={'same_token_author_extractor_replay':not(dataset=='gse220605' and fault=='gate')}
+                    (root/'native_pseudo_gate.json').write_text(json.dumps(gate))
+                    (root/'native_pseudo_author_replay.npz').write_bytes(b'opaque-native-replay')
+                    (root/'metrics.json').write_text('[]')
+                    done=json.loads((root/'completed.json').read_text());done.update(config)
+                    done['config_sha256']=sha256_file(root/'config.json');done['native_pseudo_author_replay_verified']=True
+                    for name in ('native_pseudo_gate.json','native_pseudo_author_replay.npz','metrics.json'):
+                        done['artifacts'][name]={'size':(root/name).stat().st_size,'sha256':sha256_file(root/name)}
+                    (root/'completed.json').write_text(json.dumps(done))
+                if fault:
+                    with self.assertRaises(ValueError,msg=fault):bundle_pseudomixture_evidence(receipt,target)
+                    self.assertFalse(target.exists())
+                else:
+                    result=bundle_pseudomixture_evidence(receipt,target)
+                    self.assertEqual(result['records'],15)
+                    with zipfile.ZipFile(target) as archive:
+                        for r in json.loads(archive.read('source-manifest.json')):
+                            self.assertEqual(hashlib.sha256(archive.read(r['archive'])).hexdigest(),r['sha256'])
+
     def test_incomplete_failed_corrupt_unsafe_and_cross_protocol_refused(self):
         for fault in ('missing','exit','corrupt','unsafe','scope','protocol','commit'):
             with self.fixture() as (receipt,target):

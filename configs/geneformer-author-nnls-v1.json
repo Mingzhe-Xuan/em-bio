@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "datasets": ["cellbench", "gse220605"],
+  "publisher_variants": ["Geneformer-V1-10M", "Geneformer-V2-104M_CLcancer"],
+  "author_source": "configs/deconversation-dwls-source-v1.json",
+  "solver": "nnls",
+  "normalize": true,
+  "reference_constructions": ["pooled-raw-counts-native", "mean-pure-native"],
+  "views": "Every fixed native last/penultimate mean/CLS view and their concatenation; no test selection",
+  "calibration": "Report unchanged author fractions and separate same-training-information empirical diagonal calibration",
+  "primary": "pooled-raw-counts-native/mean-last/author-raw",
+  "scope": "Fixed native feature plus unmodified author NNLS function control on original8/6 tasks. Pooled raw reference counts are not asserted equivalent to the paper's mean CPM signature. This is not a full reproduction of scRNA reference classification fine-tuning or the 316M paper pipeline."
+}
