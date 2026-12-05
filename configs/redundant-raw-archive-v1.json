@@ -1,0 +1,11 @@
+{
+  "archive": "runs/evidence/raw_pseudo_full_evidence_durable_20261205_v2/full-evidence.zip",
+  "expected": {
+    "job_id": "3272",
+    "size": 297566840,
+    "sha256": "f538d8d9958b7062f5417d5105b1ca7de71e123cae805bfe42e4b7275c8aca30",
+    "records": 135,
+    "source_commit": "652390629e8e1ced2d022ed0fa9e7227dbbf2bc9"
+  },
+  "scope": "One redundant raw pseudo transport archive only, after exact local backup and every persistent original source are verified. Keep all source artifacts, metadata and all other archives/models/data."
+}
