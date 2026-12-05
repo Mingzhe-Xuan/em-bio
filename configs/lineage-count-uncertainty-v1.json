@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "input_manifest_sha256": "e4104356a974e7835fd04ca84a83fdd2178d70189a7b68a29fa151a5c1a0a4f5",
+  "expected_input_source": "ed9d8af23d4b2bff98cdd8d2eb12a84c02246bf4",
+  "expected_input_protocol_sha256": "0a4d854481daa8acf29c835e45fb03d5dd6409f476cd1fa85fd406749472bda7",
+  "replicates": 5000, "seed": 612065701,
+  "keep_probabilities": [1.0, 0.75, 0.5, 0.25], "mask_replicates": 5,
+  "task_ids": ["LSK-prefix--wellset1", "LSK-prefix--wellset2", "LK-prefix--wellset1", "LK-prefix--wellset2", "unprefixed-d--wellset1", "unprefixed-d--wellset2"],
+  "comparisons": [
+    ["mixture-em-transport", "mixture-em-ignore_retention"],
+    ["mixture-direct-transport", "mixture-direct-ignore_retention"],
+    ["mixture-em-transport", "augmented-nb"],
+    ["mixture-direct-transport", "augmented-nb"],
+    ["mixture-em-transport", "augmented-hurdle_geometric"],
+    ["mixture-direct-transport", "augmented-hurdle_geometric"],
+    ["mixture-em-transport", "mixture-direct-transport"]
+  ],
+  "delta_direction": "NLL(first)-NLL(second), negative favors first.",
+  "resampling_unit": "Unique held-out global released-barcode column, one shared multinomial vector across every domain/retention/technical mask/method.",
+  "empty_group_policy": "Mark draw invalid for that group and every aggregate requiring it; do not impute, restart or replace the draw. Always report requested and valid counts.",
+  "scope": "Percentile resampling intervals conditional on fixed trained predictors, selected K, observed domains and released barcode cohort. No training refit or selection rerun; no independent-culture/general-biological uncertainty or p-value claim. All old pilot results/defaults unchanged."
+}
