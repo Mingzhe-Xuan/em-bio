@@ -45,4 +45,5 @@
 FM替代或方法新颖性结论。最近工作与真实LARRY路径限制继续保留，见
 [近邻审查](lineage-consistency-related-work-v1.md)。
 
-当前本轮实验未运行，原失败与所有旧结果保持。
+本轮已完成，见[完整结果](lineage-binned-study-results-v1.md)：独立确认分档29/80、原smooth45/80，
+未支持改进；全部旧结果、失配控制和失败分母保持。

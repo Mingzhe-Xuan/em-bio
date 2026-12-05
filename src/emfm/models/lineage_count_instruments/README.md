@@ -7,7 +7,8 @@
 输入为对齐的整数`(clones,states)`观察计数，输出两个`(clones,bins,states,states)`数组及声明。
 不输入初始规模、捕获率或生成隐属性。后续诊断应以同一barcode为cluster联合重抽样，
 已在[独立有限样本管线](../../../../scripts/lineage_binned_study/README.md)接入相同预算的bootstrap，
-实际误报/功效仍须按冻结协议执行后判断。
+冻结协议已执行，[结果](../../../../docs/research/lineage-binned-study-results-v1.md)未支持功效改进，
+所有旧函数和本分档消融仍保留。
 
 对正整数计数分档I，函数为`f_I(X)=X/T * 1{T in I}`，零向量映射为0。
 H贡献为`Y X^T/T * 1{T in I}`；G贡献为

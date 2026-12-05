@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "Optional exact finite-kernel observation/selected-weight prototype; no learned branching parameters or actual benchmark yet.",
+  "observation_settings": {"early_harvest": 0.5, "early_capture": [0.4, 0.4], "minimum_early_observed": 2,
+    "max_initial_cells": 32, "max_offspring_cells": 16},
+  "weight_EM_settings": {"max_iterations": 1000, "weight_tolerance": 1e-9, "loglik_tolerance": 1e-10, "monotonic_tolerance": 1e-10},
+  "required_model_declarations": ["independent cell offspring", "mutually exclusive early measurement and retention", "fixed exogenous capture by time/type", "complete finite offspring PMFs", "early-only enrollment", "fixed known component kernels in this prototype"],
+  "selection_policy": "Early enrollment only; retain late-zero clones. No future-Y selection or implicit intersection filtering.",
+  "not_identified": ["unseen zero-selection population mass", "physical branching rates from this fixed-kernel fit"],
+  "failure_policy": "No probability floors, tail renormalization or support clipping. Retain unsupported observations, zero-selection components and exhausted iteration budgets.",
+  "old_estimators_defaults_and_failures": "unchanged",
+  "next_validation": "Build and independently check unknown-kernel parameter estimation and same-likelihood direct controls before real predictive claims.",
+  "method_novelty_established": false
+}
