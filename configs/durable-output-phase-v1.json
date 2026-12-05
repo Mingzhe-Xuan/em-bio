@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "reserve_bytes": 4294967296,
+  "baseline_free_bytes": 8045084672,
+  "maximum_phase_growth_bytes": 3221225472,
+  "maximum_single_output_bytes": 1073741824,
+  "scratch_bytes": 67108864,
+  "allowed_kinds": ["pseudomixture-control", "pseudomixture-evidence", "cancer-evidence"],
+  "scope": "Fixed original8/6 raw-control reruns and complete raw/cancer evidence packages. No new environments, datasets or additional models. At most one producer/packager at a time; never overwrite prior scientific outputs.",
+  "reason": "Healthy same-node inventory found both raw source RAM roots and evidence ZIP absent within about20 minutes. Volatile artifacts cannot support reproducible adoption. Replace the self-imposed generic8GiB estimate only for these bounded outputs; keep at least4GiB and the stricter absolute baseline-minus3GiB remaining floor. The existing fixed cancer asset has its separate complete double-copy reservation."
+}

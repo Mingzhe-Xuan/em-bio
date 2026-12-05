@@ -42,7 +42,7 @@ def bundle_platform_evidence(receipt,target,*,persistent_reserve=0):
     return _write_evidence(files,target,persistent_reserve,plan['source_commit'])
 
 
-def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0):
+def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_payload_bytes=None):
     receipt=Path(receipt);target=Path(target);plan=json.loads(receipt.read_text())
     if set(plan['jobs'])!={'cellbench','gse220605'} or plan['sequential_gpu'] is not True:
         raise ValueError('Both complete sequential original pseudo-control jobs required')
@@ -75,10 +75,10 @@ def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0):
                 raise ValueError('Exact full pseudo artifact size and SHA required')
             files[dataset+'/'+relative.as_posix()]=path
     if len(protocols)!=1:raise ValueError('Both datasets must use the same frozen pseudo protocol')
-    return _write_evidence(files,target,persistent_reserve,plan['source_commit'])
+    return _write_evidence(files,target,persistent_reserve,plan['source_commit'],maximum_payload_bytes)
 
 
-def bundle_cancer_evidence(receipt,target,*,persistent_reserve=0):
+def bundle_cancer_evidence(receipt,target,*,persistent_reserve=0,maximum_payload_bytes=None):
     receipt=Path(receipt);target=Path(target);plan=json.loads(receipt.read_text())
     expected={'http-recovery','assembly'}|{dataset+'-'+stage for dataset in ('cellbench','gse220605') for stage in ('integration','encoding','readout')}
     if set(plan['jobs'])!=expected or plan['sequential_gpu'] is not True:
@@ -128,12 +128,15 @@ def bundle_cancer_evidence(receipt,target,*,persistent_reserve=0):
                     or path.stat().st_size!=asset['size'] or sha256_file(path)!=asset['sha256']):
                 raise ValueError('Complete native artifact size and SHA required')
             files[key+'/'+relative.as_posix()]=path
-    return _write_evidence(files,target,persistent_reserve,plan['source_commit'])
+    return _write_evidence(files,target,persistent_reserve,plan['source_commit'],maximum_payload_bytes)
 
 
-def _write_evidence(files,target,persistent_reserve,source_commit):
+def _write_evidence(files,target,persistent_reserve,source_commit,maximum_payload_bytes=None):
     records=[{'archive':name,'source':str(path.resolve()),'size':path.stat().st_size,'sha256':sha256_file(path)}
         for name,path in files.items()]
+    if maximum_payload_bytes is not None and (type(maximum_payload_bytes) is not int or maximum_payload_bytes<1
+            or sum(r['size'] for r in records)>maximum_payload_bytes):
+        raise ValueError('Actual source payload exceeds the bounded output reservation')
     if (type(persistent_reserve) is not int or persistent_reserve<0
             or shutil.disk_usage(target.parent).free<persistent_reserve+2*sum(r['size'] for r in records)+64*1024**2):
         raise ValueError('Sufficient output-filesystem scratch above the declared reserve required')

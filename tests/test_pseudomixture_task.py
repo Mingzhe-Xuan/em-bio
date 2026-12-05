@@ -62,6 +62,14 @@ def original_task_directory():
 
 
 class PseudomixtureTaskTests(unittest.TestCase):
+    def test_mutually_exclusive_output_modes_refuse_before_loading_any_data(self):
+        from contextlib import redirect_stderr
+        spec=importlib.util.spec_from_file_location('pseudo_mode_entry',ROOT/'scripts/run_raw_pseudomixtures.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with patch('sys.argv',['entry','--dataset','cellbench','--run-id','unused','--shared-memory-output','--durable-budget','unused']), \
+                patch('emfm.data.pseudomixture_task.load_pseudomixture_task',side_effect=AssertionError('Must not load')),redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):module.main()
+
     def folds(self,dataset):
         with patch('emfm.data.cellbench_task.load_cellbench_cache',return_value=tiny_cellbench()), \
              patch('emfm.data.independent_task.load_independent_cache',return_value=tiny_independent()):
@@ -95,6 +103,7 @@ class PseudomixtureTaskTests(unittest.TestCase):
             plan['synthesis'].update(samples=64,pure_per_component=2)
             plan['head'].update(hidden_widths=[8],steps=[2,8],batch_size=16)
             Path('protocol.json').write_text(json.dumps(plan))
+            Path('phase.json').write_bytes((ROOT/'configs/durable-output-phase-v1.json').read_bytes())
             for dataset,expected in (('cellbench',8),('gse220605',6)):
                 folds,source=self.folds(dataset)
                 for change in (False,True):
@@ -105,12 +114,15 @@ class PseudomixtureTaskTests(unittest.TestCase):
                             f['labels'][f['query']]=np.full((len(f['query']),f['labels'].shape[1]),1/f['labels'].shape[1])
                     name=dataset+('_changed' if change else '')
                     with patch.dict(os.environ,{'SLURM_JOB_ID':'tiny','EMFM_JOB_SOURCE_COMMIT':'b'*40}), \
-                         patch('sys.argv',['entry','--dataset',dataset,'--protocol','protocol.json','--run-id',name,'--device','cpu']), \
+                         patch('sys.argv',['entry','--dataset',dataset,'--protocol','protocol.json','--run-id',name,'--device','cpu']+([] if change else ['--durable-budget','phase.json'])), \
                          patch('emfm.data.pseudomixture_task.load_pseudomixture_task',return_value=(changed,source)), \
                          patch('shutil.disk_usage',return_value=type('Free',(),{'free':2**40})()),redirect_stdout(io.StringIO()):
                         module.main()
                     output=Path('runs/pseudomixture-control')/name
                     done=json.loads((output/'completed.json').read_text());self.assertEqual(done['eligible_folds'],expected)
+                    if not change:
+                        self.assertEqual(done['durable_output_budget']['kind'],'pseudomixture-control')
+                        self.assertEqual(len(done['durable_budget_sha256']),64)
                     from emfm.data.download import sha256_file
                     for rel,asset in done['artifacts'].items():
                         self.assertEqual((output/rel).stat().st_size,asset['size']);self.assertEqual(sha256_file(output/rel),asset['sha256'])

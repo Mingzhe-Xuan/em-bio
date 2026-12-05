@@ -18,3 +18,21 @@ def cancer_recovery_budget(plan,asset,free_bytes):
     return {'free_bytes':free_bytes,'maximum_additional_bytes':growth,'required_free_bytes':required,
         'reserve_bytes':plan['reserve_bytes'],'minimum_remaining_bytes':free_bytes-growth,
         'scope':'Conservative whole-part-cache plus assembled-model bound; partial existing reuse is not subtracted'}
+
+
+def bounded_output_reservation(plan,kind,estimated_bytes,free_bytes):
+    fields=('reserve_bytes','baseline_free_bytes','maximum_phase_growth_bytes','maximum_single_output_bytes','scratch_bytes')
+    allowed={'pseudomixture-control','pseudomixture-evidence','cancer-evidence'}
+    if (plan['schema_version']!=1 or any(type(plan[k]) is not int or plan[k]<1 for k in fields)
+            or set(plan['allowed_kinds'])!=allowed or kind not in allowed
+            or plan['reserve_bytes']<4*1024**3 or plan['scratch_bytes']<64*1024**2
+            or plan['maximum_phase_growth_bytes']>3*1024**3 or plan['maximum_single_output_bytes']>1024**3
+            or plan['baseline_free_bytes']!=8045084672 or type(estimated_bytes) is not int
+            or not 0<=estimated_bytes<=plan['maximum_single_output_bytes'] or type(free_bytes) is not int or free_bytes<0):
+        raise ValueError('Exact bounded persistent output phase, scope and nonnegative byte estimate required')
+    reserve=max(plan['reserve_bytes'],plan['baseline_free_bytes']-plan['maximum_phase_growth_bytes'])
+    required=reserve+2*estimated_bytes+plan['scratch_bytes']
+    if free_bytes<required:raise ValueError('Insufficient actual free space above bounded persistent output reserve')
+    return {'kind':kind,'reserve_bytes':reserve,'estimated_output_bytes':estimated_bytes,
+        'required_free_bytes':required,'free_bytes':free_bytes,'maximum_phase_growth_bytes':plan['maximum_phase_growth_bytes'],
+        'scope':'Fixed phase free-space floor plus double estimated output and scratch; package actual-size checks still required'}

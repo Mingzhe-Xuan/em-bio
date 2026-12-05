@@ -16,7 +16,9 @@ def main():
     parser.add_argument('--dataset',choices=('cellbench','gse220605'),required=True)
     parser.add_argument('--protocol',type=Path,default=Path('configs/pseudomixture-readout-v1.json'))
     parser.add_argument('--run-id',required=True);parser.add_argument('--device',choices=('cpu','cuda'),default='cuda')
-    parser.add_argument('--shared-memory-output',action='store_true');args=parser.parse_args()
+    parser.add_argument('--shared-memory-output',action='store_true')
+    parser.add_argument('--durable-budget',type=Path);args=parser.parse_args()
+    if args.shared_memory_output and args.durable_budget:parser.error('Choose exactly one output reservation mode')
     if not os.environ.get('SLURM_JOB_ID'):parser.error('Real pseudo generation/fitting requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):parser.error('Safe basename run ID required')
     import numpy as np
@@ -32,17 +34,22 @@ def main():
     started=perf_counter();plan=json.loads(args.protocol.read_text());folds,source=load_pseudomixture_task(args.dataset)
     if plan['schema_version']!=1 or args.dataset not in plan['datasets']:raise ValueError('Fixed complete synthetic-control protocol required')
     bound=sum(4*(f['counts'].shape[1]+1)*max(plan['head']['hidden_widths'])+16*f['counts'].shape[1]+4*1024**2 for f in folds)
+    budget=None
     if args.shared_memory_output:
         from emfm.infrastructure.audit_workspace import shared_task_output
         output=shared_task_output(Path.cwd(),args.run_id,'pseudo-readout',minimum_free_bytes=max(128*1024**2,2*bound+128*1024**2))
     else:
-        if shutil.disk_usage('.').free<8*1024**3+2*bound:raise RuntimeError('Persistent experiment output reserve not met')
+        if args.durable_budget:
+            from emfm.data.resource_budget import bounded_output_reservation
+            budget=bounded_output_reservation(json.loads(args.durable_budget.read_text()),'pseudomixture-control',bound,shutil.disk_usage('.').free)
+        elif shutil.disk_usage('.').free<8*1024**3+2*bound:raise RuntimeError('Persistent experiment output reserve not met')
         output=Path('runs/pseudomixture-control')/args.run_id
     output.mkdir(parents=True,exist_ok=False)
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],'dataset':args.dataset,
         'family':'raw-expression','protocol':plan,'protocol_sha256':sha256_file(args.protocol),'source':source,
         'device':args.device,'numpy_version':np.__version__,'torch_version':torch.__version__,
         'output_directory':str(output.resolve()),'ephemeral_output':args.shared_memory_output,
+        'durable_output_budget':budget,'durable_budget_sha256':sha256_file(args.durable_budget) if args.durable_budget else None,
         'scope':'Additional raw pseudo-supervised control; native pseudo adaptation not yet compared'}
     write(output/'config.json',config);metrics=[]
     def calibrate(q,y,g):

@@ -8,11 +8,11 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 跨平台参考/校准偏移阶段已完成并采用。Slurm3241审计确认636库、13,880共同基因及缺失的SORTseq15pg/H1975纯组；3243–3247在fccd836全部exit0，四组方法各80训练/160目标折及全证据打包完成。SFTP84,921,392B/1,985成员全部SHA通过，2,880标量分数完整。四条件校准EM宏RMSE0.077344–0.083250，State600M固定full0.088296–0.095765、内选0.094992–0.101582。个别技术折会输，参考变化具有方向性；匹配库数未匹配分子深度，不能当因果或独立生物学结论。6,920个EM拟合全部收敛，最大FW gap2.168e-9。固定强视图、全部控制和负结果保留；本轮未重跑作者默认EMixed80/160，RNA目标重合不当新算法。
 
-癌症104M恢复阶段：六小时后同节点的旧RAM根目录已消失，不能沿用历史102/200进度。Slurm3248已重新校验原持久缓存88个分片并复制至cache/gfcancer-durable-v1/parts，全部元数据SFTP/SHA采用。新持久缓存SFTP已推进至101个正式分片及99号上传返回成功、尚待下一次哈希发布。完整417,571,156B模型仍未采用。固定资源恢复预算保留4GiB，加完整双副本、512MiB结果/ZIP与64MiB临时空间；其他实验默认8GiB保护不变。原缓存不删，模型须全量publisher SHA及原生oracle后编码。
+癌症104M恢复阶段：Slurm3248校验并持久化原88分片，3254/3262的官方HTTP恢复实际推进至118/200正式分片后随Vlab代理断开停止。两条尚未运行的原生依赖链已按精确ID/名称/PENDING取消。完整417,571,156B模型仍未采用，须全模型publisher SHA与原生oracle。下一次改为已测试的单路256KiB/s下载；保留原缓存和全部已校验分片，不把小范围成功当作长期链路保证。
 
 真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
-训练内伪混合原始表达控制已由Slurm3249/3250完整运行原8/6折，两项均exit0、source a386830。标量预览RMSE为0.131438/0.248365，耗时151.24/130.19秒；明显较差，原较强控制全部保留。约297.5MB全产物仍待Slurm打包与SFTP/SHA，暂不计完整采用，也不能据此评价尚未运行的原生FM伪混合。新增打包器六项合成/原回归测试通过。
+训练内伪混合原始表达控制3249/3250已运行原8/6折、exit0，标量预览0.131438/0.248365；但健康连接下同节点实测约20分钟内两个源RAM目录与3252结果包均消失。仅保留元数据和本地8MiB不完整前缀，完整科学结果不能采用，必须重跑到持久目录。原较强控制全部保留，不能据此评价未运行的原生FM伪混合。固定阶段预算允许这两项重跑与raw/cancer结果包使用持久盘：实际4GiB底线及更严格baseline减3GiB空间下限、1GiB单输出上限和双副本校验；其他默认保护不变。
 
 # 当前计划
 
@@ -21,11 +21,11 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 本阶段代理74453及精确本地PID58664/child55612已关闭，Guqq2的1080无监听/curl拒绝7已验证，emfm队列0。科学源码与报告e296fc1已发布且服务器pull；此次结束记录仅文档再提交，下阶段业务前必须pull最新。已采用的RAM实验/证据副本暂保留供精确allowlist清理，癌症未完成分片不得删除。持久盘最后实测8,319,201,280B、RAM130,138,443,776B，继续用已验证私有RAM输出，不降低8GiB默认保护。
+6. 当前唯一专用代理53218已端到端HTTP200并同步e8aefcd；无普通连接或本课题活跃作业。旧47562/81519实际被Vlab断开，已诊断后更换；不得结束未知SSH。持久盘最后8,045,084,672B，全部源RAM产物已不可见。先发布持久输出预算并pull，串行重跑/打包原8/6折，再补齐域匹配模型；普通默认8GiB估计不再强迫本阶段转写易失RAM。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current goal turn: active, complete real raw controls3249/3250 succeeded but only bundle metadata and8MiB of297561396B scientific ZIP are locally adopted/retained. Full scientific adoption still pending. Cancer native comparison has not run:3254/3262 resource recovery failed during observed Vlab remote closes; exact pending child jobs3255-3261/3263-3269 were cancelled, all formal parts retained(at least110). Dedicated replacement53218 passed200 and pull6cd4744; no ordinary connection active. Stop repeating four-way downloads: tested serial256KiB/s default next, after an isolated immutable SFTP session. New native pseudo feature adapter has synthetic plumbing tests only; full controller/native GPU gate remain pending. No local real biological arrays or delegated agents.
+Current goal turn: actual raw runs succeeded but all source/archive RAM paths vanished before fullSFTP, so previews are not adopted science. Soleholder53218 remains healthy, no ordinary connection or live emfm job. Fixed persistent output phase is tested18checks; publish and rerun both original8/6 controls plus package on durable disk, with exact absolute free-space floor and no hidden deletion. Then complete single-rate-limited cancer118/200 parts and native comparisons. Native pseudo adapter exists, full controller/integration still pending; goal active/incomplete.
 
 # 变更记录
 
@@ -231,3 +231,5 @@ Current goal turn: active, complete real raw controls3249/3250 succeeded but onl
 - 2026-12-05T01:31:21.406291+00:00 Network phase adjusted from actual evidence: old holder47562 Vlab remote-close, port freed and local proxy200; new dedicated81519 end-to-end200 reuses same configuration.3254 resource recovery retained110 formal parts then failedcurl56;3255-3261 never ran and were cancelled as exact pending dependencies. Source-bound native comparison still absent. Tested complete cancer evidence unit9checks; next publish/pull and submitv2 recovery/native chain, retaining all8/6 scientific folds and full hashes. Raw immutable8MiB package prefix remains safe.
 
 - 2026-12-05T01:39:04.333679+00:00 Actual progress this turn includes complete real8/6 raw pseudo controls and tested resource/native evidence infrastructure. Network failures do not justify goal completion or a fresh blocker audit threshold. Resource3254/3262 have no cancer inference; exact pending children cancelled. Sole53218 healthy after source gate; next isolate immutable SFTP transfer, then test changed serial/rate-limited HTTP transport. Native pseudo adapter is synthetic-tested groundwork only, not a benchmark claim.
+
+- 2026-12-05T01:48:38.408256+00:00 Storage phase changed from direct evidence: RAM output lifetime failed even within one active phase, so both old full raw results remain unadopted. Opt-in durable fixed-output reservation replaces only our own generic8GiB estimate, enforcing4GiB/minimum and stricter baseline-minus3GiB floor,1GiB single payload and double-output scratch.18checks passed; next publish/pull and rerun original8/6 with unchanged scientific protocol, then full durable ZIP/SFTP adoption. Preserve old source metadata and incomplete8MiB as historical failure evidence.

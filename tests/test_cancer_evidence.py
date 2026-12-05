@@ -82,8 +82,11 @@ class CancerEvidenceTests(unittest.TestCase):
         path=Path(__file__).resolve().parents[1]/'scripts/bundle_cancer_evidence.py'
         spec=importlib.util.spec_from_file_location('tiny_cancer_bundle',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         with self.fixture() as (receipt,target),patch.dict(os.environ,{'SLURM_JOB_ID':'bundle','EMFM_JOB_SOURCE_COMMIT':'b'*40}), \
-                patch('sys.argv',['entry','--submission-receipt',str(receipt),'--run-id','tiny']),redirect_stdout(io.StringIO()):
+                patch('sys.argv',['entry','--submission-receipt',str(receipt),'--run-id','tiny','--durable-budget','phase.json']), \
+                patch('shutil.disk_usage',return_value=type('Free',(),{'free':2**40})()),redirect_stdout(io.StringIO()):
+            Path('phase.json').write_bytes((path.parents[1]/'configs/durable-output-phase-v1.json').read_bytes())
             module.main();root=Path('runs/evidence/tiny');done=json.loads((root/'completed.json').read_text())
+            self.assertEqual(done['durable_output_budget']['kind'],'cancer-evidence')
             self.assertEqual(done['config_sha256'],sha256_file(root/'config.json'))
             self.assertEqual(done['artifacts']['full-evidence.zip']['sha256'],sha256_file(root/'full-evidence.zip'))
 
