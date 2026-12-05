@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "Preregistered controlled unknown-offspring/initial-law pilot, not real biology or FM comparison.",
+  "model_settings": {"initial_counts": [2, 3, 4, 5, 6, 7, 8], "early_harvest": 0.5,
+    "early_capture_by_design": [0.4, 0.6, 0.8], "minimum_early_observed": 2, "selection_model": "early_enrollment"},
+  "fit_settings": {"starts": [[0.3, 0.2], [0.7, 0.5]], "minimum_probability": 0.000001,
+    "log_weight_bound": 12.0, "max_iterations": 500, "mstep_max_iterations": 100,
+    "score_tolerance": 0.00001, "loglik_tolerance": 1e-10, "monotonic_tolerance": 1e-9},
+  "nb_settings": {"parameter_bound": 12.0, "minimum_shape": 0.1, "maximum_shape": 100.0,
+    "shape_starts": [0.5, 5.0], "max_iterations": 500, "score_tolerance": 0.00001},
+  "methods": ["family-EM", "family-direct", "ignore-enrollment-EM", "conditional-NB"],
+  "generation": {
+    "seed": 612063501,
+    "source_train_clone_counts": [500, 2000], "source_test_clone_count": 2000, "replicates": 3,
+    "train_design_ids": [0, 2], "test_design_ids": [1],
+    "initial_laws": [
+      {"id": "mixed-246", "counts": [2, 4, 6], "probabilities": [0.2, 0.5, 0.3]},
+      {"id": "fixed-four", "counts": [4], "probabilities": [1.0]}
+    ],
+    "offspring_cases": [{"id": "higher-output", "v": 0.75, "r": 0.4}, {"id": "lower-output", "v": 0.35, "r": 0.25}],
+    "maximum_generated_count": 1000000,
+    "resource_policy": "Fixed source clone counts then early-only enrollment; no resampling to obtain a target cohort, no count clipping or geometric tail truncation."
+  },
+  "planned_datasets": 24, "planned_fit_attempts": 96,
+  "validation_policy": "Identical objective/initials/bounds for family-EM/direct. Fit APIs receive observedX/Y/design and fixed measurement settings only, never trueN/K/v/r/initiallaw. Truth used after all fits for oracle reference/controlled parameter error.",
+  "primary_metric": "Held-out enrolled-clone mean negative log p(Y|X,design), new test capture0.6 absent from training. Report all failures and common-converged pairs.",
+  "candidate_policy": "Retain nonconverged best candidates and candidate predictive scores separately; do not label them valid MLE outputs.",
+  "scope": "Effective observed offspring probabilities, not physical birth/death rates. NB is a flexible count baseline, not a foundation model. No originality or real-world superiority claim.",
+  "runtime_budget_seconds": 1800
+}
