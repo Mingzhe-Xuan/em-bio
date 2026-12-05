@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "Preregistered exploratory replay and independent fixed-seed confirmation; all old defaults unchanged.",
+  "temporal_input": {"run_id": "lineage_temporal_20261206_v1", "source_commit": "99ee01bd1e209c3d150648eb6a24d08c146dfc5f", "completion_sha256": "d0571a1809052ed421cfe94ce9d56538b067325d4783ce26154a3ec395a8bf82", "protocol_sha256": "3b8018318ead830cd82917edde24f1ff856216a755b9701b2a19705e5746f4e5"},
+  "bounded_input": {"run_id": "lineage_bounded_study_20261206_v1", "source_commit": "2b19fc74060a1fe3f5889ded1ed0a32d2b4e9e2c", "completion_sha256": "4a6ec98861b45a1dab52dd4df81fc21f2038bd20296ba15aa0780471538a07ef", "protocol_sha256": "8d9503ef66cef630679071ebcc434ae6d817be94f848b3db88a164abde1fff3e"},
+  "consistency_input": {"run_id": "lineage_consistency_study_20261206_v1", "source_commit": "aba523f4ac3a16436bcd218774be800168ab2aed", "completion_sha256": "18fd9e4b637d6ab774c036477ce91c19de0ac934d3f8b0eb836c73eb2da59fe2", "protocol_sha256": "f29836dfa167301e7db839d3e35e4176905439e83ed117fcf760143650d10f66"},
+  "time_pair": [0, 1],
+  "diagnostic_settings": {"bootstrap_replicates": 199, "bootstrap_seed": 612060901, "alpha": 0.05,
+    "minimum_active_clones": 20, "rank_tolerance": 1e-9, "maximum_condition": 1000000},
+  "variants": [
+    {"id": "smooth-original", "family": "original_smooth", "settings": {"offsets": [0, 1, 4]}},
+    {"id": "shifted-count-bins", "family": "count_bins", "settings": {"bins": [[1, 1], [2, 2], [3, null]], "gram_bin_rule": "leave_one_out"}},
+    {"id": "unshifted-control", "family": "count_bins", "settings": {"bins": [[1, 1], [2, 2], [3, null]], "gram_bin_rule": "unshifted_negative_control"}}
+  ],
+  "primary_variant": "shifted-count-bins",
+  "exploration": {"datasets": 130, "attempts": 390, "smooth_replay_requires_exact_prior_statistics_and_p": true},
+  "confirmation": {
+    "seed": 612062201,
+    "clone_counts": [2000, 10000],
+    "scenarios": [
+      {"id": "size-associated-memory", "association": "associated", "regime_source": "parent_memory", "replicates": 20, "expected_common_operator": false},
+      {"id": "size-independent-memory", "association": "independent", "regime_source": "parent_memory", "replicates": 20, "expected_common_operator": true},
+      {"id": "common-rates", "association": "independent", "regime_source": "common_rates", "replicates": 10, "expected_common_operator": true}
+    ],
+    "capture_cases_source": "Exact two capture cases and initial design from pinned3500 parent protocol.",
+    "common_rates": {"birth": [0.9, 0.55], "death": [0.3, 0.45], "switch": [0.25, 0.5]},
+    "datasets": 200, "attempts": 600, "expected_null_datasets": 120, "expected_alternative_datasets": 80,
+    "limits": {"max_cells_per_clone": 10000, "max_events_per_clone_interval": 10000},
+    "resource_failure_policy": "Retain all3 planned variant rows; no clipping or resampling."
+  },
+  "planned_datasets": 330, "planned_diagnostic_attempts": 990,
+  "selection_policy": "Report every fixed variant and failure. No bin, alpha, lag or scenario selection by evaluation truth.",
+  "analysis": "Exploration descriptive only. Confirmation reports each fixed condition and paired rejection tables; per-condition exact McNemar comparisons with Holm across4 alternative conditions. Null over-rejection checks are diagnostics, not proof of level.",
+  "runtime_budget_seconds": 1800,
+  "scope": "Synthetic diagnostic performance, not biological memory, EM necessity, FM comparison or novelty certification."
+}
