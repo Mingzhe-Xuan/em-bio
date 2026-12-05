@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "Independent theoretical proposal and tiny exact check only; no complete operator fitter or finite-sample superiority claim.",
+  "observation_design": "Same ongoing clones; early profiled cells are physically removed; retain all observed clones from both times.",
+  "variants": [
+    {"id": "destructive-distinct-cell-operator", "self_pair_correction": true, "clone_selection": "all_observed_union", "capture": "arbitrary_time_scalar", "target": "trace_free_mean_propagator_if_full_rank_and_embeddable"},
+    {"id": "naive-self-pairs-included", "self_pair_correction": false, "clone_selection": "all_observed_union", "capture": "arbitrary_time_scalar"},
+    {"id": "intersection-only-selection", "self_pair_correction": true, "clone_selection": "observed_at_both_times", "scope": "Negative control; changes early factorial Gram and may lose rank."},
+    {"id": "fixed-type-capture-bias", "self_pair_correction": true, "capture": "fixed_type_bias_times_arbitrary_time_scalar", "target": "relative_spectral_decay_only", "state_specific_rates_identified": false},
+    {"id": "time-varying-type-capture", "self_pair_correction": true, "capture": "arbitrary_time_and_type", "scope": "Nonidentification/model-mismatch control; no recovery guarantee."},
+    {"id": "stable-observable-features", "feature_model": "fixed_full_column_rank_state_conditional_means", "self_pair_correction": "subtract_each_same_cell_outer_product", "target": "effective_subspace_relative_spectrum"}
+  ],
+  "unidentified_without_extra_information": ["common_absolute_growth_under_arbitrary_time_sampling", "individual_birth_and_death_rates", "physical_switching_without_within_state_birth_assumption", "state_rates_under_unknown_type_bias"],
+  "required_controls": ["same_information_clone_mean_model", "ordinary_least_squares_propagation", "rank_failure", "nonembeddable_operator", "expression_emission_drift", "shared_clone_measurement_noise", "prior_method_equivalence_audit"],
+  "preserve": ["all_previous_lineage_moment_variants", "all_cell_pool_variants", "original_EM_defaults", "all_failures"]
+}

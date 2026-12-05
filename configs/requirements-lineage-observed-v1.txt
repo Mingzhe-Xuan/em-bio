@@ -1,0 +1,9 @@
+# Actual isolated .venv-lineage freeze adopted from logs/lineage-env-v1.json.
+# CPython 3.12.16; installed offline from the existing task USTC uv cache.
+h5py==3.13.0
+numpy==2.2.6
+pandas==2.2.3
+python-dateutil==4.0.0
+pytz==2026.6
+scipy==1.15.3
+tzdata==2026.6
