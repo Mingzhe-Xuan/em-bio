@@ -18,6 +18,8 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 # 当前计划
 
+当前执行阶段：补齐原作者316M与更强适配。先以完整正式权重及本地备份SHA为依据，只清理已被它们替代的癌症模型正式传输分片，保留模型、清单、未完成前缀和科学产物；再固定单副本316M逐字节预算、Slurm前缀校验与原生SFTP续传。新单元分属infrastructure资源清理、data预算及scripts编排，各模块维持独立README；真实哈希、矩阵及模型任务均经Slurm。本阶段尚无新316M结果。
+
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
 2. 癌症104M模型和完整冻结8/6比较已全部采用；继续癌症训练内伪混合/作者适配及原316M范围。已冻结伪混合预算1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准，不能拿EM当教师。raw/V1控制已完成，新的实际输出须先核查逐字节存储预算、减少冗余传输缓存，不能写RAM避开门禁。两数据集最多一个GPU并发，实际矩阵处理均Slurm。
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
@@ -265,3 +267,7 @@ Current phase closed: raw135/native-pseudo237/authorNNLS65/cancer104147/partialg
 - 2026-12-05T05:55:20.989431+00:00 Both research phases completed/adopted:147cancer and335partial fullrecords/SFTP/memberSHA. Domain104 strongerthanV1 butnotcountEM; real partialaggregatelabels fail, fullinformationhierarchicalpanel cannotjustify labelreduction. Exactfractioncheck andall scalar/reportlinks pass. No queued own jobs or ordinary connection; publishreports then pursue strongeradaptation/original316 and externalvalidation with explicitstorage gates. Fullgoalremainsactive.
 
 - 2026-12-05T05:59:09.795971+00:00 Phaseclosedafter meaningfulresearchprogress: published/serverpulled284ea0b, ownSlurmqueueempty andfree5425664000B. Exactownedproxy5878/PID440/creation1796446061888closedafterordinary54372; diagnostic65639 confirms1080NONE/expectedcurl7, no otherSSHkilled. All147/335records fullyadopted, no pendingjob/connection. Nextstrongeradaption/316/externalvalidation andnovelty stillneeded; completegoalnotachieved.
+
+- 2026-12-05T06:03:39.289431+00:00 Enter original316M/strong-adaptation phase after verified previousprogress (full147cancer and335partial evidence). CurrentHEAD e44dcb1, only usercandidates dirty, no livecommand sessions/proxy/jobs. Before enlarging model footprint, implement/test exact canonical/legacy cancer transport-part pruning after full formalpublisher model and localbackup SHA checks; retain models, manifests, partialbytes and allscience. Then scoped singlecopy316budget, Slurmprefix validation, nativeSFTP/directincoming adoption, exactauthororacle/full8/6 and strongadaptation. Module cleanup/infrastructure, budget/data, Slurmentries/scripts; no envchanges.
+
+- 2026-12-05T06:12:53.694765+00:00 Resourcepreparation implementation completed locally:18tinychecks0.788s pass, officiallocalcancerbackup fullSHA verified. Twoexactcaches plannedforSlurmvalidation/prune; no serverfileschangedyet. Separateoriginal316singlecopyreserve ready, not a modeladoption/result. Nextpublish/pull, startsoleproxyafterpriorclosedverification, Slurmcleanup andactualspacecheck, thenprefix/adoption/nativepipeline.

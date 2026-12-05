@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "asset_manifest": "configs/geneformer-v2-316m-native-assets.json",
+  "weight_filename": "model.safetensors",
+  "weight_size": 1265455076,
+  "weight_sha256": "965ceccea81953d362081ef3843560a0e4fef88d396c28017881f1e94b1246f3",
+  "model_directory": "models/geneformer-v2-316m",
+  "incoming_file": "models/geneformer-v2-316m/model.safetensors.sftp-window-partial",
+  "model_copy_count": 1,
+  "reserve_bytes": 4294967296,
+  "artifact_allowance_bytes": 268435456,
+  "scratch_bytes": 67108864,
+  "scope": "Only original316M publisher resource and its original full8/6 native integration/encoding/frozen-readout evidence. No new environment/dataset or task-adaptation checkpoints. Source, weights, native oracle and complete evidence gates unchanged; other phase/default budgets unchanged.",
+  "reason": "After verified cancer-model adoption, redundant transport parts can be pruned while retaining the formal model and independent complete local backup. Transfer original316M directly into one persistent incoming file, adopting by same-filesystem rename after full publisher SHA instead of duplicating a complete part cache plus model. Reserve256MiB for native artifacts/package and64MiB scratch above4GiB."
+}

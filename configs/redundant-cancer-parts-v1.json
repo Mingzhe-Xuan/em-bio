@@ -1,0 +1,9 @@
+{
+  "asset_manifest": "configs/geneformer-v2-104m-cancer-assets.json",
+  "model": "models/geneformer-cancer104m/model.safetensors",
+  "directories": [
+    {"path": "cache/gfcancer-durable-v1/parts", "require_complete": true},
+    {"path": "cache/gf-104m-cancer-sftp-parts-v1", "require_complete": false}
+  ],
+  "scope": "Only verified canonical formal cancer104M transport parts after full formal publisher model and independent full local backup SHA match. Retain all manifests, formal model/configs, incomplete prefixes, other files and every scientific artifact. Each directory requires a durable complete preflight before any unlink."
+}

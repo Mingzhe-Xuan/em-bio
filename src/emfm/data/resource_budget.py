@@ -20,6 +20,26 @@ def cancer_recovery_budget(plan,asset,free_bytes):
         'scope':'Conservative whole-part-cache plus assembled-model bound; partial existing reuse is not subtracted'}
 
 
+def original316_recovery_budget(plan,asset,free_bytes,*,verified_existing_bytes=0):
+    fields=('weight_size','reserve_bytes','artifact_allowance_bytes','scratch_bytes','model_copy_count')
+    if (plan['schema_version']!=1 or any(type(plan[k]) is not int or plan[k]<1 for k in fields)
+            or type(free_bytes) is not int or free_bytes<0 or type(verified_existing_bytes) is not int
+            or not 0<=verified_existing_bytes<=1265455076 or plan['model_copy_count']!=1
+            or plan['weight_filename']!=asset['filename'] or asset['filename']!='model.safetensors'
+            or plan['weight_size']!=asset['size'] or plan['weight_size']!=1265455076
+            or plan['weight_sha256']!=asset['sha256']
+            or plan['weight_sha256']!='965ceccea81953d362081ef3843560a0e4fef88d396c28017881f1e94b1246f3'
+            or plan['reserve_bytes']<4*1024**3 or plan['artifact_allowance_bytes']<256*1024**2
+            or plan['scratch_bytes']<64*1024**2):
+        raise ValueError('Exact original316 publisher asset and single-copy reservation required')
+    growth=asset['size']-verified_existing_bytes+plan['artifact_allowance_bytes']+plan['scratch_bytes']
+    required=plan['reserve_bytes']+growth
+    if free_bytes<required:raise ValueError('Insufficient actual space for original316 model and native evidence above reserve')
+    return {'free_bytes':free_bytes,'verified_existing_bytes':verified_existing_bytes,'maximum_additional_bytes':growth,
+            'required_free_bytes':required,'reserve_bytes':plan['reserve_bytes'],'minimum_remaining_bytes':free_bytes-growth,
+            'scope':'One incoming/formal inode, atomically renamed after full publisher SHA; prefix subtraction requires independent successful full-prefix SHA verification. No second model copy or unrelated resource allowance.'}
+
+
 def bounded_output_reservation(plan,kind,estimated_bytes,free_bytes):
     fields=('reserve_bytes','baseline_free_bytes','maximum_phase_growth_bytes','maximum_single_output_bytes','scratch_bytes')
     allowed={'pseudomixture-control','native-pseudomixture-control','native-reference-control','partial-gate-screen','pseudomixture-evidence','cancer-evidence'}
