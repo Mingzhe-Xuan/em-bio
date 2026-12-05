@@ -17,7 +17,10 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
-def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_addresses=None, proxy_url=None):
+def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_addresses=None, proxy_url=None,
+               *,max_time=180,retries=2):
+    if type(max_time) is not int or max_time<1 or type(retries) is not int or not 0<=retries<=2:
+        raise ValueError('Explicit positive range deadline and at most two retries required')
     if proxy_url is not None and (direct or resolve_addresses or proxy_url != 'socks5h://127.0.0.1:1080'):
         raise ValueError('Explicit task loopback SOCKS is incompatible with direct/DNS-cache transport')
     resolve = None
@@ -37,8 +40,8 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_ad
         header = Path(directory) / "headers"
         body = Path(directory) / "body"
         command = ["curl", "--disable", "--fail", "--silent", "--show-error", "--location",
-                   "--connect-timeout", "20", "--max-time", "180", "--user-agent", "emfm-research/0.1",
-                   "--retry", "2", "--retry-delay", "2", "--retry-all-errors",
+                   "--connect-timeout", "20", "--max-time", str(max_time), "--user-agent", "emfm-research/0.1",
+                   "--retry", str(retries), "--retry-delay", "2", "--retry-all-errors",
                    "--range", f"{start}-{end}", "--max-filesize", str(end - start + 1),
                    "--dump-header", str(header), "--output", str(body),
                    "--write-out", "%{http_code}"]

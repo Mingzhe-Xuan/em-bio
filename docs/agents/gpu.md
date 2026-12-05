@@ -1050,3 +1050,9 @@
 - 2026-12-05T01:15:50.609215+00:00 Before one terminal watch connection: no ordinary connection remains, sole holder47562 reused. Health/pull then query own3249/3250 status/scalar summaries and3251 limited HTTP probe source/status/logs. Filter queue to emfm jobs only; no unrelated project logs or array processing.
 
 - 2026-12-05T01:16:27.415209+00:00 Before corrected watch connection: previous remote management Python had a literal-newline quoting SyntaxError after successful health/pull and ran no business reads. Rebuilt and locally compiled the exact remote tiny script, with chr(10) queue join; same authorized own status/probe/log scope and holder, no source edits or biological processing.
+
+- 2026-12-05T01:18:17.028410+00:00 Before bundle/probe connection: no ordinary connection/uploader live, keep holder47562. Health/locked pull634ff48 then require actual3249/3250 exit0 and submit complete297.5MB opaque source/artifact validation/ZIP viaCPU Slurm, privateRAM output. Submit separate ONE40s official-HF range104 probe through explicit bash wrapper; proxy validated inside job, separate no-overwrite path, no retry or full-model adoption.
+
+- 2026-12-05T01:19:28.553863+00:00 Before bundle metadata SFTP/probe watch: submission session closed, reuse soleholder47562/health/locked pull634ff48. Require3252 terminal0 and exact receipt/status/config provenance; SFTP four small complete metadata files with full SHA, obtain immutable fullZIP metadata without login bulk hashing. Read only3253 scontrol and short own HTTP logs. Full scientific package still pending; no arrays parsed locally.
+
+- 2026-12-05T01:20:47.860456+00:00 Before one opaque raw-pseudo-evidence SFTP connection: prior connection closed, reuseholder47562, health/locked pull current published HEAD first. Read <=8MiB from exact immutable bundle at offset0; only full ZIP and every member SHA permit adoption. No biological matrix parsing/fitting locally and no login-node bulk hash.

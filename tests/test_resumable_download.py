@@ -10,7 +10,9 @@ from emfm.data.download import curl_chunk, download_file
 
 class DownloadTests(unittest.TestCase):
     def test_explicit_loopback_proxy_preserves_exact_range_and_size_limits(self):
+        budgets=[]
         def response(command, **kwargs):
+            budgets.append((command[command.index('--max-time')+1],command[command.index('--retry')+1]))
             self.assertEqual(command[command.index('--proxy')+1],'socks5h://127.0.0.1:1080')
             self.assertEqual(command[command.index('--noproxy')+1],'')
             self.assertEqual(command[command.index('--range')+1],'0-3')
@@ -20,6 +22,10 @@ class DownloadTests(unittest.TestCase):
             return SimpleNamespace(stdout=b'206')
         with patch('emfm.data.download.subprocess.run',side_effect=response):
             self.assertEqual(curl_chunk('https://example.test/file',0,3,8,proxy_url='socks5h://127.0.0.1:1080'),b'abcd')
+            self.assertEqual(curl_chunk('https://example.test/file',0,3,8,proxy_url='socks5h://127.0.0.1:1080',max_time=40,retries=0),b'abcd')
+        self.assertEqual(budgets,[('180','2'),('40','0')])
+        for options in ({'max_time':True},{'max_time':0},{'retries':3},{'retries':-1}):
+            with self.assertRaises(ValueError):curl_chunk('https://example.test/file',0,3,8,**options)
         for options in ({'direct':True},{'resolve_addresses':['13.35.202.121']}):
             with self.assertRaises(ValueError):curl_chunk('https://example.test/file',0,3,8,proxy_url='socks5h://127.0.0.1:1080',**options)
 
