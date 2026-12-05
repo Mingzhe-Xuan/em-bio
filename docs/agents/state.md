@@ -18,6 +18,8 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 # 当前计划
 
+当前有效步骤（2026-12-05 07:41 UTC）：3364 六折癌症104M伪混合与3366重放打包均已核实 exit0，正在SFTP取回62,318,543B/116成员完整部署重放包；采用前不得报告分数。已核实 `/data/users/xmz` 属于UID1010且可写，并创建私有 `/data/users/xmz/em-bio` 与精确项目标记，仅为空任务目录，尚未迁移科学数据。完成临床原始计数输入单元，再加入严格验证该持久目录的可选输出接口，保持默认路径、科学协议和原预算不变；随后Slurm处理156供体临床输入，并运行原CellBench八折强对照。原316M仍是未完成传输，不能声称模型或实验完成。
+
 当前执行阶段：强适配与真实外部验证。3353仅清理288个冗余正式传输分片602,120,532B，六份完整证据采用，模型、清单、前缀及科学产物保留。原316M在3354–3357通过全前缀SHA，已推进到35,258,368B；11327因Vlab断连/bannerEOF终止，保留全部前缀，不再盲试，也没有316M科学结果。现有代理31819端到端200复用，3364癌症104M原六折伪混合监督已实际RUNNING，协议与代码来源363f112未变；原CellBench八折仍待预算与执行。3365临床原始流式156×8身份门禁已通过，七份全部证据采用、六折角色冻结，预测器尚未实现/运行。
 
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
@@ -281,3 +283,9 @@ Current phase:3353pruning and3354-3357prefix proofs adopted; original31635258368
 - 2026-12-05T06:48:49.741684+00:00 Entered clinicalobservabletarget-audit stage: prospectivesource/6fold/label-budgetprotocol andauditmodule5tinychecks pass. ActualSlurmR/156x8identitygate pending, no newclinicalprediction/novelty claim. Original3364alreadyRUNNINGsource363, onlyindependentnewauditfiles/docsadded; nativecontroller/scienceconfigsunchanged. Nextpublish/pull newauditunit, submitshortCPUgate alongsideoneallocatedGPU, adoptallsmallevidence; no316transferconcurrentwith104outputgrowth.
 
 - 2026-12-05T07:02:54.859059+00:00 Clinicalgate3365complete/fulladoption, independentrawobservabletarget nowcertifiedbyexactoriginalpercentidentity (notleafproportions). Single-native replay packaging4tinychecks9.323s ready; alloriginalsourceSHA/full6foldviews/checkpoints retained, trainingfeaturecaches explicitlyserver-only. Nextpublish/pullthenafterok3364Slurmpackage, frozenHEADwhilequeuedpackager; currentstrongmodelresultsunadopted. Sole31819reused, noordinarychannel, original316transferstillstopped35MBverifiedprefix.
+
+- 2026-12-05T07:25:18.041694+00:00 Latestauthoritative3364RUNNING39:42 and3366PENDINGDependency before latergatedobservation failures.62965rootHTTP403 and51123subsequentroot/repo200butgitGnuTLS handshakefailure stoppedBEFOREbusinessreads; donotinferjobterminal/restart orproxyfailure.31819stilllive, no ordinaryconnection. Readonlymountcheckfound/data ext4~7.94TBfree butrootnotwritable; personalpaths/sudoqueryNOTexecutedduegate. Askeduseronlyforavailablewritablepersistentpath, currenthomeworkcontinues. Localclinicalinputprep canproceed; sourceHEAD1159muststayfrozenwhile3366source/pendingstate unresolved.
+
+- 2026-12-05T07:43:10.331441+00:00 Recovered terminal/source evidence:3364 completed07:17:09Z and3366 completed07:17:14Z exit0. Former missing local terminal file was failed helper before SSH config assertion under sandbox account; authorized escalated helper reused actual user identity and same healthy31819. Exact /data/users/xmz owned1010/private/writable; new empty em-bio root/marker created without sudo. Source freeze1159 released after independent terminal verification. Complete62MB/116-member replay adoption pending; no scores inferred.
+
+- 2026-12-05T07:46:58.984719+00:00 Completed local optional persistent output implementation while immutable3366 replay transfers. Exact marker/currentUID/private/no-link checks, actual filesystem8GiB reserve and exclusive runs added in infrastructure; clinical input prep/native pseudo/compact packager preserve default paths and scientific protocols. Native root/output acceptance still requires Slurm; only empty owned root exists remotely at this point. Source3364/3366 terminal resolved, no pending-head publication freeze remains.

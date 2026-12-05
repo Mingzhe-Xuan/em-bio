@@ -19,6 +19,7 @@ def main():
     p.add_argument('--asset-manifest',type=Path,required=True);p.add_argument('--run-id',required=True)
     p.add_argument('--protocol',type=Path,default=Path('configs/pseudomixture-readout-v1.json'))
     p.add_argument('--durable-budget',type=Path,default=Path('configs/durable-output-phase-v1.json'))
+    p.add_argument('--storage-root',type=Path)
     p.add_argument('--device',choices=('cpu','cuda'),default='cuda');args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real native pseudo encoding/training requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):p.error('Safe basename run ID required')
@@ -53,8 +54,18 @@ def main():
     bound=len(folds)*(2*plan['synthesis']['samples']*sum(widths.values())*4+
         4*(sum(widths.values())+max(widths.values())+len(widths)+1)*max(plan['head']['hidden_widths'])+
         16*(sum(widths.values())+max(widths.values()))+8*1024**2)
-    reservation=bounded_output_reservation(json.loads(args.durable_budget.read_text()),'native-pseudomixture-control',bound,shutil.disk_usage('.').free)
-    output=Path('runs/native-pseudomixture-control')/args.run_id;output.mkdir(parents=True,exist_ok=False)
+    from emfm.infrastructure.persistent_workspace import validated_persistent_root,persistent_task_output
+    budget_plan=json.loads(args.durable_budget.read_text())
+    filesystem=validated_persistent_root(Path.cwd(),args.storage_root) if args.storage_root else Path('.')
+    reservation=bounded_output_reservation(budget_plan,'native-pseudomixture-control',bound,shutil.disk_usage(filesystem).free)
+    storage=None
+    if args.storage_root:
+        output,storage=persistent_task_output(Path.cwd(),args.storage_root,'native-pseudomixture-control',args.run_id,
+            estimated_output_bytes=bound,scratch_bytes=budget_plan['scratch_bytes'])
+        reservation['reserve_bytes']=max(reservation['reserve_bytes'],storage['reserve_bytes'])
+        reservation['required_free_bytes']=max(reservation['required_free_bytes'],storage['required_free_bytes'])
+    else:
+        output=Path('runs/native-pseudomixture-control')/args.run_id;output.mkdir(parents=True,exist_ok=False)
     if args.device=='cuda':torch.cuda.reset_peak_memory_stats()
     encoder=NativePseudoGeneformer(args.model_dir,args.asset_manifest,output,batch_size=4)
     if encoder.version!=version:raise ValueError('Exact native pseudo/measurement encoder version required')
@@ -63,6 +74,7 @@ def main():
         'publisher_manifest_sha256':sha256_file(args.asset_manifest),'representation_cache':str(args.representation_cache),
         'representation_config_sha256':encoded['config_sha256'],'measured_native_gate_config_sha256':gate['config_sha256'],
         'durable_output_budget':reservation,'durable_budget_sha256':sha256_file(args.durable_budget),
+        'persistent_storage':storage,
         'model_loading':encoder.loading,'native_source':encoder.installed,'feature_views':list(spaces),'device':args.device,
         'numpy_version':np.__version__,'torch_version':torch.__version__,'ephemeral_output':False,
         'timing_scope':'main entry including imports/model loading/native pseudo encoding/fitting/artifacts; excludes interpreter startup and original measured-cache construction/pretraining',

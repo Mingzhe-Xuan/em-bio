@@ -1,0 +1,11 @@
+{
+  "protocol": "configs/clinical-flow-observables-v1.json",
+  "protocol_sha256": "36fc3cabc91171152fb6ccec789949561e9220be1de642e06fd1bcc09a2b153c",
+  "target_gate_directory": "runs/data-audits/morandini_original_flow_link_20261205_v1",
+  "target_gate_config_sha256": "b7b4f461f4a5c9e82db72b4ffa56f857885cbbcee5681326fb588e11cbaf0321",
+  "signature_floor": 1e-12,
+  "reserve_bytes": 4823859200,
+  "maximum_output_bytes": 67108864,
+  "scratch_bytes": 67108864,
+  "scope": "Existing immutable RNA/reference counts and verified original raw flow observables only; retain source genes/IDs, original labels and fixed donor roles. No new model/dataset/environment or prediction fitting. Common-gene reference features do not certify complete leaf proportions."
+}
