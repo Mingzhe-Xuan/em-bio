@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "Independent optional statistic implementation and exact sampling check; no finite-sample or novelty claim.",
+  "instrument": "f_c(X)=X/(c+sum(X)), f_c(0)=0",
+  "gram": "sum X_u*(X_b-delta_ub)/(c+sum(X)-1), zero for T<2",
+  "cross": "sum Y_a*X_b/(c+sum(X)), zero for T=0",
+  "common_assumptions": {"state_model": "known_one_hot_counts", "capture_assumption": "exogenous_by_time_and_type", "physical_harvest": "state_uniform_independent", "mean_propagation": "common_linear"},
+  "assumption_controls": ["endogenous_negative_control", "state_dependent_negative_control", "clone_heterogeneous_negative_control"],
+  "variants": [
+    {"id": "bounded-c0", "offset": 0, "gram_denominator": "leave_one_out"},
+    {"id": "bounded-c1", "offset": 1, "gram_denominator": "leave_one_out"},
+    {"id": "bounded-c4", "offset": 4, "gram_denominator": "leave_one_out"},
+    {"id": "naive-shared-denominator-c1", "offset": 1, "gram_denominator": "shared_count_negative_control"}
+  ],
+  "selection": "all observed union; global zero/singleton contributions vanish",
+  "capture": "Exogenous arbitrary state-dependent early/late thinning and state-uniform physical harvest; same existing operator gauge, not general physical rate recovery.",
+  "next_controls": ["unchanged50datasets", "raw-GEM/direct all200attempts", "old600readouts", "same-information moment control", "predeclared clone-size heterogeneity stress", "no truth-based offset selection"],
+  "future_stress_scope": "Original50datasets have fixed initial total4 and do not test heavy-tailed initial sizes. Any added heterogeneous-size dataset must preserve them, compare all offsets/controls, and retain resource-bound failures without truncation.",
+  "not_solved": ["missing early states", "weak or singular instrument rank", "arbitrary time-varying dynamics", "state-dependent physical harvesting", "calibrated uncertainty", "real data accuracy", "method novelty"]
+}
