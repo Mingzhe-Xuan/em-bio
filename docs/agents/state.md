@@ -12,6 +12,8 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
+训练内伪混合原始表达控制已由Slurm3249/3250完整运行原8/6折，两项均exit0、source a386830。标量预览RMSE为0.131438/0.248365，耗时151.24/130.19秒；明显较差，原较强控制全部保留。约297.5MB全产物仍待Slurm打包与SFTP/SHA，暂不计完整采用，也不能据此评价尚未运行的原生FM伪混合。新增打包器六项合成/原回归测试通过。
+
 # 当前计划
 
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
@@ -23,7 +25,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current goal turn: active and making implementation/resource progress, not a completed paper. Dedicated holder47562 is running; uploader83204 exited after advancing canonical bytes, with a banner EOF before its next ordinary connection. Diagnose end-to-end health before reusing the holder and resuming. Complete tiny full8/6 pseudo-controller tests, publish locally edited code, then submit actual raw-control runs viaSlurm. Native pseudo controls and cancer104M still require their own successful actual runs and complete artifact adoption. Modules remain data/pseudomixture+task roles, models/synthetic_readout and Slurm orchestration; no local real biological arrays or delegated agents.
+Current goal turn: active, both real raw pseudo controls3249/3250 succeeded with full8/6 folds; source a386830 and whole artifacts still await full package/SFTP. Dedicated holder47562 is running, no ordinary connection active. Durable cancer cache105 formal plus uploaded103 not yet promoted; full model remains incomplete. New official HTTP probe3251 failed before network because sbatch --wrap uses sh and pipefail is a bash option; correct explicit bash wrapper before testing the route. Publish tested opaque bundler, submit actual package and one corrected40s HTTP range probe, then continue native controls. No local real biological arrays or delegated agents.
 
 # 变更记录
 
@@ -221,3 +223,5 @@ Current goal turn: active and making implementation/resource progress, not a com
 - 2026-12-05T00:44:17.099848+00:00 Storage plan materially revised from evidence: node42 same but all prior task RAM roots disappeared after6h;102-part snapshot no longer current. Generic8GiB guard was our earlier multi-resource estimate, not AGENTS/user requirement. Single417MB native model plus complete duplicate parts/results has a bounded<1.5GiB growth and actualpersistent8.29GB; use a separate4GiB-reserved durable recovery plan rather than repeat volatile uploads or delete unknown data. Other experiment8GiB guards unchanged. Validate new budget, publish/pull, Slurm-rehash old persistent parts, then SFTP missing bytes into durable cache.
 
 - 2026-12-05T01:05:53.818215+00:00 Entered full synthetic-supervision control stage. Implemented/tested train-only generator, standard MLP and complete original8/6 orchestration with no outer-target leakage in tiny tests; native pseudo integration still pending. Sole proxy diagnosis after bannerEOF was HTTP200, so holder47562 was reused; cancer transfer now targets durable cache. Next publish reviewed source and submit actual raw controls sequentially viaSlurm, while preserving full cancer model adoption/oracle gates.
+
+- 2026-12-05T01:17:22.563022+00:00 Completed actual full8/6 raw-control runs3249/3250 exit0; negative scalar previews are not silently substituted for best baselines or nativeFM adaptation. New evidence-packaging unit passed six synthetic/regression tests; next publish and package all297.5MB artifacts inSlurm. Cancer formal cache105 plus unpromoted103; probe3251 executed no network due sh/pipefail incompatibility, so correct shell rather than diagnose nonexistent network failure.

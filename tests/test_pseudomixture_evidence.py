@@ -1,0 +1,76 @@
+from contextlib import contextmanager,redirect_stdout
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+import hashlib
+
+from emfm.data.download import sha256_file
+from emfm.infrastructure.evidence import bundle_pseudomixture_evidence
+
+
+class PseudoEvidenceTests(unittest.TestCase):
+    @contextmanager
+    def fixture(self):
+        previous=Path.cwd()
+        with tempfile.TemporaryDirectory() as directory:
+            os.chdir(directory)
+            try:
+                Path('logs').mkdir();Path('out').mkdir();jobs={}
+                for j,dataset in enumerate(('cellbench','gse220605')):
+                    job=str(j);root=Path(dataset);root.mkdir()
+                    config={'commit':'a'*40,'job_id':job,'family':'raw-expression','dataset':dataset,'protocol_sha256':'p'*64}
+                    (root/'config.json').write_text(json.dumps(config));(root/'data.bin').write_bytes(b'opaque\x00fixture')
+                    done={**config,'eligible_folds':8 if j==0 else 6,'config_sha256':sha256_file(root/'config.json'),
+                        'artifacts':{'data.bin':{'size':14,'sha256':sha256_file(root/'data.bin')}}}
+                    (root/'completed.json').write_text(json.dumps(done))
+                    Path('logs/job-'+job+'-status.json').write_text(json.dumps({'exit_code':0,'source_commit':'a'*40,'job_id':job}))
+                    jobs[dataset]={'output':str(root),'job_id':job,'source_commit':'a'*40}
+                receipt=Path('submission.json');receipt.write_text(json.dumps({'source_commit':'a'*40,'jobs':jobs,'sequential_gpu':True}))
+                yield receipt,Path('out/bundle.zip')
+            finally:os.chdir(previous)
+
+    def test_full_package_and_all_member_sha_no_overwrite(self):
+        with self.fixture() as (receipt,target):
+            result=bundle_pseudomixture_evidence(receipt,target);self.assertEqual(result['records'],9)
+            self.assertEqual(result['sha256'],sha256_file(target))
+            with zipfile.ZipFile(target) as z:
+                for record in json.loads(z.read('source-manifest.json')):
+                    value=z.read(record['archive']);self.assertEqual(len(value),record['size'])
+                    self.assertEqual(hashlib.sha256(value).hexdigest(),record['sha256'])
+            with self.assertRaises(FileExistsError):bundle_pseudomixture_evidence(receipt,target)
+
+    def test_incomplete_failed_corrupt_unsafe_and_cross_protocol_refused(self):
+        for fault in ('missing','exit','corrupt','unsafe','scope','protocol','commit'):
+            with self.fixture() as (receipt,target):
+                if fault=='missing':
+                    p=json.loads(receipt.read_text());del p['jobs']['gse220605'];receipt.write_text(json.dumps(p))
+                elif fault=='exit':
+                    p=Path('logs/job-0-status.json');r=json.loads(p.read_text());r['exit_code']=1;p.write_text(json.dumps(r))
+                elif fault=='corrupt':Path('cellbench/data.bin').write_bytes(b'changed')
+                else:
+                    p=Path('cellbench/completed.json');r=json.loads(p.read_text())
+                    if fault=='unsafe':r['artifacts']['../outside']=r['artifacts'].pop('data.bin')
+                    elif fault=='scope':r['eligible_folds']=7
+                    elif fault=='protocol':r['protocol_sha256']='x'*64
+                    else:r['commit']='b'*40
+                    p.write_text(json.dumps(r))
+                with self.assertRaises(ValueError,msg=fault):bundle_pseudomixture_evidence(receipt,target)
+                self.assertFalse(target.exists())
+
+    def test_complete_tiny_slurm_entry(self):
+        path=Path(__file__).resolve().parents[1]/'scripts/bundle_pseudomixture_evidence.py'
+        spec=importlib.util.spec_from_file_location('tiny_pseudo_bundle',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with self.fixture() as (receipt,target),patch.dict(os.environ,{'SLURM_JOB_ID':'bundle','EMFM_JOB_SOURCE_COMMIT':'b'*40}), \
+                patch('sys.argv',['bundle','--submission-receipt',str(receipt),'--run-id','tiny']),redirect_stdout(io.StringIO()):
+            module.main();root=Path('runs/evidence/tiny');done=json.loads((root/'completed.json').read_text())
+            self.assertEqual(done['config_sha256'],sha256_file(root/'config.json'))
+            self.assertEqual(done['artifacts']['full-evidence.zip']['sha256'],sha256_file(root/'full-evidence.zip'))
+
+
+if __name__=='__main__':unittest.main()
