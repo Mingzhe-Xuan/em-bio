@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "asset_manifest": "configs/geneformer-v2-104m-cancer-assets.json",
+  "weight_filename": "model.safetensors",
+  "weight_size": 417571156,
+  "weight_sha256": "827738139bfed4bafa9d1f3df7c6146da2e3b85f7225076adc32c6eda0ba4357",
+  "durable_root": "cache/gfcancer-durable-v1",
+  "parts_directory": "cache/gfcancer-durable-v1/parts",
+  "model_directory": "models/geneformer-cancer104m",
+  "reserve_bytes": 4294967296,
+  "artifact_allowance_bytes": 536870912,
+  "scratch_bytes": 67108864,
+  "maximum_simultaneous_models": 1,
+  "scope": "Single fixed417MB model recovery only. Reserve4GiB plus both complete part and model copies,512MiB artifacts/ZIP and64MiB scratch. Existing generic8GiB experiment guards remain unchanged. No new environment or dataset downloads under this budget.",
+  "motivation": "Actual node42 volatile task roots disappeared between phases. Persist resource progress rather than depend on RAM across turns; preserve original source parts and all scientific data/results."
+}
