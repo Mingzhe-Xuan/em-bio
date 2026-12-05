@@ -1,4 +1,4 @@
-"""Validate and package the full eight-step cancer-native comparison in Slurm."""
+"""Package full cancer assembly/native evidence, with optional declared HTTP acquisition."""
 import argparse
 import json
 import os

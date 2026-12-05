@@ -57,6 +57,15 @@ class CancerEvidenceTests(unittest.TestCase):
                     value=z.read(record['archive']);self.assertEqual(len(value),record['size']);self.assertEqual(hashlib.sha256(value).hexdigest(),record['sha256'])
             with self.assertRaises(FileExistsError):bundle_cancer_evidence(receipt,target)
 
+    def test_sftp_acquisition_requires_same_full_publisher_assembly_and_native_chain(self):
+        with self.fixture() as (receipt,target):
+            plan=json.loads(receipt.read_text());del plan['jobs']['http-recovery'];receipt.write_text(json.dumps(plan))
+            result=bundle_cancer_evidence(receipt,target);self.assertEqual(result['records'],35)
+            with zipfile.ZipFile(target) as archive:
+                self.assertIn('assembly/completed.json',archive.namelist());self.assertNotIn('http-recovery/completed.json',archive.namelist())
+                model=json.loads(archive.read('assembly/completed.json'))['model']
+                self.assertTrue(model['full_publisher_sha256_verified']);self.assertEqual(model['size'],417571156)
+
     def test_incomplete_nonzero_native_publisher_folds_artifact_or_manifest_refuses(self):
         for fault in ('missing','exit','native','publisher','folds','corrupt','manifest','omit','unsafe'):
             with self.fixture() as (receipt,target):

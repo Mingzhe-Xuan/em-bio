@@ -80,9 +80,9 @@ def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_
 
 def bundle_cancer_evidence(receipt,target,*,persistent_reserve=0,maximum_payload_bytes=None):
     receipt=Path(receipt);target=Path(target);plan=json.loads(receipt.read_text())
-    expected={'http-recovery','assembly'}|{dataset+'-'+stage for dataset in ('cellbench','gse220605') for stage in ('integration','encoding','readout')}
-    if set(plan['jobs'])!=expected or plan['sequential_gpu'] is not True:
-        raise ValueError('All eight sequential complete cancer-native source jobs required')
+    expected={'assembly'}|{dataset+'-'+stage for dataset in ('cellbench','gse220605') for stage in ('integration','encoding','readout')}
+    if set(plan['jobs']) not in (expected,expected|{'http-recovery'}) or plan['sequential_gpu'] is not True:
+        raise ValueError('All seven native/assembly jobs and any declared HTTP source must be complete')
     if target.exists() or target.is_symlink() or target.with_suffix(target.suffix+'.partial').exists():
         raise FileExistsError('Refuse to overwrite existing evidence or incoming package')
     files={'submission.json':receipt,'publisher-assets.json':Path('configs/geneformer-v2-104m-cancer-assets.json'),
