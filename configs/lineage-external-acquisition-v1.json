@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "source_protocol": "configs/lineage-inputs-v1.json", "source": "chspctrack",
+  "dataset_components": ["datasets", "lineage-inputs", "chspctrack"],
+  "connect_timeout": 10, "transfer_max_time": 600, "transient_retries": 2, "retry_max_time": 900,
+  "network": "Direct HTTPS tested inside Slurm with exact version-pinned HEAD; no login-loopback proxy assumed on compute nodes.",
+  "checksum_scope": "Author provides multipart ETag and byte size, no published full SHA. Require HTTPS, If-Match version, exact response size/range, HDF5 structural readability; record first-observed full SHA for future reproduction. Does not modify the separate checksum-required download_file API.",
+  "scope": "Acquire one author-public human HSPC lineage HDF5 and inspect structural metadata only. Expression values, RNA units, clone eligibility and FM compatibility remain unverified; no fitting or superiority claim."
+}
