@@ -1,21 +1,27 @@
 # 当前状态
 
-用户最新指示优先：从生物学问题出发开发具有新意的EM或其他统计算法，不再局限FM替代。目标仍active，尚无确认的新方法/顶会成果。候选见docs/research/em-biological-innovation-v1.md：允许细胞激活/RNA产量变化时，可靠判断细胞比例是否改变。基本混淆和cell-size校正本身是已有知识；必须先逐式核查MEAD、ReDeconv、BLADE、BayesPrism、MuSiC2，候选尚未确认新颖。
+用户最新指示优先：生物学问题驱动、有实质创新的EM或其他统计算法；FM比较不再约束选题。目标仍active，尚无确认的新算法或顶会成果。最近邻/数学/数据审查已写入docs/research/em-biological-innovation-audit-v1.md，并在候选v1顶部标注失效范围。
 
-既有全部正/负结果保留：原生EMixed也优于当前FM管线，普通EM/产率校准/SQUAREM不作新贡献。104M伪混合CellBench经3413全48项数值重放，812662B/89成员全SFTP/SHA采用，内选RMSE0.103347298；GSE0.039429601，两任务适配方向不同均保留。大型104MB部署包尚未完整本地备份，大head/训练特征保留持久服务器。
+本轮已否决任意RNA产量下直接恢复细胞比例的版本：任意内部细胞比例都可通过产量变化对应同一RNA分布，EM/先验不能创造识别信息。BLEND已做逐样本多参考自适应和mixSQP展平求解；MEAD已做组间推断和基因相关性，不能把这些算作创新。静态审查23个固定Gitblob/SHA文件通过，没有运行第三方代码或真实矩阵。
 
-已提交临床3403–3411保留；最近核验3403RUNNING/实际源码6bb153d，其余8项排队，无临床准确率采用。原fea3253提交收据未改写，服务器另存244既有科学Gitblob完全一致、仅4个新独立工具的源码证明。原316M没有新下载作业、完整模型或推理采用。临床native读出/独立重放与新资源获取单元仅本地未发布：8+13项微型测试通过，文件保留，按用户新指示停止扩充这些基线。
+保留待审候选：在明确的参考状态和RNA产量限制下，计算“细胞比例上升”结论的稳健性边界。两基因/三状态微型LP在5个Gamma值上与闭式边界一致，原始/对偶与还原见证通过；Gamma=6存在精确零比例差解释。这只是可行性诊断；LP/敏感性分析/基本非识别性均不称为新算法，没有实际疾病结果或区间覆盖保证。
 
-网络诊断确认本地直连GitHub000而已有SOCKS7897为200。旧31839精确关闭且1080释放；本任务临时配置将服务器127.0.0.1:1080转发至已有本地SOCKS7897，实际HTTPS200/pull成功。专用85751/PID36804/创建1796465191228已精确关闭，诊断确认1080无监听/预期curl7；当前无本任务SSH/SFTP会话。用户AGENTS.md和全局SSH配置未改。用户docs/candidates.md的44行修改保留、不代提交。
+数据审查：DeconvoBuddies论文bulk为10名健康供体/19块组织/110份不同提取或建库样本，无疾病分组；全资源22块/77k snRNA与配对19块/56k分析需区分。41MB bulk正式对象有counts，172MB fullsce为HDF5 ZIP，尚未Slurm加载认证。RNAScope部分类型未标记，两组相邻切片已标记比例常约0.7；不能归一成完整真值。当前包要求R>=4.4，现有私有R4.1.2不能假定兼容。
+
+既有正负实验全部保留：原生EMixed也优于当前FM管线；普通EM/产率校准/SQUAREM不作新贡献。104M伪混合CellBench经3413全部48项重放、812662B/89成员SFTP/SHA采用，内选RMSE0.103347298；GSE0.039429601，适配方向不同均保留。104MB部署包未完整本地备份，大head/训练特征留在持久服务器。
+
+已提交临床3403-3411结果保留。最后10:33UTC核查：3403运行中/实际6bb153d，3404-3411均独立exit0/实际6bb153d；本轮没有复查3403终态，没有采用临床准确率。原fea3253提交收据不改写，244既有科学Gitblob一致的单独执行源码证明保留。临床native读出/重放与publisher获取单元只在本地未发布，8+13微型测试通过；按新指示不扩充这些基线。
+
+本轮无服务器连接、Slurm作业或环境改动。上轮任务专用代理85751/PID36804/创建1796465191228已精确关闭、1080释放；任务临时1080->本地SOCKS7897方案此前通过HTTPS200/pull，用户AGENTS和全局SSH配置未改。用户docs/candidates.md的44行diff原样保留，不代提交。
 
 # 当前计划
 
-1. 优先近邻数学排重和独立测量可得性，允许EM或更适合的统计算法；FM比较仅作可选证据。候选聚焦状态变化下比例差检验、弱识别推断及少量独立计数锚定；若已有同等方法则淘汰。
-2. 先证明什么可识别，不能用先验/正则制造信息。评估假阳性、控制错误率后的功效、覆盖/宽度和无法判断比例；仅改善RMSE或给出无用宽区间不算成功。
-3. 审查Kang IFN原始计数/供体/处理用于受控伪混合，明确不是物理bulk真值；DeconvoBuddies的bulk/snRNA及数字计数表作外部候选，保留相邻切片/估计误差。Morandini重叠门控分母未认证，不能当叶细胞比例真值。
-4. 新方法先小型可证伪验证再扩大实验。此前未发布native/acquisition源码留待后用，不再追加对应作业；3404–3411已全部独立exit0/实际6bb153d，尚无准确率采用，3403仍离线运行并保存持久产物。下一次网络期先按记录修复路线启动单一专用会话和端到端检查，既有85751已关闭/1080释放。
+1. 不能把否决的自由产量模型再当可估计模型，也不以BLEND+MEAD、EM+conformal或标准LP包装创新。继续审查参考适配后、与分组相关的状态误差下是否有尚未解决且可测的推断问题；若最近邻同等覆盖或只剩标准技术应用，则淘汰算法候选。
+2. 先核实可用独立测量给出的状态/产量/检测误差限制；缺少绝对RNA校准时只能明确报告敏感性曲线。疾病激活命题必须有适用的外部生物学验证，健康DLPFC只能检验测量偏差；Kang构造混合不冒充物理bulk真值。
+3. 若能通过创新与数据门槛，研究共享未知参考/产量、有限供体及不完整计数的有效推断，明确弱识别时哪些目标仍有功效；覆盖/错误率/宽度/无法判断均报告。不要用强先验、UMI总量或切片归一化制造信息。
+4. 数学可行性与最近邻审核先于新代码和大规模实验。真实生物矩阵、真实模型及批量处理仅Slurm；保留现有临床离线产物和全部实验记录。下一服务器期先记录用途、单一代理端到端健康与lockedpull，再核实精确作业状态；不为扩充FM而提交新作业。
 
-模块边界保持data来源/角色、models统计模型/求解、evaluation推断与数值核查、infrastructure存储/来源/不透明传输、scripts为Slurm入口。真实模型/生物矩阵/批量哈希均Slurm，本地仅微型合成测试、不透明字节和JSON标量。
+模块边界保持data来源/角色、models统计模型/求解、evaluation推断与数值核查、infrastructure存储/来源/不透明传输、scripts为Slurm入口。本轮只修改研究文档与过程日志；未发布的临床源码和README改动继续保留。
 
 # 变更记录
 
@@ -297,3 +303,9 @@
 - 2026-12-05T10:34:30.392482+00:00 Finalmetadataupdatebeforeproxyclose:3404-3411all8nativeinput/oracle/encodingjobs independentlyexit0 underactual6bb153d,10:12:10-10:14:07UTC; noaccuracyfitting/evidenceadoptionclaimed.3403CPUclassicstillRUNNING24:26at10:33UTC, offlineandpersistent. Priorityremainsnewbiologicallymotivatedstatisticalmethod, notadditionalFMcomparison.
 
 - 2026-12-05T10:35:26.093493+00:00 Networkperiodclosedwithrealresearchprogress:completed104M8foldindependentauditadopted; userredirectedprioritytobiologicalnovelstatisticalmethod, candidate/priorart/data/stopcriteria documented. Exact85751closed/1080released; noordinarytaskconnections. Goalactiveandincomplete, nooriginality/topconferenceclaim.
+
+- 2026-12-05T10:37:38.176078+00:00 Newgoalturnstart:previousgoalturnclassifiedPROGRESS(full104M8fold48checkauditadopted, verifiednetworkpathrepair, userrequestedbiologicalinnovationdirection/priorartconstraintsdocumented). Currentphaseclosest-methodfullmathematicalauditandtinyanalyticfeasibility, noextraFMjobs. MEADfullarxivHTMLnowaccessible, inspectactualhomogeneouspopulation/independenceassumptions andinferenceclaims; primarypaper/codenearneighborsbeforemodelimplementation. Existingunpublishedunits/usercandidatesremainuntouched.
+
+- 2026-12-05T11:12:05.156410+00:00 最近邻逐式审查进入第二个微型数学检查：BLEND已覆盖自适应参考与展平凸优化，MEAD已覆盖组间比例推断；自由RNA产量模型不具备识别性，淘汰直接恢复细胞比例的版本。DLPFC供体/技术重复/未标记细胞限制已核实，不能单独充当疾病激活真值。下一步检验一个有界假设下的结论稳健性诊断；基础LP变换及敏感性分析不作为新算法声明，仍需实质创新与现实可测假设。未连接服务器或提交新作业。
+
+- 2026-12-05T11:18:15.671182+00:00 完成最近邻/可识别性/数据角色审查并调整当前快照；原变更记录全部保留。否决自由RNA产量恢复版本，BLEND/MEAD等覆盖内容剔除。两个微型理论检查单元通过但不声明原创算法；新问题收窄为有界生物扰动下的结论稳健性，真实约束/新颖方法/疾病验证仍未通过。未连接服务器、未扩充FM。下一步继续实质创新与可测假设筛选。
