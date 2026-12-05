@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "Independent theoretical/data-feasibility candidate only, no birth-death fitter implemented.",
+  "biological_target": "Separate state conversion, net growth and birth/death turnover using clone-level information beyond normalized RNA proportions.",
+  "base_model": {"initial_cells_per_clone": 1, "independent_cells": true, "constant_birth_and_death_rates": true, "known_elapsed_time": true},
+  "optional_observation_designs": [
+    {"id": "full-catalog-known-sampling", "initial_clone_catalog": "all", "sampling_probability": "known_type_independent", "zero_clones_observed": true},
+    {"id": "positive-only-known-sampling", "initial_clone_catalog": "unavailable", "sampling_probability": "known_type_independent", "zero_clones_observed": false},
+    {"id": "full-catalog-unknown-sampling", "initial_clone_catalog": "all", "sampling_probability": "unknown", "zero_clones_observed": true},
+    {"id": "destructive-multiple-timepoints", "initial_clone_catalog": "requires_audit", "sampling_probability": "requires_audit", "early_observed_cells_removed": true, "zero_clones_observed": "requires_audit"}
+  ],
+  "required_controls": ["same_net_growth_different_turnover", "positive_only_truncation", "sampling_uncertainty", "initial_clone_size_uncertainty", "type_dependent_sampling", "same_likelihood_direct_solver"],
+  "preserve": ["all_previous_cell_pool_variants", "original_EM_defaults", "all_failures"],
+  "claims_not_established": ["method_novelty", "real_data_readiness", "finite_sample_precision", "multi_state_identifiability", "EM_or_FM_superiority"]
+}

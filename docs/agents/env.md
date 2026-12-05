@@ -96,3 +96,5 @@ ST 依赖追加计划：复用已记录 .venv-fm，通过 install_fm_runtime.py 
 - 2026-12-04T14:57Z：本轮审计复用既有服务器私有.venv-emixed-r（R4.1.2、BLAS/LAPACK3.10.0，3211验收）及CPU.venv，不安装任何依赖或修改全局R/Python。微型本地R4.5.2测试只用base R，子进程LC_ALL=C；脚本输出原UTF文本元数据，真实矩阵只Slurm。
 
 - 2026-12-05T03:36:29.360398+00:00 No environment created or packages installed this phase. Server authorNNLS3301/3302 reuse exact existing .venv-gf without GPU; package3300 uses existing .venv. Local tiny architecture tests reuse F:/Anaconda Python, disable optional unrelated Transformers backends with process-local USE_TF=0/USE_FLAX=0 for the rerun only; no global environment setting changes. No genuine bio data/model tensor parsing locally.
+
+- 2026-12-05T14:27:07.788918+00:00 Lineage source uses existing numpy/scipy/pandas/h5py only; no new environment created or packages installed. LocalF:/Anaconda/python.exe tinyfixturespasswithpandasoptionalacceleratorversionwarnings. Serverjobswillreuseexistingtask.venvandrecordactual4packageversionsintheirimmutableconfig;h5pyreadsonlyobs,notRNA-X. Actuallargehashes/biologicaltableworkmustSlurm.

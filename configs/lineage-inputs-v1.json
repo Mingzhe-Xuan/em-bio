@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "larry_invitro": {
+      "primary_paper": "https://doi.org/10.1126/science.aaw3381",
+      "author_readme_git_blob": "48cae942ca31d00697649efde3d24ef95b9ac605",
+      "assets": [
+        {"name": "clone.mtx.gz", "size": 197714, "url": "https://kleintools.hms.harvard.edu/paper_websites/state_fate2020/stateFate_inVitro_clone_matrix.mtx.gz", "etag": "\"30452-5a64138351e91\""},
+        {"name": "metadata.txt.gz", "size": 2214511, "url": "https://kleintools.hms.harvard.edu/paper_websites/state_fate2020/stateFate_inVitro_metadata.txt.gz", "etag": "\"21ca6f-5a64138397bef\""}
+      ],
+      "columns": {"clone": null, "experiment": "Starting population", "time": "Time point", "well": "Well", "library": "Library", "state": "Cell type annotation"},
+      "conditional_net_growth_check": {"times": [2, 4, 6], "harvest_fractions": [0.5, 0.3, 1.0], "capture_assumption": "common_unknown", "scope": "All wells pooled within starting population; protocol sampling fractions, not verified effective scRNA/barcode recovery. No true rate accuracy established."}
+    },
+    "chspctrack": {
+      "primary_paper": "https://doi.org/10.1182/blood.2026033834",
+      "geo": "GSE334867",
+      "author_code_tree": "3a4b7d24f58441264daf920fa6311d85abb2f012",
+      "author_clone_class_git_blob": "4692811a78a75f7ed2bc1649cc34a1231826d56a",
+      "assets": [{"name": "cells.h5ad", "size": 2640664779, "url": "https://chspctrack.s3.amazonaws.com/cHSPCTrack/cells_with_clone_info.h5ad", "etag": "\"0f9a4f81270476b686e7a9237e2a7866-158\""}],
+      "columns": {"clone": "clone_exp_id", "experiment": "exp_id", "condition": "condition", "time": "sample_day_as_int", "state": "cell_type"},
+      "missing_clone_labels": ["", "nan", "None", "unknown"],
+      "conditional_net_growth_check": null,
+      "scope": "Read obs only, no X or RNA matrix loading. Check singleton inclusion, times/conditions, clone mapping and calibration availability before any dynamics fit. ETag is an object version check, not a published SHA-256."
+    }
+  },
+  "scope": "Input and observation-design audit only. Source sizes/ETags pinned from author HTTPS HEAD/S3 catalog; compute full local SHA on Slurm. No true mechanism labels or model novelty certified."
+}

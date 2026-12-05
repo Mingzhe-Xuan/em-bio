@@ -1,0 +1,9 @@
+# Real lineage input audit
+
+`run_audit.py --source {larry_invitro,chspctrack} --inputs DIR ...` is Slurm-only and validates the immutable submitted source, versioned source plan, full input sizes/SHA-256 and private persistent storage. It writes complete schema/design summaries, clone count summaries and, only for the separately configured LARRY assumption, conditional net-growth diagnostics. No FM training or gene-expression matrix loading occurs.
+
+`inspect_inputs.py` handles the binary LARRY clone matrix plus positionally aligned cell metadata, and the cHSPCTrack HDF5 `obs` group. It explicitly reports multi-clone membership, missing labels, singletons and metadata groups. No minimum clone-size or cross-time-presence filter is applied. An absence of singleton labels in the released data would be a design limitation, not permission to invent them. cHSPCTrack raw RNA `X` is never accessed. AnnData's categorical encoding is decoded without executing author code/pickles.
+
+Inputs are acquired separately under the task's persistent data root using the author HTTPS links and pinned ETags/sizes in [the protocol](../../configs/lineage-inputs-v1.json). Large HDF5 objects stay on the server and are never committed to Git. Full hashes are recorded by the Slurm job; multipart S3 ETags are not SHA-256 checksums. Data source and prior-method audit is documented in [the hypothesis](../../docs/research/lineage-turnover-hypothesis-v1.md).
+
+Conditional LARRY estimates assume the harvest design fractions, identical rates between intervals and common effective scRNA/barcode capture. Such estimates are **not** independently validated biological rates. A simple total-cell first-moment control is always included beside the factorial-moment formula. Real multi-state fitting is not attempted under a symmetric two-state assumption without evidence.
