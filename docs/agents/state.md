@@ -8,22 +8,22 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 跨平台参考/校准偏移阶段已完成并采用。Slurm3241审计确认636库、13,880共同基因及缺失的SORTseq15pg/H1975纯组；3243–3247在fccd836全部exit0，四组方法各80训练/160目标折及全证据打包完成。SFTP84,921,392B/1,985成员全部SHA通过，2,880标量分数完整。四条件校准EM宏RMSE0.077344–0.083250，State600M固定full0.088296–0.095765、内选0.094992–0.101582。个别技术折会输，参考变化具有方向性；匹配库数未匹配分子深度，不能当因果或独立生物学结论。6,920个EM拟合全部收敛，最大FW gap2.168e-9。固定强视图、全部控制和负结果保留；本轮未重跑作者默认EMixed80/160，RNA目标重合不当新算法。
 
-Slurm3242先逐SHA重校并将88个癌症104M分片复制到私有RAM；随后SFTP实际推进到102/200正式分片、213,909,504B，当前首缺100号、零前缀（197/198早已存在）。完整417,571,156B模型尚未采用，仍须全部分片、Slurm组装/publisher SHA和原生oracle后编码。原缓存/旧部分前缀保留；首次上传put/reput错误已修复，新增会话间让出标记维持单普通连接。403及一次bannerEOF经端到端200诊断后复用原holder，未盲重启。
+癌症104M恢复阶段：六小时后同节点的旧RAM根目录已消失，不能沿用历史102/200进度。Slurm3248已重新校验原持久缓存88个分片并复制至cache/gfcancer-durable-v1/parts，全部元数据SFTP/SHA采用。新持久缓存SFTP已推进至101个正式分片及99号上传返回成功、尚待下一次哈希发布。完整417,571,156B模型仍未采用。固定资源恢复预算保留4GiB，加完整双副本、512MiB结果/ZIP与64MiB临时空间；其他实验默认8GiB保护不变。原缓存不删，模型须全量publisher SHA及原生oracle后编码。
 
 真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
 # 当前计划
 
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
-2. 下一阶段从100号恢复癌症104M分片，保留全模型SHA/原生oracle门禁；再完成原316M与训练内伪混合/作者任务适配。两数据集间最多一个GPU并发，所有实际矩阵处理、编码、拟合均Slurm。
+2. 从新持久缓存继续恢复癌症104M分片，保留全模型SHA/原生oracle门禁；补齐训练内伪混合强基线及原316M范围。已冻结伪混合预算：1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准；不得拿EM输出当教师。先验收完整8/6折原表达控制，再接原生编码。两数据集间最多一个GPU并发，实际矩阵生成、编码、拟合均Slurm。
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
-5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；维持持久盘8GiB底线，不覆盖其他任务环境、数据或结果。
+5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
 6. 本阶段代理74453及精确本地PID58664/child55612已关闭，Guqq2的1080无监听/curl拒绝7已验证，emfm队列0。科学源码与报告e296fc1已发布且服务器pull；此次结束记录仅文档再提交，下阶段业务前必须pull最新。已采用的RAM实验/证据副本暂保留供精确allowlist清理，癌症未完成分片不得删除。持久盘最后实测8,319,201,280B、RAM130,138,443,776B，继续用已验证私有RAM输出，不降低8GiB默认保护。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current goal turn: previous turn classified as progress (all3243-3247 real80/160 comparisons and1985-member SFTP evidence adopted; no blocker audit). Enter domain-matched104M model completion and train-only pseudomixture adaptation. First revalidate closed1080 and current102-part RAM cache, resume canonical SFTP with source/prefix/fullSHA gates. Independently freeze stronger adaptation budget before new outcomes. Modules: data/pseudomixture for explicit train-only source sampling and target semantics; models for standard supervised heads; existing native encoder infrastructure/Slurm scripts; tiny synthetic tests and module READMEs. Do not claim new EM or drop316M/drug/clinical scope.
+Current goal turn: active and making implementation/resource progress, not a completed paper. Dedicated holder47562 is running; uploader83204 exited after advancing canonical bytes, with a banner EOF before its next ordinary connection. Diagnose end-to-end health before reusing the holder and resuming. Complete tiny full8/6 pseudo-controller tests, publish locally edited code, then submit actual raw-control runs viaSlurm. Native pseudo controls and cancer104M still require their own successful actual runs and complete artifact adoption. Modules remain data/pseudomixture+task roles, models/synthetic_readout and Slurm orchestration; no local real biological arrays or delegated agents.
 
 # 变更记录
 
@@ -219,3 +219,5 @@ Current goal turn: previous turn classified as progress (all3243-3247 real80/160
 - 2026-12-04T18:59:31.080551+00:00 Enter cancer104M and stronger adaptation stage. Previous turn materially progressed full shifted evidence; current worktree4f7b3c1 plus unchanged user44-line candidates diff. No live SSH/process is being assumed from old state. First diagnostic confirms1080 release, then fresh dedicated holder and end-to-end health/pull before resource resume. Pseudomixture design must use training-only pure/label rows, preserve original6/8folds and fair calibration budget; no new scores observed.
 
 - 2026-12-05T00:44:17.099848+00:00 Storage plan materially revised from evidence: node42 same but all prior task RAM roots disappeared after6h;102-part snapshot no longer current. Generic8GiB guard was our earlier multi-resource estimate, not AGENTS/user requirement. Single417MB native model plus complete duplicate parts/results has a bounded<1.5GiB growth and actualpersistent8.29GB; use a separate4GiB-reserved durable recovery plan rather than repeat volatile uploads or delete unknown data. Other experiment8GiB guards unchanged. Validate new budget, publish/pull, Slurm-rehash old persistent parts, then SFTP missing bytes into durable cache.
+
+- 2026-12-05T01:05:53.818215+00:00 Entered full synthetic-supervision control stage. Implemented/tested train-only generator, standard MLP and complete original8/6 orchestration with no outer-target leakage in tiny tests; native pseudo integration still pending. Sole proxy diagnosis after bannerEOF was HTTP200, so holder47562 was reused; cancer transfer now targets durable cache. Next publish reviewed source and submit actual raw controls sequentially viaSlurm, while preserving full cancer model adoption/oracle gates.
