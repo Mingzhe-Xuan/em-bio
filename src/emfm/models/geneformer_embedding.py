@@ -3,6 +3,14 @@ import json
 from pathlib import Path
 
 
+def native_variant_shape(variant):
+    shapes={'Geneformer-V1-10M':('V1',(6,256,2048,25426)),
+            'Geneformer-V2-104M_CLcancer':('V2',(12,768,4096,20275)),
+            'Geneformer-V2-316M':('V2',(18,1152,4096,20275))}
+    if variant not in shapes:raise ValueError('Exact supported pinned publisher variant required')
+    return shapes[variant]
+
+
 def strict_load_publisher_tensors(model, weights):
     import torch
     preserved=[]
@@ -48,8 +56,8 @@ def load_native_geneformer(model_directory, asset_manifest, device='cuda'):
     directory=Path(model_directory);manifest=json.loads(Path(asset_manifest).read_text());checked={}
     if (manifest['repository']!='ctheodoris/Geneformer'
             or manifest['revision']!='1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5'
-            or manifest['variant'] not in ('Geneformer-V1-10M','Geneformer-V2-104M_CLcancer')):
-        raise ValueError('Exact pinned original or cancer-domain Geneformer publisher assets required')
+            or manifest['variant'] not in ('Geneformer-V1-10M','Geneformer-V2-104M_CLcancer','Geneformer-V2-316M')):
+        raise ValueError('Exact pinned supported Geneformer publisher assets required')
     for row in manifest['assets']:
         if Path(row['filename']).name!=row['filename'] or row['filename'] in checked:raise ValueError('Unique safe asset names required')
         p=directory/row['filename']
@@ -59,7 +67,7 @@ def load_native_geneformer(model_directory, asset_manifest, device='cuda'):
     if not {'model.safetensors','config.json'}<=set(checked):raise ValueError('Complete publisher architecture and weights required')
     config=BertConfig.from_json_file(str(directory/'config.json'));config.output_hidden_states=True;config.output_attentions=False
     shape=(config.num_hidden_layers,config.hidden_size,config.max_position_embeddings,config.vocab_size)
-    wanted=(6,256,2048,25426) if manifest['variant']=='Geneformer-V1-10M' else (12,768,4096,20275)
+    _,wanted=native_variant_shape(manifest['variant'])
     if config.architectures!=['BertForMaskedLM'] or shape!=wanted:raise ValueError('Exact publisher native architecture required')
     model=BertForMaskedLM(config);weights=load_file(str(directory/'model.safetensors'),device='cpu')
     record=strict_load_publisher_tensors(model,weights);del weights

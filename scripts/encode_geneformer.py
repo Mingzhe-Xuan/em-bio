@@ -40,7 +40,7 @@ def main():
     torch.cuda.synchronize();encode_started=perf_counter()
     views=extract_native_geneformer(model,data,tokenizer,version,batch_size=args.batch_size,layer_offsets=(0,-1))
     torch.cuda.synchronize();encoding_seconds=perf_counter()-encode_started
-    validate_embedding_axes(views,axes,version)
+    validate_embedding_axes(views,axes,version,loading.get('variant'))
     differences={}
     for name,reference in replay.items():
         actual=views[name][:len(reference)]

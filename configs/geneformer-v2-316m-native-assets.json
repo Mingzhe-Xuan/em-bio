@@ -1,0 +1,25 @@
+{
+  "repository": "ctheodoris/Geneformer",
+  "revision": "1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5",
+  "hash_source": "Pinned official Hugging Face API LFS SHA256; small config Git blob SHA1 validated before deriving SHA256",
+  "assets": [
+    {
+      "filename": "model.safetensors",
+      "size": 1265455076,
+      "sha256": "965ceccea81953d362081ef3843560a0e4fef88d396c28017881f1e94b1246f3",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/model.safetensors",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/model.safetensors",
+      "publisher_git_blob_sha1": "f9c0c25c4a1df80ddc1455def715a9856152882c"
+    },
+    {
+      "filename": "config.json",
+      "size": 591,
+      "sha256": "2cc4af3442644e84af71814a607b61c958d7b4e5ebde6791ab77b5f534ac6f6e",
+      "url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/config.json",
+      "publisher_url": "https://huggingface.co/ctheodoris/Geneformer/resolve/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/Geneformer-V2-316M/config.json",
+      "publisher_git_blob_sha1": "6bc648aa565eabb748a6a43ee4def5032a0d5237"
+    }
+  ],
+  "scope": "Exact original316M native architecture/weights; tokenizer resources verified by the separate complete native source manifest. Resource provenance only, no runtime or accuracy claim.",
+  "variant": "Geneformer-V2-316M"
+}

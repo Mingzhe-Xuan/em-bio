@@ -33,9 +33,14 @@ def native_view_names(version):
     return tuple(mode+'-'+layer for layer in ('last','penultimate') for mode in modes)
 
 
-def validate_embedding_axes(views,axes,version):
+def validate_embedding_axes(views,axes,version,variant=None):
     ids=np.asarray(axes['sample_ids']);kinds=np.asarray(axes['kinds'])
     width=256 if version=='V1' else 768
+    if variant is not None:
+        from emfm.models.geneformer_embedding import native_variant_shape
+        expected,shape=native_variant_shape(variant)
+        if expected!=version:raise ValueError('Exact native publisher/tokenizer version required')
+        width=shape[1]
     if (ids.ndim!=1 or len(ids)<1 or len(set(ids.tolist()))!=len(ids) or any(not str(x).strip() for x in ids)
             or kinds.shape!=ids.shape or not set(kinds.tolist())<=set(('measured','reference-pooled'))
             or set(views)!=set(native_view_names(version))):
@@ -60,7 +65,8 @@ def verify_native_gate(directory,input_done,asset_manifest,input_ids):
         raise ValueError('Same complete inputs/publisher and all-view native integration required')
     with np.load(Path(directory)/'native_replay.npz',allow_pickle=False) as saved:
         replay={k:saved[k] for k in saved.files}
-    validate_embedding_axes(replay,{'sample_ids':config['sample_ids'],'kinds':['measured']*len(config['sample_ids'])},version)
+    variant=json.loads(Path(asset_manifest).read_text()).get('variant')
+    validate_embedding_axes(replay,{'sample_ids':config['sample_ids'],'kinds':['measured']*len(config['sample_ids'])},version,variant)
     for value in done['maximum_native_loader_difference'].values():
         if not np.isfinite(value) or value<0 or value>1e-4:
             raise ValueError('Native replay must retain the fixed numerical tolerance')
@@ -73,7 +79,8 @@ def load_embedding_cache(directory):
         raise ValueError('Complete label-free embedding cache and replay required')
     with np.load(Path(directory)/'axes.npz',allow_pickle=False) as saved:axes={k:saved[k] for k in saved.files}
     with np.load(Path(directory)/'embeddings.npz',allow_pickle=False) as saved:views={k:saved[k] for k in saved.files}
-    validate_embedding_axes(views,axes,config['model_version'])
+    loading=json.loads((Path(directory)/'loading.json').read_text())
+    validate_embedding_axes(views,axes,config['model_version'],loading.get('variant'))
     if (config['dataset'] not in ('cellbench','gse220605') or len(axes['sample_ids'])!=done['total_samples']
             or int(np.sum(axes['kinds']=='measured'))!=done['measured_samples']
             or int(np.sum(axes['kinds']=='reference-pooled'))!=done['pure_reference_pools']):
