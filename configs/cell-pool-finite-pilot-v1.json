@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Finite-sample feasibility pilot, not biological accuracy or a novel-method claim. Fixed reference and known oracle calibration shared by calibrated controls. All failures retained.",
+  "reference": [[0.85, 0.2], [0.15, 0.8]],
+  "pool_size": 2,
+  "depths": [12],
+  "training_pool_numbers": [64, 256],
+  "query_pool_number": 128,
+  "replicates": 5,
+  "seed": 2026120501,
+  "compress_duplicate_rows": true,
+  "mean_relative_yields": [4.0, 1.0],
+  "load_distribution": {"relative_loads": [[0.25, 1.75], [1.0]], "probabilities": [[0.5, 0.5], [1.0]]},
+  "populations": [
+    {"id": "iid", "type_count_probabilities": [0.64, 0.32, 0.04]},
+    {"id": "clumped", "type_count_probabilities": [0.56, 0.28, 0.16]}
+  ],
+  "variants": [
+    {"id": "original-mean-fixed1", "method": "em", "settings": {"observation_model": "mean_only", "learn_rna_yields": false}},
+    {"id": "shared-iid", "method": "em", "settings": {}},
+    {"id": "shared-free", "method": "em", "settings": {"cell_count_prior": "unrestricted"}},
+    {"id": "calibrated-iid-uniform", "method": "em", "settings": {"rna_yield_variation": "cell_specific"}},
+    {"id": "calibrated-free-uniform", "method": "em", "settings": {"rna_yield_variation": "cell_specific", "cell_count_prior": "unrestricted"}},
+    {"id": "calibrated-free-moment-em", "method": "em", "initialization": "moments", "settings": {"rna_yield_variation": "cell_specific", "cell_count_prior": "unrestricted"}},
+    {"id": "calibrated-free-raw-moments", "method": "moment", "initialization": "moments", "settings": {"rna_yield_variation": "cell_specific", "cell_count_prior": "unrestricted"}},
+    {"id": "calibrated-iid-uniform-direct", "method": "direct", "settings": {"rna_yield_variation": "cell_specific"}},
+    {"id": "calibrated-free-uniform-direct", "method": "direct", "settings": {"rna_yield_variation": "cell_specific", "cell_count_prior": "unrestricted"}},
+    {"id": "calibrated-free-moment-direct", "method": "direct", "initialization": "moments", "settings": {"rna_yield_variation": "cell_specific", "cell_count_prior": "unrestricted"}}
+  ],
+  "options": {
+    "em": {"max_iterations": 1000, "tolerance": 1e-8, "log_yield_bound": 12.0, "max_states": 50000},
+    "direct": {"max_iterations": 1000, "tolerance": 1e-12, "log_yield_bound": 12.0},
+    "moments": {"grid_points": 129},
+    "equivalent_tolerance": 1e-7
+  },
+  "selection": "Training likelihood only; never use known population or query latent labels to select candidates. No fallback when empirical moments infeasible. Same start and yield box for each EM/direct comparison, optimizer stopping rules reported separately."
+}
