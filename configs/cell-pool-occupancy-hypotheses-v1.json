@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "Exact theoretical counterexample protocol; uncertain occupancy is not implemented in the EM fitter and must still raise explicitly.",
+  "observation": "Read depths conditioned on design, no calibrated RNA-total/depth observation. Positive RNA loads, fixed type reference, independent identical conditional load laws in every model. Pure-type pools have identical normalized gene probabilities regardless of one/two cells.",
+  "rna_yields": [4.0, 1.0],
+  "reference_parent": "configs/cell-pool-finite-pilot-v1.json",
+  "coarse_RNA_support_order": ["pure_B", "mixed_AB", "pure_A"],
+  "coarse_RNA_probabilities_exact": ["7/10", "1/5", "1/10"],
+  "models": [
+    {"id": "known-two-control", "states": [[0, 2], [1, 1], [2, 0]], "probabilities_exact": ["7/10", "1/5", "1/10"]},
+    {"id": "pure-singletons", "states": [[0, 1], [1, 1], [1, 0]], "probabilities_exact": ["7/10", "1/5", "1/10"]},
+    {"id": "lower-cell-fraction", "states": [[0, 2], [1, 1], [1, 0]], "probabilities_exact": ["7/10", "1/5", "1/10"]},
+    {"id": "upper-cell-fraction", "states": [[0, 1], [1, 1], [2, 0]], "probabilities_exact": ["7/10", "1/5", "1/10"]}
+  ],
+  "independent_thinning_control": {"type_A_probability_exact": "1/5", "per_slot_sort_success_exact": "4/5", "condition_on": "nonempty pool", "cell_type_independent_occupancy": true},
+  "estimands": ["E[N_A]/E[N_A+N_B] among retained pools", "E[N_A/(N_A+N_B)] among retained pools"],
+  "scope": "Neither estimand automatically equals the preselection biological population. No claim of novel missing-data bounds or that unconditioned calibrated UMI totals carry no information."
+}
