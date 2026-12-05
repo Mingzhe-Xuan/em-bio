@@ -18,20 +18,20 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 # 当前计划
 
-当前执行阶段：补齐原作者316M与更强适配。3353已验证并仅清理288个冗余正式传输分片602,120,532B，六份完整证据SFTP采用，模型、清单、未完成前缀和科学产物保留。最新可用5,927,862,272B分别满足原316M或GSE104伪混合预算，不能并发占用；优先原316M单副本续传与原生比较。完整本地1,265,455,076B原316M及591B配置SHA已核验，已有16,121,856B服务器前缀仍须Slurm全前缀SHA后reput。新prefix/adoption入口及预算5项检查通过，源码发布后启动，当前无316M科学结果。
+当前执行阶段：强适配与真实外部验证。3353仅清理288个冗余正式传输分片602,120,532B，六份完整证据采用，模型、清单、前缀及科学产物保留。原316M在3354–3357通过全前缀SHA，已推进到35,258,368B；11327因Vlab断连/bannerEOF终止，保留全部前缀，不再盲试，也没有316M科学结果。现有代理31819端到端200复用，3364癌症104M原六折伪混合监督已实际RUNNING，协议与代码来源363f112未变；原CellBench八折仍待预算与执行。3365临床原始流式156×8身份门禁已通过，七份全部证据采用、六折角色冻结，预测器尚未实现/运行。
 
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
 2. 癌症104M模型和完整冻结8/6比较已全部采用；继续癌症训练内伪混合/作者适配及原316M范围。已冻结伪混合预算1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准，不能拿EM当教师。raw/V1控制已完成，新的实际输出须先核查逐字节存储预算、减少冗余传输缓存，不能写RAM避开门禁。两数据集最多一个GPU并发，实际矩阵处理均Slurm。
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 本阶段所有普通连接及专用代理5878均已关闭。3338–3344、3347–3349全部exit0，147/335成员结果全采用，无本任务排队作业。已核验精确PID440及启动时间后关闭持有进程，Guqq2回环1080无监听、curl预期退出7；未终止其他会话。服务器已pull报告284ea0b，最终实测可用5,425,664,000B、正式模型及200规范分片保留。下一阶段须新记录连接用途及资源预算，原生权重、作者重放和较强旧方法都保留。
+6. 上一阶段5878已精确关闭/1080释放；本阶段唯一31819保留，PID23740/创建1796451244260，端到端200后复用，普通10298已关闭。3364GPU仍在运行阶段，3365CPU已exit0并全证据采用；没有316M传输控制器或其他普通连接。来源3c2e9ed新增独立审计，不改变已加载的3364原生代码/科学配置。结束本网络工作期再精确关闭当前持有进程并检查1080，禁止为换连接而重启健康代理。
 
 7. 部分门控固定协议/完整六折已完成，14项微型测试25.231s及完整结果报告校验通过。保留原EMixed/充分收敛权重与原完整校准重放；下一步若继续，应研究真实不完整监督下的噪声敏感性、可识别范围和拒绝点估计，而不是挑完整信息面板。基本秩条件不是新定理，没有同信息FM对照或真实分母/覆盖认证前不作新优势/临床结论。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current phase: prior full evidence adopted;3353 removedonly602120532B verifiedredundantmodelparts, sixproofrecords adopted, localfull316publisherSHA verified. Sole31819running, noordinaryconnection orqueuedownjob. Neworiginal316prefix/adoption5checks pass, publication/Slurmprefix/SFTPresume next. Goalactive; no actual316science, strongadaptation/externalbiology/novelty unresolved.
+Current phase:3353pruning and3354-3357prefix proofs adopted; original31635258368Bretained,11327terminalnetworkfailure,no modelscore. Sole31819healthy;3364cancer104pseudo liveRUNNING lastverified13:45/twofolds, no scoresadopted.3365external156x8originalreadoutidentity gate/all7records adopted, no externalprediction yet. Goalactive; original8foldstrongadaptation/316/externalmodelcomparison/novelty stillunresolved.
 
 # 变更记录
 
@@ -279,3 +279,5 @@ Current phase: prior full evidence adopted;3353 removedonly602120532B verifiedre
 - 2026-12-05T06:35:16.982292+00:00 Original316resourcephase pausedatnetwork stop, notgoalpause:3354-3357 exit0, fullprefix35258368B SHA a1ecc... verified andproofSFTP, nativeattempt3 ended255;11327 terminal1 atnextbannerEOF. No pendingprefixjob or ordinaryconnection, sole31819stilltoolrunning. Preserveallbytes/config andactualfullmodel/nativegate requirements. Reviewlessons, diagnoseexistingholder once; then prioritizealreadyavailablecancer104 original6foldpseudo control while316transportunresolved. Original8foldand316remainin scope.
 
 - 2026-12-05T06:48:49.741684+00:00 Entered clinicalobservabletarget-audit stage: prospectivesource/6fold/label-budgetprotocol andauditmodule5tinychecks pass. ActualSlurmR/156x8identitygate pending, no newclinicalprediction/novelty claim. Original3364alreadyRUNNINGsource363, onlyindependentnewauditfiles/docsadded; nativecontroller/scienceconfigsunchanged. Nextpublish/pull newauditunit, submitshortCPUgate alongsideoneallocatedGPU, adoptallsmallevidence; no316transferconcurrentwith104outputgrowth.
+
+- 2026-12-05T07:02:54.859059+00:00 Clinicalgate3365complete/fulladoption, independentrawobservabletarget nowcertifiedbyexactoriginalpercentidentity (notleafproportions). Single-native replay packaging4tinychecks9.323s ready; alloriginalsourceSHA/full6foldviews/checkpoints retained, trainingfeaturecaches explicitlyserver-only. Nextpublish/pullthenafterok3364Slurmpackage, frozenHEADwhilequeuedpackager; currentstrongmodelresultsunadopted. Sole31819reused, noordinarychannel, original316transferstillstopped35MBverifiedprefix.
