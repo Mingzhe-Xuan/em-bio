@@ -1,0 +1,8 @@
+{
+  "dataset": "morandini-raw-flow-observables",
+  "protocol": "configs/clinical-flow-observables-v1.json",
+  "protocol_sha256": "36fc3cabc91171152fb6ccec789949561e9220be1de642e06fd1bcc09a2b153c",
+  "input_directory": "/data/users/xmz/em-bio/runs/clinical-flow-inputs/morandini_original_flow_inputs_20261205_v2",
+  "input_config_sha256": "119a2cf4bd9c1f78e531633575aab569bc5a05462aab40fd66fad4cbaea69fcb",
+  "scope": "Label-free native input preparation: original156measured RNA rows,114individual external reference rows and6raw-count reference pools. Preserve distinct row kinds, gene axes and literal source identity. No observed flow targets or subject metadata become native model inputs; external reference class labels only define explicitly named reference pools."
+}

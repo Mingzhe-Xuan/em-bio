@@ -33,8 +33,11 @@ def native_view_names(version):
     return tuple(mode+'-'+layer for layer in ('last','penultimate') for mode in modes)
 
 
-def validate_embedding_axes(views,axes,version,variant=None):
+def validate_embedding_axes(views,axes,version,variant=None,*,allow_individual_references=False):
     ids=np.asarray(axes['sample_ids']);kinds=np.asarray(axes['kinds'])
+    allowed={'measured','reference-pooled'}
+    if type(allow_individual_references) is not bool:raise ValueError('Explicit individual-reference row-kind policy required')
+    if allow_individual_references:allowed.add('reference-individual')
     width=256 if version=='V1' else 768
     if variant is not None:
         from emfm.models.geneformer_embedding import native_variant_shape
@@ -42,7 +45,7 @@ def validate_embedding_axes(views,axes,version,variant=None):
         if expected!=version:raise ValueError('Exact native publisher/tokenizer version required')
         width=shape[1]
     if (ids.ndim!=1 or len(ids)<1 or len(set(ids.tolist()))!=len(ids) or any(not str(x).strip() for x in ids)
-            or kinds.shape!=ids.shape or not set(kinds.tolist())<=set(('measured','reference-pooled'))
+            or kinds.shape!=ids.shape or not set(kinds.tolist())<=allowed
             or set(views)!=set(native_view_names(version))):
         raise ValueError('Exact unique complete native row axes and all fixed views required')
     for values in views.values():
@@ -80,10 +83,12 @@ def load_embedding_cache(directory):
     with np.load(Path(directory)/'axes.npz',allow_pickle=False) as saved:axes={k:saved[k] for k in saved.files}
     with np.load(Path(directory)/'embeddings.npz',allow_pickle=False) as saved:views={k:saved[k] for k in saved.files}
     loading=json.loads((Path(directory)/'loading.json').read_text())
-    validate_embedding_axes(views,axes,config['model_version'],loading.get('variant'))
-    if (config['dataset'] not in ('cellbench','gse220605') or len(axes['sample_ids'])!=done['total_samples']
+    clinical=config['dataset']=='morandini-raw-flow-observables'
+    validate_embedding_axes(views,axes,config['model_version'],loading.get('variant'),allow_individual_references=clinical)
+    if (config['dataset'] not in ('cellbench','gse220605','morandini-raw-flow-observables') or len(axes['sample_ids'])!=done['total_samples']
             or int(np.sum(axes['kinds']=='measured'))!=done['measured_samples']
-            or int(np.sum(axes['kinds']=='reference-pooled'))!=done['pure_reference_pools']):
+            or int(np.sum(axes['kinds']=='reference-pooled'))!=done['pure_reference_pools']
+            or int(np.sum(axes['kinds']=='reference-individual'))!=done.get('individual_reference_samples',0)):
         raise ValueError('Full fixed original task row scope required')
     return views,axes,config,done
 

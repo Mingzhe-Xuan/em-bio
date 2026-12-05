@@ -9,7 +9,8 @@ from time import perf_counter
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input-dir',type=Path,required=True);p.add_argument('--model-dir',type=Path,required=True)
-    p.add_argument('--asset-manifest',type=Path,required=True);p.add_argument('--run-id',required=True);args=p.parse_args()
+    p.add_argument('--asset-manifest',type=Path,required=True);p.add_argument('--run-id',required=True)
+    p.add_argument('--storage-root',type=Path);args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real native model integration requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):p.error('Basename run ID required')
     import numpy as np
@@ -26,6 +27,11 @@ def main():
     tokenizer=geneformer.TranscriptomeTokenizer(nproc=1,model_version=version)
     manifest=json.loads(args.asset_manifest.read_text())
     if (version=='V1')!=(manifest['variant']=='Geneformer-V1-10M'):raise ValueError('Exact matching model/tokenizer version required')
+    storage=None
+    if args.storage_root:
+        from emfm.infrastructure.persistent_workspace import persistent_task_output
+        output,storage=persistent_task_output(Path.cwd(),args.storage_root,'geneformer-integration',args.run_id,estimated_output_bytes=32*1024**2)
+    else:output=Path('runs/geneformer-integration')/args.run_id
     torch.cuda.reset_peak_memory_stats();model,loading=load_native_geneformer(args.model_dir,args.asset_manifest)
     query=data.select(list(range(min(2,len(data)))))
     actual=extract_native_geneformer(model,query,tokenizer,version,batch_size=1,layer_offsets=(0,-1))
@@ -43,11 +49,12 @@ def main():
     for key in actual:
         np.testing.assert_allclose(actual[key],reference[key],atol=1e-4,rtol=1e-4)
         differences[key]=float(np.max(np.abs(actual[key]-reference[key])))
-    output=Path('runs/geneformer-integration')/args.run_id;output.mkdir(parents=True,exist_ok=False)
+    if not args.storage_root:output.mkdir(parents=True,exist_ok=False)
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],
             'input_config_sha256':d['config_sha256'],'asset_manifest_sha256':sha256_file(args.asset_manifest),
             'dataset':c['dataset'],'model_version':version,'model_dir':str(args.model_dir),'native_installed':installed,
-            'sample_ids':query['sample_id'],'scope':'native-embedding-integration-only; no task fitting or comparison result'}
+            'sample_ids':query['sample_id'],'persistent_storage':storage,
+            'scope':'native-embedding-integration-only; no task fitting or comparison result'}
     (output/'config.json').write_text(json.dumps(config,indent=2))
     np.savez_compressed(output/'native_replay.npz',**actual)
     done={**config,'config_sha256':sha256_file(output/'config.json'),'strict_loading':loading,

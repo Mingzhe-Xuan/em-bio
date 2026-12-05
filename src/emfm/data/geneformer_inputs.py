@@ -105,6 +105,9 @@ def load_native_token_cache(directory):
     if (set(data.column_names)!={'sample_id','kind','input_ids','length'} or data['sample_id']!=ids or data['kind']!=kinds
             or len(set(ids))!=len(ids) or len(ids)!=d['total_samples'] or kinds.count('measured')!=d['measured_samples']
             or kinds.count('reference-pooled')!=d['pure_reference_pools']
+            or kinds.count('reference-individual')!=d.get('individual_reference_samples',0)
+            or not set(kinds)<=set(('measured','reference-pooled','reference-individual'))
+            or ('reference-individual' in kinds and c['dataset']!='morandini-raw-flow-observables')
             or any(n!=len(t) or n<1 or n>c['tokenizer']['model_input_size'] for n,t in zip(data['length'],data['input_ids']))):
         raise ValueError('Complete exact label-free native token row axes required')
     return data,axes,c,d

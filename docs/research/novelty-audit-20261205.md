@@ -17,6 +17,12 @@ Syto附录B.7已比较一般多类MLE与MethylBERT式MLE，讨论概率校准和
 
 作者提供[冻结v1.0.0源码](https://github.com/CompEpigen/syto/releases/tag/v1.0.0)、[数据仓库](https://doi.org/10.48804/JM4BOS)及[Hugging Face镜像](https://huggingface.co/datasets/CompEpigen/syto.1.0)，声明包含处理后数据、模型与伪混合。尚未逐文件核验大小、供体划分、原始观测与预测缓存、完整摘要及实际可运行范围，不能标记前置条件已齐备。它是可审计的相邻问题线索，当前不启动新下载或改变RNA主线。
 
+## DECONVersation临床数据与适配范围补查
+
+[作者当前仓库](https://github.com/nygenome/DECONVersation)列出的真实队列包括Hoek、Finotello、Morandini、Cobos、脑和视网膜；Morandini按五类报告，另有两套伪混合。因而本项目156人队列是独立供体的外部验证场景，**不是前人未使用的新数据集**。当前八项原始仪器读出与五类比例是不同目标，不能混用成绩；具体五类门控转换仍须核对源码，不能据仓库标签认证分母。
+
+[2026-10-02预印本的方法段](https://www.biorxiv.org/content/10.64898/2026.10.02.756356v1.full)明确采用18层V2 Geneformer末层cell表示、4096token；参考细胞类别微调，并在类别不平衡时下采样。还采用Cell2Sentence410M/2B（每句200基因），并提供2B的LoRA适配。因此现有V1/104M冻结读出、伪混合头及原NNLS函数控制不能代替完整作者微调/316M/C2S管线，也不支持已经推翻论文结果。该工作为预印本；本次访问全文URL受限，以上方法信息来自作者仓库及可检索的原文方法段，没有完成全图表复核。
+
 ## 当前值得保留的研究问题
 
 我们自己的证据表明已有EMixed也能优于已测State，因此新问题应围绕**实验信息何时足以使经典测量模型替代经过恰当适配的基础模型，以及这种结论何时失效**。混合标签预算、参考深度与独立供体、源RNA产量、平台及原始测量目标应分别控制。普通EM、标准校准、参考条件数或重复已有平台benchmark均不是新算法贡献。

@@ -10,8 +10,10 @@ from time import perf_counter
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dataset',choices=('cellbench','gse220605'),required=True)
+    p.add_argument('--dataset',choices=('cellbench','gse220605','morandini-raw-flow-observables'),required=True)
     p.add_argument('--model-version',choices=('V1','V2'),required=True)
+    p.add_argument('--clinical-plan',type=Path,default=Path('configs/clinical-native-inputs-v1.json'))
+    p.add_argument('--storage-root',type=Path)
     p.add_argument('--run-id',required=True);args=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real native tokenization requires Slurm')
     if Path(args.run_id).name!=args.run_id or args.run_id in ('.','..'):p.error('Basename run ID required')
@@ -30,10 +32,18 @@ def main():
     with open(dictionary,'rb') as f:mapping=pickle.load(f)
     if not isinstance(mapping,dict) or any(not isinstance(k,str) or not isinstance(v,str) for k,v in mapping.items()):
         raise ValueError('Exact publisher plain symbol dictionary required')
-    blocks,source=original_task_blocks(args.dataset)
-    output=Path('runs/geneformer-inputs')/args.run_id;output.mkdir(parents=True,exist_ok=False)
+    if args.dataset=='morandini-raw-flow-observables':
+        from emfm.data.clinical_native import clinical_native_blocks
+        blocks,source=clinical_native_blocks(args.clinical_plan)
+    else:blocks,source=original_task_blocks(args.dataset)
+    storage=None
+    if args.storage_root:
+        from emfm.infrastructure.persistent_workspace import persistent_task_output
+        output,storage=persistent_task_output(Path.cwd(),args.storage_root,'geneformer-inputs',args.run_id,estimated_output_bytes=128*1024**2)
+    else:
+        output=Path('runs/geneformer-inputs')/args.run_id;output.mkdir(parents=True,exist_ok=False)
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],'dataset':args.dataset,
-        'model_version':args.model_version,'source':source,'installed_native':installed,
+        'model_version':args.model_version,'source':source,'installed_native':installed,'persistent_storage':storage,
         'symbol_dictionary_sha256':sha256_file(dictionary),'tokenizer':{'model_input_size':tokenizer.model_input_size,
         'special_token':tokenizer.special_token,'collapse_gene_ids':tokenizer.collapse_gene_ids,'keep_counts':tokenizer.keep_counts},
         'scope':'Native tokenizer input preparation only; no model loading, embedding, task fitting or comparison result'}
@@ -61,7 +71,8 @@ def main():
     (output/'coverage.json').write_text(json.dumps(coverage,indent=2))
     artifacts={p.relative_to(output).as_posix():{'size':p.stat().st_size,'sha256':sha256_file(p)} for p in output.rglob('*') if p.is_file() and p.name!='config.json'}
     done={**config,'config_sha256':sha256_file(output/'config.json'),'artifacts':artifacts,'measured_samples':kinds.count('measured'),
-          'pure_reference_pools':kinds.count('reference-pooled'),'total_samples':len(ids),'seconds':perf_counter()-started}
+          'pure_reference_pools':kinds.count('reference-pooled'),'individual_reference_samples':kinds.count('reference-individual'),
+          'total_samples':len(ids),'seconds':perf_counter()-started}
     (output/'completed.json').write_text(json.dumps(done,indent=2));print(json.dumps(done),flush=True)
 
 
