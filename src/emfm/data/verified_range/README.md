@@ -15,3 +15,8 @@ cache lock, and run real data access on Slurm. No expression units are inferred.
 The callback must implement `fetch(start, end, total) -> bytes`. Network retries,
 proxy choice and budgets belong to the independent calling protocol. Corrupt
 cache files fail explicitly and are preserved; they are not silently replaced.
+
+`schema.required_obs_schema(handle, names)` optionally inspects exactly the
+named observation field nodes, without enumerating root/obs groups or touching
+expression containers. Its scope flags explicitly leave RNA structure and
+units unverified. The original structural audit remains a separate choice.

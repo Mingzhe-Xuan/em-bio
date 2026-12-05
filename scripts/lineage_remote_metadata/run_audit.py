@@ -27,6 +27,7 @@ def main():
     import pandas as pd
     from emfm.data.download import curl_chunk, sha256_file
     from emfm.data.verified_range import VerifiedRangeReader, validate_manifest
+    from emfm.data.verified_range.schema import required_obs_schema
     from emfm.infrastructure.persistent_workspace import persistent_task_output
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from lineage_inputs.inspect_inputs import _read_obs_column
@@ -34,6 +35,9 @@ def main():
 
     started = perf_counter()
     plan = json.loads(args.plan.read_text(encoding='utf-8'))
+    schema_scope = plan.get('schema_scope', 'full_structural')
+    if schema_scope not in ('full_structural', 'required_obs_only'):
+        raise ValueError('Explicit supported schema scope required')
     source = json.loads(Path(plan['source_protocol']).read_text())['sources'][plan['source']]
     asset = source['assets'][0]
     if args.manifest.is_symlink() or not args.manifest.is_file() or args.manifest.stat().st_size > 4 * 2**20:
@@ -64,9 +68,10 @@ def main():
         try:
             with reader:
                 with h5py.File(reader, 'r') as handle:
-                    schema = expression_schema(handle)
-                    (output / 'schema.json').write_text(json.dumps(schema, indent=2))
                     names = list(dict.fromkeys(source['columns'].values()))
+                    schema = (required_obs_schema(handle, names) if schema_scope == 'required_obs_only'
+                              else expression_schema(handle))
+                    (output / 'schema.json').write_text(json.dumps(schema, indent=2))
                     if not all(name in handle['obs'] for name in names):
                         raise ValueError('Expected obs columns missing; schema retained')
                     metadata = pd.DataFrame({name: _read_obs_column(handle['obs'][name]) for name in names})

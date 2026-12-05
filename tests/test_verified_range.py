@@ -20,6 +20,43 @@ def fixture(payload, part=7):
 
 
 class VerifiedRangeTests(unittest.TestCase):
+    def test_required_schema_never_enumerates_groups_or_accesses_expression(self):
+        from emfm.data.verified_range.schema import required_obs_schema
+        class Node:
+            attrs = {'encoding-type': b'array'}
+            dtype = 'int64'
+            shape = (3,)
+        class OnlyObs:
+            def __getitem__(self, key):
+                if key != 'obs':
+                    raise AssertionError('Unrelated root or expression access')
+                return {'time': Node()}
+            def __iter__(self):
+                raise AssertionError('Root enumeration forbidden')
+        value = required_obs_schema(OnlyObs(), ['time'])
+        self.assertEqual(value['nodes']['time']['shape'], [3])
+        self.assertFalse(value['expression_structure_inspected'])
+        self.assertFalse(value['raw_count_units_confirmed'])
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            required_obs_schema(OnlyObs(), ['absent'])
+        class Category(dict):
+            attrs = {'encoding-type': 'categorical'}
+        category = Category(codes=Node(), categories=Node())
+        value = required_obs_schema({'obs': {'kind': category}}, ['kind'])
+        self.assertEqual(value['nodes']['kind']['codes']['shape'], [3])
+        for names in ([], ['time', 'time'], ['../X'], ['']):
+            with self.assertRaises(ValueError):
+                required_obs_schema(OnlyObs(), names)
+
+    def test_required_scope_is_separate_from_unchanged_original_protocol(self):
+        root = Path(__file__).resolve().parents[1]
+        old = json.loads((root / 'configs/lineage-remote-metadata-v1.json').read_text())
+        new = json.loads((root / 'configs/lineage-remote-required-metadata-v1.json').read_text())
+        self.assertEqual(old.get('schema_scope', 'full_structural'), 'full_structural')
+        self.assertEqual(new['schema_scope'], 'required_obs_only')
+        for key in ('source_protocol', 'source', 'full_source_sha256', 'part_size', 'max_new_bytes', 'range_retries'):
+            self.assertEqual(new[key], old[key])
+
     def test_manifest_requires_exact_identity_and_all_part_hashes(self):
         value, encoded, sha = fixture(b'opaque-fixture')
         self.assertEqual(validate_manifest(encoded, sha, value['asset'], value['full_source_sha256']), value)

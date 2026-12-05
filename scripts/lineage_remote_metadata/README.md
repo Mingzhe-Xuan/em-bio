@@ -24,3 +24,10 @@ bytes and corrupted cache. Zero network retries and an explicit 256 MiB new-byte
 budget preserve failures without starting an uncontrolled transfer. Previously
 validated parts can be reused by a separately authorized continuation. No
 complete target adoption or author-published full checksum is claimed.
+
+The original plan retains the full structural audit. Passing
+`--plan configs/lineage-remote-required-metadata-v1.json` selects a separate
+`required_obs_only` scope: it directly inspects only the five requested author
+fields and does not enumerate all obs columns or inspect RNA containers. This
+reduces unrelated range I/O. RNA structure, gene identity and raw-count units
+remain explicitly unverified in that scope; it cannot certify an FM input.

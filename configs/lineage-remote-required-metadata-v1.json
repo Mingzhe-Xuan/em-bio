@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_protocol": "configs/lineage-inputs-v1.json",
+  "source": "chspctrack",
+  "schema_scope": "required_obs_only",
+  "full_source_sha256": "684081006ddca795bea7f6dccc509f3fe22c356ff5a62d29e149127fdf1836cb",
+  "part_size": 1048576,
+  "max_new_bytes": 268435456,
+  "proxy_url": "socks5h://127.0.0.1:1080",
+  "range_timeout_seconds": 40,
+  "range_retries": 0,
+  "scope": "Separate optional five-author-obs-field audit. Does not inspect RNA structure or values; expression units remain unconfirmed. Original full-structural protocol is unchanged."
+}
