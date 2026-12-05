@@ -1,0 +1,27 @@
+{
+  "publisher_assets": "configs/geneformer-v2-104m-cancer-assets.json",
+  "model_directory": "models/geneformer-cancer104m",
+  "pseudo_protocol": "configs/pseudomixture-readout-v1.json",
+  "pseudo_protocol_sha256": "970c25538bde67c03d234e875b403da22013f6613002782fed5f9f01908e71b7",
+  "source_evidence": {
+    "cellbench": {
+      "receipt": "logs/geneformer-cancer104-pseudo-cb-replay-v1-submission.json",
+      "bundle_sha256": "0af740da45293d7dbccbdb010e0a84547ad57e2fbcc677c1342ecf575472d6be",
+      "packager_config_sha256": "ed1dff8711825e2d717ab4126ef22657adc2cd4d421e835df1b332b71a771ded"
+    },
+    "gse220605": {
+      "receipt": "logs/geneformer-cancer104-pseudo-gse-replay-v1-submission.json",
+      "bundle_sha256": "028294a19c8210dbca3b477195997dd2620758c89d29ac9c22b12ac8160ccb06",
+      "packager_config_sha256": "24f18ad2e0c487eb60d4079f54be0858b17e46b76c448a42874060d32bdcd7af"
+    }
+  },
+  "task_protocols": {
+    "cellbench": "configs/cellbench-counts-pilot-v1.json",
+    "gse220605": "configs/independent-cellmix-v1.json"
+  },
+  "prediction_atol": 0.000001,
+  "prediction_rtol": 0.000001,
+  "metric_atol": 1e-12,
+  "maximum_payload_bytes": 16777216,
+  "scope": "Before viewing new CellBench pseudo outcomes: independently verify complete source/model/head hashes, all original roles/truth, every fixed and inner-selected checkpoint prediction and all scalar errors. Transfer ALL predictions/roles/calibrations/selections plus audit and full retained-source SHA index. Large heads/features remain unchanged on verified persistent server. This is complete audited prediction evidence, not a full local deployment/checkpoint backup; the original104MB deployment archive remains unadopted until its own full transfer."
+}

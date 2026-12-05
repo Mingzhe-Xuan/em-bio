@@ -1,39 +1,22 @@
 # 当前状态
 
-完整研究目标仍为 active：寻找现有 EM 统计模型以更低资源、至少不差的准确率替代基础模型的真实案例，并建立足以支持顶会投稿的研究问题与证据。目前有正向实验案例，但创新性、强任务适配与外部效度尚未完成，不能宣称顶会成果成立。
+研究目标 active，尚未达到顶会成果条件。原 CellBench 全8折/GSE220605全6折已采用的计数EM宏RMSE为0.07617/0.019126，原生EMixed同信息校准为0.076637/0.019980，冻结State600M为0.084603/0.027975；固定强视图、LoRA、跨平台控制与负结果全部保留。普通EM、校准和SQUAREM不作为新算法贡献。
 
-原完整 CellBench 8折/GSE220605 6折中，校准计数EM宏RMSE为0.076170/0.019126，最佳冻结State600M为0.084603/0.027975；稳定有限预算LoRA未逆转比较，独立任务600M改善到0.027532。原生EMixed全8/6折同信息校准为0.076637/0.019980，也优于State；充分收敛后复现当前计数目标。普通EM、源RNA产量校正与优化加速均不能作为新方法贡献。原作者实验、可用数据及范围限制见研究文档。
+癌症104M原生冻结全8/6折已全SHA采用：内选0.135686/0.028542，固定拼接0.134761/0.027582。伪混合GSE6折完整部署重放已采用，内选0.039429601；CellBench3369全8折成功、3401原104MB部署包仍未完整本地传输，故八折新分数尚未采用。新增独立预测审计即将发布/Slurm执行，逐项重放所有48项结果并用原不可变部署包SHA约束来源；完整小包核验后可采用预测证据，但不宣称已完成全部大checkpoint的本地备份。
 
-GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.134907，CellBench固定拼接更好0.155973也保留。V1预训练排除恶性/永生化细胞，不能替代癌症104M或原316M。全部116记录/7,883,922B结果ZIP和完整权重SHA已核验；V1权重已持久化，旧私有RAM副本已精确清理。细小模型计时与EM冷入口口径不同，不能声称所有FM效率都差。
+临床原始156供体×8重叠FACS读出身份核验、3370原始RNA/参考计数准备已成功。3381原作者R阶段30分钟超时、失败证据保留；3403一小时时限重提及3404–3411原生token/State/Geneformer编码已在fea3253提交，最近权威观察均排队，尚无临床预测。新原生编码不等于任务适配。Morandini已被DECONVersation使用，不能当新数据；原316M、作者分类微调/C2S和外部准确率/资源比较仍待完成。
 
-跨平台参考/校准偏移阶段已完成并采用。Slurm3241审计确认636库、13,880共同基因及缺失的SORTseq15pg/H1975纯组；3243–3247在fccd836全部exit0，四组方法各80训练/160目标折及全证据打包完成。SFTP84,921,392B/1,985成员全部SHA通过，2,880标量分数完整。四条件校准EM宏RMSE0.077344–0.083250，State600M固定full0.088296–0.095765、内选0.094992–0.101582。个别技术折会输，参考变化具有方向性；匹配库数未匹配分子深度，不能当因果或独立生物学结论。6,920个EM拟合全部收敛，最大FW gap2.168e-9。固定强视图、全部控制和负结果保留；本轮未重跑作者默认EMixed80/160，RNA目标重合不当新算法。
-
-癌症104M完整200分片已SFTP，3338全417,571,156B publisher SHA通过，3339–3344原生作者校验、编码和完整6/8折读出均exit0，全部来源3c1a00c。3347证据包23,524,313B/147成员已完整SFTP及逐成员SHA采用。内选RMSE0.135686/0.028542，固定拼接0.134761/0.027582；域匹配明显改善V1，仍弱于计数EM/EMixed。原316M、癌症伪混合及分类微调待验证。3337仅删除已全备份冗余raw证据ZIP，原135科学文件保留、存储保护不降。
-
-部分门控首轮3348/3349在eb760e7全部exit0，356177B/335成员完整SFTP采用，24组/144评分全六折、无失败。真正不完整聚合面板均弱于完整校准；层级5个标量可还原6叶比例，与完整监督等价，不是少标签收益。两种来源均有类似结果，标准残差校准不作新算法贡献，真实临床认证和同信息FM部分标签对照未完成。见docs/research/partial-gate-screen-v1.md。
-
-真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
-
-训练内伪混合控制已全部采用：raw3270/3271/3272全8/6折0.13143805997/0.24836464429，135成员全SHA；原生V1的3274/3275在bd82e49全8/6折内选0.1518069611/0.1015433044，所有固定视图保留，更好的固定CellBenchmean-last0.1422570368、GSE拼接0.0909115945也报告。3321无损包163895796B/237成员已全SFTP/SHA，oracle最大差0。V1监督得到改善，但仍弱于计数EM/State，域与微调局限保留。作者NNLS全12方案/65成员也已采用，不等于316M/分类微调复现。见docs/research/pseudomixture-controls.md及作者控制报告。
+唯一专用代理31839，精确本地PID39252/创建1796462663278（2026-12-05T09:24:23.2784020Z）。旧23190及批量SFTP均已失败关闭，禁止盲目复试同一大文件路线。持久输出位于已验证私有/data/users/xmz/em-bio，保留8GiB加双份载荷预算；源码仍在/home/xmz/projects/em-bio。原316M仅35,258,368B前缀已核验，不能当完整模型。用户docs/candidates.md的44行修改保留、不代提交。
 
 # 当前计划
 
-当前有效步骤（2026-12-05，临床重提及原生编码阶段）：3369八折癌症104M伪混合已exit0，3401部署重放包104,176,532B/148成员已完成，四份小型记录SFTP/SHA通过，整包取回前不采用八折成绩。六折116成员重放此前已采用（内选0.039429601）。临床3370计数准备成功；3381在原作者R阶段触及30分钟限制exit143，EM/直接优化各156拟合已完成但没有临床预测。八份失败记录全SFTP/SHA保存，唯一未启动依赖3382已核实后取消，源码冻结解除。原生State/Geneformer临床输入单元本地提交8b55a63、待发布；下一步发布后以1小时时限重提临床，并在单GPU串行编码276原始RNA/参考行。原316M、完整作者微调/C2S、新颖性仍未完成。
+1. 完成独立预测审计单元文档/检查/提交；以Git blob证明所有既有运行源码和科学配置与提交时fea3253完全一致，仅允许四个明确的新独立审计/来源工具。另存源码准入证明和各作业实际执行commit，原提交收据不改写。不能用此机制准入任何既有模型/入口/配置修改。
+2. 发布、代理健康检查和锁定pull后，Slurm CPU运行CellBench全8折独立审计；完整SFTP/全成员SHA之后才汇总全部固定/内选成绩。大部署包仍单列未完成备份，不以小包冒充全备份。
+3. 核对3403–3411实际状态/源码和资源排队原因；完成临床原生读出控制器，全6供体折×32/64/130标签预算、各固定视图/参考几何/内选视图均保留，查询标签不参与选择。真实模型/矩阵运算和批量哈希均Slurm。
+4. 补足原316M、作者强适配与C2S，先解决完整publisher SHA资源门禁。比较计时须报告实际边界；不能用小模型或冻住的差读出替代强方法。
+5. 根据真实失效机制提炼问题与改进，继续原EMixed和相关工作重合审查。当前证据不足以宣称新方法或顶会论文成立，保留所有负结果。
 
-当前执行阶段：强适配与真实外部验证。3353仅清理288个冗余正式传输分片602,120,532B，模型、清单、前缀和全部科学产物保留。原316M在3354–3357全前缀SHA通过至35,258,368B，原传输已停止，不能视为模型完成。唯一代理31819端到端健康后复用；3364/3366已全验，3369运行中。3365临床156×8原始读出身份门禁已通过，七份证据和六折角色已采用；临床计数输入正修复最小环境兼容，尚无临床预测器结果。新持久目录的实际UID/标记/权限/8GiB输出预算已在3369验证。
-
-1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
-2. 癌症104M模型和完整冻结8/6比较已全部采用；继续癌症训练内伪混合/作者适配及原316M范围。已冻结伪混合预算1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准，不能拿EM当教师。raw/V1控制已完成，新的实际输出须先核查逐字节存储预算、减少冗余传输缓存，不能写RAM避开门禁。两数据集最多一个GPU并发，实际矩阵处理均Slurm。
-3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
-4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
-5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 上一阶段5878已精确关闭/1080释放；本阶段唯一31819保留，PID23740/创建1796451244260，端到端200后复用，普通10298已关闭。3364GPU仍在运行阶段，3365CPU已exit0并全证据采用；没有316M传输控制器或其他普通连接。来源3c2e9ed新增独立审计，不改变已加载的3364原生代码/科学配置。结束本网络工作期再精确关闭当前持有进程并检查1080，禁止为换连接而重启健康代理。
-
-7. 部分门控固定协议/完整六折已完成，14项微型测试25.231s及完整结果报告校验通过。保留原EMixed/充分收敛权重与原完整校准重放；下一步若继续，应研究真实不完整监督下的噪声敏感性、可识别范围和拒绝点估计，而不是挑完整信息面板。基本秩条件不是新定理，没有同信息FM对照或真实分母/覆盖认证前不作新优势/临床结论。
-
-模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
-
-Current phase:3353pruning and3354-3357prefix proofs adopted; original31635258368Bretained,11327terminalnetworkfailure,no modelscore. Sole31819healthy;3364cancer104pseudo liveRUNNING lastverified13:45/twofolds, no scoresadopted.3365external156x8originalreadoutidentity gate/all7records adopted, no externalprediction yet. Goalactive; original8foldstrongadaptation/316/externalmodelcomparison/novelty stillunresolved.
+模块：data负责来源和角色；models负责计数/原生表征与可重放头；evaluation负责独立数值审计；infrastructure仅处理不依赖模型的字节/存储/来源；scripts为Slurm入口。测试仅用微型合成数据。结束网络工作期后精确关闭31839并确认1080释放。
 
 # 变更记录
 
@@ -301,3 +284,9 @@ Current phase:3353pruning and3354-3357prefix proofs adopted; original31635258368
 - 2026-12-05T08:34:49.449288+00:00 Exact3381runtime diagnostic confirms both EM anddirect156fits complete; authorRchild consumes100percentCPU18:33, onlyitsowncompatibilitytempfiles present, no processhang/networkissue. AttempttoextendONLY3381TimeLimit30min->1h wasDENIEDbySlurmpolicy(return1 Access/permissiondenied), originaljobcontinues unchanged. Evidence logs/clinical-3381-runtime-extension.json + localtxt retained; no sudo/retry. Iforiginal30minexpires, preserveexit/partialdiagnostics andcancelonlyownedpending3382dependency after exactreceipt/statecheck, thenpublishready nativeunit andresubmitdistinctclinicalrun1h withsameprotocol/settings plusnewafterokpackage. No currenttimeout or newscore inferred.
 
 - 2026-12-05T08:38:37.896750+00:00 Nativeclinicalimplementation unit complete locally (State/Geneformer label-free276rows, ownpersistentoutputs, standardreferenceawarefeatures),12native+7focusedchecks andcompile/CLI pass. Commitlocally forreview but leaveorigin/main/server6b540a3 untouched untilsource-bound3382terminal(orcancelonlyitsownedpendingdependencyif3381timesout). Ignoredmanagementheader nowexpectsorigin/main publishedcommit, so unpublishedlocalunit cannotmisrepresentserver-sourcegate. CurrentRstage stillcomputing; no clinicalperformance adoption. Nativepredictionheads/completefeaturepackageactualintegration stillpending.
+
+- 2026-12-05T09:17:05.819203+00:00 TransportchangeprospectivebeforeanyCBpseudoscoreobserved: firstCBbulkSFTP21005retained2555904B thenSSH EOF; freshsole23190alsoreset, no largereplay adoption. All9clinicaljobs3403-3411 alreadyactuallysubmitted/persistentsourcefea; theirofflinework unaffected. Stoprepeat64MiB/16prefetchroute, inspectSSH/Vlab/localpublic beforeanynewholder. To avoidconflating localbackup completenesswithscientificaccuracy, prepareindependentSlurm numericreplay+recalculatedmetrics againstall8folds/6views andallsource/head/fullSHA, retainlargecheckpointsserverandexplicitSHAindex. Newsmall COMPLETE prediction/audit packet must fullySFTP/hashbefore accuracyadoption; original104MBdeploymentreplay remainsunadopted/notfullbackup. No outcomesyetread orselectionchange, allmethods/folds retained. Plannednewmode requiresimplementation/tests/protocol andexplicitprovenance, notsilentwaiver.
+
+- 2026-12-05T09:43:28.872136+00:00 Sourceplan adjustment forstandaloneaudit additions: clinical3403-3411stillPENDINGPriority/Dependency onlast09:26watch. Do notholdallfutureunrelatedwork behindqueue indefinitely. Beforepublication prove ALL existing scientific Gitblobs under src/scripts/configs unchanged fromsubmittedfea3253; allowONLYdeclarednew standaloneaudit/provenance files. Originalsubmissionreceipts stayimmutable; eachjobstatus/config recordsitsactualexecutioncommit. Installseparateadmissionproof andderiveexecutionreceipts afterterminalsource/nativegates; no reassignment ofchanged model/config orscientificalgorithm. This narrowpolicy cannotadmit modifications toexistingruntimefiles. Newfullsource/predictionauditor plan frozenbeforeanyCBpseudooutcomes, fulloriginal104MBbackup remainspending.
+
+- 2026-12-05T09:59:46.990327+00:00 Independent complete prediction audit ready: final3numeric tests28.513s pass after immutable measured/native parent anchors,2source admission tests0.148s pass; prior9regression tests68.469s retained. No existing runtime files changed. Next commit/prove standalone additions, publish/pull, separately admit actual queued execution source, then CPU Slurm8fold audit; no unseen CBscore or clinicalaccuracy adopted.
