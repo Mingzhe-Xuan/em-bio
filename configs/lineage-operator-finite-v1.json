@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "Optional synthetic pilot; no original default or previous protocol is changed.",
+  "seed": 61205001,
+  "clone_counts": [1000, 10000],
+  "replicates": 5,
+  "initial_A_clone_probability": 0.6,
+  "initial_sizes": [2, 3],
+  "early_harvest": 0.5,
+  "late_harvest": 0.7,
+  "delta": 1.0,
+  "birth": 0.8,
+  "death": 0.6176784432060454,
+  "switch": 0.34657359027997264,
+  "cases": [
+    {"id": "common-scalar", "early_capture": [0.4, 0.4], "late_capture": [0.4, 0.4], "fit_capture_model": "arbitrary_time_scalar", "assumption_scope": "Sampling identity applies at population level."},
+    {"id": "unequal-time-scalar", "early_capture": [0.7, 0.7], "late_capture": [0.2, 0.2], "fit_capture_model": "arbitrary_time_scalar", "assumption_scope": "Sampling identity applies despite unequal capture."},
+    {"id": "fixed-type-bias", "early_capture": [0.4, 0.16], "late_capture": [0.6, 0.24], "fit_capture_model": "fixed_type_bias_times_time_scalar", "assumption_scope": "Only relative spectrum, not physical state-specific rates."},
+    {"id": "drifting-type-bias", "early_capture": [0.4, 0.4], "late_capture": [0.6, 0.24], "fit_capture_model": "arbitrary_time_scalar", "assumption_scope": "Deliberate misspecification; no identification guarantee."},
+    {"id": "shared-clone-capture", "early_capture": [0.4, 0.4], "late_capture": [0.6, 0.6], "shared_clone_capture": true, "fit_capture_model": "arbitrary_time_scalar", "assumption_scope": "Optional extension: stable scalar clone multiplier may cancel through weighted pair moments; finite variance still unknown."},
+    {"id": "single-founder-early", "early_capture": [0.4, 0.4], "late_capture": [0.6, 0.6], "initial_sizes": [1, 1], "fit_capture_model": "arbitrary_time_scalar", "assumption_scope": "No distinct early cell pairs; rank-failure negative control."}
+  ],
+  "methods": [
+    {"id": "corrected-union", "self_pair_correction": true, "clone_selection": "all_observed_union"},
+    {"id": "ordinary-regression-union", "self_pair_correction": false, "clone_selection": "all_observed_union"},
+    {"id": "corrected-intersection", "self_pair_correction": true, "clone_selection": "observed_at_both_times"},
+    {"id": "ordinary-regression-intersection", "self_pair_correction": false, "clone_selection": "observed_at_both_times"}
+  ],
+  "planned_datasets": 60,
+  "planned_method_attempts": 240,
+  "runtime_budget_seconds": 600,
+  "failure_policy": "Retain every failure and denominator; valid-only errors never imply unconditional superiority.",
+  "prior_work_scope": "OLS controls are not a full CoSpar, CLADES, EM, or FM reproduction."
+}

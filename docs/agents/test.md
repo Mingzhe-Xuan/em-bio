@@ -893,3 +893,11 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 2026-12-05T14:50:20.157439+00:00 PASS exact36-configurationoperatoridentity;meanstatebalance/knownmetzlermatrixlog;distinctselfpaircorrectedspectrumvsnaivebias,arbitrarytimescalargauge,fixedtypebiasspectrumonly,driftingtypebiasfailure,stable3featuregeneralizedspectrum,intersectionrankupperbound1. No sampled cases or actualarrays locally.
 
 - 2026-12-05T15:13:23.885904+00:00 PASS finalacceptance:lineage13tinychecks4.072s including2newindependentoperatoridentity/gaugechecks;originalcountEM7/.064salreadypassunchanged.9Pythoncompile/6docslinks+math+UTF8/JSON/newtheoryvariants/frozen7envpackages/oldEMandallpriorprotocolGitblob/user44linediffguardPASS.3473exit1+d4/4filesand3475exit0+d4/16filesallsize/fullSHA/temp-renameadoption;executionprotocolGitblobpinmatches;rawsourceSHAcomputedSlurm,no localCSV/biologicalarrayparsing. Actual6groupsandretainednonpositiveconditionalmultiplierverified. Exactownedproxyclosure/1080empty/curl7verified.
+# 2026-12-05 15:22UTC：lineage_operator有限样本单元（实施前计划）
+
+- 新模块不修改lineage_moments、cell_pool或原EM默认值；检查Git blob与既有用户candidates差异保持。
+- 有界本地检查：独立36配置总体矩接入新拟合器；union全局零/单例不变、交集筛选失秩、无校正回归偏差；非法计数、弱秩、复/负谱、非Metzler对数均保留明确失败，不自动加ridge/截断。
+- Gillespie模拟器只做零动力学/分配守恒等微型契约检查；实际有限样本批次必须Slurm。预期固定类型偏差保持谱但不保持具体状态率，漂移偏差/克隆相关捕获可失败；不得要求所有假设成功。
+- 批次保存全部方法/种子/设置/失败分母、服务器计数数组、源码SHA、协议SHA、用时与输出SHA；本地仅SFTP字节采用和标量JSON检查。检查Slurm严格入口、编译、配置、路径/README和原13条lineage回归。
+- 本单元实验仅建立有限样本可行性，不能作为EM/FM胜负、CoSpar完整比较或原创性认证。
+- 实际检查（15:27UTC）：20条lineage微型测试2.828s全部通过（原13＋新7）；新7个Python文件编译、3个新README/研究文档路径、60数据集/240尝试协议、原模型Git blob及用户diff保护通过。首次git diff --check发现本记录末尾额外空行，已修正并重查；不降低检查标准。实际有限样本尚未运行。

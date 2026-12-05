@@ -1,4 +1,5 @@
 # 当前状态
+2026-12-05 15:22UTC进入新实现单元：独立lineage_operator双状态原型与Slurm有限样本试验。所有原模块/默认设置/旧假设不改，校正、自配对、union/intersection和捕获偏差均独立可选。先检查稀疏配对的方差和失败率，不能从总体恒等式推断有限样本优势；CoSpar等已覆盖克隆转移求逆，具体新颖性仍未成立。
 用户最新要求优先：从生物学问题和观测过程独立构造EM/统计方法；所有假设可选、所有失败保留，不覆盖原实现；构造后借鉴文献排重。完整目标active，尚无已确认的顶会原创算法或真实生物学优势。
 本轮新增独立谱系备选，源码d4e3749df5acc9cd21c7d639935ca6ccb98af05b已发布：lineage_moments为破坏性采样/未知共同捕获下的矩原型，lineage_inputs审查真实克隆与元数据；原EM/小池模型及所有旧协议完全不改。发现净增长已有更简单的总数一阶控制，故不将二阶增长公式当创新。
 真实LARRY已实际取得两固定ETag输入共2.4MB并在Slurm全hash：130887细胞×5864克隆，49302标签、81585未分配行，无多标签行，6个起始群体×时刻组；RNA-X未读。3473基础.venv缺pandas导致导入exit1/无数据读取，4失败产物保留；独立.venv-lineage离线安装固定7包、uv检查后3475同源码同输入重放于14:46:45–14:46:47UTC exit0，16完整产物SFTP/SHA采用。计数CSV只作字节保存未在本地解析。
@@ -11,6 +12,8 @@ cHSPCTrack2026已核实公开GEO/S3/作者代码字段；单HSC建克隆和串�
 当前无任务SSH/SFTP/代理会话：精确关闭24256/creation1796481274860，最终独立诊断1080空/curl7。23740曾被Vlab主动断开，诊断本地HTTPS200/远端无监听后仅一次恢复完成最小输入；未盲重启健康代理。所有真实数据/全hash/条件矩在Slurm，原环境不改。
 
 # 当前计划
+
+本轮执行：新增models/lineage_operator（设置、配对矩、双状态条件谱拟合）和scripts/lineage_operator（可复现实验、Slurm门禁）；以同信息普通回归/交集筛选作控制。显式记录负特征值、弱秩、不可嵌入等失败，比较相同/不同时间捕获、固定/漂移类型偏差、克隆共享捕获及初始单细胞负控制。先提交源代码，再服务器pull/隔离环境Slurm运行，不扩大FM训练。
 
 1. 对新observable-operator候选先逐式审查CoSpar及2024偏差工作/经典可观测谱方法，区分已知结果和特定破坏性采样校正/捕获尺度目标；不以“没搜到公式”认定新颖。
 2. 若有非平凡差异，再新增独立operator实现与Slurm有限样本验证：同信息普通克隆回归、正确观测模型的直接/EM/NeuralODE控制，任意标量捕获/类型偏差/筛克隆/弱秩等全分支保留。未经验证不删除旧三时刻原型或失败，不把精确总体例子当算法优势。
@@ -340,3 +343,5 @@ cHSPCTrack2026已核实公开GEO/S3/作者代码字段；单HSC建克隆和串�
 - 2026-12-05T14:27:47.2591608Z READY lineage implementation stage:11tinychecks and originalEM7pass,allnewcompile/doc/config/prior-source/userdiffchecksPASS.Independentsettings preservealloldimplementations;genericgrowthclaimfalsifiedbyfirst-momentcontrol. Next publishimmutablecode andsubmitseparateSlurminputaudits;novelty/realmechanismvaliditystillunproven.
 
 - 2026-12-05T15:13:23.885904+00:00 完成本轮实际谱系输入阶段：3473导入失败与3475隔离重放成功共20文件完整采用，真实130887x5864/6组/无重复标签，简化增长设定未通过一致性检查；原负结果保留。提出HG^-1算子新候选并通过独立36配置精确枚举，尚无完整fitter或有限样本/真实率效益；先近邻逐式排重及数据路径审查。更新快照、原历史逐字保留；目标active。
+
+- 2026-12-05T15:28:25.361766+00:00 READY optional operator implementation:20 tiny lineage checks PASS,7 new Python files/3 docs/config and unchanged prior-source/user-diff guards PASS. Separate module only; all assumptions optional, no old defaults changed. Next publish then isolated Slurm60dataset/240attempt pilot; true biological benefit, method novelty and EM/FM superiority remain unproved.
