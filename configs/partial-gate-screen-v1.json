@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "dataset": "gse220605",
+  "component_order": [
+    "Jurkat",
+    "THP1",
+    "BT474",
+    "MCF7",
+    "T47D",
+    "hMSC"
+  ],
+  "minimum_share": 1e-08,
+  "methods": [
+    "algebraic",
+    "gate-residual"
+  ],
+  "author_cache": {
+    "directory": "runs/author-emixed/gse220605_author_emixed_20261204_v1",
+    "config_sha256": "af86cc9dde589d8de3fe7987de0aee9e21861f74dbf60bdec87585c92d0a1bf9",
+    "source_manifest": "configs/emixed-source-v1.json"
+  },
+  "panels": [
+    {
+      "key": "immune-total-only",
+      "gates": [
+        {
+          "key": "immune",
+          "numerator": [
+            0,
+            1
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "breast-total-only",
+      "gates": [
+        {
+          "key": "breast",
+          "numerator": [
+            2,
+            3,
+            4
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lineage-totals",
+      "gates": [
+        {
+          "key": "immune",
+          "numerator": [
+            0,
+            1
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "breast",
+          "numerator": [
+            2,
+            3,
+            4
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "stromal",
+          "numerator": [
+            5
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hierarchical",
+      "gates": [
+        {
+          "key": "immune",
+          "numerator": [
+            0,
+            1
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "Jurkat-within-immune",
+          "numerator": [
+            0
+          ],
+          "denominator": [
+            0,
+            1
+          ]
+        },
+        {
+          "key": "breast",
+          "numerator": [
+            2,
+            3,
+            4
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "BT474-within-breast",
+          "numerator": [
+            2
+          ],
+          "denominator": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "key": "MCF7-within-breast",
+          "numerator": [
+            3
+          ],
+          "denominator": [
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "key": "full-leaf",
+      "gates": [
+        {
+          "key": "Jurkat",
+          "numerator": [
+            0
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "THP1",
+          "numerator": [
+            1
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "BT474",
+          "numerator": [
+            2
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "MCF7",
+          "numerator": [
+            3
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "T47D",
+          "numerator": [
+            4
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "key": "hMSC",
+          "numerator": [
+            5
+          ],
+          "denominator": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "selection": "No outer or inner selection: every fixed panel/solver retains all six outer folds, including failed fits; no aggregate over successful folds only",
+  "budget": "Report scalar readouts, original15 calibration libraries and five distinct recipes separately; no claim of proportional wet-lab cost reduction",
+  "scope": "Prospective feasibility screen after original full-supervised outcomes, before any partial-gate screen outcome. Aggregates are explicitly generated from original training mixture recipes only; full outer labels are evaluation only. Not new biological samples, clinical gate certification, novel EM or sufficient FM comparison."
+}
