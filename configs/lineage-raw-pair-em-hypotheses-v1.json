@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "Independent optional proposal and tiny K/D-block mechanics check only; no complete fitter or accuracy claim.",
+  "biological_hidden_variable": "State of the unobserved early sister cell that remains alive, rather than the already destroyed profiled cell.",
+  "mean_model": "H_l = D_l exp(A_observed lag_l) K; E[G] = K",
+  "capture": "Positive time-and-type scaling, represented by row exposure D_l and one constant early-type similarity gauge.",
+  "generator_gauge": "trace zero; both nonnegative off-diagonal entries retained, not physically symmetric",
+  "gram_realizability": "Symmetric nonnegative relaxation only; complete discrete clone-moment feasibility is not yet enforced.",
+  "variants": [
+    {"id": "joint-pair-composite-GEM", "gram": "jointly_estimated_symmetric_nonnegative", "pair_working_distribution": "Poisson_composite", "optimizer": "latent_pair_E_then_K_D_conditional_M_then_numerical_A_GEM", "implemented": false},
+    {"id": "same-working-objective-direct", "gram": "jointly_estimated_symmetric_nonnegative", "optimizer": "direct_constrained", "implemented": false},
+    {"id": "fixed-observed-gram-ablation", "gram": "fixed_empirical", "implemented": false},
+    {"id": "known-capture-oracle", "capture": "known", "scope": "Extra information, not a fair baseline.", "implemented": false},
+    {"id": "upper-gram-once", "gram_composite_weighting": "each_upper_triangle_entry_once", "scope": "G01=G10 are identical observations, not independent measurements."},
+    {"id": "ordered-gram-weight-control", "gram_composite_weighting": "both_offdiagonal_entries", "scope": "Changes composite weights; not additional independent data.", "implemented": false}
+  ],
+  "required_controls": ["all_previous_inverse_and_log_readouts", "same_information_full_operator_moment_control", "same_composite_objective_direct_fit", "multiple_fixed_starts", "weak_or_missing_early_state_rank", "zero_reverse_flow", "time_varying_A", "clone_dependence_uncertainty"],
+  "not_solved": ["rank-based_nonidentification", "true_joint_count_likelihood", "global_optimization", "independent_pair_sampling", "clinical_or_biological_validity", "method_novelty", "EM_solver_speed_advantage"],
+  "preserve": ["original_EM_defaults", "all_previous_lineage_and_cell_pool_source_protocols", "all_negative_results"]
+}
