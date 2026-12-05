@@ -23,13 +23,13 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 唯一专用代理5878复用中，普通连接全部关闭；3338–3344、3347–3349全部exit0，147/335成员结果全采用，没有本任务待运行作业。发布本轮报告后下一阶段再安排资源或在阶段结束按精确持有PID关闭并验证1080释放。原生权重、作者重放及较强旧方法都保留，恢复诊断已记gpu.md。
+6. 本阶段所有普通连接及专用代理5878均已关闭。3338–3344、3347–3349全部exit0，147/335成员结果全采用，无本任务排队作业。已核验精确PID440及启动时间后关闭持有进程，Guqq2回环1080无监听、curl预期退出7；未终止其他会话。服务器已pull报告284ea0b，最终实测可用5,425,664,000B、正式模型及200规范分片保留。下一阶段须新记录连接用途及资源预算，原生权重、作者重放和较强旧方法都保留。
 
 7. 部分门控固定协议/完整六折已完成，14项微型测试25.231s及完整结果报告校验通过。保留原EMixed/充分收敛权重与原完整校准重放；下一步若继续，应研究真实不完整监督下的噪声敏感性、可识别范围和拒绝点估计，而不是挑完整信息面板。基本秩条件不是新定理，没有同信息FM对照或真实分母/覆盖认证前不作新优势/临床结论。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current phase: raw135/native-pseudo237/authorNNLS65/cancer104147/partialgate335 complete evidence adopted. Cancer-domain frozen comparison strengthens controls; incomplete-gate panels fail, hierarchical5 ratios equal full6class information. No active ordinary connection or pending experiment, sole5878 still held until nextphase/clean close. Goalactive; original316, strongtaskadaptation, externalbiology and novelty unresolved.
+Current phase closed: raw135/native-pseudo237/authorNNLS65/cancer104147/partialgate335 complete evidence adopted. Cancer-domain frozen comparison strengthens controls; incomplete-gate panels fail, hierarchical5 ratios equal full6class information. No ordinary/dedicatedconnection or pendingexperiment,1080free/curl7verified. Goalactive; original316, strongtaskadaptation, externalbiology and novelty unresolved.
 
 # 变更记录
 
@@ -263,3 +263,5 @@ Current phase: raw135/native-pseudo237/authorNNLS65/cancer104147/partialgate335 
 - 2026-12-05T05:43:21.677493+00:00 Cancer104 native phase completed: all200parts retained;3338-3344 all0 underone source3c1a00c, both originalnative loader/encoding gates and full6/8readouts completed05:41:45UTC.3347 completeevidence package submitted; wholeZIP/memberSHA adoption pending. Partial-gate complete localunit14tinychecks25.231s pass; sourcepublication waitsuntilqueuedpackage sourcecaptured/completed. Next adopt104fullproof, publishprospectiveprotocol, then CPU6foldscreen and strongerdomainadaptation.
 
 - 2026-12-05T05:55:20.989431+00:00 Both research phases completed/adopted:147cancer and335partial fullrecords/SFTP/memberSHA. Domain104 strongerthanV1 butnotcountEM; real partialaggregatelabels fail, fullinformationhierarchicalpanel cannotjustify labelreduction. Exactfractioncheck andall scalar/reportlinks pass. No queued own jobs or ordinary connection; publishreports then pursue strongeradaptation/original316 and externalvalidation with explicitstorage gates. Fullgoalremainsactive.
+
+- 2026-12-05T05:59:09.795971+00:00 Phaseclosedafter meaningfulresearchprogress: published/serverpulled284ea0b, ownSlurmqueueempty andfree5425664000B. Exactownedproxy5878/PID440/creation1796446061888closedafterordinary54372; diagnostic65639 confirms1080NONE/expectedcurl7, no otherSSHkilled. All147/335records fullyadopted, no pendingjob/connection. Nextstrongeradaption/316/externalvalidation andnovelty stillneeded; completegoalnotachieved.
