@@ -8,7 +8,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 跨平台参考/校准偏移阶段已完成并采用。Slurm3241审计确认636库、13,880共同基因及缺失的SORTseq15pg/H1975纯组；3243–3247在fccd836全部exit0，四组方法各80训练/160目标折及全证据打包完成。SFTP84,921,392B/1,985成员全部SHA通过，2,880标量分数完整。四条件校准EM宏RMSE0.077344–0.083250，State600M固定full0.088296–0.095765、内选0.094992–0.101582。个别技术折会输，参考变化具有方向性；匹配库数未匹配分子深度，不能当因果或独立生物学结论。6,920个EM拟合全部收敛，最大FW gap2.168e-9。固定强视图、全部控制和负结果保留；本轮未重跑作者默认EMixed80/160，RNA目标重合不当新算法。
 
-癌症104M恢复阶段：Slurm3248持久化原88分片；官方HTTP的并发及单路策略均在Vlab中断时停止，后续只用本地完整权重SFTP。当前153/200正式分片，part151可能保留未ACK前缀，下一连接必须重新核对SHA；完整417,571,156B模型仍未采用，须Slurm全publisher SHA与原生oracle。此前未运行的依赖链均按精确ID/名称/PENDING取消。单连接小块append已实际推进12个完整分片后EOF，保留进度，不把小范围成功当长期稳定保证。
+癌症104M恢复阶段：Slurm3248持久化原88分片；官方HTTP的并发及单路策略均在Vlab中断时停止，后续只用本地完整权重SFTP。最近已验证169/200正式分片，原生SFTP已完整上传part167、待下一门禁SHA后正式化；约85%字节已保留。完整417,571,156B模型仍未采用，须Slurm全publisher SHA与原生oracle。此前未运行依赖链按精确ID/名称/PENDING取消。持久Paramiko写三次EOF后停止，改回逐2MiB原生SFTP；最后暂停原因是git-pull TLS，HTTP/1.1诊断后拉取已成功，不能把网络失败当模型结果。
 
 真实血液8资源及供体metadata审计已采用：159 RNA供体中156有FACS，父子门控不是同一simplex；Linsley参考含疾病/处理且缺类别，Hoek仅2供体×4时间点。新增QuasarDeconData固定9f1bccb源码核查（仅读三R源码及资源HEAD）：Unknown是算术余量、参考构造删除Dendritics、15份原QC未通过仍保留；不认证为已解决临床缺口。原始Monaco公开TPM与包中12个bulk也须审计。HADACA3、原药物负结果/未完成4条件、双组学、316M、强适配和真实外部验证范围全部保留。2026平台benchmark、参考匹配研究及DeMixSC/BEDwARS进一步限制新颖性。
 
@@ -21,7 +21,9 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 当前唯一专用代理57347仍运行，最近门禁200；普通SFTP17860已EOF并关闭，165正式分片+part163未知未ACK前缀。三次持久Paramiko写通道均曾推进但最终EOF，已查lessons，停止该写路线，后续恢复逐2MiB原生OpenSSH SFTP及完整前缀SHA，不重启健康代理。3319作者NNLS全65成员/767824B已SFTP/SHA采用并报告；原生伪混合全237成员仍待采用。该包229043035B重复JSON，新增可选无损deflate经13回归和6重测通过，准备Slurm重打包，原始科学产物不变。最后盘约6.44GB；原316M支持已发布但无真实推理。下一步先发布压缩与报告，再取全原生证据及完成癌症模型。
+6. 唯一专用代理已换为5878：旧57347确实exit1/Vlabclose，确认本地旧进程不在、远端1080空/curl7及本地公网200后才替换。原生伪混合3321无损完整包163895796B/237成员，约126MB已取回；旧109608960B断点经恢复继续，尚未全采用。3319作者NNLS全65成员已采用。新部分门控校准仅完成推导/理想有理数例子与相关工作核查，未实现或跑新实验、未证明新颖性，见docs/research/partial-gate-calibration-hypothesis.md；主线仍优先强模型/完整证据。网络诊断与恢复均已记gpu.md，无未知会话被终止。
+
+7. 在强模型补齐后再评估候选问题：不完整父/子门控能否识别RNA到细胞数的共享产率；先固定部分标签面板与可识别/不可识别控制，使用完整六来源真值仅作最终评价。基本秩条件不是新定理，需排除EMixed、MEAD、CSsingle等重合，且真实血液分母/覆盖未认证前不得进入真实叶比例benchmark。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
@@ -243,3 +245,5 @@ Current phase: raw3270/3271/3272 full135-member evidence SFTP/SHA adopted. Nativ
 - 2026-12-05T03:36:29.360398+00:00 Entered original316 strict-runtime groundwork, completed10tiny tests6.300s; actual model adoption/inference remains pending.3300/3301/3302 all0/sourceff9b1ea,22metadata fully adopted, native237member365MB package pending. Cancer162formal and matching part160prefix retained after second persistent-channel EOF; no ordinary work connection remains. Next publish runtime support, resume bytes with source gate, complete native evidence and cancer-domain fair comparisons before changing scientific story.
 
 - 2026-12-05T03:48:14.554533+00:00 Completed full authorNNLS8/6 adoption:65members767824B/allSHA and independent source/exit/checkpoint replay; all12fixed protocols reported, no substitution for stronger supervised/fine-tuned316 pipeline. Native pseudo outputs complete but237member archive notyetadopted. Added tested explicit lossless compression for repeated metadata without changing science.165formal cancerparts remain after third persistent writerEOF; next publish/pull, Slurm lossless native repackage and resume native bounded2MiB SFTP only. Goalactive, no newEM or top-conference completion claim.
+
+- 2026-12-05T04:50:32.450521+00:00 Prospective partial-gate hypothesis documented and exact tiny rational example checked; no new fit or verified novelty. Related-work audit confirms Syto already includes multiclassMLE and strongCelFiE, MEAD covers platform identifiability, CSsingle covers cell size; avoid repackaging them. Source2310669 full native deflate163895796B has126MB local prefix, adoptionpending. Sole5878 replacesactuallydead57347 only afterempty1080/curl7/local200; current ordinary96856 onlyimmutableSFTP. Next complete237member adoption/report, resume remaining native cancer bytes withHTTP/1.1 source gate, preserve all prior scope.
