@@ -18,7 +18,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 # 当前计划
 
-当前执行阶段：补齐原作者316M与更强适配。先以完整正式权重及本地备份SHA为依据，只清理已被它们替代的癌症模型正式传输分片，保留模型、清单、未完成前缀和科学产物；再固定单副本316M逐字节预算、Slurm前缀校验与原生SFTP续传。新单元分属infrastructure资源清理、data预算及scripts编排，各模块维持独立README；真实哈希、矩阵及模型任务均经Slurm。本阶段尚无新316M结果。
+当前执行阶段：补齐原作者316M与更强适配。3353已验证并仅清理288个冗余正式传输分片602,120,532B，六份完整证据SFTP采用，模型、清单、未完成前缀和科学产物保留。最新可用5,927,862,272B分别满足原316M或GSE104伪混合预算，不能并发占用；优先原316M单副本续传与原生比较。完整本地1,265,455,076B原316M及591B配置SHA已核验，已有16,121,856B服务器前缀仍须Slurm全前缀SHA后reput。新prefix/adoption入口及预算5项检查通过，源码发布后启动，当前无316M科学结果。
 
 1. 已完成本轮跨平台比较、全证据采用与标量汇总/图/完整报告；发布后关闭本阶段代理。完整故事线见docs/research/storyline-v1.md，尚不满足顶会完成条件。原生EMixed全8/6折比较已完成，跨平台作者默认R敏感性仍明确未跑。
 2. 癌症104M模型和完整冻结8/6比较已全部采用；继续癌症训练内伪混合/作者适配及原316M范围。已冻结伪混合预算1024个训练纯参考生成的读数混合、训练内选MLP及各方法自己的真实训练混合校准，不能拿EM当教师。raw/V1控制已完成，新的实际输出须先核查逐字节存储预算、减少冗余传输缓存，不能写RAM避开门禁。两数据集最多一个GPU并发，实际矩阵处理均Slurm。
@@ -31,7 +31,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
-Current phase closed: raw135/native-pseudo237/authorNNLS65/cancer104147/partialgate335 complete evidence adopted. Cancer-domain frozen comparison strengthens controls; incomplete-gate panels fail, hierarchical5 ratios equal full6class information. No ordinary/dedicatedconnection or pendingexperiment,1080free/curl7verified. Goalactive; original316, strongtaskadaptation, externalbiology and novelty unresolved.
+Current phase: prior full evidence adopted;3353 removedonly602120532B verifiedredundantmodelparts, sixproofrecords adopted, localfull316publisherSHA verified. Sole31819running, noordinaryconnection orqueuedownjob. Neworiginal316prefix/adoption5checks pass, publication/Slurmprefix/SFTPresume next. Goalactive; no actual316science, strongadaptation/externalbiology/novelty unresolved.
 
 # 变更记录
 
@@ -271,3 +271,7 @@ Current phase closed: raw135/native-pseudo237/authorNNLS65/cancer104147/partialg
 - 2026-12-05T06:03:39.289431+00:00 Enter original316M/strong-adaptation phase after verified previousprogress (full147cancer and335partial evidence). CurrentHEAD e44dcb1, only usercandidates dirty, no livecommand sessions/proxy/jobs. Before enlarging model footprint, implement/test exact canonical/legacy cancer transport-part pruning after full formalpublisher model and localbackup SHA checks; retain models, manifests, partialbytes and allscience. Then scoped singlecopy316budget, Slurmprefix validation, nativeSFTP/directincoming adoption, exactauthororacle/full8/6 and strongadaptation. Module cleanup/infrastructure, budget/data, Slurmentries/scripts; no envchanges.
 
 - 2026-12-05T06:12:53.694765+00:00 Resourcepreparation implementation completed locally:18tinychecks0.788s pass, officiallocalcancerbackup fullSHA verified. Twoexactcaches plannedforSlurmvalidation/prune; no serverfileschangedyet. Separateoriginal316singlecopyreserve ready, not a modeladoption/result. Nextpublish/pull, startsoleproxyafterpriorclosedverification, Slurmcleanup andactualspacecheck, thenprefix/adoption/nativepipeline.
+
+- 2026-12-05T06:21:18.689088+00:00 Cleanup3353 exit0/sourcefe9f344: exactly288canonical/legacyformalparts602120532B removed; formalcancerpublisher model, bothmanifests andallpartial/science retained. Sixsmall records fullySFTP/SHA adopted. Actualfree5927862272B passesoriginal3165895966692B initialreserve andGSE104producer5824020480B individually, notconcurrently. Prioritizeoriginal316 prefixvalidation/SFTP/nativepipeline first to preserve source/defaultbudgets; strong104adaptation remainsnext, notdropped. Sole31819healthy, lastordinary77962closed.
+
+- 2026-12-05T06:23:13.989414+00:00 Original316prefix/adoption implementationready:5checks0.454s, twofilescompile/CLI/diff pass; localopaque model1265455076B/965cec... andconfig591B/2cc4... exactpublisherSHA. Nextpublish, installsafesmallconfigviaSFTP, Slurmverifyexactold16121856Bprefix, thenboundednativeSFTPreput withhashbeforeeachresume. Onlyoneordinaryconnection/sole31819; retainoldpartialprefix andno secondwholemodelcopy.
