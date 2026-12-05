@@ -42,7 +42,7 @@ def bundle_platform_evidence(receipt,target,*,persistent_reserve=0):
     return _write_evidence(files,target,persistent_reserve,plan['source_commit'])
 
 
-def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_payload_bytes=None):
+def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_payload_bytes=None,compression='stored'):
     receipt=Path(receipt);target=Path(target);plan=json.loads(receipt.read_text())
     if set(plan['jobs'])!={'cellbench','gse220605'} or plan['sequential_gpu'] is not True:
         raise ValueError('Both complete sequential original pseudo-control jobs required')
@@ -90,7 +90,7 @@ def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0,maximum_
     if len(protocols)!=1:raise ValueError('Both datasets must use the same frozen pseudo protocol')
     if len(families)!=1 or (publishers and len(publishers)!=1) or plan.get('family',next(iter(families))) not in families:
         raise ValueError('Both complete datasets must use the same declared family and publisher')
-    return _write_evidence(files,target,persistent_reserve,plan['source_commit'],maximum_payload_bytes)
+    return _write_evidence(files,target,persistent_reserve,plan['source_commit'],maximum_payload_bytes,compression=compression)
 
 
 def bundle_cancer_evidence(receipt,target,*,persistent_reserve=0,maximum_payload_bytes=None):
@@ -146,7 +146,8 @@ def bundle_cancer_evidence(receipt,target,*,persistent_reserve=0,maximum_payload
     return _write_evidence(files,target,persistent_reserve,plan['source_commit'],maximum_payload_bytes)
 
 
-def _write_evidence(files,target,persistent_reserve,source_commit,maximum_payload_bytes=None):
+def _write_evidence(files,target,persistent_reserve,source_commit,maximum_payload_bytes=None,*,compression='stored'):
+    if compression not in ('stored','deflate'):raise ValueError('Explicit supported lossless archive compression required')
     records=[{'archive':name,'source':str(path.resolve()),'size':path.stat().st_size,'sha256':sha256_file(path)}
         for name,path in files.items()]
     if maximum_payload_bytes is not None and (type(maximum_payload_bytes) is not int or maximum_payload_bytes<1
@@ -156,7 +157,8 @@ def _write_evidence(files,target,persistent_reserve,source_commit,maximum_payloa
             or shutil.disk_usage(target.parent).free<persistent_reserve+2*sum(r['size'] for r in records)+64*1024**2):
         raise ValueError('Sufficient output-filesystem scratch above the declared reserve required')
     incoming=target.with_suffix(target.suffix+'.partial')
-    with zipfile.ZipFile(incoming,'x',compression=zipfile.ZIP_STORED,allowZip64=True) as archive:
+    method=zipfile.ZIP_STORED if compression=='stored' else zipfile.ZIP_DEFLATED
+    with zipfile.ZipFile(incoming,'x',compression=method,compresslevel=6 if compression=='deflate' else None,allowZip64=True) as archive:
         for record in records:
             digest=hashlib.sha256();size=0
             with files[record['archive']].open('rb') as source,archive.open(record['archive'],'w') as destination:
@@ -169,4 +171,5 @@ def _write_evidence(files,target,persistent_reserve,source_commit,maximum_payloa
     import os
     os.link(incoming,target);incoming.unlink()
     return {'path':str(target.resolve()),'size':target.stat().st_size,'sha256':sha256_file(target),
-        'records':len(records),'source_commit':source_commit,'scientific_adoption_requires_full_sftp':True}
+        'records':len(records),'source_commit':source_commit,'scientific_adoption_requires_full_sftp':True,
+        'compression':compression}

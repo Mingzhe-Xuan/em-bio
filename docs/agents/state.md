@@ -21,7 +21,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 3. 用参考偏移及校准偏移的实测失效定位需要改进的问题；原EMixed模型是强基线。只有超越已知目标、校准和优化器且解决实际问题的证据，才计作新贡献。
 4. 真实血液先核实门控分母、缺失细胞、供体/疾病处理及QC，按供体整体拆分；所有方法使用同参考和标签预算。HADACA3先完整来源/轴审计，再冻结原15/15范围。
 5. 保留原预算实验和所有负结果，不用seed、重复库虚增置信区间；普通实验仍保留8GiB空间保护。仅上述固定癌症模型恢复使用已发布逐字节预算，不覆盖其他任务环境、数据或结果。
-6. 当前唯一专用代理57347仍运行，最近门禁200；普通SFTP64510已EOF并关闭，162正式分片+part160已ACK1572864B，实际前缀待复核。3300原生证据打包和3301/3302原作者NNLS均exit0，22小metadata完整SFTP/SHA；365191971B/237成员原生全ZIP尚未取回，尚不采用新分数。最后盘6,459,633,664B。原316M严格架构/1152轴支持已通过10测试，权重本地完整但服务器不完整、没有真实推理。先发布，再推进癌症字节/完整原生证据；所有既有数据和强适配范围保留。
+6. 当前唯一专用代理57347仍运行，最近门禁200；普通SFTP17860已EOF并关闭，165正式分片+part163未知未ACK前缀。三次持久Paramiko写通道均曾推进但最终EOF，已查lessons，停止该写路线，后续恢复逐2MiB原生OpenSSH SFTP及完整前缀SHA，不重启健康代理。3319作者NNLS全65成员/767824B已SFTP/SHA采用并报告；原生伪混合全237成员仍待采用。该包229043035B重复JSON，新增可选无损deflate经13回归和6重测通过，准备Slurm重打包，原始科学产物不变。最后盘约6.44GB；原316M支持已发布但无真实推理。下一步先发布压缩与报告，再取全原生证据及完成癌症模型。
 
 模块边界：data负责来源、轴和匹配角色；models负责已有计数模型、原生编码和可重放读出；scripts只编排Slurm任务和产物；tests使用微型合成数据；各模块README说明接口。用户docs/candidates.md现有44行新增保留、不代提交；AGENTS.md传输规则未再修改。
 
@@ -241,3 +241,5 @@ Current phase: raw3270/3271/3272 full135-member evidence SFTP/SHA adopted. Nativ
 - 2026-12-05T03:16:17.318197+00:00 Phase completed: full raw pseudo135member/297566840B archive SFTP/SHA adopted. Native3274/3275 independently0 underbd82e49; source/native packaging and pinned authorNNLS unit21tests19.906s passed. Both old short and new persistentSFTP channels closed, current153formal cancerparts retained after one EOF; sole57347 live. Next publish/pull, sequential Slurm nativepackage/authorCPU controls, resume canonical cancer bytes. No reduced scientific scope or top-conference completion claim.
 
 - 2026-12-05T03:36:29.360398+00:00 Entered original316 strict-runtime groundwork, completed10tiny tests6.300s; actual model adoption/inference remains pending.3300/3301/3302 all0/sourceff9b1ea,22metadata fully adopted, native237member365MB package pending. Cancer162formal and matching part160prefix retained after second persistent-channel EOF; no ordinary work connection remains. Next publish runtime support, resume bytes with source gate, complete native evidence and cancer-domain fair comparisons before changing scientific story.
+
+- 2026-12-05T03:48:14.554533+00:00 Completed full authorNNLS8/6 adoption:65members767824B/allSHA and independent source/exit/checkpoint replay; all12fixed protocols reported, no substitution for stronger supervised/fine-tuned316 pipeline. Native pseudo outputs complete but237member archive notyetadopted. Added tested explicit lossless compression for repeated metadata without changing science.165formal cancerparts remain after third persistent writerEOF; next publish/pull, Slurm lossless native repackage and resume native bounded2MiB SFTP only. Goalactive, no newEM or top-conference completion claim.

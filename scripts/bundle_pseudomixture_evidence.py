@@ -11,6 +11,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--submission-receipt',type=Path,required=True);parser.add_argument('--run-id',required=True)
     parser.add_argument('--shared-memory-output',action='store_true')
+    parser.add_argument('--compression',choices=('stored','deflate'),default='stored')
     parser.add_argument('--durable-budget',type=Path);args=parser.parse_args()
     if args.shared_memory_output and args.durable_budget:parser.error('Choose exactly one output reservation mode')
     if not os.environ.get('SLURM_JOB_ID'):parser.error('Real bulk evidence validation/packaging requires Slurm')
@@ -29,11 +30,12 @@ def main():
     config={'commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],
         'submission_receipt':str(args.submission_receipt),'submission_sha256':sha256_file(args.submission_receipt),
         'output_directory':str(output.resolve()),'ephemeral_output':args.shared_memory_output,
+        'compression':args.compression,
         'durable_output_budget':budget,'durable_budget_sha256':sha256_file(args.durable_budget) if args.durable_budget else None,
         'node':os.environ.get('SLURMD_NODENAME') or os.environ.get('SLURM_JOB_NODELIST')}
     (output/'config.json').write_text(json.dumps(config,indent=2))
     bundle=bundle_pseudomixture_evidence(args.submission_receipt,output/'full-evidence.zip',
-        persistent_reserve=reserve,maximum_payload_bytes=maximum_payload)
+        persistent_reserve=reserve,maximum_payload_bytes=maximum_payload,compression=args.compression)
     done={**config,'config_sha256':sha256_file(output/'config.json'),'bundle':bundle,'seconds':perf_counter()-started,
         'artifacts':{'full-evidence.zip':{'size':bundle['size'],'sha256':bundle['sha256']}}}
     (output/'completed.json').write_text(json.dumps(done,indent=2));print(json.dumps(done),flush=True)

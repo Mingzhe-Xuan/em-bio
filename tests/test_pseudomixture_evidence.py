@@ -50,6 +50,19 @@ class PseudoEvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'payload'):bundle_pseudomixture_evidence(receipt,target,maximum_payload_bytes=1)
             self.assertFalse(target.exists());self.assertFalse(target.with_suffix('.zip.partial').exists())
 
+    def test_deflate_is_lossless_and_unknown_mode_refuses(self):
+        with self.fixture() as (receipt,target):
+            with self.assertRaisesRegex(ValueError,'compression'):
+                bundle_pseudomixture_evidence(receipt,target,compression='unknown')
+            self.assertFalse(target.exists());self.assertFalse(target.with_suffix('.zip.partial').exists())
+            result=bundle_pseudomixture_evidence(receipt,target,compression='deflate')
+            self.assertEqual(result['compression'],'deflate')
+            with zipfile.ZipFile(target) as archive:
+                for row in json.loads(archive.read('source-manifest.json')):
+                    self.assertEqual(archive.getinfo(row['archive']).compress_type,zipfile.ZIP_DEFLATED)
+                    value=archive.read(row['archive'])
+                    self.assertEqual(len(value),row['size']);self.assertEqual(hashlib.sha256(value).hexdigest(),row['sha256'])
+
     def test_native_full_scope_and_gate_family_publisher_faults(self):
         for fault in (None,'gate','family','publisher','declared-family'):
             with self.fixture() as (receipt,target):
@@ -75,7 +88,7 @@ class PseudoEvidenceTests(unittest.TestCase):
                     with self.assertRaises(ValueError,msg=fault):bundle_pseudomixture_evidence(receipt,target)
                     self.assertFalse(target.exists())
                 else:
-                    result=bundle_pseudomixture_evidence(receipt,target)
+                    result=bundle_pseudomixture_evidence(receipt,target,compression='deflate')
                     self.assertEqual(result['records'],15)
                     with zipfile.ZipFile(target) as archive:
                         for r in json.loads(archive.read('source-manifest.json')):
