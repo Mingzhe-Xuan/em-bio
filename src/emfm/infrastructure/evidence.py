@@ -78,6 +78,59 @@ def bundle_pseudomixture_evidence(receipt,target,*,persistent_reserve=0):
     return _write_evidence(files,target,persistent_reserve,plan['source_commit'])
 
 
+def bundle_cancer_evidence(receipt,target,*,persistent_reserve=0):
+    receipt=Path(receipt);target=Path(target);plan=json.loads(receipt.read_text())
+    expected={'http-recovery','assembly'}|{dataset+'-'+stage for dataset in ('cellbench','gse220605') for stage in ('integration','encoding','readout')}
+    if set(plan['jobs'])!=expected or plan['sequential_gpu'] is not True:
+        raise ValueError('All eight sequential complete cancer-native source jobs required')
+    if target.exists() or target.is_symlink() or target.with_suffix(target.suffix+'.partial').exists():
+        raise FileExistsError('Refuse to overwrite existing evidence or incoming package')
+    files={'submission.json':receipt,'publisher-assets.json':Path('configs/geneformer-v2-104m-cancer-assets.json'),
+        'recovery-plan.json':Path('configs/geneformer-cancer-recovery-v1.json'),
+        'parts-manifest.json':Path('cache/gfcancer-durable-v1/parts/manifest.json')}
+    publisher_sha='827738139bfed4bafa9d1f3df7c6146da2e3b85f7225076adc32c6eda0ba4357'
+    for key,record in plan['jobs'].items():
+        root=Path(record['output']);status=Path('logs/job-'+record['job_id']+'-status.json')
+        config=json.loads((root/'config.json').read_text());done=json.loads((root/'completed.json').read_text());job=json.loads(status.read_text())
+        if (job['exit_code']!=0 or record['source_commit']!=plan['source_commit']
+                or job['source_commit']!=plan['source_commit'] or config['commit']!=plan['source_commit']
+                or done['commit']!=plan['source_commit'] or job['job_id']!=record['job_id']
+                or config['job_id']!=record['job_id'] or done['job_id']!=record['job_id']
+                or sha256_file(root/'config.json')!=done['config_sha256'] or root.is_symlink()):
+            raise ValueError('Independent successful matching cancer-native source provenance required')
+        if key=='http-recovery':
+            if (not done['all_part_hashes_verified'] or done['total_parts']!=200 or done['full_model_adopted']
+                    or config['parts_manifest_sha256']!=sha256_file(files['parts-manifest.json'])):
+                raise ValueError('All exact canonical parts must be verified before native evidence')
+        elif key=='assembly':
+            if (not done['model']['full_publisher_sha256_verified'] or done['model']['sha256']!=publisher_sha
+                    or done['model']['size']!=417571156 or config['asset_manifest_sha256']!=sha256_file(files['publisher-assets.json'])):
+                raise ValueError('Exact full cancer publisher model adoption required')
+        else:
+            dataset,stage=key.rsplit('-',1)
+            if config['dataset']!=dataset or config['model_version']!='V2':raise ValueError('Exact cancer-native dataset/version required')
+            required=({'native_replay.npz'} if stage=='integration' else
+                {'embeddings.npz','axes.npz','loading.json'} if stage=='encoding' else {'metrics.jsonl'})
+            if not required<=set(done.get('artifacts',{})):raise ValueError('Complete declared native evidence artifacts required')
+            if stage=='readout':
+                if done['eligible_folds']!=(8 if dataset=='cellbench' else 6):raise ValueError('Both full original8/6 readouts required')
+            else:
+                if config['asset_manifest_sha256']!=sha256_file(files['publisher-assets.json']):raise ValueError('Exact native publisher identity required')
+                if stage=='integration' and not done['native_loader_replay_verified']:raise ValueError('Native author-loader replay required')
+                if stage=='encoding' and not done['native_replay_verified']:raise ValueError('Full native-encoding replay required')
+        files[key+'/job-status.json']=status;files[key+'/config.json']=root/'config.json';files[key+'/completed.json']=root/'completed.json'
+        for name,asset in done.get('artifacts',{}).items():
+            relative=Path(name)
+            if relative.is_absolute() or '..' in relative.parts or '\\' in name or name in ('config.json','completed.json'):
+                raise ValueError('Safe unique native source artifact paths required')
+            path=root/relative
+            if (not path.resolve().is_relative_to(root.resolve()) or path.is_symlink()
+                    or path.stat().st_size!=asset['size'] or sha256_file(path)!=asset['sha256']):
+                raise ValueError('Complete native artifact size and SHA required')
+            files[key+'/'+relative.as_posix()]=path
+    return _write_evidence(files,target,persistent_reserve,plan['source_commit'])
+
+
 def _write_evidence(files,target,persistent_reserve,source_commit):
     records=[{'archive':name,'source':str(path.resolve()),'size':path.stat().st_size,'sha256':sha256_file(path)}
         for name,path in files.items()]
