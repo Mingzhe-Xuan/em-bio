@@ -1,22 +1,21 @@
 # 当前状态
 
-研究目标 active，尚未达到顶会成果条件。原 CellBench 全8折/GSE220605全6折已采用的计数EM宏RMSE为0.07617/0.019126，原生EMixed同信息校准为0.076637/0.019980，冻结State600M为0.084603/0.027975；固定强视图、LoRA、跨平台控制与负结果全部保留。普通EM、校准和SQUAREM不作为新算法贡献。
+用户最新指示优先：从生物学问题出发开发具有新意的EM或其他统计算法，不再局限FM替代。目标仍active，尚无确认的新方法/顶会成果。候选见docs/research/em-biological-innovation-v1.md：允许细胞激活/RNA产量变化时，可靠判断细胞比例是否改变。基本混淆和cell-size校正本身是已有知识；必须先逐式核查MEAD、ReDeconv、BLADE、BayesPrism、MuSiC2，候选尚未确认新颖。
 
-癌症104M原生冻结全8/6折已全SHA采用：内选0.135686/0.028542，固定拼接0.134761/0.027582。伪混合GSE6折完整部署重放已采用，内选0.039429601；CellBench3369全8折成功、3401原104MB部署包仍未完整本地传输，故八折新分数尚未采用。新增独立预测审计即将发布/Slurm执行，逐项重放所有48项结果并用原不可变部署包SHA约束来源；完整小包核验后可采用预测证据，但不宣称已完成全部大checkpoint的本地备份。
+既有全部正/负结果保留：原生EMixed也优于当前FM管线，普通EM/产率校准/SQUAREM不作新贡献。104M伪混合CellBench经3413全48项数值重放，812662B/89成员全SFTP/SHA采用，内选RMSE0.103347298；GSE0.039429601，两任务适配方向不同均保留。大型104MB部署包尚未完整本地备份，大head/训练特征保留持久服务器。
 
-临床原始156供体×8重叠FACS读出身份核验、3370原始RNA/参考计数准备已成功。3381原作者R阶段30分钟超时、失败证据保留；3403一小时时限重提及3404–3411原生token/State/Geneformer编码已在fea3253提交，最近权威观察均排队，尚无临床预测。新原生编码不等于任务适配。Morandini已被DECONVersation使用，不能当新数据；原316M、作者分类微调/C2S和外部准确率/资源比较仍待完成。
+已提交临床3403–3411保留；最近核验3403RUNNING/实际源码6bb153d，其余8项排队，无临床准确率采用。原fea3253提交收据未改写，服务器另存244既有科学Gitblob完全一致、仅4个新独立工具的源码证明。原316M没有新下载作业、完整模型或推理采用。临床native读出/独立重放与新资源获取单元仅本地未发布：8+13项微型测试通过，文件保留，按用户新指示停止扩充这些基线。
 
-唯一专用代理31839，精确本地PID39252/创建1796462663278（2026-12-05T09:24:23.2784020Z）。旧23190及批量SFTP均已失败关闭，禁止盲目复试同一大文件路线。持久输出位于已验证私有/data/users/xmz/em-bio，保留8GiB加双份载荷预算；源码仍在/home/xmz/projects/em-bio。原316M仅35,258,368B前缀已核验，不能当完整模型。用户docs/candidates.md的44行修改保留、不代提交。
+网络诊断确认本地直连GitHub000而已有SOCKS7897为200。旧31839精确关闭且1080释放；本任务临时配置将服务器127.0.0.1:1080转发至已有本地SOCKS7897，实际HTTPS200/pull成功。专用85751/PID36804/创建1796465191228已精确关闭，诊断确认1080无监听/预期curl7；当前无本任务SSH/SFTP会话。用户AGENTS.md和全局SSH配置未改。用户docs/candidates.md的44行修改保留、不代提交。
 
 # 当前计划
 
-1. 完成独立预测审计单元文档/检查/提交；以Git blob证明所有既有运行源码和科学配置与提交时fea3253完全一致，仅允许四个明确的新独立审计/来源工具。另存源码准入证明和各作业实际执行commit，原提交收据不改写。不能用此机制准入任何既有模型/入口/配置修改。
-2. 发布、代理健康检查和锁定pull后，Slurm CPU运行CellBench全8折独立审计；完整SFTP/全成员SHA之后才汇总全部固定/内选成绩。大部署包仍单列未完成备份，不以小包冒充全备份。
-3. 核对3403–3411实际状态/源码和资源排队原因；完成临床原生读出控制器，全6供体折×32/64/130标签预算、各固定视图/参考几何/内选视图均保留，查询标签不参与选择。真实模型/矩阵运算和批量哈希均Slurm。
-4. 补足原316M、作者强适配与C2S，先解决完整publisher SHA资源门禁。比较计时须报告实际边界；不能用小模型或冻住的差读出替代强方法。
-5. 根据真实失效机制提炼问题与改进，继续原EMixed和相关工作重合审查。当前证据不足以宣称新方法或顶会论文成立，保留所有负结果。
+1. 优先近邻数学排重和独立测量可得性，允许EM或更适合的统计算法；FM比较仅作可选证据。候选聚焦状态变化下比例差检验、弱识别推断及少量独立计数锚定；若已有同等方法则淘汰。
+2. 先证明什么可识别，不能用先验/正则制造信息。评估假阳性、控制错误率后的功效、覆盖/宽度和无法判断比例；仅改善RMSE或给出无用宽区间不算成功。
+3. 审查Kang IFN原始计数/供体/处理用于受控伪混合，明确不是物理bulk真值；DeconvoBuddies的bulk/snRNA及数字计数表作外部候选，保留相邻切片/估计误差。Morandini重叠门控分母未认证，不能当叶细胞比例真值。
+4. 新方法先小型可证伪验证再扩大实验。此前未发布native/acquisition源码留待后用，不再追加对应作业；3404–3411已全部独立exit0/实际6bb153d，尚无准确率采用，3403仍离线运行并保存持久产物。下一次网络期先按记录修复路线启动单一专用会话和端到端检查，既有85751已关闭/1080释放。
 
-模块：data负责来源和角色；models负责计数/原生表征与可重放头；evaluation负责独立数值审计；infrastructure仅处理不依赖模型的字节/存储/来源；scripts为Slurm入口。测试仅用微型合成数据。结束网络工作期后精确关闭31839并确认1080释放。
+模块边界保持data来源/角色、models统计模型/求解、evaluation推断与数值核查、infrastructure存储/来源/不透明传输、scripts为Slurm入口。真实模型/生物矩阵/批量哈希均Slurm，本地仅微型合成测试、不透明字节和JSON标量。
 
 # 变更记录
 
@@ -290,3 +289,11 @@
 - 2026-12-05T09:43:28.872136+00:00 Sourceplan adjustment forstandaloneaudit additions: clinical3403-3411stillPENDINGPriority/Dependency onlast09:26watch. Do notholdallfutureunrelatedwork behindqueue indefinitely. Beforepublication prove ALL existing scientific Gitblobs under src/scripts/configs unchanged fromsubmittedfea3253; allowONLYdeclarednew standaloneaudit/provenance files. Originalsubmissionreceipts stayimmutable; eachjobstatus/config recordsitsactualexecutioncommit. Installseparateadmissionproof andderiveexecutionreceipts afterterminalsource/nativegates; no reassignment ofchanged model/config orscientificalgorithm. This narrowpolicy cannotadmit modifications toexistingruntimefiles. Newfullsource/predictionauditor plan frozenbeforeanyCBpseudooutcomes, fulloriginal104MBbackup remainspending.
 
 - 2026-12-05T09:59:46.990327+00:00 Independent complete prediction audit ready: final3numeric tests28.513s pass after immutable measured/native parent anchors,2source admission tests0.148s pass; prior9regression tests68.469s retained. No existing runtime files changed. Next commit/prove standalone additions, publish/pull, separately admit actual queued execution source, then CPU Slurm8fold audit; no unseen CBscore or clinicalaccuracy adopted.
+
+- 2026-12-05T10:22:59.634277+00:00 Usersteering: stopbeinglimitedbyFMcomparison afterprolongedbaselinework; primaryresearchquestionnowbiologicallymotivatednovelEMimprovements. Preservecompletedpositive/negativecomparisons andalreadysubmittedoffline3403-3411, suspendfurtherbaselineexpansion/newacquisition/readoutsubmissions. Newclinicalnativeunit8tests9.436spass, acquisition13tests0.297spass butunpublished; rawWindowsprotocolhashstaticassertfailed(CRLFchecktoinvestigate), nofalsecommit/checkpass. Firstscreenbiologicalfailure/identifiability/availableanchor-data/closepriorart beforeproposingalgorithm; modelarchitectureandEMupdate mustfollowmeasurementproblem.
+
+- 2026-12-05T10:33:47.072218+00:00 Usersteeringinnovationcheckpoint: keepEMorotherstatistics, prioritizebiologicalmotivation/closest-methodmathematicalaudit/dataanchors; noveltypotentialnotconfirmed. No furtherFM/acquisition/readoutjobssubmitted. Existingunpublishedtestedunitsandallpositive/negativecomparisons preserved. Nextsmallidentifiability/powerverificationonlyafterpriorartandrealmeasurementavailabilityclear.
+
+- 2026-12-05T10:34:30.392482+00:00 Finalmetadataupdatebeforeproxyclose:3404-3411all8nativeinput/oracle/encodingjobs independentlyexit0 underactual6bb153d,10:12:10-10:14:07UTC; noaccuracyfitting/evidenceadoptionclaimed.3403CPUclassicstillRUNNING24:26at10:33UTC, offlineandpersistent. Priorityremainsnewbiologicallymotivatedstatisticalmethod, notadditionalFMcomparison.
+
+- 2026-12-05T10:35:26.093493+00:00 Networkperiodclosedwithrealresearchprogress:completed104M8foldindependentauditadopted; userredirectedprioritytobiologicalnovelstatisticalmethod, candidate/priorart/data/stopcriteria documented. Exact85751closed/1080released; noordinarytaskconnections. Goalactiveandincomplete, nooriginality/topconferenceclaim.

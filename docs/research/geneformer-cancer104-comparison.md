@@ -39,3 +39,5 @@
 3338–3344在同一源码`3c1a00c599b98b8559bb45c8cb3b236831bd9613`全部exit0，包含完整publisher模型验收、两套作者oracle、全部编码及完整8/6读出。3347全量打包再次核验；23,524,313B、147成员ZIP经完整SFTP、整包及每成员SHA后采用，整包SHA`46ddfea6ce62470fa2daa6f28b37912f529c2a3b2ef02d2ed57f4eeaacf3440c`。结果位于忽略目录`results/native-task-records/20261205_cancer104_full/`，JSON标量汇总`results/geneformer-cancer104-scalar-summary.json`；本地没有真实矩阵拟合或权重张量解析。
 
 原生EMixed也取得优势，普通EM、产率换算和优化器均不构成我们的新贡献。当前新增证据缩小了“只是V1域不合适”的疑虑，但没有完成原作者316M/分类微调管线，也没有认证临床门控真值。下一步应继续强适配和现实监督缺口验证，再判断是否形成足以支持顶会的研究问题。
+
+后续[完整伪混合监督控制](pseudomixture-controls.md)已完成原8/6折：癌症104M内选为0.103347/0.039430，CellBench改善、GSE弱于冻结管线，两者均报告。CellBench经独立48项数值重放和89成员预测包全SHA采用，全部大checkpoint本地备份仍单列未完成。这些标准监督控制不替代原316M或原作者分类微调，也没有改变上述冻结结果。
