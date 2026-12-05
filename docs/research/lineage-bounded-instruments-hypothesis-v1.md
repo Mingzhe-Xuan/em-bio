@@ -4,7 +4,8 @@
 它不删除旧矩、GEM、直接优化或任何失败。独立设置见
 [配置](../../configs/lineage-bounded-instruments-hypotheses-v1.json)，
 统计量实现见[模块](../../src/emfm/models/lineage_instruments/README.md)。
-目前只有统计量实现与精确采样检查，尚未完成有限样本优势、生物学效益或创新性认证。
+统计量实现与精确采样检查已完成；随后完成的[800次有限样本读出](lineage-bounded-study-results-v1.md)
+没有发现主设置的稳定优势，尚无生物学效益或创新性认证。
 这里instrument指构造无偏矩的早期函数，不表示已找到因果工具变量或随机干预。
 
 ## 问题不是再增加优化迭代
