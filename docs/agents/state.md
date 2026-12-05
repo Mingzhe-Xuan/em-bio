@@ -18,7 +18,7 @@ GeneformerV1完整原生编码与8/6折已采用：训练内选RMSE0.160205/0.13
 
 # 当前计划
 
-当前有效步骤（2026-12-05 07:56 UTC）：3364/3366均exit0，62,318,543B/116成员完整预测重放包已全部SFTP/SHA采用；癌症104M伪混合内选0.039429601未改善较强冻结基线，全部视图与负结果保留。3369原CellBench八折在已验证私有 `/data/users/xmz/em-bio` 运行，保留8GiB空间预留、来源290d098。临床输入3368因CPU环境缺pandas在导入时失败，正修复为标准库读取后重提，未产生临床分数。之后实现与原仪器独立八读出匹配的回归控制及原生FM特征，不投影到simplex。原316M仍是未完成传输。
+当前有效步骤（2026-12-05，临床经典控制阶段）：3364/3366的116成员完整重放已采用，癌症104M伪混合六折内选0.039429601，未改善较强冻结基线。3369原CellBench八折在私有 `/data/users/xmz/em-bio` 运行，保留8GiB空间预留、来源290d098。临床3370原始计数准备已exit0（156受试者/114参考/20,558共同基因），六份小型记录SFTP/SHA通过，3368导入失败保留。独立有界头及完整经典/EMixed六折三预算控制、全量证据打包已微测；下一步发布并通过Slurm实际运行，采用前不报临床分数。原生FM临床特征/强适配、原316M及新颖性仍待完成。
 
 当前执行阶段：强适配与真实外部验证。3353仅清理288个冗余正式传输分片602,120,532B，模型、清单、前缀和全部科学产物保留。原316M在3354–3357全前缀SHA通过至35,258,368B，原传输已停止，不能视为模型完成。唯一代理31819端到端健康后复用；3364/3366已全验，3369运行中。3365临床156×8原始读出身份门禁已通过，七份证据和六折角色已采用；临床计数输入正修复最小环境兼容，尚无临床预测器结果。新持久目录的实际UID/标记/权限/8GiB输出预算已在3369验证。
 
@@ -291,3 +291,5 @@ Current phase:3353pruning and3354-3357prefix proofs adopted; original31635258368
 - 2026-12-05T07:46:58.984719+00:00 Completed local optional persistent output implementation while immutable3366 replay transfers. Exact marker/currentUID/private/no-link checks, actual filesystem8GiB reserve and exclusive runs added in infrastructure; clinical input prep/native pseudo/compact packager preserve default paths and scientific protocols. Native root/output acceptance still requires Slurm; only empty owned root exists remotely at this point. Source3364/3366 terminal resolved, no pending-head publication freeze remains.
 
 - 2026-12-05T07:55:19.751308+00:00 3368 clinical-input job failed immediately ModuleNotFoundError:pandas, no scientific cache/predictor created.3369 CB original8fold is RUNNINGsource290d098 and config records exact private external root with8589934592B reserve; source publication freeze can release for independent fixes. Fix count TSV reader to use existing stdlib/NumPy rather than modify environment; re-run tests, publish and submit a distinct v2 receipt/run.3364/3366 full116-member replay adopted, all6fixed/selected scores retained; pseudo does not improve strongest frozen cancer baseline.
+
+- 2026-12-05T08:04:39.013680+00:00 3370clinicalinputv2 actuallycompleted08:00:13-08:00:24UTC exit0/source d8f4c6c.156paired/114externalrefs/20558commongenes/8readouts, sourcecountCSRreplay and exact roles pass. Sixsmallmetadatarecords fullSFTP/SHA (not fullmatrixbackup), inputconfigSHA119a2cf4... certified. No predictionfitperformed.3369RUNNING11:08 source290d098 underverified/data root. Nextimplementfixed clinical classic/author comparisons, thenstrong native/FM externalfeatures; all sourceprotocols unchanged.

@@ -1,0 +1,12 @@
+{
+  "protocol": "configs/clinical-flow-observables-v1.json",
+  "protocol_sha256": "36fc3cabc91171152fb6ccec789949561e9220be1de642e06fd1bcc09a2b153c",
+  "input_directory": "/data/users/xmz/em-bio/runs/clinical-flow-inputs/morandini_original_flow_inputs_20261205_v2",
+  "input_config_sha256": "119a2cf4bd9c1f78e531633575aab569bc5a05462aab40fd66fad4cbaea69fcb",
+  "em": {"solver": "squarem", "max_iter": 10000, "tolerance": 1e-9},
+  "direct": {"solver": "slsqp", "max_iter": 1000, "tolerance": 1e-12},
+  "emixed": {"iterations": 500, "stopping": 0.0001},
+  "maximum_output_bytes": 134217728,
+  "scratch_bytes": 268435456,
+  "scope": "Prospective first clinical standard-model comparison. Fixed original eight overlapping observables, exact six donor folds and all32/64/130subject-label budgets. Count signatures/reference features are label-free working measurement summaries, not certified cell percentages. Native EMixed is the unmodified RNA core with neutral DNAm compatibility, not full QN/multimodal paper replication. Standard regressors are controls, not new algorithms."
+}

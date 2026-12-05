@@ -47,7 +47,7 @@ def log_library_counts(counts):
     return np.log1p(values)
 
 
-def fit_ridge_path(features, labels, alphas):
+def fit_ridge_path(features, labels, alphas, *, scale_floor=None):
     x, y = np.asarray(features,dtype=float), np.asarray(labels,dtype=float)
     alphas = np.asarray(alphas,dtype=float)
     if (x.ndim != 2 or y.ndim != 2 or len(x) != len(y) or len(x) < 2
@@ -55,7 +55,9 @@ def fit_ridge_path(features, labels, alphas):
             or not len(alphas) or not np.isfinite(alphas).all() or np.any(alphas <= 0)):
         raise ValueError('Complete supervised training rows and positive ridge penalties required')
     mean, scale, target_mean = x.mean(axis=0), x.std(axis=0), y.mean(axis=0)
-    scale[scale==0] = 1
+    if scale_floor is None:scale[scale==0] = 1
+    elif not np.isfinite(scale_floor) or scale_floor<=0:raise ValueError('Positive finite feature scale floor required')
+    else:scale=np.maximum(scale,scale_floor)
     z = (x-mean)/scale
     eigenvalues, eigenvectors = np.linalg.eigh(z@z.T)
     if eigenvalues.min() < -1e-7*max(1,eigenvalues.max()):
@@ -108,7 +110,7 @@ def _rbf_matrix(left, right, bandwidth):
     return np.exp(-np.maximum(distances,0)/(2*left.shape[1]*bandwidth**2))
 
 
-def fit_rbf_path(features, labels, alphas, bandwidths):
+def fit_rbf_path(features, labels, alphas, bandwidths, *, scale_floor=None):
     """Centered kernel ridge with a free intercept and training-only feature scales."""
     x,y=np.asarray(features,dtype=float),np.asarray(labels,dtype=float)
     alphas,bandwidths=np.asarray(alphas,dtype=float),np.asarray(bandwidths,dtype=float)
@@ -118,7 +120,10 @@ def fit_rbf_path(features, labels, alphas, bandwidths):
             or not np.isfinite(alphas).all() or not np.isfinite(bandwidths).all()
             or np.any(alphas<=0) or np.any(bandwidths<=0)):
         raise ValueError('Finite supervised rows and positive kernel penalties/bandwidths required')
-    mean,scale,target_mean=x.mean(axis=0),x.std(axis=0),y.mean(axis=0);scale[scale==0]=1
+    mean,scale,target_mean=x.mean(axis=0),x.std(axis=0),y.mean(axis=0)
+    if scale_floor is None:scale[scale==0]=1
+    elif not np.isfinite(scale_floor) or scale_floor<=0:raise ValueError('Positive finite feature scale floor required')
+    else:scale=np.maximum(scale,scale_floor)
     z=(x-mean)/scale;models=[]
     for bandwidth in bandwidths:
         kernel=_rbf_matrix(z,z,bandwidth);columns=kernel.mean(axis=0);grand=float(kernel.mean())

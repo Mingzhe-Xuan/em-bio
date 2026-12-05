@@ -67,7 +67,7 @@ def make_emixed_core_transport(archive_directory,manifest_path,output_directory)
 
 
 def author_emixed_rna(counts,profiles,archive_directory,rscript,manifest_path='configs/emixed-source-v1.json',
-                      iterations=500,stopping=1e-4,cell_sizes=None,neutral_dna_beta=.5,timeout=3600):
+                      iterations=500,stopping=1e-4,cell_sizes=None,neutral_dna_beta=.5,timeout=3600,scratch_directory=None):
     x=np.asarray(counts,dtype=float);phi=np.asarray(profiles,dtype=float)
     if (x.ndim!=2 or phi.ndim!=2 or min(x.shape)<1 or phi.shape[1]<2 or x.shape[1]!=phi.shape[0]
             or not np.isfinite(x).all() or not np.isfinite(phi).all() or np.any(x<0) or np.any(phi<0)
@@ -81,7 +81,7 @@ def author_emixed_rna(counts,profiles,archive_directory,rscript,manifest_path='c
     payload,source=verified_emixed_core(archive_directory,manifest_path)
     runner=Path(__file__).resolve().parents[3]/'scripts'/'emixed_rna_core.R'
     started=perf_counter();env=dict(os.environ);env['LC_ALL']='C'
-    with tempfile.TemporaryDirectory(prefix='emixed-core-') as directory:
+    with tempfile.TemporaryDirectory(prefix='emixed-core-',dir=scratch_directory) as directory:
         folder=Path(directory);core=folder/'EM_algo.R';core.write_bytes(payload)
         for name,array in [('counts',x),('profiles',phi),('cell_sizes',sizes.reshape(1,-1))]:
             np.savetxt(folder/(name+'.tsv'),array,fmt='%.17g',delimiter='\t')
