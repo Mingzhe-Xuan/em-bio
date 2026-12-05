@@ -1,0 +1,6 @@
+{
+  "schema_version": 1, "source_protocol": "configs/lineage-inputs-v1.json", "source": "chspctrack",
+  "dataset_components": ["datasets", "lineage-inputs", "chspctrack"],
+  "transport": "sftp",
+  "scope": "Independent authorized large-resource fallback: opaque author bytes acquired locally with HTTPS/If-Match/exactsize; binary SFTP to SHA-derived temporary basename. Source and full target SHA must match in Slurm before HDF5 metadata check and final rename. No local expression read. Original direct-compute acquisition/default remains unchanged."
+}
