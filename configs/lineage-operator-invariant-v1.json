@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "Independent optional mixed-clone and scaling-invariant pilot; finite-v1 is unchanged.",
+  "seed": 61205101,
+  "clone_counts": [1000, 10000],
+  "replicates": 5,
+  "initial_compositions": [[4, 0], [0, 4], [2, 2]],
+  "initial_probabilities": [0.25, 0.25, 0.5],
+  "early_harvest": 0.5,
+  "late_harvest": 0.7,
+  "delta": 1.0,
+  "birth": 0.8,
+  "death": 0.6176784432060454,
+  "switch": 0.34657359027997264,
+  "diagonal_structure_for_point_readout": "equal_generator_diagonal",
+  "diagonal_structure_scope": "Known property of this synthetic generator only; never assumed for real biology.",
+  "cases": [
+    {"id": "mixed-common-scalar", "early_capture": [0.4, 0.4], "late_capture": [0.4, 0.4]},
+    {"id": "mixed-drifting-type-bias", "early_capture": [0.4, 0.4], "late_capture": [0.6, 0.24]}
+  ],
+  "methods": [
+    {"id": "corrected-union", "self_pair_correction": true, "clone_selection": "all_observed_union"},
+    {"id": "ordinary-regression-union", "self_pair_correction": false, "clone_selection": "all_observed_union"},
+    {"id": "corrected-intersection", "self_pair_correction": true, "clone_selection": "observed_at_both_times"},
+    {"id": "ordinary-regression-intersection", "self_pair_correction": false, "clone_selection": "observed_at_both_times"}
+  ],
+  "planned_datasets": 20,
+  "planned_method_attempts": 80,
+  "planned_readout_attempts": 160,
+  "runtime_budget_seconds": 600,
+  "claims_excluded": ["general physical switching recovery", "finite-sample coverage", "full CoSpar or CLADES comparison", "established method novelty", "EM solver advantage", "FM replacement"]
+}

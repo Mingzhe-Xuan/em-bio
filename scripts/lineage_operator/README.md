@@ -22,3 +22,12 @@ selection, without changing previous EM or lineage-moment defaults. Scalar,
 type-biased, drifting, clone-shared and early-single-founder cases remain visible.
 Ordinary regression is an information-matched basic control, not a substitute for
 a full CoSpar/CLADES or neural baseline reproduction.
+
+An independent follow-up, `run_invariant_finite.py`, uses `simulate_mixed.py` and
+`configs/lineage-operator-invariant-v1.json`. It preserves the original pure-clone
+generator and entry point. Mixed initial states test whether correcting same-cell
+pairs is needed for the row/column-scaling invariant; for pure initial clones the
+ordinary and corrected invariant can coincide. It records both original spectral
+and optional association/bound readouts and every failure. The optional equal-log-
+diagonal point readout is a known synthetic-generator property, not an assumption
+established for real cells; a plug-in population bound is not a confidence bound.

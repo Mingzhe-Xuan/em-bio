@@ -901,3 +901,6 @@ RNA-only 统计比较复用相同训练限定 PCA，不读取预训练嵌入。�
 - 批次保存全部方法/种子/设置/失败分母、服务器计数数组、源码SHA、协议SHA、用时与输出SHA；本地仅SFTP字节采用和标量JSON检查。检查Slurm严格入口、编译、配置、路径/README和原13条lineage回归。
 - 本单元实验仅建立有限样本可行性，不能作为EM/FM胜负、CoSpar完整比较或原创性认证。
 - 实际检查（15:27UTC）：20条lineage微型测试2.828s全部通过（原13＋新7）；新7个Python文件编译、3个新README/研究文档路径、60数据集/240尝试协议、原模型Git blob及用户diff保护通过。首次git diff --check发现本记录末尾额外空行，已修正并重查；不降低检查标准。实际有限样本尚未运行。
+- 2026-12-05 15:36UTC新单元计划：保留240次有限实验全部结果；类型偏差漂移失败后，另建可选两状态行列缩放不变量，推导一般谱间隔下界与“相等对角”附加假设下点值，明确后者并非普遍真值。先做精确矩阵反例/缩放/不同真实谱同不变量检查。原纯状态克隆使G对角，普通回归与校正仅差列缩放，因此该不变量会相同；另设混合初始克隆协议而不替换v1，Slurm比较全部原四方法和新读出。任何无效矩/秩/对数失败保留。不得把经典odds ratio或矩阵缩放本身当新算法。
+
+- 2026-12-05T15:44:19.855434+00:00 PASS followup acceptance before source publication:28 tiny lineage checks3.031s;4 new files compile, math/delimiters/paths/UTF8 and20/80/160 protocol checks; all69 Slurm3480 artifact sizes/fullSHA and protocol Gitblob pin verified; frozen v1 runner/simulator/settings/statistics/spectral and originalEM/pool/lineage-moment/userdiff preserved. Exact new checks include arbitrary two-time type scales, sharp bound counterexample/different true gaps, mixed-vs-pure correction necessity, independent general two-lag matrix-exponential identity, invalid temporal ratio, disjoint-cell observation conservation and second Slurm CLI guard. No real biology/EM/FM/novelty claim.

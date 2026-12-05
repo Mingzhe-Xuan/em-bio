@@ -1,4 +1,5 @@
 # 当前状态
+最新阶段：3480首轮240次尝试已完成并全69文件采用，16.075s，90次失败完整保留；类型捕获漂移推翻了原谱读出保证。现进入独立行列缩放不变量/混合初始克隆分支，28微型检查通过，20数据集80方法/160读出协议待Slurm；原v1源码/配置/默认设置不改。三时刻一般谱身份只有精确检查，没有有限样本或真实数据效益。
 2026-12-05 15:22UTC进入新实现单元：独立lineage_operator双状态原型与Slurm有限样本试验。所有原模块/默认设置/旧假设不改，校正、自配对、union/intersection和捕获偏差均独立可选。先检查稀疏配对的方差和失败率，不能从总体恒等式推断有限样本优势；CoSpar等已覆盖克隆转移求逆，具体新颖性仍未成立。
 用户最新要求优先：从生物学问题和观测过程独立构造EM/统计方法；所有假设可选、所有失败保留，不覆盖原实现；构造后借鉴文献排重。完整目标active，尚无已确认的顶会原创算法或真实生物学优势。
 本轮新增独立谱系备选，源码d4e3749df5acc9cd21c7d639935ca6ccb98af05b已发布：lineage_moments为破坏性采样/未知共同捕获下的矩原型，lineage_inputs审查真实克隆与元数据；原EM/小池模型及所有旧协议完全不改。发现净增长已有更简单的总数一阶控制，故不将二阶增长公式当创新。
@@ -12,6 +13,7 @@ cHSPCTrack2026已核实公开GEO/S3/作者代码字段；单HSC建克隆和串�
 当前无任务SSH/SFTP/代理会话：精确关闭24256/creation1796481274860，最终独立诊断1080空/curl7。23740曾被Vlab主动断开，诊断本地HTTPS200/远端无监听后仅一次恢复完成最小输入；未盲重启健康代理。所有真实数据/全hash/条件矩在Slurm，原环境不改。
 
 # 当前计划
+当前执行优先：发布并运行新混合克隆不变量先导，保留普通谱失败；之后审查LARRY三时刻的实际状态/培养路径和可识别信息，不能用双时刻对称合成结果替代真实生物学验证。
 
 本轮执行：新增models/lineage_operator（设置、配对矩、双状态条件谱拟合）和scripts/lineage_operator（可复现实验、Slurm门禁）；以同信息普通回归/交集筛选作控制。显式记录负特征值、弱秩、不可嵌入等失败，比较相同/不同时间捕获、固定/漂移类型偏差、克隆共享捕获及初始单细胞负控制。先提交源代码，再服务器pull/隔离环境Slurm运行，不扩大FM训练。
 
@@ -345,3 +347,5 @@ cHSPCTrack2026已核实公开GEO/S3/作者代码字段；单HSC建克隆和串�
 - 2026-12-05T15:13:23.885904+00:00 完成本轮实际谱系输入阶段：3473导入失败与3475隔离重放成功共20文件完整采用，真实130887x5864/6组/无重复标签，简化增长设定未通过一致性检查；原负结果保留。提出HG^-1算子新候选并通过独立36配置精确枚举，尚无完整fitter或有限样本/真实率效益；先近邻逐式排重及数据路径审查。更新快照、原历史逐字保留；目标active。
 
 - 2026-12-05T15:28:25.361766+00:00 READY optional operator implementation:20 tiny lineage checks PASS,7 new Python files/3 docs/config and unchanged prior-source/user-diff guards PASS. Separate module only; all assumptions optional, no old defaults changed. Next publish then isolated Slurm60dataset/240attempt pilot; true biological benefit, method novelty and EM/FM superiority remain unproved.
+
+- 2026-12-05T15:44:19.855434+00:00 Completed Slurm3480/sourcec9b1451:60datasets240attempts/16.075s/150conditional-success80rank-failure10nonpositive-spectrum,all69filesSFTP/fullSHA adopted without NPZ parsing. Corrected union helps scalar/fixed-type capture but fails drifting-type capture; small-N ordinary intersection can be better. Entered independent optional scaling-invariant hypothesis:two-time odds ratio gives general population gap bound, equal-log-diagonal point only explicit setting;two-lag2:1 identity can identify general gap in exact matrices but has no finite-sample validation. New mixed-initial 20dataset80method/160readout pilot ready, old pure v1/source/defaults frozen.

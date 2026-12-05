@@ -30,3 +30,11 @@ See [derivation](../../../../docs/research/lineage-observable-operator-hypothesi
 and [finite-sample plan](../../../../docs/research/lineage-operator-finite-v1.md).
 Existing CoSpar/CLiNC and classical spectral methods overlap substantially;
 this prototype is not an established novelty claim or an EM solver advantage.
+
+`scaling_invariant.two_state_scaling_invariant` is an independent optional readout
+for positive operators under arbitrary two-time type capture scales. The default
+reports the association log-odds and a conditional population spectral-gap lower
+bound; it does not report the general true gap. Only explicit
+`ScalingInvariantSettings(diagonal_structure='equal_generator_diagonal')` enables
+the point readout. See [derivation and counterexample](../../../../docs/research/lineage-capture-scaling-invariant-v1.md).
+This does not change `OperatorSettings`, `fit_clone_operator`, or their defaults.
