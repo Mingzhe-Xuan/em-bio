@@ -78,3 +78,7 @@ B=\begin{pmatrix}0.9&0.3\\0.3&0.9\end{pmatrix}
 这只是一个精确总体算例；不能声称有限样本中总优于回归。可复现检查见[测试](../../tests/test_lineage_operator_identity.py)：`python -m unittest discover -s tests -p test_lineage_operator_identity.py -v`。完整小型生成物保存在`results/research-innovation/lineage-operator-exact-v1.json`，不提交普通Git。
 
 后续必须检验有限样本误差、失败率、采样是否为外生均匀稀释、克隆共享表达噪声以及一般矩阵对数可嵌入性。固定目标测序细胞数可能使有效采样率依赖总群体，不能不加检查地视作外生二项稀释。
+
+后续阶段记录：独立双状态fitter及[首轮有限样本试验](lineage-operator-finite-v1.md)已完成，
+保留全部240尝试/90失败和类型捕获漂移的反证。由此另建[缩放不变量分支](lineage-capture-scaling-invariant-v1.md)，
+并完成其混合初始克隆试验；未替换本假设或其原协议，仍没有真实生物学机制准确率认证。

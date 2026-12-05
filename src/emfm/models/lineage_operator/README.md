@@ -38,3 +38,12 @@ bound; it does not report the general true gap. Only explicit
 `ScalingInvariantSettings(diagonal_structure='equal_generator_diagonal')` enables
 the point readout. See [derivation and counterexample](../../../../docs/research/lineage-capture-scaling-invariant-v1.md).
 This does not change `OperatorSettings`, `fit_clone_operator`, or their defaults.
+
+`scaling_invariant.two_lag_scaling_gap(C1, C2, delta1, delta2)` is a separate
+exact-identity prototype for two lags in a 2:1 ratio under the same constant
+two-state generator. It does not require equal generator diagonals and permits
+arbitrary positive type capture scales at all three times. Only bounded matrix
+fixtures have been checked; there is no finite-sample or real-data validation yet.
+An irreversible zero-coupling model does not supply the finite association needed
+by these invariant formulas. Numerical success never establishes state closure,
+sampling design, reversibility or constant dynamics from the observed data.
