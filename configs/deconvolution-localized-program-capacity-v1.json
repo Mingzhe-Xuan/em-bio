@@ -1,0 +1,41 @@
+{
+  "version": "deconvolution-localized-program-capacity-v1",
+  "expected_pools": 20,
+  "expected_parent_prediction_rows": 140,
+  "datasets": {
+    "kang": {
+      "expected_pools": 16,
+      "minimum_converged_pools": 14,
+      "required_improved_donors": 6,
+      "expected_donors": 8
+    },
+    "baron": {
+      "expected_pools": 4,
+      "minimum_converged_pools": 4,
+      "required_improved_donors": 3,
+      "expected_donors": 4
+    }
+  },
+  "parent_methods": [
+    "raw_free",
+    "old_log_context",
+    "program_4",
+    "localized_cv",
+    "localized_in_sample",
+    "random_localized_cv",
+    "random_localized_in_sample"
+  ],
+  "capacity_controls": [
+    "raw_free",
+    "old_log_context",
+    "program_4"
+  ],
+  "parent": {
+    "source_commit": "503047a9aa3f2f5291eb62946e6dbfa6e721662a",
+    "manifest_sha256": "405765021e42cf204542d9d138749dbf7907e27056b8b802abb3e3fa8d3bd24c",
+    "status_sha256": "cd47d63cf9f8d7bff75933094593b0e34a288705ee45b229c4c89e2da5ee10b4",
+    "category": "deconvolution-localized-program-cv",
+    "protocol": "configs/deconvolution-localized-program-cv-v1.json"
+  },
+  "scope": "Post hoc truth-using finite-family capacity lower bounds only; no new fit/primary rescue/benchmark"
+}
