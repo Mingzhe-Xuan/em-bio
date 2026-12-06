@@ -1,5 +1,7 @@
 # 在实现下一个 EM 之前：类型差异响应的跨细胞验证
 
+状态更新：[640 条真实诊断已完成，整体门槛未通过](deconvolution-type-response-capacity-results-v1.md)。下文保留实验前冻结方案。
+
 [上一轮共同环境分解](deconvolution-reference-decomposition-results-v1.md)没有通过
 稳健性门槛。一个待检验的原因是：同一环境可能作用于不同的受体、调控与代谢状态，
 使不同类型对同一基因产生不同幅度甚至不同方向的响应。原模型对各类型使用相同
