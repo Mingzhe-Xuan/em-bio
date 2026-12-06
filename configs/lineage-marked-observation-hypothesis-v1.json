@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "implementation_status": "observation_kernel_only_no_fitted_estimator",
+  "minimum_early_count": 2,
+  "source_total_family": "shifted_geometric",
+  "source_mark_family": "multinomial_given_total_and_statistical_class",
+  "planned_components": [1, 2, 4],
+  "planned_transport_modes": ["state_dependent", "uniform_training_average", "ignore_retention"],
+  "original_physical_capture_known": false,
+  "additional_retention_known": true,
+  "optional_retention_uncertainty": "two_component_box_sensitivity_fixed_parameters_only",
+  "latent_classes_are_biological_states": false,
+  "planned_outcome": "released_late_observed_cell_count",
+  "planned_controls": ["same_likelihood_direct", "mask_augmented_mark_count_regression", "inverse_probability_features", "matched_RNA_FM_plus_count_and_retention_covariates"],
+  "scope": "Separate hypothesis derived from observed assignment heterogeneity. No EM fit, real predictive score or originality claim."
+}
