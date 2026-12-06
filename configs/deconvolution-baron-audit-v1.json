@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "Independent four-human-donor source integrity and annotation audit only",
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84133/suppl/GSE84133_RAW.tar",
+  "source_metadata": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84133",
+  "sample_format_metadata": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2230758",
+  "samples": [
+    {"accession": "GSM2230757", "donor": "human1"},
+    {"accession": "GSM2230758", "donor": "human2"},
+    {"accession": "GSM2230759", "donor": "human3"},
+    {"accession": "GSM2230760", "donor": "human4"}
+  ],
+  "minimum_source_cells": 20,
+  "chunk_cells": 256,
+  "source_fingerprint_policy": "First official HTTPS acquisition SHA is observed and recorded, not invented as a preexisting provider checksum. Future consumers must pin the adopted archive and producer fingerprints.",
+  "semantics": "Unnormalized author UMI matrix and author labels; no new labeling, no fake paired conditions, no physical bulk or cell-number calibration claim"
+}
