@@ -1,0 +1,45 @@
+{
+  "version": "rna-age-data-probe-v1",
+  "scope": "source and numerical schema audit only, no deconvolution accuracy claims",
+  "dataset_namespace": "rna-age-probe-v1",
+  "chunk_bytes": 8388608,
+  "max_uncompressed_bytes_per_asset": 8589934592,
+  "max_sparse_nonzeros": 50000000,
+  "assets": [
+    {
+      "id": "bm-new",
+      "accession": "GSM8577499",
+      "filename": "GSM8577499_BM_0h_new.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8577nnn/GSM8577499/suppl/GSM8577499_BM_0h_new.tsv.gz",
+      "bytes": 6389045,
+      "checksum_policy": "record_first_seen_SHA256_under_Slurm",
+      "published_sha256": null
+    },
+    {
+      "id": "bm-total",
+      "accession": "GSM8577499",
+      "filename": "GSM8577499_BM_0h_total.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8577nnn/GSM8577499/suppl/GSM8577499_BM_0h_total.tsv.gz",
+      "bytes": 12212423,
+      "checksum_policy": "record_first_seen_SHA256_under_Slurm",
+      "published_sha256": null
+    },
+    {
+      "id": "p7-h5ad",
+      "accession": "GSM7945725",
+      "filename": "GSM7945725_P7Ctx-1-4hr.h5ad.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7945nnn/GSM7945725/suppl/GSM7945725_P7Ctx-1-4hr.h5ad.gz",
+      "bytes": 134600178,
+      "checksum_policy": "record_first_seen_SHA256_under_Slurm",
+      "published_sha256": null
+    }
+  ],
+  "h5ad_candidate_relations": [
+    {"kind": "subset", "channels": ["layers/new", "layers/total"]},
+    {"kind": "subset", "channels": ["layers/labeled", "layers/total"]},
+    {"kind": "sum", "channels": ["layers/new", "layers/old", "layers/total"]},
+    {"kind": "sum", "channels": ["layers/labeled", "layers/unlabeled", "layers/total"]},
+    {"kind": "sum", "channels": ["layers/spliced", "layers/unspliced", "layers/total"]}
+  ],
+  "required_but_not_assumed": ["author-supported cell types", "independent animal identifiers", "label detection calibration", "raw versus inferred channel semantics"]
+}
