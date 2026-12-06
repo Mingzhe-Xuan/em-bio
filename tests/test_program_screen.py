@@ -77,6 +77,23 @@ class ProgramScreenTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn('requires Slurm', result.stderr)
 
+    def test_missing_type_default_remains_strict_and_optional_exclusion_is_exact(self):
+        matrix, metadata, plan = self.fixture()
+        matrix = sparse.vstack([matrix, sparse.csr_matrix([[5, 5, 5, 5]])], format='csr')
+        metadata = pd.concat([metadata, pd.DataFrame([{'ind': 'one', 'stim': 'ctrl', 'cell': np.nan}])], ignore_index=True)
+        with tempfile.TemporaryDirectory() as temporary:
+            with self.assertRaises(ValueError):run_screen(matrix, metadata, plan, Path(temporary))
+            optional = copy.deepcopy(plan)
+            optional['missing_type_policy'] = {'mode': 'exclude_exact_count', 'expected_excluded_cells': 2}
+            with self.assertRaises(ValueError):run_screen(matrix, metadata, optional, Path(temporary))
+            optional['missing_type_policy']['expected_excluded_cells'] = 1
+            with patch('emfm.evaluation.program_screen.evaluate.fit_program_mixture', side_effect=RuntimeError('deliberate tiny fixture failure')):
+                run_screen(matrix, metadata, optional, Path(temporary))
+            cohort = json.loads((Path(temporary)/'cohort.json').read_text())
+            self.assertEqual((cohort['raw_cells'], cohort['missing_type_cells'], cohort['labeled_view_cells']), (13, 1, 12))
+            invalid_metadata = metadata.copy();invalid_metadata.loc[0, 'ind'] = np.nan
+            with self.assertRaises(ValueError):run_screen(matrix, invalid_metadata, optional, Path(temporary))
+
     def test_input_hash_failed_status_cross_job_and_mutation_gates(self):
         def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
         with tempfile.TemporaryDirectory() as temporary:

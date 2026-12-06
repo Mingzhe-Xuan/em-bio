@@ -20,6 +20,10 @@ def main():
         parser.error('Actual deconvolution screen requires Slurm')
     if args.expected_source != os.environ['EMFM_JOB_SOURCE_COMMIT']:
         raise ValueError('Exact submitted source commit required')
+    plan = json.loads(args.plan.read_text())
+    if (('input_manifest_sha256' in plan and plan['input_manifest_sha256'] != args.input_manifest_sha256)
+            or ('input_status_sha256' in plan and plan['input_status_sha256'] != args.input_status_sha256)):
+        raise ValueError('Submitted input hashes must match the optional frozen view protocol')
     import pandas as pd
     from scipy import sparse
     from emfm.data.download import sha256_file
@@ -35,7 +39,6 @@ def main():
         raise ValueError('Frozen original input protocol required')
     output, storage = persistent_task_output(Path.cwd(), args.storage_root, 'deconvolution-program-screen', args.run_id,
                                            estimated_output_bytes=64*2**20, scratch_bytes=128*2**20)
-    plan = json.loads(args.plan.read_text())
     record = {'source_commit': args.expected_source, 'job_id': os.environ['SLURM_JOB_ID'], 'protocol': plan,
               'protocol_sha256': sha256_file(args.plan), 'input_manifest_sha256': args.input_manifest_sha256,
               'input_status_sha256': args.input_status_sha256,

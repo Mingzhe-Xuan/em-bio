@@ -23,8 +23,22 @@ def write_json(path, value):
 def run_screen(counts, metadata, plan, output):
     output = Path(output)
     fields = plan['metadata_fields']
-    if any(name not in metadata or metadata[name].isna().any() for name in fields.values()):
-        raise ValueError('Complete declared metadata required before any fitting')
+    if len(metadata) != counts.shape[0] or any(name not in metadata for name in fields.values()):
+        raise ValueError('Aligned declared metadata required before any fitting')
+    if any(metadata[fields[name]].isna().any() for name in ('donor', 'condition')):
+        raise ValueError('Donor and condition metadata must always be complete')
+    raw_cells = len(metadata)
+    missing_type = metadata[fields['type']].isna().to_numpy()
+    missing_policy = plan.get('missing_type_policy', {'mode': 'error'})
+    if missing_policy['mode'] == 'error':
+        if missing_type.any():raise ValueError('Strict protocol rejects any missing type before fitting')
+    elif missing_policy['mode'] == 'exclude_exact_count':
+        if int(missing_type.sum()) != missing_policy['expected_excluded_cells']:
+            raise ValueError('Exact previously audited missing-type count required')
+        counts = counts[~missing_type]
+        metadata = metadata.loc[~missing_type].reset_index(drop=True)
+    else:
+        raise ValueError('Explicit supported missing-type policy required')
     donors, conditions, labels = [metadata[fields[name]].astype(str).to_numpy() for name in ('donor', 'condition', 'type')]
     donor_order = sorted(set(donors))
     condition_order = plan['condition_order']
@@ -37,6 +51,8 @@ def run_screen(counts, metadata, plan, output):
         raise ValueError('At least two types must pass the frozen support rule')
     write_json(output/'cohort.json', {'donors': donor_order, 'condition_order': condition_order, 'retained_types': type_order,
                                     'support': support, 'excluded_types': sorted(set(labels)-set(type_order)),
+                                    'raw_cells': raw_cells, 'missing_type_cells': int(missing_type.sum()),
+                                    'missing_type_policy': missing_policy, 'labeled_view_cells': len(metadata),
                                     'physical_bulk_truth': False, 'RNA_yield_calibrated': False})
     settings = ProgramFitSettings(**plan['fit_settings'])
     fixed_settings = replace(settings, response_bounds=(0., 0.))

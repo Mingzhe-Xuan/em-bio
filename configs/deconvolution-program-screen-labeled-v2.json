@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "Exploratory biological-constraint screen on observed labeled pseudobulks after raw source audit; not a final method or FM comparison",
+  "expected_donors": 8,
+  "condition_order": [
+    "ctrl",
+    "stim"
+  ],
+  "metadata_fields": {
+    "donor": "ind",
+    "condition": "stim",
+    "type": "cell"
+  },
+  "type_support_rule": "retain every original label with at least minimum_source_cells in every donor/condition; no score-dependent exclusion or merging",
+  "minimum_source_cells": 20,
+  "gene_selection": {
+    "identity_genes": 500,
+    "response_genes": 500,
+    "minimum_total": 100
+  },
+  "reference_pseudocount": 0.5,
+  "reference_donor_weighting": "equal after per-donor/condition/type selected-gene normalization",
+  "target_recipe": "all observed cells of retained types in each held-out donor/condition, summed without generating expression from the tested model",
+  "target": "UMI origin shares conditional on selected genes and retained types",
+  "cell_count_shares": "recorded separately, not the estimation target",
+  "families": [
+    "log_linear",
+    "shared_convex"
+  ],
+  "solvers": [
+    "em",
+    "direct"
+  ],
+  "initial_response": 0.5,
+  "initial_weights": "uniform positive simplex for all solvers",
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "expected_observed_pools": 16,
+  "expected_fit_calls": 160,
+  "expected_prediction_rows": 192,
+  "primary_comparator": "known-condition matched fixed reference",
+  "controls": [
+    "fixed_ctrl",
+    "fixed_stim",
+    "known_condition",
+    "independent_states",
+    "shared_log_linear",
+    "shared_convex"
+  ],
+  "selection_on_target_truth": false,
+  "failures_and_unconverged_fits": "retained with full denominators and traces; no winner claim from incomplete accuracy",
+  "native_EMixed_and_specialist_deep_models": "not included in this initial mechanism screen; required before a final superiority claim",
+  "parent_strict_protocol": "configs/deconvolution-program-screen-v1.json",
+  "parent_strict_protocol_sha256": "b035b2d198e7faf3121e1506311a1f00a48511b9d07bc7d017356c6360fbf78a",
+  "missing_type_policy": {
+    "mode": "exclude_exact_count",
+    "expected_excluded_cells": 9
+  },
+  "input_manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+  "input_status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+  "input_source": "5ffc1a648842e9a8612d1264c702a0342bf40aad",
+  "protocol_change": "Explicit post-audit pre-fit labeled view excludes exactly nine missing-type cells. Original strict protocol and all biological/numeric settings preserved; no scores observed."
+}

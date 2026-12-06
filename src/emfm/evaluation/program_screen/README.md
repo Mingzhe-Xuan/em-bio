@@ -19,6 +19,11 @@ from the separately recorded cell-count shares. No physical bulk truth,
 independent yield calibration, native EMixed or specialist deep model is
 included in this initial screen; it cannot alone establish paper superiority.
 
+The original v1 policy rejects any missing type label. A separate optional v2
+view excludes exactly the nine type-unlabeled source cells found by the raw
+audit, before any fit scores. Missing donor/condition and a changed exclusion
+count always fail. No label is imputed; the original source and v1 plan remain.
+
 The Slurm entry checks input provenance, a separately hashed successful durable
 producer status, the exact original source/protocol and all artifact hashes before
 loading data. Local tests exercise only a tiny 3-donor sparse fixture.
