@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source_protocol": "configs/lineage-inputs-v1.json",
+  "source": "chspctrack",
+  "input_manifest_sha256": "8b46f168dcb7f269b86ef6e3bec90e43cbbd881fb8fd0477890354a18d917a87",
+  "expected_input_source": "ffd0b36631faea55f384a8699d5d96cd17a4978f",
+  "raw_clone_column": "clone_id", "raw_well_column": "well_id",
+  "raw_missing_treatment": "exclude_and_report",
+  "condition_policy": "known_only", "unknown_condition_labels": ["unknown", ""],
+  "minimum_observed_early": 2, "minimum_source_clones": 100, "minimum_mask_cohort": 1,
+  "fold_seed": 612060011, "fold_cutoffs": [0.6, 0.8],
+  "mask_seed": 612060021, "mask_replicates": 5, "keep_probabilities": [1.0, 0.75, 0.5],
+  "state_vocabulary": ["BEMP", "BEP", "BasoE", "Basophils", "Eosinophil", "EryEnuc", "Ery_progenitors", "GMP", "MEBEMP", "MEP", "MK", "MKP", "Mast", "MastP", "MonoP", "Monocyte", "Neutrophils", "OrthoE", "PolyE", "ProE"],
+  "late_state_selector": null,
+  "expected_task_ids": ["exp1--mediaI--d3to7", "exp1--mediaI--d7to10", "exp6--mediaIII--d5to8", "exp6--mediaIII--d8to12", "exp6--mediaV--d5to8", "exp7--mediaI--d5to10", "exp7--mediaIII--d5to10"],
+  "scope": "Independent human released-label count inputs. Raw missing identities excluded with evidence, aliases group global folds, no future outcome selection. Original study loader remains unchanged."
+}
