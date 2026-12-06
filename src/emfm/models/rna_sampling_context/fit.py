@@ -28,11 +28,34 @@ def _Q_ascent(prepared,beta,allocation,settings):
     return beta.copy(),'Q_no_accepted_step',0.
 
 
-def fit_rna_sampling_mixture(prepared,*,solver,settings=None):
+def _direct_objective(prepared,vector,normalize_trial_simplex):
+    raw=vector[:prepared.types];beta=vector[prepared.types:]
+    if not normalize_trial_simplex:
+        result=prepared.evaluate(raw,beta)
+        return result['objective'],np.r_[result['gradient_theta'],result['gradient_beta']]
+    total=float(raw.sum())
+    if not np.isfinite(raw).all() or np.any(raw<0) or not np.isfinite(total) or total<=0:
+        raise ValueError('Nonnegative positive-total trial weights required')
+    theta=raw/total;result=prepared.evaluate(theta,beta)
+    gradient=result['gradient_theta']
+    derivative=(gradient-float(gradient@theta))/total
+    return result['objective'],np.r_[derivative,result['gradient_beta']]
+
+
+def fit_rna_sampling_mixture(prepared,*,solver,settings=None,initial_weights=None,initial_context=None,direct_simplex_adapter=False):
     started=perf_counter();settings=settings or ProgramFitSettings()
     mean=prepared.reference.mean(axis=2);settings.validate(ProgramReference(mean,mean))
     if solver not in ('em','direct'):raise ValueError('Explicit em (generalized) or direct solver required')
-    theta=np.full(prepared.types,1/prepared.types);beta=np.zeros(prepared.templates-1)
+    theta=np.full(prepared.types,1/prepared.types) if initial_weights is None else np.asarray(initial_weights,float).copy()
+    if theta.shape!=(prepared.types,) or not np.isfinite(theta).all() or np.any(theta<=0) or not np.isclose(theta.sum(),1.,rtol=0,atol=1e-10):
+        raise ValueError('Strictly positive normalized initial RNA weights required')
+    beta=np.zeros(prepared.templates-1)
+    if initial_context is not None:
+        rho=np.asarray(initial_context,float)
+        if rho.shape!=(prepared.templates,) or not np.isfinite(rho).all() or np.any(rho<=0) or not np.isclose(rho.sum(),1.,rtol=0,atol=1e-10):
+            raise ValueError('Strictly positive normalized initial context required')
+        beta=np.log(rho[:-1])-np.log(rho[-1])
+    if type(direct_simplex_adapter) is not bool:raise ValueError('Explicit boolean trial-simplex option required')
     answer=prepared.evaluate(theta,beta);history=[answer['objective']];Q_steps=[];Q_increments=[]
     converged=False;message='iteration_budget_exhausted';iterations=0
     if solver=='em':
@@ -48,8 +71,7 @@ def fit_rna_sampling_mixture(prepared,*,solver,settings=None):
         evaluations=len(history)
     else:
         def objective(vector):
-            result=prepared.evaluate(vector[:prepared.types],vector[prepared.types:])
-            return result['objective'],np.r_[result['gradient_theta'],result['gradient_beta']]
+            return _direct_objective(prepared,vector,direct_simplex_adapter)
         constraint=np.r_[np.ones(prepared.types),np.zeros(prepared.templates-1)]
         result=minimize(objective,np.r_[theta,beta],jac=True,method='SLSQP',bounds=[(0.,1.)]*prepared.types+[(None,None)]*(prepared.templates-1),
             constraints=[{'type':'eq','fun':lambda v:float(constraint@v-1),'jac':lambda v:constraint}],
@@ -67,6 +89,7 @@ def fit_rna_sampling_mixture(prepared,*,solver,settings=None):
             'message':message,'iterations':iterations,'seconds':perf_counter()-started,'negative_log_score_per_read':answer['objective'],
             'objective_history_per_read':history,'objective_evaluations':evaluations,'Q_step_statuses':Q_steps,'Q_increments':Q_increments,
             'observed_stationarity_gap':_stationarity(answer,theta),'global_optimum_certified':False,
+            'direct_simplex_adapter':direct_simplex_adapter,
             'integer_counts_input':prepared.base.integer_counts,
             'objective_kind':'conditional_multinomial' if prepared.base.integer_counts else 'weighted_log_score_not_exact_count_likelihood',
             'unconditional_cell_number_identification':False,'yield_calibration_supplied_externally':True}

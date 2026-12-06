@@ -83,6 +83,23 @@ class RNASamplingContextTests(unittest.TestCase):
         wrong=fit_rna_sampling_mixture(RNASamplingMixture(counts,self.reference,constant),solver='direct')
         self.assertGreater(wrong['negative_log_score_per_read']-correct['negative_log_score_per_read'],.001)
 
+    def test_rank_one_yields_only_reparameterize_old_sharing_and_small_logit_is_not_stationarity(self):
+        type_scale=np.array([2.,1.,3.]);donor_scale=np.array([4.,.5])
+        rank_one=type_scale[:,None]*donor_scale[None,:]
+        model=RNASamplingMixture([40,30,10,5,8,7],self.reference,rank_one)
+        induced=self.rho*donor_scale;induced/=induced.sum()
+        old=ContextMixture(model.counts,self.reference,[0,0,0])
+        answer=model.evaluate(self.theta,self.beta)
+        self.assertAlmostEqual(answer['objective'],old.evaluate(self.theta,induced[None,:])['objective'],places=13)
+        expected=self.theta/type_scale;expected/=expected.sum()
+        np.testing.assert_allclose(answer['conditional_calibrated_cell_fractions'],expected,atol=1e-14,rtol=0)
+        psi=self.yields*self.rho[None,:]/(self.yields@self.rho)[:,None]
+        counts=np.einsum('gkd,k,kd->g',self.reference,self.theta,psi)*100000
+        boundary=RNASamplingMixture(counts,self.reference,self.yields).evaluate(self.theta,[-100.])
+        self.assertLess(np.max(np.abs(boundary['gradient_beta'])),1e-30)
+        from emfm.models.rna_sampling_context.fit import _stationarity
+        self.assertGreater(_stationarity(boundary,self.theta),.1)
+
     def test_invalid_inputs_and_failed_gate(self):
         with self.assertRaises(ValueError):RNASamplingMixture([1,2],[1,2],[[1]])
         with self.assertRaises(ValueError):RNASamplingMixture([1]*6,self.reference,np.zeros((3,2)))
@@ -91,6 +108,26 @@ class RNASamplingContextTests(unittest.TestCase):
         with self.assertRaises(ValueError):model.Q(self.beta,np.zeros((3,2)))
         result=fit_rna_sampling_mixture(model,solver='em',settings=ProgramFitSettings(max_iterations=1))
         self.assertFalse(result['converged']);self.assertEqual(result['status'],'failed_convergence_gate')
+
+    def test_optional_trial_adapter_gradient_and_legacy_initialization(self):
+        from emfm.models.rna_sampling_context.fit import _direct_objective
+        model=RNASamplingMixture([40,30,10,5,8,7],self.reference,self.yields)
+        vector=np.r_[np.array([.2,.3,.55]),self.beta];eps=1e-6
+        with self.assertRaises(ValueError):_direct_objective(model,vector,False)
+        value,gradient=_direct_objective(model,vector,True)
+        numeric=[]
+        for direction in np.eye(len(vector)):
+            numeric.append((_direct_objective(model,vector+eps*direction,True)[0]-_direct_objective(model,vector-eps*direction,True)[0])/(2*eps))
+        np.testing.assert_allclose(gradient,numeric,atol=2e-9,rtol=0)
+        for solver in ['em','direct']:
+            a=fit_rna_sampling_mixture(model,solver=solver)
+            b=fit_rna_sampling_mixture(model,solver=solver,initial_weights=np.full(3,1/3),initial_context=np.full(2,.5),direct_simplex_adapter=False)
+            for name in ['weights','context_coordinates','objective_history_per_read']:np.testing.assert_array_equal(a[name],b[name])
+        with self.assertRaises(ValueError):fit_rna_sampling_mixture(model,solver='em',initial_weights=[0,.5,.5])
+        with self.assertRaises(ValueError):fit_rna_sampling_mixture(model,solver='em',initial_context=[.5,.6])
+        with self.assertRaises(ValueError):_direct_objective(model,np.r_[[-1.,1.,1.],self.beta],True)
+        result=fit_rna_sampling_mixture(model,solver='direct',initial_weights=[.2,.3,.5],initial_context=[.7,.3],direct_simplex_adapter=True)
+        self.assertAlmostEqual(result['weights'].sum(),1.);self.assertTrue(np.all(result['weights']>=0))
 
     def test_tiny_bulk_screen_replays_parents_and_preserves_all_failed_attempts(self):
         import pandas as pd
@@ -139,6 +176,14 @@ class RNASamplingContextTests(unittest.TestCase):
             self.assertEqual({r['fit_id'] for r in failed_rows if r['prediction'] is None},expected)
             self.assertEqual(len(expected),36)
             with self.assertRaises(FileExistsError):run_rna_sampling_screen(counts,metadata,baseline,plan,frozen,output)
+            repaired=dict(plan,solvers=['direct'],expected_fit_calls=36,expected_prediction_rows=36,
+                          direct_simplex_adapter=True,write_exception_report=True)
+            repaired_output=root/'direct-adapter';repaired_output.mkdir()
+            result=run_rna_sampling_screen(counts,metadata,baseline,repaired,frozen,repaired_output)
+            self.assertEqual(result['actual_fits'],36)
+            self.assertEqual(json.loads((repaired_output/'fit-exceptions.json').read_text()),[])
+            traces=[json.loads(line) for line in (repaired_output/'fit-traces.jsonl').read_text().splitlines()]
+            self.assertTrue(all(r['direct_simplex_adapter'] for r in traces if r['method'] in ('constant_yield','context_yield','context_shift_1')))
 
     def test_CLI_rejects_actual_nonSlurm_execution(self):
         env=dict(os.environ);env.pop('SLURM_JOB_ID',None);env.pop('EMFM_JOB_SOURCE_COMMIT',None)

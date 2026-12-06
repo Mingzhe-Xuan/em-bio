@@ -73,7 +73,8 @@ def run_rna_sampling_screen(counts,metadata,baseline,plan,frozen,output):
                             shift=int(method.removeprefix('context_shift_')) if method.startswith('context_shift_') else 0
                             aligned_yields=np.stack([np.roll(yields[k],shift*k) for k in range(len(types))])
                             if method=='constant_yield':aligned_yields=np.broadcast_to(yields.mean(axis=1,keepdims=True),yields.shape).copy()
-                            fit=fit_rna_sampling_mixture(RNASamplingMixture(observed,relative_alignment(reference,shift),aligned_yields),solver=solver,settings=settings)
+                            fit=fit_rna_sampling_mixture(RNASamplingMixture(observed,relative_alignment(reference,shift),aligned_yields),solver=solver,settings=settings,
+                                direct_simplex_adapter=plan.get('direct_simplex_adapter',False))
                         prediction=fit['weights'];error=prediction-target
                         cell_prediction=fit.get('conditional_calibrated_cell_fractions')
                         row={'conditional_cell_prediction':cell_prediction,'conditional_cell_RMSE':float(np.sqrt(np.mean((cell_prediction-truth['cell_count_proportions'])**2))) if cell_prediction is not None else None,'prediction':prediction,'RMSE':float(np.sqrt(np.mean(error**2))),'MAE':float(np.mean(np.abs(error))),
@@ -101,6 +102,8 @@ def run_rna_sampling_screen(counts,metadata,baseline,plan,frozen,output):
             print(json.dumps({'case_complete':case_id,'fit_calls':len(fits)}),flush=True)
     if (len(cases),len(fits),len(rows))!=(plan['expected_pools'],plan['expected_fit_calls'],plan['expected_prediction_rows']):raise ValueError('Every frozen pool/method/solver attempt required')
     write_json(output/'cases.json',cases);write_json(output/'yields-audit.json',yield_audits);metrics=[]
+    if plan.get('write_exception_report',False):
+        write_json(output/'fit-exceptions.json',[{k:r[k] for k in ['fit_id','case_id','method','solver','error']} for r in fits if r['status']=='fit_exception'])
     baseline_mse={(r['case_id'],r['solver']):r['RMSE']**2 for r in rows if r['method']=='uniform' and r['RMSE'] is not None}
     for method in methods:
         for solver in plan['solvers']:

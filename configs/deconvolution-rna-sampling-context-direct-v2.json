@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "baseline_protocol": "configs/deconvolution-program-screen-labeled-v2.json",
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "baseline_screen": {
+    "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+    "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+    "source_commit": "705606926ac1dfbac14e040387406ac33397aac3"
+  },
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "original_replay_weight_tolerance": 1e-07,
+  "original_replay_objective_tolerance": 1e-10,
+  "scope": "Numerical trial-simplex regression only; same biological models and frozen pools, no new-method claim",
+  "eligibility": {
+    "manifest_sha256": "f4bb12a5b10de88488afed6492de6552343237a5a97236916137f4a8f64afc5c",
+    "status_sha256": "71b7b80f88f0601635a9524283eefb4903f19bd3fdd6a94e2f3ac0e92113e8f1",
+    "source_commit": "48f5f25c08c09e5a5c5ec305212ebf5cd9ed859d"
+  },
+  "expected_training_donors": 7,
+  "solvers": [
+    "direct"
+  ],
+  "expected_pools": 16,
+  "expected_fit_calls": 176,
+  "expected_prediction_rows": 176,
+  "methods": "uniform and old normalized shared replay; matched-new-solver type-constant yield; actual context-dependent yield; all six nonzero type-relative paired profile/yield shifts; independent flat",
+  "biological_motivation": "Shared cell expression context precedes type-dependent RNA sampling; normalization and sharing need not commute when relative captured RNA yield changes by context",
+  "negative_control": "Jointly shift profile and yield columns by k*s mod 7; preserve each type profile/yield pairs and free RNA-reference family",
+  "objective": "Original fixed selected-gene conditional UMI target; same old genes/pools/truth. GEM exact theta marginal and one concave-Q Newton ascent, plus independent direct control. Final gaps checked on theta/rho simplexes, not logits alone.",
+  "inference_inputs": "Only pooled counts and training references/known condition; never target pure-type profiles, proportions or anchor labels",
+  "qualification": "Hypothesis selected on same cohort; all new scores exploratory. Shared weights/EM alone not novel (SCDC/BLEND). No FM victory claim",
+  "optimization": "Generalized EM: exact theta marginal plus one concave-Q Newton ascent. Direct same observable likelihood with explicit tighter ftol rule; same constant/context-yield solver settings. Preserve old baseline settings/replay, all failures and free-family lower bounds. Final convergence includes context-simplex Frank-Wolfe gap",
+  "selection_on_target_truth": false,
+  "coupled_screen": {
+    "manifest_sha256": "25238fe878516297c30af675a8403ef58edcbb879f917d9e629909fe48cbbe74",
+    "status_sha256": "7df1791cd878c684b66d23825445a84666b532e59a49f578bef8c04577995547",
+    "source_commit": "2f4550d9bb69e2dac6168c280d274f4ab96a8cd1"
+  },
+  "yield_source": "Training aggregate selected-gene UMI plus original pseudocount divided by training cell numbers, then remove each donor common geometric-mean yield scale; no target yields",
+  "direct_ftol_rule": "min(objective_tolerance, 0.01*score_tolerance**2); matched constant/context yield variants share this rule; old baselines retain original settings",
+  "calibration": "Conditional cell prediction requires transferable captured-UMI yields; arbitrary type-specific capture scale is unidentifiable from bulk RNA. Secondary diagnostic only, no cell-number method-win claim",
+  "direct_simplex_adapter": true,
+  "write_exception_report": true,
+  "numerical_regression_case": "1016|ctrl|context_shift_5|direct failed in v1 on strict RNA-simplex trial validation; retain and compare within full direct screen",
+  "numerical_control": "Only extend the objective to nonnegative off-equality trial weights with exact normalization Jacobian. Final feasible likelihood/gaps unchanged; v1 default strict mode preserved. No true-error initialization selection"
+}
