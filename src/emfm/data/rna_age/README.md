@@ -22,6 +22,9 @@ temporary matrix, without modifying the source.
 
 `tsv.audit_tsv_pair(new_path, total_path)` streams quoted gene-by-cell tables.
 It checks matching axes, finite/nonnegative/integer values and new <= total.
+It distinguishes a leading gene-ID header from a cells-only header by the first
+data row's exact width, reports the layout, and validates every subsequent row.
+The cells-only case retains every barcode, including the first.
 It never silently fills missing genes, reorders axes, clips negative differences
 or drops duplicated identifiers. Fractional inferred values are distinguished
 from integer raw-count compatibility.

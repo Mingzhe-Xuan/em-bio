@@ -121,6 +121,9 @@ class RnaAgeDataTests(unittest.TestCase):
         self.assertTrue(relation_stats([a,b],'subset')['passed'])
         self.assertFalse(relation_stats([b,a],'subset')['passed'])
         self.assertTrue(relation_stats([a,b,a+b],'sum')['passed'])
+        self.assertTrue(relation_stats([a,b,a,a+b+a],'sum')['passed'])
+        self.assertTrue(relation_stats([a,a],'equal')['passed'])
+        self.assertFalse(relation_stats([a,b],'equal')['passed'])
         self.assertFalse(relation_stats([np.array([[np.nan]]),np.ones((1,1))],'subset')['passed'])
 
     def test_TSV_quoted_axes_fractional_and_excess_are_retained(self):
@@ -139,6 +142,18 @@ class RnaAgeDataTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'duplicate cell'):audit_tsv_pair(a,b)
             a.write_text('gene\tc1\ng1\tnan\ng1\t-2\n')
             r=audit_tsv_pair(a,b);self.assertFalse(r['numeric_axes_integrity_passed']);self.assertEqual(r['channels']['new']['duplicate_gene_ids'],1)
+
+    def test_TSV_cells_only_header_retains_first_barcode_and_rejects_bad_layout(self):
+        with tempfile.TemporaryDirectory() as d:
+            a=Path(d)/'a';b=Path(d)/'b'
+            a.write_text('"cell1"\t"cell2"\ngene1\t1\t0\ngene2\t0\t1\n')
+            b.write_text('gene\tcell1\tcell2\ngene1\t2\t0\ngene2\t0\t3\n')
+            r=audit_tsv_pair(a,b);self.assertEqual(r['cells'],2);self.assertTrue(r['new_le_total']['passed'])
+            self.assertEqual(r['header_layouts'],{'new':'cells_only_header','total':'leading_gene_id_header'})
+            a.write_text('cell1\ngene1\t1\t2\t3\n')
+            with self.assertRaisesRegex(ValueError,'header/data width'):audit_tsv_pair(a,b)
+            a.write_text('gene\tcell1\n')
+            with self.assertRaisesRegex(ValueError,'Empty TSV'):audit_tsv_pair(a,b)
 
     def test_sparse_duplicates_reported_and_source_immutable(self):
         with tempfile.TemporaryDirectory() as d:

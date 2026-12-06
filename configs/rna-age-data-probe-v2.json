@@ -1,0 +1,113 @@
+{
+  "version": "rna-age-data-probe-v2",
+  "scope": "follow-up schema audit on original immutable first-seen sources",
+  "dataset_namespace": "rna-age-probe-v1",
+  "chunk_bytes": 8388608,
+  "max_uncompressed_bytes_per_asset": 8589934592,
+  "max_sparse_nonzeros": 50000000,
+  "assets": [
+    {
+      "id": "bm-new",
+      "accession": "GSM8577499",
+      "filename": "GSM8577499_BM_0h_new.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8577nnn/GSM8577499/suppl/GSM8577499_BM_0h_new.tsv.gz",
+      "bytes": 6389045,
+      "checksum_policy": "record_first_seen_SHA256_under_Slurm",
+      "published_sha256": null
+    },
+    {
+      "id": "bm-total",
+      "accession": "GSM8577499",
+      "filename": "GSM8577499_BM_0h_total.tsv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8577nnn/GSM8577499/suppl/GSM8577499_BM_0h_total.tsv.gz",
+      "bytes": 12212423,
+      "checksum_policy": "record_first_seen_SHA256_under_Slurm",
+      "published_sha256": null
+    },
+    {
+      "id": "p7-h5ad",
+      "accession": "GSM7945725",
+      "filename": "GSM7945725_P7Ctx-1-4hr.h5ad.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7945nnn/GSM7945725/suppl/GSM7945725_P7Ctx-1-4hr.h5ad.gz",
+      "bytes": 134600178,
+      "checksum_policy": "record_first_seen_SHA256_under_Slurm",
+      "published_sha256": null
+    }
+  ],
+  "h5ad_candidate_relations": [
+    {
+      "kind": "equal",
+      "channels": [
+        "X",
+        "layers/total"
+      ]
+    },
+    {
+      "kind": "subset",
+      "channels": [
+        "layers/labeled_TC",
+        "layers/total"
+      ]
+    },
+    {
+      "kind": "subset",
+      "channels": [
+        "layers/unlabeled_TC",
+        "layers/total"
+      ]
+    },
+    {
+      "kind": "sum",
+      "channels": [
+        "layers/labeled_TC",
+        "layers/unlabeled_TC",
+        "layers/total"
+      ]
+    },
+    {
+      "kind": "sum",
+      "channels": [
+        "layers/X_l_TC",
+        "layers/X_n_TC",
+        "X"
+      ]
+    },
+    {
+      "kind": "sum",
+      "channels": [
+        "layers/spliced",
+        "layers/unspliced",
+        "layers/ambiguous",
+        "layers/total"
+      ]
+    },
+    {
+      "kind": "sum",
+      "channels": [
+        "layers/labeled_TC_est",
+        "layers/unlabeled_TC_est",
+        "layers/total"
+      ]
+    },
+    {
+      "kind": "subset",
+      "channels": [
+        "layers/labeled_TC_est",
+        "layers/total"
+      ]
+    }
+  ],
+  "required_but_not_assumed": [
+    "author-supported cell types",
+    "independent animal identifiers",
+    "label detection calibration",
+    "raw versus inferred channel semantics"
+  ],
+  "first_probe_source_sha256": {
+    "bm-new": "2748464d6fc5a9e57b05c722a2ea8b1803a7f2548676bb437c84b5d2099e062a",
+    "bm-total": "9807e3595d19d5ee403bc3b2037914aca3c92e9b10a061a50b95e49f74dfc0db",
+    "p7-h5ad": "5e39e8639f16b9b15bc9e1fe0fa56d6100ccce95d36463e647ed8ec3de9d1b58"
+  },
+  "first_probe_producer_manifest_sha256": "a0a2b2984570b919c63b385aba6d193d3effb87229b008a635c1c794704a7ac7",
+  "first_probe_status_sha256": "66c82cd4b1b4dd37d95303ec235a2d0190a731e9e7e4ba32ad08157265c47026"
+}

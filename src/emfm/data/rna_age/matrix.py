@@ -31,8 +31,8 @@ def count_stats(matrix):
 
 def relation_stats(matrices,kind):
     """Check only caller-declared channel relations, without clipping values."""
-    if kind not in ('subset','sum'):raise ValueError('Unknown declared relation')
-    if len(matrices)!=(2 if kind=='subset' else 3):raise ValueError('Wrong channel arity')
+    if kind not in ('subset','sum','equal'):raise ValueError('Unknown declared relation')
+    if (kind in ('subset','equal') and len(matrices)!=2) or (kind=='sum' and len(matrices)<3):raise ValueError('Wrong channel arity')
     shape=matrices[0].shape
     if any(m.shape!=shape for m in matrices):return {'checked':False,'reason':'shape_mismatch'}
     violations=0;max_abs=0.;nonfinite=0
@@ -40,7 +40,7 @@ def relation_stats(matrices,kind):
     for start in range(0,shape[0],step):
         blocks=[m[start:start+step] for m in matrices]
         arrays=[np.asarray(b.toarray() if sparse.issparse(b) else b,dtype=np.float64) for b in blocks]
-        difference=arrays[0]-arrays[1] if kind=='subset' else arrays[0]+arrays[1]-arrays[2]
+        difference=arrays[0]-arrays[1] if kind in ('subset','equal') else sum(arrays[:-1])-arrays[-1]
         good=np.isfinite(difference);nonfinite+=int(np.count_nonzero(~good))
         if np.any(good):max_abs=max(max_abs,float(np.abs(difference[good]).max()))
         violations+=int(np.count_nonzero(difference[good]>1e-7 if kind=='subset' else np.abs(difference[good])>1e-7))

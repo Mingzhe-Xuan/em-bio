@@ -25,6 +25,7 @@ def main():
     namespace=args.storage_root/'datasets'/plan['dataset_namespace'];paths={};provenance={}
     for asset in plan['assets']:
         paths[asset['id']],provenance[asset['id']]=verified_source(namespace,asset,max_uncompressed_bytes=plan['max_uncompressed_bytes_per_asset'])
+        if 'first_probe_source_sha256' in plan and provenance[asset['id']]['source']['source_sha256']!=plan['first_probe_source_sha256'][asset['id']]:raise ValueError('Source differs from independently adopted first-probe digest')
         (output/'source-provenance.json').write_text(json.dumps(provenance,indent=2))
     audits={}
     for name,function in [

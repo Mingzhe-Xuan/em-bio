@@ -8,19 +8,26 @@ def _rows(path):
     stream=open(path,encoding='utf-8',newline='');reader=csv.reader(stream,delimiter='\t')
     try:
         header=next(reader)
-        if len(header)<2:raise ValueError('Explicit gene-ID column and cell header required')
-        cells=header[1:]
+        first=next(reader)
+        if len(first)==len(header):cells=header[1:];layout='leading_gene_id_header'
+        elif len(first)==len(header)+1:cells=header;layout='cells_only_header'
+        else:raise ValueError('TSV header/data width cannot define a gene-ID column')
+        if not cells:raise ValueError('Nonempty cell header required')
         if any(not c for c in cells) or len(set(cells))!=len(cells):raise ValueError('Missing/duplicate cell barcode')
+        from itertools import chain
+    except StopIteration:
+        stream.close();raise ValueError('Empty TSV header or data rows') from None
     except BaseException:stream.close();raise
-    return stream,reader,cells
+    return stream,chain([first],reader),cells,layout
 
 
 def audit_tsv_pair(new_path,total_path):
-    new_stream,new_rows,new_cells=_rows(new_path)
-    try:total_stream,total_rows,total_cells=_rows(total_path)
+    new_stream,new_rows,new_cells,new_layout=_rows(new_path)
+    try:total_stream,total_rows,total_cells,total_layout=_rows(total_path)
     except BaseException:new_stream.close();raise
     result={'format':'gene_by_cell_tsv_pair','cells':len(new_cells),'cell_axes_identical':new_cells==total_cells,
         'new_channel_name_is_provenance_claim':True,'new_cell_axis_duplicates':0,'total_cells':len(total_cells),
+        'header_layouts':{'new':new_layout,'total':total_layout},
         'benchmark_ready':False,'annotation_provenance_verified':False,'independent_animals_verified':False,'labelling_calibration_verified':False}
     totals={name:{'sum':0.,'fractional_entries':0,'negative_entries':0,'nonfinite_entries':0,'rows':0,'zero_gene_libraries':0} for name in ('new','total')}
     libraries={'new':np.zeros(len(new_cells)),'total':np.zeros(len(total_cells))};gene_sets={'new':set(),'total':set()};digests={name:hashlib.sha256() for name in totals}

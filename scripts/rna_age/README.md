@@ -32,3 +32,9 @@ Input sources remain in `datasets/rna-age-probe-v1`; output JSON records are in
 schema failure is recorded as a failed audit, not a valid dataset. A completed
 producer manifest means the diagnostic finished, not that a benchmark is ready.
 No GPU, author code execution, annotation inference or new environment is needed.
+
+The independent [v2 plan](../../configs/rna-age-data-probe-v2.json) pins the
+first actual probe's source SHA-256 values and names the observed TC and
+ambiguous layers explicitly. For a follow-up, pass `--plan
+configs/rna-age-data-probe-v2.json` to the audit and use a fresh run ID. It reuses
+the verified input cache and never replaces the original diagnostic output.
