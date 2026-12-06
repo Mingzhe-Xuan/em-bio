@@ -27,3 +27,11 @@ count always fail. No label is imputed; the original source and v1 plan remain.
 The Slurm entry checks input provenance, a separately hashed successful durable
 producer status, the exact original source/protocol and all artifact hashes before
 loading data. Local tests exercise only a tiny 3-donor sparse fixture.
+
+`diagnose.diagnose_predictions` reads original fit/prediction records without
+refitting. It describes same-model EM/direct discrepancies, all failed gates,
+type errors, donor-paired MSE differences and fixed T/monocyte lineage sums and
+within-lineage differences. Its Slurm entry separately pins successful producer
+evidence and verifies all source artifact hashes. These are exploratory
+post-screen diagnostics; they do not change type granularity, select a winner,
+estimate cell-number proportions, or supply p-values/confidence intervals.
