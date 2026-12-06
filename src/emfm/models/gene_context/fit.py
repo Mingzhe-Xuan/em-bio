@@ -32,16 +32,20 @@ def Q_ascent(prepared,beta,allocation,settings):
     return beta.copy(),0.
 
 
-def fit_gene_context(prepared,*,solver,settings=None):
+def fit_gene_context(prepared,*,solver,settings=None,initial_weights=None,initial_coefficients=None):
     started=perf_counter();settings=settings or ProgramFitSettings()
     settings.validate(ProgramReference(prepared.reference,prepared.reference))
     if solver not in ('em','direct'):raise ValueError('Explicit generalized em or direct solver required')
+    theta=np.full(prepared.types,1/prepared.types) if initial_weights is None else np.asarray(initial_weights,float).copy()
+    beta=np.zeros(prepared.rank) if initial_coefficients is None else np.asarray(initial_coefficients,float).copy()
+    if theta.shape!=(prepared.types,) or not np.isfinite(theta).all() or np.any(theta<=0) or not np.isclose(theta.sum(),1.,rtol=0,atol=1e-10):
+        raise ValueError('Strictly positive normalized initial RNA-source weights required')
+    if beta.shape!=(prepared.rank,) or not np.isfinite(beta).all():raise ValueError('Aligned finite initial context coefficients required')
     if prepared.rank==0:
         result=fit_program_mixture(PreparedProgramMixture(prepared.counts,ProgramReference(prepared.reference,prepared.reference)),
-            solver=solver,settings=replace(settings,response_bounds=(0.,0.)),initial_response=0.)
+            solver=solver,settings=replace(settings,response_bounds=(0.,0.)),initial_response=0.,initial_weights=None if initial_weights is None else theta)
         return {**result,'context_coefficients':np.empty(0),'context_rank':0,'penalized_objective_per_read':result['negative_log_score_per_read'],
             'prior_penalty_per_read':0.,'zero_context_delegates_original':True,**prepared.local_data_rank(result['weights'],np.empty(0))}
-    theta=np.full(prepared.types,1/prepared.types);beta=np.zeros(prepared.rank)
     answer=prepared.evaluate(theta,beta);history=[answer['objective']];increments=[];converged=False;message='iteration_budget_exhausted'
     if solver=='em':
         for iterations in range(1,settings.max_iterations+1):

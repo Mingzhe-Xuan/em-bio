@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "scope": "Exploratory nested type-template RNA-source mixture and common gene context; no robust advantage or novelty assumed",
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "parents": {
+    "baseline": {
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "source_commit": "705606926ac1dfbac14e040387406ac33397aac3",
+      "category": "deconvolution-program-screen",
+      "protocol": "configs/deconvolution-program-screen-labeled-v2.json"
+    },
+    "sampling": {
+      "manifest_sha256": "f3a68a319fc07248f3ab2e9af31d171e1339003b302af4e804d3e40b9f7f2a11",
+      "status_sha256": "2b4cc0cb383f514f67c1dd59cd3350fb51c13aea1e6679fd92793f0c01d99555",
+      "source_commit": "0f560c559f0e8313cbd3933e718f6aa29f76f67e",
+      "category": "deconvolution-rna-sampling-context",
+      "protocol": "configs/deconvolution-rna-sampling-context-v1.json"
+    },
+    "regression": {
+      "manifest_sha256": "30e833ea29c9d63e35808c96aa757a85bb1da988de9264b06fadda2d86aff755",
+      "status_sha256": "5a9a434237fa0c52be3ac7eef875090e501f77357833ca643e4ae140425d5be4",
+      "source_commit": "ec1dcc7dd0dd87388258fe6455eda27e043003f3",
+      "category": "deconvolution-rna-sampling-context",
+      "protocol": "configs/deconvolution-rna-sampling-context-direct-v2.json"
+    },
+    "initialization": {
+      "manifest_sha256": "192a57cb2c4694466a68764c4c0cf8734c96175a45ec230d5261f1b2516b8a16",
+      "status_sha256": "9d3937a0367c4f776b48340a00841efd9b59316c69b3f71f9bdb9d8d1fa9f331",
+      "source_commit": "ee428e23e7a4333707bd6754583b333e470d202a",
+      "category": "deconvolution-context-initialization",
+      "protocol": "configs/deconvolution-context-initialization-v1.json"
+    },
+    "capacity": {
+      "manifest_sha256": "699581591b2aca97c59dead6108170e9c57c15a3b76d90ca5fc7cc9a94103099",
+      "status_sha256": "74b71d39f958e361f1a5bfd519384dd6ab96e72f08fadd4bef0a06259082c0cb",
+      "source_commit": "9d027ddbe6aabac3b553360cc204828d135505ed",
+      "category": "deconvolution-reference-capacity",
+      "protocol": "configs/deconvolution-reference-capacity-v1.json"
+    },
+    "context": {
+      "manifest_sha256": "211d10f9348fd0031918a93405013e1ed36e8383d482002a4964d6da276d2fbb",
+      "status_sha256": "d775f86b9c6cb4a6197a001097639803c901ff1db659275f21d9082a6c115dd9",
+      "source_commit": "5651794aac34757118bbe062a6796d766a5aac31",
+      "category": "deconvolution-gene-context",
+      "protocol": "configs/deconvolution-gene-context-v1.json"
+    }
+  },
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "sign_seed": 20261206,
+  "prior_precision": 1.0,
+  "methods": [
+    "fixed",
+    "mean_log_covariance",
+    "cross_type_covariance",
+    "cross_type_gene_sign_control"
+  ],
+  "solvers": [
+    "em",
+    "direct"
+  ],
+  "expected_training_donors": 7,
+  "expected_pools": 16,
+  "expected_fit_calls": 128,
+  "expected_prediction_rows": 128,
+  "expected_imported_free_fits": 32,
+  "original_replay_weight_tolerance": 1e-07,
+  "original_replay_objective_tolerance": 1e-10,
+  "minimum_converged_pools": 14,
+  "required_improved_donors": 6,
+  "biology": "Type-specific expression regimes and sample-wide gene changes coexist. Correct every reference template before normalization and infer joint RNA sources; do not average separate estimators.",
+  "covariance": "Preserve prior same-condition training-only covariance construction and sign controls exactly. Cross-type estimator is an ablation, not assumed beneficial.",
+  "matched_control": "Fixed training-seed gene Rademacher signs multiply all context directions; exact per-gene prior variance and parameter dimension preserved, cross-gene structure disrupted. No target count or truth used in reference estimation.",
+  "MAP": "Standard normal context coefficient prior; exactly precision/(2*N) squared norm per observed read. Fractions are normalized after context correction within each type.",
+  "exploratory_gate": "Primarymean_log_covariance fixed before new results because previous mean covariance outperformed cross-type covariance. For each reported method/solver require all16 feasible, at least14 converged, >=6of8donor meanMSE improvements versus both free and sign. Ablation cannot replace primary after seeing results.",
+  "limitations": [
+    "Eight donor cohort already used for hypothesis selection; independent validation required",
+    "No unconditional cell-number calibration",
+    "Nuisance priors do not create data identification",
+    "No novelty claim from gene correction, spectral covariance or EM alone",
+    "No claim against foundation models before matched-task measured comparison"
+  ],
+  "seed_floor": 1e-08,
+  "primary_method": "mean_log_covariance",
+  "gate_methods": [
+    "mean_log_covariance",
+    "cross_type_covariance"
+  ],
+  "mixture_family": "independent_type_templates",
+  "initialization": "Every nonfixed setting and both solvers share the lowest-source-NLL parent free joint fit, no gate or truth filtering, fixed positive1e-8floor. Fixed zero context starts uniform and must exactly replay each original free fit.",
+  "semantics": "Joint type/template RNA simplex after per-template gene correction and normalization; report type marginals, no real donor identity or uncalibrated cell-number claim."
+}

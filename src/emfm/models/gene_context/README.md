@@ -24,3 +24,9 @@ the old solver without changes. Simplex Frank–Wolfe and context-gradient gates
 are required; local data-Jacobian rank excludes the prior and is not a global
 identification certificate. Gene correction and EM have existing precedents;
 this implementation alone carries no novelty or efficacy claim.
+
+Optional `initial_weights=None` and `initial_coefficients=None` preserve the
+uniform/zero legacy initialization. Explicit weights must be strictly positive
+and sum to one; coefficients are finite real coordinates of the matching rank.
+The template extension uses these to start both solvers from the same source
+likelihood-selected free joint fit, retaining its complete preparation cost.
