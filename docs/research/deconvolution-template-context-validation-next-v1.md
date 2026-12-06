@@ -1,6 +1,6 @@
 # 下一阶段：先排除优化与先验对照差异
 
-本文件是根据 [3574 首轮结果](deconvolution-type-state-shared-bias-next-v1.md)制定的下一实现计划，尚未执行，不是新的已验证方法。
+本文件是根据 [3574 首轮结果](deconvolution-type-state-shared-bias-next-v1.md)制定的严格验证方案。独立实现及 25 项新增／回归测试已通过；真实数据的 96 次拟合尚待 Slurm 执行，不是新的已验证方法。
 
 ## 为什么暂不增加生物参数
 

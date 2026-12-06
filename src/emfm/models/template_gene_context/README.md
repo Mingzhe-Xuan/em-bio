@@ -24,3 +24,19 @@ global or boundary identification claim follows. Duplicate templates within a
 type can make joint weights ambiguous while preserving type totals; duplication
 across types can make type totals ambiguous. There is no cell-number claim and
 no novelty or accuracy guarantee from nesting the free model.
+
+Optional `ecme.py` adds `fit_strict_free` and `fit_template_ecme`, preserving
+the original fit and defaults. The fixed-context convex mixture step returns
+a simplex Frank-Wolfe gap and supporting lower bound `F-gap`. A mathematical
+certificate can pass despite an optimizer warning, which is explicitly
+reported; optimizer success with an excessive gap cannot pass. The free
+baseline starts uniform and the global objective bound applies to its fixed
+zero-context family, not uniqueness of weights.
+
+ECME first increases observed likelihood over mixture weights, recomputes the
+E allocation at those weights, then ascends the original concave context Q.
+The model, Gaussian prior and MAP objective remain the same. Convergence
+requires the original outer stationarity/objective gates plus the last inner
+certificate. Inner calls, evaluations, timing, warnings and failures are
+retained; costs lost to an exception are marked unknown. This uses the existing
+ECME framework and is not an original algorithm claim.

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "sign_seed": 20261206,
+  "prior_precision": 1.0,
+  "expected_training_donors": 7,
+  "expected_pools": 16,
+  "minimum_converged_pools": 14,
+  "required_improved_donors": 6,
+  "seed_floor": 1e-08,
+  "scope": "Exploratory strict free certificates, own-mean covariance sign control and same-MAP ECME validation",
+  "parents": {
+    "baseline": {
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "source_commit": "705606926ac1dfbac14e040387406ac33397aac3",
+      "category": "deconvolution-program-screen",
+      "protocol": "configs/deconvolution-program-screen-labeled-v2.json"
+    },
+    "template": {
+      "manifest_sha256": "0004b68d67010826ba13b61e3f86b3bfe0e23c22b9a8bbfa07b05587f1b4f9c0",
+      "status_sha256": "712062546faaca024be3fe6f5d6c53d929aeed4b8882b83ebba5b12dbd953c4d",
+      "source_commit": "73862c7b433ba165a2914b7562d8b74f428195e1",
+      "category": "deconvolution-template-gene-context",
+      "protocol": "configs/deconvolution-template-gene-context-v1.json"
+    }
+  },
+  "methods": [
+    "strict_free",
+    "mean_direct",
+    "mean_sign_direct",
+    "mean_gem",
+    "mean_ecme",
+    "mean_sign_ecme"
+  ],
+  "expected_fit_calls": 96,
+  "expected_prediction_rows": 96,
+  "primary_method": "mean_ecme",
+  "gate_methods": {
+    "mean_direct": "mean_sign_direct",
+    "mean_ecme": "mean_sign_ecme"
+  },
+  "MAP_agreement_tolerance": 1e-06,
+  "biology": "Type-specific expression regimes and sample-wide gene changes coexist. Correct every reference template before normalization and infer joint RNA sources; do not average separate estimators.",
+  "MAP": "Standard normal context coefficient prior; exactly precision/(2*N) squared norm per observed read. Fractions are normalized after context correction within each type.",
+  "semantics": "Joint type/template RNA simplex after per-template gene correction and normalization; report type marginals, no real donor identity or uncalibrated cell-number claim.",
+  "limitations": [
+    "Eight donor cohort already used for hypothesis selection; independent validation required",
+    "No unconditional cell-number calibration",
+    "Nuisance priors do not create data identification",
+    "No novelty claim from gene correction, spectral covariance or EM alone",
+    "No claim against foundation models before matched-task measured comparison"
+  ],
+  "initialization": "New cold-uniform strict convex free fit, common fixed positive floor1e-8 for every context fit. Seed fit cost included; no truth selection.",
+  "control": "Own ordinary mean basis gene signs, preserving exact raw per-gene variance and Gram/rank before per-template normalization; same solver.",
+  "solver": "Existing ECME framework: conditional observed-ML weights with convex-gap certificate, fresh E allocation, same concave context-Q ascent. All inner costs retained. Not an original algorithm claim.",
+  "gate": "Full16 predictions, >=14converged, >=6/8donor meanMSE improvements vs both strict free and own same-solver sign; all16 strict-free certificates. PrimaryECME additionally all16 MAP differences from direct<=1e-6. All donor effects and each leave-one-donor-out aggregate reported."
+}
