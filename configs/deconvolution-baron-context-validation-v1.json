@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "sign_seed": 20261206,
+  "prior_precision": 1.0,
+  "seed_floor": 1e-08,
+  "primary_method": "mean_ecme",
+  "gate_methods": {
+    "mean_direct": "mean_sign_direct",
+    "mean_ecme": "mean_sign_ecme"
+  },
+  "MAP_agreement_tolerance": 1e-06,
+  "scope": "First frozen independent single-condition four-human-donor RNA-source deconvolution validation; no cell-number or novelty claim",
+  "parents": {
+    "baron": {
+      "manifest_sha256": "a4bf46251ce707d7be0e3b24624ab153ca61fbc4ad3097cd76fac46cfb5b2fe4",
+      "status_sha256": "499085e3334afd10ffd77d33ff453657abe81dbf23b5ad43283ed1b901343c39",
+      "source_commit": "ebbc3c5de56b9b2a71e8f15dcb21fe0779fe626e",
+      "category": "deconvolution-baron-audit",
+      "protocol": "configs/deconvolution-baron-audit-v1.json"
+    },
+    "validation": {
+      "manifest_sha256": "adef114c510b83c01ae15a52fa5c255bb51fece38f42e964aa1026b7f14c91c6",
+      "status_sha256": "d25056205d061277fddeb3fb16c280bf8a7c6a7366b905aca7fb3c42a69ca995",
+      "source_commit": "a8e40404f5c90a34771f22b1dc0b86a6b677bc0c",
+      "category": "deconvolution-template-context-validation",
+      "protocol": "configs/deconvolution-template-context-validation-v1.json"
+    }
+  },
+  "donors": [
+    "human1",
+    "human2",
+    "human3",
+    "human4"
+  ],
+  "types": [
+    "activated_stellate",
+    "alpha",
+    "beta",
+    "delta",
+    "ductal",
+    "gamma"
+  ],
+  "minimum_source_cells": 20,
+  "gene_selection": {
+    "identity_genes": 500,
+    "minimum_total": 100
+  },
+  "reference_pseudocount": 0.5,
+  "expected_training_donors": 3,
+  "expected_pools": 4,
+  "expected_fit_calls": 48,
+  "expected_prediction_rows": 48,
+  "minimum_converged_pools": 4,
+  "required_improved_donors": 3,
+  "methods": {
+    "strict_free": {
+      "family": "templates",
+      "basis": "fixed",
+      "solver": "strict_convex"
+    },
+    "mean_reference_fixed": {
+      "family": "mean",
+      "basis": "fixed",
+      "solver": "strict_convex"
+    },
+    "mean_direct": {
+      "family": "templates",
+      "basis": "mean",
+      "solver": "direct"
+    },
+    "mean_sign_direct": {
+      "family": "templates",
+      "basis": "sign",
+      "solver": "direct"
+    },
+    "mean_gem": {
+      "family": "templates",
+      "basis": "mean",
+      "solver": "em"
+    },
+    "mean_ecme": {
+      "family": "templates",
+      "basis": "mean",
+      "solver": "ecme"
+    },
+    "mean_sign_ecme": {
+      "family": "templates",
+      "basis": "sign",
+      "solver": "ecme"
+    },
+    "mean_reference_direct": {
+      "family": "mean",
+      "basis": "mean",
+      "solver": "direct"
+    },
+    "mean_reference_ecme": {
+      "family": "mean",
+      "basis": "mean",
+      "solver": "ecme"
+    },
+    "mean_reference_sign_ecme": {
+      "family": "mean",
+      "basis": "sign",
+      "solver": "ecme"
+    },
+    "cross_type_direct": {
+      "family": "templates",
+      "basis": "cross",
+      "solver": "direct"
+    },
+    "mean_reference_cross_type_direct": {
+      "family": "mean",
+      "basis": "cross",
+      "solver": "direct"
+    }
+  },
+  "selection": "Frozen before any independent model scores. Same identity criterion/budget/support/pseudocount as discovery; no artificial response axis.",
+  "biological_question": "Can common gene changes be separated from cell-type abundance despite donor-specific type expression regimes, beyond the discovery immune/IFN context?",
+  "limitations": [
+    "Only four biological units",
+    "Observed-cell pseudobulk, not physical bulk",
+    "Author labels, not external type truth",
+    "RNA-source target, not calibrated cell count",
+    "Existing ECME framework, not an original optimizer",
+    "No foundation-model superiority claim"
+  ]
+}
