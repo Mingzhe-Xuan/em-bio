@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source_protocol": "configs/lineage-inputs-v1.json",
+  "source": "chspctrack",
+  "input_manifest_sha256": "7096d49acc8a5931074eb92912fcc4ca8988ea3f6175b207bb7ce99ff2bad9b8",
+  "expected_input_source": "25da212bac3d28e4881668740bbcd9a86e1a4a0a",
+  "input_metadata_name": "metadata.csv.gz",
+  "candidate_unassigned_patterns": ["^-1(?:_|$)", "^(?:nan|None|unknown)(?:_|$)"],
+  "max_examples": 20,
+  "scope": "No filtering: investigate sentinel semantics, collisions and early-only capacity before defining predictive cohorts."
+}
