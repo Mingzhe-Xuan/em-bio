@@ -84,6 +84,7 @@ class RnaAgeDataTests(unittest.TestCase):
 
     def test_exact_HTTP_range_and_TLS_guards(self):
         def response(command,**kwargs):
+            self.assertEqual(command[command.index('--max-time')+1],'60')
             Path(command[command.index('--output')+1]).write_bytes(b'abc')
             Path(command[command.index('--dump-header')+1]).write_text('HTTP/1.1 206 Partial\nContent-Range: bytes 2-4/8\nETag: "one"\n')
             return subprocess.CompletedProcess(command,0,'206\thttps://ftp.ncbi.nlm.nih.gov/tiny.gz','')
@@ -92,6 +93,8 @@ class RnaAgeDataTests(unittest.TestCase):
         self.assertEqual(raw,b'abc');self.assertEqual(metadata['etag'],'"one"')
         with self.assertRaisesRegex(ValueError,'range'):fetch_range('https://ftp.ncbi.nlm.nih.gov/tiny.gz',1,3,8,**kwargs)
         with self.assertRaises(ValueError):fetch_range('https://ftp.ncbi.nlm.nih.gov/tiny.gz',2,4,8,**{**kwargs,'socks_proxy':'socks5h://0.0.0.0:1080'})
+        def timeout(command,**kwargs):raise subprocess.CalledProcessError(28,command,stderr='timed out with 3000000 bytes received')
+        with self.assertRaisesRegex(RuntimeError,'3000000 bytes'):fetch_range('https://ftp.ncbi.nlm.nih.gov/tiny.gz',2,4,8,**{**kwargs,'runner':timeout})
 
     def test_dense_CSR_CSC_schema_and_annotations_without_images(self):
         for encoding in ['dense','csr_matrix','csc_matrix']:

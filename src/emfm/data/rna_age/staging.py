@@ -18,10 +18,12 @@ def fetch_range(url,start,end,total,*,socks_proxy,http_proxy,runner=subprocess.r
     with tempfile.TemporaryDirectory(prefix='emfm-rna-age-range-') as temporary:
         root=Path(temporary);header=root/'headers';body=root/'body'
         command=['curl','--disable','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https',
-            '--connect-timeout','8','--max-time','20','--retry','0','--range',f'{start}-{end}','--max-filesize',str(end-start+1),
+            '--connect-timeout','8','--max-time','60','--retry','0','--range',f'{start}-{end}','--max-filesize',str(end-start+1),
             '--dump-header',str(header),'--output',str(body),'--write-out','%{http_code}\t%{url_effective}',
             '--preproxy',socks_proxy,'--proxy',http_proxy,'--noproxy','',url]
-        response=runner(command,check=True,capture_output=True,text=True)
+        try:response=runner(command,check=True,capture_output=True,text=True)
+        except subprocess.CalledProcessError as error:
+            raise RuntimeError(f'Bounded GEO transfer failed (curl {error.returncode}): {(error.stderr or "")[-1500:]}') from error
         status,effective=response.stdout.strip().split('\t',1);text=header.read_text(encoding='latin-1')
         ranges=re.findall(r'^content-range:\s*bytes\s+(\d+)-(\d+)/(\d+)\s*$',text,re.I|re.M)
         exact=status=='206' and ranges and tuple(map(int,ranges[-1]))==(start,end,total)

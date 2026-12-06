@@ -5,7 +5,10 @@ channels. It does not change older downloaders, model defaults, or references.
 
 `assets` freezes HTTPS identities and published byte sizes. `staging` obtains at
 most 8 MiB per request, checks exact HTTP ranges, and refuses changed validators.
-Its resumable chunks are not a scientific integrity certificate. `source`
+Each request allows 60 seconds for at most 8 MiB; a measured 1 MiB transfer took
+about 7 seconds on the initial link. Failed requests report curl diagnostics and
+are not recorded as complete. Resumable chunks are not a scientific integrity
+certificate. `source`
 performs whole-source SHA-256, complete gzip CRC/decompression, and freezes the
 first-seen digest under Slurm. These sources have no independently published
 SHA-256 in the inspected metadata: the record is explicitly trust on first use.
