@@ -67,7 +67,9 @@ ECME 的中位尝试时间 1.263 秒，原 GEM 为 5.532 秒，direct 为 0.176 
 完成清单 SHA-256：`adef114c510b83c01ae15a52fa5c255bb51fece38f42e964aa1026b7f14c91c6`。
 独立退出记录 SHA-256：`d25056205d061277fddeb3fb16c280bf8a7c6a7366b905aca7fb3c42a69ca995`。
 
-下一步是 [已审计的 Baron 独立四供体](deconvolution-independent-baron-metadata-v1.md)。
+首次 [Baron 独立四供体](deconvolution-independent-baron-metadata-v1.md)验证现已完成，
+[冻结主方法未通过，失败证据及下一假设见此](deconvolution-reference-decomposition-next-v1.md)。
+以下保留当时在看分数前冻结的协议：
 新协议只用训练供体选身份基因，使用原身份部分的 500 基因预算、总计数阈值 100 和
 伪计数 0.5；单条件不使用配对响应项，不伪造第二条件。保留均值参考和自由模板、
 普通协方差、自身符号及旧跨类型协方差设置，共 48 次拟合。主方法在看独立成绩前
