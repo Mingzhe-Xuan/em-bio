@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "input_manifest_sha256": "2672d40b92b2e1d3a80d48ccf683f824341ff04c5c25fc617dc2d4468fbadbfa",
+  "expected_input_source": "daee381b647af19e94d8b958a95db910f99464cd",
+  "expected_input_protocol_sha256": "327e33f91aed35a6a0de2245a694841240fd2164201e935561cf20f573b07632",
+  "task_ids": [
+    "exp1--mediaI--d3to7",
+    "exp1--mediaI--d7to10",
+    "exp6--mediaIII--d5to8",
+    "exp6--mediaIII--d8to12",
+    "exp6--mediaV--d5to8",
+    "exp7--mediaI--d5to10",
+    "exp7--mediaIII--d5to10"
+  ],
+  "components": [
+    1,
+    2,
+    4
+  ],
+  "optimizers": [
+    "em",
+    "direct"
+  ],
+  "prediction_modes": [
+    "transport",
+    "ignore_retention"
+  ],
+  "regression_kinds": [
+    "nb",
+    "hurdle_geometric"
+  ],
+  "model_settings": {
+    "minimum_early_count": 2,
+    "minimum_probability": 1e-05
+  },
+  "fit_settings": {
+    "start_seeds": [
+      101,
+      202,
+      303
+    ],
+    "max_iterations": 1500,
+    "score_tolerance": 1e-05,
+    "loglik_tolerance": 1e-10,
+    "monotonic_tolerance": 1e-09,
+    "empty_positive_policy": "retain_previous_and_flag"
+  },
+  "regression_settings": {
+    "parameter_bound": 12.0,
+    "minimum_shape": 0.1,
+    "maximum_shape": 100.0,
+    "shape_starts": [
+      0.5,
+      5.0
+    ],
+    "max_iterations": 1000,
+    "score_tolerance": 1e-05
+  },
+  "keep_probabilities": [
+    1.0,
+    0.75,
+    0.5
+  ],
+  "mask_replicates": 5,
+  "augmentation_weighting": "Equal retention levels, then masks within level, then eligible training barcode rows; baseline retention1 counted once. Technical repeats do not increase biological replication.",
+  "collapse_regression_patterns": true,
+  "model_selection": "For each optimizer choose valid K by validation-only mean of four level-mean NLLs; each level averages its saved technical masks. Tie chooses smaller K. Ignore-retention ablation reuses that exact fit and selected K.",
+  "planned_fit_calls": 56,
+  "planned_start_attempts": 154,
+  "planned_prediction_group_rows": 2156,
+  "save_point_predictions": true,
+  "scope": "Independent human released-label count forecast baseline. Same original model/optimizer/augmentation settings, new raw-validated catalog and global alias folds. Three predeclared uniform retention levels; all seven early-capacity domains, no future selection. No marked-model fit, physical rates, RNA/FM score or originality claim."
+}
