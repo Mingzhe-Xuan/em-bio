@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "parents": {
+    "baseline": {
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "source_commit": "705606926ac1dfbac14e040387406ac33397aac3",
+      "category": "deconvolution-program-screen",
+      "protocol": "configs/deconvolution-program-screen-labeled-v2.json"
+    },
+    "kang": {
+      "manifest_sha256": "adef114c510b83c01ae15a52fa5c255bb51fece38f42e964aa1026b7f14c91c6",
+      "status_sha256": "d25056205d061277fddeb3fb16c280bf8a7c6a7366b905aca7fb3c42a69ca995",
+      "source_commit": "a8e40404f5c90a34771f22b1dc0b86a6b677bc0c",
+      "category": "deconvolution-template-context-validation",
+      "protocol": "configs/deconvolution-template-context-validation-v1.json"
+    },
+    "reliability": {
+      "manifest_sha256": "90b741bf65fd4142994c5b64eb51d561242ed49bf87aceffcf8294edddb840c6",
+      "status_sha256": "366630fc7c7d626a354fade3e8b64904911bf2d4d95bd448c44ddea0136f3cb1",
+      "source_commit": "6117b2dcbfaecdf61bd8e7fc9079fe8977bf48bf",
+      "category": "deconvolution-cell-reliability",
+      "protocol": "configs/deconvolution-cell-reliability-v1.json"
+    }
+  },
+  "scope": "Restricted oracle check for condition-dependent paired-source common backgrounds; not deployable bulk deconvolution",
+  "states": [
+    "ctrl",
+    "stim"
+  ],
+  "source_pseudocounts": [
+    0.5,
+    0.001
+  ],
+  "split_seeds": [
+    2026120601,
+    2026120602
+  ],
+  "gamma": 0.5,
+  "expected_donors": 8,
+  "expected_types": 6,
+  "expected_source_audits": 16,
+  "expected_split_audits": 32,
+  "expected_prediction_attempts": 128,
+  "expected_score_rows": 3840,
+  "expected_rows_per_pseudocount_direction": 960,
+  "required_improved_donors": 6,
+  "methods": [
+    "no_coupling",
+    "stable_copy",
+    "stable_half",
+    "paired_half",
+    "mismatch_half"
+  ],
+  "controls": [
+    "no_coupling",
+    "stable_copy",
+    "stable_half",
+    "mismatch_half"
+  ],
+  "primary": "Forward control->stimulated raw opposite-half count NLL/type, averaged over types/seeds/halves within actual query donor. Both pseudocounts require >=6/8 donors better than EACH four controls, complete primary score coverage, all source maps eligible. Reverse secondary never rescues.",
+  "oracle": "Input-state query type-labelled counts estimate its common CLR deviation; opposite-state validation counts never fit. Whole query donor excluded in both training states. Restricted conditional linear Gaussian predictor, not a universal oracle upper bound or bulk accuracy.",
+  "mismatch": "Roll output-state source donor columns once in forward conditional; inverse permutation in reverse to represent same joint prior. Exact state marginal covariance preserved, same gamma/rank cutoff/source/querydata.",
+  "limits": "Original training-only gene panels reused; known query type profiles are unavailable normal bulk input. Pseudoinverse/numerical-rank/point conditional mean/smoothing are choices, not proof all paired information is absent if gates fail. Both cohorts development. No new EM or novelty claim."
+}
