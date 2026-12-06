@@ -1,5 +1,7 @@
 # 从 RNA 计数的表达支撑估计共同背景
 
+状态更新：[200 个目标拟合与 40 个源估计已完成，原门槛未通过](deconvolution-count-context-results-v1.md)。下文保留实验前冻结的推导与协议。
+
 [类型差异表示能力检查](deconvolution-type-response-capacity-results-v1.md)未通过，
 不继续增加目标响应参数。新的可选假设是：某基因在某类型几乎不表达时，这个类型
 对其倍数变化的证据应很弱。等权平均各类型对数表达，可能把不同 RNA 支撑量当作
