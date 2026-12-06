@@ -20,6 +20,14 @@ def fixture(payload, part=7):
 
 
 class VerifiedRangeTests(unittest.TestCase):
+    def test_optional_additional_columns_are_literal_bounded_and_keep_default(self):
+        from emfm.data.verified_range.schema import requested_obs_columns
+        self.assertEqual(requested_obs_columns(['clone', 'time']), ['clone', 'time'])
+        self.assertEqual(requested_obs_columns(['clone', 'time'], ['clone', 'well']), ['clone', 'time', 'well'])
+        for additional in (['../X'], [''], [None], [str(i) for i in range(33)], 'clone_id'):
+            with self.assertRaises(ValueError):
+                requested_obs_columns(['clone'], additional)
+
     def test_required_schema_never_enumerates_groups_or_accesses_expression(self):
         from emfm.data.verified_range.schema import required_obs_schema
         class Node:

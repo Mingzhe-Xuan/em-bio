@@ -31,3 +31,9 @@ The original plan retains the full structural audit. Passing
 fields and does not enumerate all obs columns or inspect RNA containers. This
 reduces unrelated range I/O. RNA structure, gene identity and raw-count units
 remain explicitly unverified in that scope; it cannot certify an FM input.
+
+The independent `configs/lineage-raw-assignment-audit-v1.json` adds only
+`clone_id` and `well_id` through the optional `additional_obs_columns` setting.
+This supports checking composite identifiers against original nullable fields.
+It does not reinterpret or remove any rows. The original five-field plans keep
+their exact requested fields and defaults.

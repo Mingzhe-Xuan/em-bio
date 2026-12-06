@@ -1,6 +1,15 @@
 """Optional structural view of exactly the requested observation fields."""
 
 
+def requested_obs_columns(required, additional=()):
+    if isinstance(additional, str):
+        raise ValueError('Additional obs names require an explicit sequence')
+    values = list(required) + list(additional)
+    if (not values or len(values) > 32 or any(not isinstance(name, str) or not name or '/' in name for name in values)):
+        raise ValueError('Bounded literal required and additional obs names required')
+    return list(dict.fromkeys(values))
+
+
 def required_obs_schema(handle, names):
     if not names or len(set(names)) != len(names) or any(not isinstance(name, str) or not name or '/' in name for name in names):
         raise ValueError('Distinct literal obs field names required')

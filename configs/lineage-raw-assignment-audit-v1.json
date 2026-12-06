@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source_protocol": "configs/lineage-inputs-v1.json",
+  "source": "chspctrack",
+  "schema_scope": "required_obs_only",
+  "additional_obs_columns": ["clone_id", "well_id"],
+  "raw_assignment_audit": {"composite": "clone_exp_id", "raw_clone": "clone_id", "raw_well": "well_id", "prefix": "nan_", "group_columns": ["exp_id", "sample_day_as_int", "cell_type"]},
+  "full_source_sha256": "684081006ddca795bea7f6dccc509f3fe22c356ff5a62d29e149127fdf1836cb",
+  "part_size": 1048576,
+  "max_new_bytes": 268435456,
+  "proxy_url": "socks5h://127.0.0.1:1080",
+  "range_timeout_seconds": 40,
+  "range_retries": 0,
+  "scope": "Independent raw clone_id/well_id provenance export. No expression reads or filtering; original five-field plan unchanged."
+}

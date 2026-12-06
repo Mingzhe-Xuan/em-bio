@@ -27,7 +27,7 @@ def main():
     import pandas as pd
     from emfm.data.download import curl_chunk, sha256_file
     from emfm.data.verified_range import VerifiedRangeReader, validate_manifest
-    from emfm.data.verified_range.schema import required_obs_schema
+    from emfm.data.verified_range.schema import required_obs_schema, requested_obs_columns
     from emfm.infrastructure.persistent_workspace import persistent_task_output
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from lineage_inputs.inspect_inputs import _read_obs_column
@@ -68,7 +68,7 @@ def main():
         try:
             with reader:
                 with h5py.File(reader, 'r') as handle:
-                    names = list(dict.fromkeys(source['columns'].values()))
+                    names = requested_obs_columns(source['columns'].values(), plan.get('additional_obs_columns', []))
                     schema = (required_obs_schema(handle, names) if schema_scope == 'required_obs_only'
                               else expression_schema(handle))
                     (output / 'schema.json').write_text(json.dumps(schema, indent=2))
@@ -112,6 +112,10 @@ def main():
                        'raw_count_units_confirmed': False, 'expression_values_read': False,
                        'complete_target_file_adopted': False}
             (output / 'audit.json').write_text(json.dumps(summary, indent=2, allow_nan=False))
+            if 'raw_assignment_audit' in plan:
+                from emfm.data.lineage_catalog import audit_raw_assignment
+                raw_audit = audit_raw_assignment(metadata, **plan['raw_assignment_audit'])
+                (output / 'raw-assignment.json').write_text(json.dumps(raw_audit, indent=2, allow_nan=False))
         finally:
             (output / 'range-receipt.json').write_text(json.dumps(reader.receipt(), indent=2))
     complete = {**record, 'complete': True, 'seconds': perf_counter() - started,

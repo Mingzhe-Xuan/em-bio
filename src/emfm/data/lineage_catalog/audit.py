@@ -54,3 +54,28 @@ def audit_catalog(metadata, columns, missing_labels, candidate_patterns, *, max_
             'state_labels': sorted(map(str, metadata[columns['state']].unique())),
             'filters_applied': False, 'candidate_patterns_are_verified_missing_labels': False,
             'all_seeded_wells_verified': False, 'RNA_read': False}
+
+
+def audit_raw_assignment(metadata, *, composite='clone_exp_id', raw_clone='clone_id', raw_well='well_id', prefix='nan_', group_columns=()):
+    if not all(name in metadata for name in (composite, raw_clone, raw_well)):
+        raise ValueError('Raw clone, well and composite fields required')
+    has_clone, has_well = metadata[raw_clone].notna(), metadata[raw_well].notna()
+    has_either = has_clone | has_well
+    composite_prefix = metadata[composite].astype('string').str.startswith(prefix, na=False)
+    if any(name not in metadata for name in group_columns) or not metadata.index.is_unique:
+        raise ValueError('Known group fields and unique positional rows required')
+    groups = []
+    if group_columns:
+        for key, frame in metadata.groupby(list(group_columns), observed=True, dropna=False):
+            values = key if isinstance(key, tuple) else (key,)
+            groups.append({'group': {name: str(value) for name, value in zip(group_columns, values)},
+                           'cells': len(frame), 'raw_assignment_present': int(has_either.loc[frame.index].sum()),
+                           'raw_assignment_absent': int((~has_either.loc[frame.index]).sum())})
+    return {'rows': len(metadata), 'raw_clone_nonmissing': int(has_clone.sum()), 'raw_well_nonmissing': int(has_well.sum()),
+            'raw_assignment_present': int(has_either.sum()), 'raw_assignment_absent': int((~has_either).sum()),
+            'composite_prefix': prefix, 'composite_prefix_cells': int(composite_prefix.sum()),
+            'prefix_and_no_raw_assignment': int((composite_prefix & ~has_either).sum()),
+            'prefix_despite_raw_assignment': int((composite_prefix & has_either).sum()),
+            'no_prefix_but_no_raw_assignment': int((~composite_prefix & ~has_either).sum()),
+            'prefix_exactly_matches_raw_absence': bool((composite_prefix == ~has_either).all()),
+            'group_columns': list(group_columns), 'groups': groups, 'filters_applied': False}

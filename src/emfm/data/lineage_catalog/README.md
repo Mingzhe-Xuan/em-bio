@@ -10,3 +10,9 @@ are counted and retained; they are never silently dropped or declared missing.
 The explicit author missing-label list is used only for descriptive assignment
 counts. No model is fitted and no RNA values are read. Real table processing
 must run on Slurm. Tiny fixtures can test these contracts locally.
+
+`audit_raw_assignment` separately compares a composite `nan_` prefix to the
+underlying nullable `clone_id` and `well_id`. It reports agreement and all
+disagreements without filtering. A nonmissing composite string alone does not
+establish a measured clonal assignment. The optional raw export plan is
+`configs/lineage-raw-assignment-audit-v1.json`.

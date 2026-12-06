@@ -6,12 +6,32 @@ import sys
 import unittest
 
 import pandas as pd
-from emfm.data.lineage_catalog import audit_catalog
+from emfm.data.lineage_catalog import audit_catalog, audit_raw_assignment
 
 COLUMNS = dict(clone='clone', experiment='exp', condition='media', time='day', state='state')
 
 
 class CatalogTests(unittest.TestCase):
+    def test_raw_assignment_confirms_or_refutes_composite_prefix_without_filtering(self):
+        import numpy as np
+        raw = pd.Series([np.nan, 'tag1', np.nan])
+        stringified = pd.Series([str(value) for value in raw], dtype=object)
+        self.assertTrue(stringified.notna().all())
+        frame = pd.DataFrame({'clone_exp_id': ['nan_I_1', 'tag1_I_1', 'A1_I_1'],
+                              'clone_id': raw, 'well_id': [np.nan, np.nan, 'A1']})
+        value = audit_raw_assignment(frame)
+        self.assertTrue(value['prefix_exactly_matches_raw_absence'])
+        self.assertEqual(value['raw_assignment_absent'], 1)
+        frame['state'] = ['A', 'B', 'B']
+        grouped = audit_raw_assignment(frame, group_columns=['state'])
+        self.assertEqual(grouped['groups'][0]['raw_assignment_absent'], 1)
+        self.assertEqual(sum(row['cells'] for row in grouped['groups']), 3)
+        frame.loc[1, 'clone_exp_id'] = 'nan_I_1'
+        value = audit_raw_assignment(frame)
+        self.assertFalse(value['prefix_exactly_matches_raw_absence'])
+        self.assertEqual(value['prefix_despite_raw_assignment'], 1)
+        self.assertFalse(value['filters_applied'])
+
     def fixture(self):
         return pd.DataFrame({'clone': ['-1_E1', '-1_E1', 'a', 'a', 'b', 'nan', 'c'],
                              'exp': [1, 1, 1, 1, 1, 1, 2], 'media': ['unknown', 'unknown', 'I', 'I', 'I', 'I', 'II'],
