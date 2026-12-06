@@ -21,3 +21,5 @@ For **each variant**, require full predictions, all source directions eligible, 
 Both cohorts are development data. Cross-covariance and ECME are established methods; neither is an original algorithm contribution. Success would motivate further uncertainty modeling and independent validation, not by itself meet a top-conference novelty bar. Failure must remain alongside all earlier models.
 
 [Frozen protocol](../../configs/deconvolution-cell-reliability-v1.json), [source estimator](../../src/emfm/models/cell_reliability/README.md), [evaluation](../../src/emfm/evaluation/cell_reliability/README.md), [Slurm runner](../../scripts/cell_reliability/README.md).
+
+Completed: [all results and failures](deconvolution-cell-reliability-results-v1.md). All 440 target fits converged; all eight cohort/variant development gates failed.
