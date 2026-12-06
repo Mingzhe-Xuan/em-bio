@@ -1,5 +1,7 @@
 # 独立验证失败后：共同环境是否被重复表示？
 
+状态更新：160 次实验已完成，[全部结果及失败门槛见此](deconvolution-reference-decomposition-results-v1.md)。下文保留实验前冻结的动机与方案。
+
 ## 先保留失败证据
 
 [严格 Kang 对照](deconvolution-strict-context-results-v1.md)通过后，按预先冻结的
