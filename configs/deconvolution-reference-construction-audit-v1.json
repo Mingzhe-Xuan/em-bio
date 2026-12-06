@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed-panel reference construction diagnostics, not a deployable oracle or novel-method result",
+  "baseline_protocol": "configs/deconvolution-program-screen-labeled-v2.json",
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "baseline_screen": {
+    "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+    "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+    "source_commit": "705606926ac1dfbac14e040387406ac33397aac3"
+  },
+  "gene_axis": "Exactly the original per-held-out-donor selected positions, rederived from training donors and checked against the frozen screen",
+  "target": "Exactly the original selected-gene conditional UMI source shares; no cross-panel RMSE ranking",
+  "variants": [
+    {"name": "training_per_gene_0p5", "reference_source": "training_only", "prior_kind": "per_gene", "prior_mass": 0.5, "deployable_reference": true},
+    {"name": "training_total_0p5", "reference_source": "training_only", "prior_kind": "total", "prior_mass": 0.5, "deployable_reference": true},
+    {"name": "training_total_0p001", "reference_source": "training_only", "prior_kind": "total", "prior_mass": 0.001, "deployable_reference": true},
+    {"name": "same_donor_oracle", "reference_source": "held_out_type_profiles", "prior_kind": "total", "prior_mass": 0.000001, "deployable_reference": false}
+  ],
+  "solvers": ["em", "direct"],
+  "expected_pools": 16,
+  "expected_fit_calls": 128,
+  "expected_prediction_rows": 128,
+  "fit_settings": {"max_iterations": 2000, "score_tolerance": 1e-6, "objective_tolerance": 1e-11, "root_tolerance": 1e-12, "monotonic_tolerance": 1e-10},
+  "original_replay_weight_tolerance": 1e-7,
+  "original_replay_objective_tolerance": 1e-10,
+  "marker_symbols": ["CD3D", "CD3E", "TRAC", "CD4", "CD8A", "CD8B", "IL7R", "CCR7", "NKG7", "GNLY", "GZMB", "MS4A1", "LYZ", "FCGR3A"],
+  "oracle_scope": "Uses target pure-type expression only to diagnose reference mismatch versus numerical/panel ambiguity; excluded from deployable ranking",
+  "selection_on_target_truth": false,
+  "failures": "Keep every original pool and failed/unconverged attempt; do not choose the prior using this target truth"
+}
