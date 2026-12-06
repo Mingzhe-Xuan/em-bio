@@ -1,0 +1,7 @@
+# Optional RNA-sampling-order screen
+
+`run_rna_sampling_screen` retains the exact eight donors, original training-only gene axes, six types, observed pseudobulk pools and conditional UMI truth. It derives captured-UMI yields from **training** aggregate reference libraries and their cell counts, removes a common donor scale using the scale invariance, and records both raw and used yields. Target cell labels construct/score the observed pool only; target pure-type yields never enter a fit.
+
+The 11 settings are uniform and normalized-sharing old-model replays, type-constant yield using the **same new solver** as context-dependent yield, actual context-dependent yield, six paired profile/yield column shifts, and unrestricted flat references. Both solvers give 352 attempts. All original uniform/shared predictions and likelihoods must replay; all rows, exceptions and unmet gates remain. The free normalized-reference convex bound still applies because each new type profile stays in the same convex hull.
+
+Primary error is the unchanged RNA/UMI fraction RMSE. Conditional calibrated cell fractions are secondary diagnostics **only for the sampling models**, with no cell-fraction victory claimed over the old baselines. They assume transferable relative captured-RNA yields and cannot identify arbitrary type-specific capture bias. These same donors selected the hypothesis; independent confirmation and near-neighbor comparisons remain outstanding. No old implementation/default changes.
