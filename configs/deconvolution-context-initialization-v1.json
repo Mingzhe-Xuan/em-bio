@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "baseline_protocol": "configs/deconvolution-program-screen-labeled-v2.json",
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "baseline_screen": {
+    "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+    "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+    "source_commit": "705606926ac1dfbac14e040387406ac33397aac3"
+  },
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "original_replay_weight_tolerance": 1e-07,
+  "original_replay_objective_tolerance": 1e-10,
+  "expected_training_donors": 7,
+  "coupled_screen": {
+    "manifest_sha256": "25238fe878516297c30af675a8403ef58edcbb879f917d9e629909fe48cbbe74",
+    "status_sha256": "7df1791cd878c684b66d23825445a84666b532e59a49f578bef8c04577995547",
+    "source_commit": "2f4550d9bb69e2dac6168c280d274f4ab96a8cd1"
+  },
+  "scope": "Preregistered four-start numerical diagnostic for unchanged biological RNA-sampling models, not a new method or independent confirmation",
+  "coupled_protocol": "configs/deconvolution-coupled-context-v1.json",
+  "sampling_protocol": "configs/deconvolution-rna-sampling-context-v1.json",
+  "regression_protocol": "configs/deconvolution-rna-sampling-context-direct-v2.json",
+  "sampling_screen": {
+    "manifest_sha256": "f3a68a319fc07248f3ab2e9af31d171e1339003b302af4e804d3e40b9f7f2a11",
+    "status_sha256": "2b4cc0cb383f514f67c1dd59cd3350fb51c13aea1e6679fd92793f0c01d99555",
+    "source_commit": "0f560c559f0e8313cbd3933e718f6aa29f76f67e"
+  },
+  "regression_screen": {
+    "manifest_sha256": "30e833ea29c9d63e35808c96aa757a85bb1da988de9264b06fadda2d86aff755",
+    "status_sha256": "5a9a434237fa0c52be3ac7eef875090e501f77357833ca643e4ae140425d5be4",
+    "source_commit": "ec1dcc7dd0dd87388258fe6455eda27e043003f3"
+  },
+  "methods": [
+    "constant_yield",
+    "context_yield"
+  ],
+  "starts": [
+    "uniform",
+    "old_shared",
+    "free_cell_projection",
+    "best_single_template"
+  ],
+  "solvers": [
+    "em",
+    "direct"
+  ],
+  "positive_floor": 1e-08,
+  "single_other_mass": 0.001,
+  "expected_pools": 16,
+  "expected_fit_calls": 400,
+  "expected_initial_points": 128,
+  "expected_prediction_rows": 320,
+  "expected_imported_fits": 64,
+  "expected_fit_roles": {
+    "single_template_seed": 112,
+    "main": 256,
+    "strict_legacy_replay": 32
+  },
+  "expected_parent_fit_calls": 352,
+  "expected_regression_fit_calls": 176,
+  "selection": "Minimum finite observed negative log likelihood across prescribed initial points and returned feasible fits, separately per solver. Exact ties prefer a fit, then lexical candidate ID. Never use prediction error or true proportions",
+  "costs": "Count all400 new attempts and separately64 inherited shared/free fits with their original seconds; initial candidate points are not fit calls or extra biological replicates",
+  "replay": "Strict direct uses v1 default; uniform GEM replays sampling-v1 and uniform adapted direct replays direct-v2. Preserve all outputs but withhold completion if a uniform replay is unavailable",
+  "no_global_optimum_claim": true,
+  "no_novel_method_claim": true,
+  "selection_on_target_truth": false
+}

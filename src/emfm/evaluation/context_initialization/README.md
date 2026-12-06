@@ -1,0 +1,9 @@
+# Fixed-model initialization diagnostic
+
+`run_initialization_study` preserves original donor exclusion, condition, selected genes, observed pseudobulk and UMI target. It changes initialization and numerical controls only. Existing biological models/defaults and all previous results stay intact.
+
+`core.py` builds four strictly positive seeds from uniform weights, archived shared fits, an independent-cell-coordinate projection of archived free joint weights, and the best single reference template. Seed/solution selection reads **only observed negative log likelihood**, not true composition or prediction error. Exact ties prefer an optimizer result over an unoptimized initial point, then lexical candidate ID. Unoptimized points never become “converged” merely by selection; unmet optimizer gates remain visible.
+
+The real protocol has 400 new fitting attempts: 112 single-template seed fits, 256 main fits, 32 strict legacy replays. It separately records 128 initial points and 320 prediction rows (256 main, 64 selected). The 64 reused shared/free parent fits and their original times are reported as inherited costs; they are not free deployment preprocessing. All seed/main/legacy attempt costs remain. Uniform GEM must replay sampling-v1, uniform adapted direct must replay direct-v2, and strict direct replays v1. A missing uniform replay retains all attempt output but prevents completion certification. Malformed parents or absent feasible seed sources also prevent certification, rather than silently replacing a seed.
+
+Only final scoring receives true proportions. Source arrays and all parent payloads are processed under Slurm. All failed rows/traces and exact denominators remain; a convex enlarged-family supporting bound is an optimization error upper bound, not a proof of global optimality. Hypotheses were selected on this same eight-donor cohort; no independent validation, novel-method or FM victory claim follows.

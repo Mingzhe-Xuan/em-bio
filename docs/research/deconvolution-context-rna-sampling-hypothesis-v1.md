@@ -117,7 +117,7 @@ Q(\beta)=\sum_dn_d\beta_d
 
 主结果几乎不变；打乱 5 的直接预测分母恢复为 16/16，RMSE 为 0.100382，门限仍为 12/16。不能将其与 v1 的 15/16 分母 RMSE 差异当作公平准确率增益。适配修复已知的试探点接口问题，没有形成新生物方法的收益，也没有消除固定产量同族模型的优化差异。
 
-下一项[独立初始化诊断方案](deconvolution-context-initialization-diagnostic-v1.md)在更多生物假设之前检查这一问题；尚未实施或产生新分数。当前没有新方法优于自由参考、基础模型或足够顶会创新的结论。
+下一项[独立初始化诊断方案](deconvolution-context-initialization-diagnostic-v1.md)在更多生物假设之前检查这一问题；独立实现已完成微型检查，尚未产生本轮真实分数。当前没有新方法优于自由参考、基础模型或足够顶会创新的结论。
 
 3559 完成清单 SHA-256：`f3a68a319fc07248f3ab2e9af31d171e1339003b302af4e804d3e40b9f7f2a11`；独立状态：`2b4cc0cb383f514f67c1dd59cd3350fb51c13aea1e6679fd92793f0c01d99555`；汇总：`f248e05fccd2c7a8ec5d77317edf1d0af15e1cd351b48e7a3aa1fa1bc03a66db`。
 
