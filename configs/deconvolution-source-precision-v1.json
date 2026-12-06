@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "parents": {
+    "baseline": {
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "source_commit": "705606926ac1dfbac14e040387406ac33397aac3",
+      "category": "deconvolution-program-screen",
+      "protocol": "configs/deconvolution-program-screen-labeled-v2.json"
+    },
+    "kang": {
+      "manifest_sha256": "adef114c510b83c01ae15a52fa5c255bb51fece38f42e964aa1026b7f14c91c6",
+      "status_sha256": "d25056205d061277fddeb3fb16c280bf8a7c6a7366b905aca7fb3c42a69ca995",
+      "source_commit": "a8e40404f5c90a34771f22b1dc0b86a6b677bc0c",
+      "category": "deconvolution-template-context-validation",
+      "protocol": "configs/deconvolution-template-context-validation-v1.json"
+    },
+    "baron": {
+      "manifest_sha256": "a4bf46251ce707d7be0e3b24624ab153ca61fbc4ad3097cd76fac46cfb5b2fe4",
+      "status_sha256": "499085e3334afd10ffd77d33ff453657abe81dbf23b5ad43283ed1b901343c39",
+      "source_commit": "ebbc3c5de56b9b2a71e8f15dcb21fe0779fe626e",
+      "category": "deconvolution-baron-audit",
+      "protocol": "configs/deconvolution-baron-audit-v1.json"
+    },
+    "pancreas": {
+      "manifest_sha256": "d587fce2958414d496ed9125d0deaabcf9c976eef6db2402d2dde8e3ea1d65d8",
+      "status_sha256": "2fd6f7744888d346299c0acde19a7db8bf95c774897106d7a5afe326fc243c04",
+      "source_commit": "f27807694c33ca99f9f0cad5c10adb065f0924db",
+      "category": "deconvolution-baron-context-validation",
+      "protocol": "configs/deconvolution-baron-context-validation-v1.json"
+    },
+    "decomposition": {
+      "manifest_sha256": "4f4b27ca77869ed50b677379fa1eceeb32ee986974778d7b6f1c685fde99ddc9",
+      "status_sha256": "da98572b19a57603736956b1815562c67b246db1138d62166dd138cf9a663c4e",
+      "source_commit": "5e7309b4071e0aa28d31665d00c74695d7900ca1",
+      "category": "deconvolution-reference-decomposition",
+      "protocol": "configs/deconvolution-reference-decomposition-v1.json"
+    },
+    "capacity": {
+      "manifest_sha256": "59d2b5175acc3457fab73c808364b8e7f5ab9c1757fe06d1260ea703105adaa5",
+      "status_sha256": "475df5aca1263c233a97bd7049e2e9738f7b1b8224de8982886406cefde605e5",
+      "source_commit": "9b3d21d0a6945557017e458371db63b8eb169a5d",
+      "category": "deconvolution-type-response-capacity",
+      "protocol": "configs/deconvolution-type-response-capacity-v1.json"
+    },
+    "count": {
+      "manifest_sha256": "cd32c3b6ad32b025ee934d4638d4f32113a63289c44adbb95c03d214352a09c2",
+      "status_sha256": "83a7298cdda0e2bc1de5c75c1d9ce8c78e99ddd0cf436b063b79fe8a472f6b36",
+      "source_commit": "74d7854c60df8f6fd829569c808dd29fc57abf82",
+      "category": "deconvolution-count-context",
+      "protocol": "configs/deconvolution-count-context-v1.json"
+    }
+  },
+  "count_settings": {
+    "max_iterations": 5000,
+    "margin_tolerance": 1e-08,
+    "objective_tolerance": 1e-11,
+    "monotonic_tolerance": 1e-10
+  },
+  "source_pseudocounts": [
+    0.5,
+    0.001
+  ],
+  "scope": "Source-only cell-disjoint conditional fixed-panel repeatability; both cohorts development; no target fractions",
+  "split_seeds": [
+    2026120601,
+    2026120602
+  ],
+  "support_count": 20,
+  "methods": [
+    "saturated",
+    "count_common",
+    "log_common"
+  ],
+  "controls": [
+    "count_common",
+    "log_common"
+  ],
+  "expected_pools": 20,
+  "expected_source_fits": 160,
+  "expected_score_rows": 17856,
+  "expected_split_records": 248,
+  "datasets": {
+    "kang": {
+      "expected_pools": 16,
+      "expected_donors": 8,
+      "required_improved_donors": 6,
+      "expected_rows_per_pseudocount": 8064,
+      "expected_source_fits_per_pseudocount": 64
+    },
+    "baron": {
+      "expected_pools": 4,
+      "expected_donors": 4,
+      "required_improved_donors": 3,
+      "expected_rows_per_pseudocount": 864,
+      "expected_source_fits_per_pseudocount": 16
+    }
+  },
+  "biology": "Molecule abundance increases read precision but may not remove reproducible type/donor interactions. Test independent source cells before adding an expression-error model to deconvolution EM.",
+  "split_identity": "dataset|source_donor|condition, then existing type-position hash; excludes outer query donor and gene panel so shared source cells keep their halves across query folds",
+  "primary": "Raw heldout conditional multinomial NLL/read on all frozen panel genes, including training zeros. Average panels/conditions/types/seeds/directions within actual source donor; both pseudos must pass 6/8 Kang and 3/4 Baron versus each common model, with complete coverage and all IPF fits converged.",
+  "secondary": "Conditional score on >=20 raw training counts per gene/type/donor, unseen-gene validation UMI fraction, KL. No primary replacement.",
+  "limits": "Panel selected using both source halves; conditional repeatability, not selection-free genome predictive risk. Known training types only, no query puretype data enter source model. Biological donors, not repeated panels, are units. No new algorithm claim."
+}
