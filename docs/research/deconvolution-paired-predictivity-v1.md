@@ -21,3 +21,5 @@ Retain 16 source audits (32 directional maps), 32 query split audits, 128 predic
 The input query labels are unavailable in normal bulk deconvolution. A positive result supports a restricted paired-background premise, not better composition accuracy or a new EM algorithm. A negative result rejects this tested predictor/gate, not all possible paired information: numerical-rank pseudoinversion, point prediction, smoothing and source mean estimation are choices. Panels remain conditional fixed panels; Kang is development data. Baron has no second condition and is not used as an artificial pair.
 
 The [exact protocol](../../configs/deconvolution-paired-predictivity-v1.json), [source model](../../src/emfm/models/paired_predictivity/README.md), [evaluation](../../src/emfm/evaluation/paired_predictivity/README.md), and [Slurm runner](../../scripts/paired_predictivity/README.md) preserve every prior implementation and failure.
+
+Completed: [all results](deconvolution-paired-predictivity-results-v1.md). Both primary and both secondary gates failed despite full valid coverage and eligible maps.
