@@ -81,3 +81,50 @@ biological units. Corrected RNA ages are not independent truth. No actual
 RNA-age EM fit or FM comparison was performed. The
 [conditional-EM mathematical fixture](deconvolution-rna-age-conditional-hypothesis-v1.md)
 remains a separate optional hypothesis, not a result on these data.
+
+## Follow-up result: exact raw channels, remaining annotation and inference gaps
+
+Slurm job **3633** ran source `5f40106668250022d75a726676d31be2c8de2198`,
+exited 0 and finished in **72.00 seconds**. All three input digests matched the
+frozen first-probe values. Eight output/manifest/status/submission artifacts,
+48,556 bytes, were fully SFTP-adopted with SHA-256. The producer manifest digest
+is `91486827c2d5e596887f6c15ea7259a91dfca9dd64df34f058f7000418263f3e`;
+the independent exit-record digest is
+`711c582403e6ecc72d05fcf6deeb4352895addc519e25e7c8a093cb76b36b487`.
+
+For P7 cortex, the following identities now pass **entry by entry** with zero
+violations:
+
+- `labeled_TC + unlabeled_TC = total`; both are integer subsets of total.
+- `X_l_TC + X_n_TC = X`.
+- `spliced + unspliced + ambiguous = total`.
+
+Thus a raw **observed positive-call**/negative-call count model is numerically
+supported for the first pair. This is not a calibrated true-new/old-RNA model.
+X differs from total at 789,385 entries. The estimated positive/negative layers
+fail to sum to total at 1,216,917 entries; they must not silently replace the raw
+integer pair. The inferred positive layer is a subset of total numerically,
+but remains fractional and lacks verified calibration for every cell. The
+cell-type/animal annotation gap remains unchanged.
+
+The bone-marrow pair contains **8,728 cells and 22,699 genes**, with unique
+nonmissing cell headers. New has a leading gene-ID header; total has a cells-only
+header. All barcodes were retained. The gene identifier sets are identical and
+unique, but their row orders differ; only five corresponding row positions had
+the same gene. No implicit reordering, zero filling or incorrect rowwise
+new<=total assertion was performed. A future use would require explicit
+bijection-based alignment and a recorded reordered view.
+
+More consequentially, BM new contains **189,598 fractional entries** (sum
+3,661,600.64); total has integer entries (sum 20,539,334). Neither channel has
+negative/nonfinite values or zero cell libraries. These facts do not establish
+that the new channel consists of observed positive calls. This public pair
+therefore does not yet qualify as raw binomial input for the conditional EM.
+Alignment alone would not resolve the measurement semantics.
+
+The source audit is complete; the biological benchmark remains **not ready**.
+No actual RNA-age model was fitted. The next useful action is to locate a
+dataset with sourced cell annotations, independent biological units and raw
+complementary channels, rather than infer missing truth or treat posterior
+counts as observations. All original failures, controls and optional methods
+remain available for later ablations.
