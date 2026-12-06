@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "resource_id": "EH2259",
+  "primary_geo": "GSE96583",
+  "primary_documentation": "https://bioconductor.org/packages/release/data/experiment/vignettes/muscData/inst/doc/muscData.html",
+  "canonical_url": "https://experimenthub.bioconductor.org/fetch/2259",
+  "asset": {
+    "name": "Kang18_8vs8.Rda",
+    "url": "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/muscData/Kang18_8vs8.Rda",
+    "size": 39078983,
+    "sha256": "b631d72139ad157cfc7530800268a4a9d1194f81dce0d2b387ca3d600acce485",
+    "md5": "b890d4b6a805f6f7be00e89927d4b34e",
+    "checksum_origin": "Full opaque source first observed locally; content MD5 matches singleton HTTP ETag. Not an author-published SHA."
+  },
+  "transport": "direct",
+  "chunk_bytes": 4194304, "range_timeout_seconds": 60, "range_retries": 0,
+  "expected_genes": 35635, "expected_cells": 29065,
+  "required_metadata_fields": ["ind", "stim", "cell"],
+  "scope": "Raw paired immune-response data integrity only. No filtering, pseudobulk construction, deconvolution fit or novelty claim."
+}

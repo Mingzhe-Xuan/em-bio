@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "optional mathematical prototype; real-data protocol pending integrity audit",
+  "original_models_and_defaults_preserved": true,
+  "target": "RNA/read source contribution, not uncalibrated cell-number proportions",
+  "H1_common_immune_response": {
+    "implemented": true,
+    "module": "emfm.models.shared_program_deconvolution",
+    "response_families": ["log_linear", "shared_convex"],
+    "response_bounds": [0, 1],
+    "solvers": ["em", "direct"],
+    "fixed_reference_controls": [0, 1],
+    "max_iterations": 2000,
+    "score_tolerance": 1e-6,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10,
+    "reference_smoothing": "not implicit; must be frozen in future input protocol",
+    "global_identification_or_optimality_claimed": false
+  },
+  "H2_selective_RNA_degradation": {"implemented": false, "requires": "paired same-composition handling data or independently measured loss profiles"},
+  "H3_shared_donor_background": {"implemented": false, "requires": "paired donor-by-cell-type references and whole-donor holdout"}
+}
