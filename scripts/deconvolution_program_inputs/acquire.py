@@ -58,6 +58,13 @@ def main():
         path = download_file(asset['url'], directory/asset['name'], asset['size'], asset['sha256'],
                              expected_md5=asset['md5'], chunk_bytes=plan['chunk_bytes'], fetch=fetch,
                              progress=lambda value: print(value, flush=True))
+    test_command = [str(args.rscript), '--vanilla', 'scripts/deconvolution_program_inputs/test_raw_attributes.R']
+    test = subprocess.run(test_command, capture_output=True, text=True)
+    (output/'r-raw-attributes-test.stdout.txt').write_text(test.stdout)
+    (output/'r-raw-attributes-test.stderr.txt').write_text(test.stderr)
+    (output/'r-raw-attributes-test-exit.json').write_text(json.dumps({'command': test_command, 'returncode': test.returncode}, indent=2))
+    if test.returncode:
+        raise RuntimeError('Tiny raw-attribute R tests failed; actual export not attempted')
     command = [str(args.rscript), '--vanilla', 'scripts/deconvolution_program_inputs/export_kang.R', str(path), str(output)]
     result = subprocess.run(command, capture_output=True, text=True)
     (output/'r-export.stdout.txt').write_text(result.stdout)

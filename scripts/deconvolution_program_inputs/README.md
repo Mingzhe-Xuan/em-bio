@@ -15,3 +15,12 @@ The raw S4 export preserves unfiltered cells/genes and checks concrete stored
 slots; unsupported layouts fail with retained source and logs. Python validates
 orientation, axes and raw integer counts, then reports donor, stimulus and cell
 annotation coverage. This is data integrity, not deconvolution validation.
+
+The EH2259 legacy `ShallowSimpleListAssays` stores its list in an `.xData`
+environment; current direct `data` slots are also supported. Raw access uses
+`typeof` and concrete attributes, avoiding S4 superclass predicates that request
+unavailable historic packages. Gene metadata is selected from the declared row
+slots by its required fields; absent or conflicting candidates fail. Tiny base-R
+fixtures exercise direct/legacy active-binding access and empty/conflicting row
+metadata before the real export runs. No guessed counts or normalized fallback
+is substituted for an unsupported source layout.

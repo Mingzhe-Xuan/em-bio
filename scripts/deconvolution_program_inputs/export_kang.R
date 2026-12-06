@@ -12,13 +12,8 @@ candidates <- loaded[vapply(loaded, function(name) {
 }, logical(1))]
 stopifnot(length(candidates)==1)
 sce <- get(candidates[1], envir=environment)
-extract_list <- function(value) {
-    if (is.list(value)) return(value)
-    result <- attr(value,"listData")
-    stopifnot(is.list(result))
-    result
-}
-assays <- extract_list(attr(attr(sce,"assays"),"data"))
+source("scripts/deconvolution_program_inputs/raw_attributes.R")
+assays <- raw_assays(attr(sce,"assays"))
 stopifnot("counts" %in% names(assays))
 counts <- assays[["counts"]]
 stopifnot("dgCMatrix" %in% class(counts))
@@ -29,17 +24,13 @@ stopifnot(length(indices)==length(values), length(pointer)==shape[2]+1,
           pointer[1]==0, tail(pointer,1)==length(values), all(diff(pointer)>=0),
           all(indices>=0 & indices<shape[1]), all(is.finite(values)),
           all(values>=0), all(values==floor(values)))
-metadata_list <- extract_list(attr(sce,"colData"))
+metadata_list <- raw_list(attr(sce,"colData"))
 stopifnot(all(vapply(metadata_list,length,integer(1))==shape[2]))
 metadata <- as.data.frame(lapply(metadata_list,function(value) {
-    stopifnot(is.atomic(value) || is.factor(value)); as.character(value)
+    stopifnot(typeof(value) %in% c("character","integer","double","logical")); as.character(value)
 }), stringsAsFactors=FALSE, check.names=FALSE)
 metadata <- data.frame(cell_position=seq_len(shape[2])-1,metadata,check.names=FALSE)
-row_data <- attr(sce,"elementMetadata")
-if (is.null(row_data) || is.null(attr(row_data,"listData"))) {
-    row_data <- attr(attr(sce,"rowRanges"),"elementMetadata")
-}
-row_list <- extract_list(row_data)
+row_list <- raw_gene_metadata(list(attr(sce,"elementMetadata"),attr(attr(sce,"rowRanges"),"elementMetadata")))
 stopifnot(all(c("ENSEMBL","SYMBOL") %in% names(row_list)),
           length(row_list$ENSEMBL)==shape[1], length(row_list$SYMBOL)==shape[1])
 genes <- data.frame(gene_position=seq_len(shape[1])-1,
