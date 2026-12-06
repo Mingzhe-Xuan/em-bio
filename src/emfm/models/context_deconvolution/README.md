@@ -1,0 +1,9 @@
+# Coupled reference context: optional mechanism prototype
+
+Input is observed gene counts and positive normalized profiles `reference[gene,type,template]`, with prespecified consecutive integer type groups. The bulk-only API receives no target pure-type labels, proportions or target profiles.
+
+For normalized profiles `phi`, model `p[g] = sum(k,d) theta[k] pi[group(k),d] phi[g,k,d]`. `theta` is the selected-gene RNA/UMI source fraction; `pi` is a reference coordinate, never a real patient's donor identity. One group means a common context; one group per type recovers the unrestricted family. Group constraints are biological hypotheses, not established laws.
+
+`ContextMixture` evaluates the likelihood, analytic gradients and expected relative read allocations. `fit_context_mixture(..., solver='em'|'direct')` returns feasible parameters, full objective traces, time and explicit local stationarity gates. EM exactly updates allocation marginals; direct optimization uses the same likelihood and initialization. Neither solver is automatically globally optimal. `fit_flat_reference` optimizes the enlarged unrestricted joint family and returns its convex supporting-hyperplane lower bound. A coupled fit minus this bound is an upper bound on its global optimization error, **not** a measure of biological accuracy; a loose bound does not prove a bad local optimum.
+
+`relative_alignment(reference, s)` shifts template columns differently by type while preserving each type's reference set and uniform mean. Common permutations do not break pairing and must not be used as negative controls. Neither this factorization nor EM alone is claimed novel: multi-reference weighting already exists in SCDC and BLEND. This module tests whether the observed cross-type predictive signal can improve actual bulk-only fraction inference. Existing model defaults remain unchanged.

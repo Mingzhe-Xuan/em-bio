@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "baseline_protocol": "configs/deconvolution-program-screen-labeled-v2.json",
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "baseline_screen": {
+    "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+    "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+    "source_commit": "705606926ac1dfbac14e040387406ac33397aac3"
+  },
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "original_replay_weight_tolerance": 1e-07,
+  "original_replay_objective_tolerance": 1e-10,
+  "scope": "Exploratory bulk-only coupled-reference mechanism prototype after same-cohort eligibility; no novelty or independent validation claim",
+  "eligibility": {
+    "manifest_sha256": "f4bb12a5b10de88488afed6492de6552343237a5a97236916137f4a8f64afc5c",
+    "status_sha256": "71b7b80f88f0601635a9524283eefb4903f19bd3fdd6a94e2f3ac0e92113e8f1",
+    "source_commit": "48f5f25c08c09e5a5c5ec305212ebf5cd9ed859d"
+  },
+  "expected_training_donors": 7,
+  "lineage_pairs": [
+    [
+      "CD4 T cells",
+      "CD8 T cells"
+    ],
+    [
+      "CD14+ Monocytes",
+      "FCGR3A+ Monocytes"
+    ]
+  ],
+  "solvers": [
+    "em",
+    "direct"
+  ],
+  "expected_pools": 16,
+  "expected_fit_calls": 320,
+  "expected_prediction_rows": 320,
+  "methods": "uniform; aligned common context; six nonzero type-dependent cyclic column shifts; prespecified lineage groups with singleton B/NK; unrestricted flat joint family",
+  "biological_motivation": "Other cell types predicted left-out type profiles across all eight donors in a separate pure-anchor eligibility experiment; test whether common expression background reduces fictitious type/reference combinations in bulk-only inference",
+  "negative_control": "Shift reference donor columns by k*s mod 7 for each type k and every s=1..6; preserve each type reference set, uniform mean and unrestricted family",
+  "objective": "Conditional multinomial on exactly the original selected genes; theta is selected-gene RNA/UMI source share, not uncalibrated cell counts",
+  "inference_inputs": "Only pooled counts and training references/known condition; never target pure-type profiles, proportions or anchor labels",
+  "qualification": "Hypothesis selected on same cohort; all new scores exploratory. Shared weights/EM alone not novel (SCDC/BLEND). No FM victory claim",
+  "optimization": "Exact EM marginal updates and same-initialization SLSQP; keep all gates/failures. Free convex supporting-hyperplane bound controls optimization error without assuming free convergence",
+  "selection_on_target_truth": false
+}
