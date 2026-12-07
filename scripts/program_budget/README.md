@@ -16,3 +16,6 @@ Generated artifacts go to owned persistent task directories, never ordinary Git.
 Original programwise points receive a zero-refit full-support LP witness audit.
 Full benchmark scores require both likelihood convergence and a physical type
 readout certificate. Failures and their diagnostic predictions are retained.
+
+`diagnose.py` consumes the complete, hash-pinned biological parent through
+Slurm and emits small scalar mechanism summaries without refitting or selection.

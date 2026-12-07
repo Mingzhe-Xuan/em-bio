@@ -15,3 +15,7 @@ feasible predictions remain diagnostic and cannot become full benchmark scores.
 targets and calibration labels. Geometry/case caching follows the old adapter.
 No query truth determines partitions, intervals, expansion or stopping criteria.
 All real arrays/fitting/witness analysis run exclusively through Slurm.
+
+`diagnostics.summarize` separates global-gap failures, readout failures,
+accepted full-support witnesses and post-fit source-budget transfer violations.
+It preserves all denominators and changes no fitted parameter.
