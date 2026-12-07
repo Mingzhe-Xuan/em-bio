@@ -1,0 +1,9 @@
+# Fixed biological cone study
+
+`run_affine_cone(cases, plan, output, parent_profile_fits=...)` uses the same 20 Kang/Baron cases and all 60 SHA-locked raw/log-context/four-group parent fits. It verifies original free replay and gives each new cone fit the paid raw reference-mixture seed. All 20 attempts, 80 final rows, raw numerical traces, physical constraints, identification, certificate failures and costs remain. No truth, gene selection or donor labels are added to inference.
+
+Following the user's updated criterion, overall benchmark comparisons are primary and old donor-wise 6/8 and 3/4 gates remain **descriptive stability diagnostics**, not a veto on proceeding to other existing benchmarks. CellBench and GSE220605 are evaluated separately on their original roles and calibration budgets. Technical source repeats are not called biological donors. No minimum improvement margin is invented. Complete numerical certification remains necessary for any claimed win.
+
+Actual arrays, fitting and numerical re-analysis require Slurm. Generated outputs are ignored and adopted by SFTP with full SHA. This is a test of the extrapolation representation, not proof of biological mechanism, independent validation, or algorithm novelty.
+
+`native.run_native_cone(tasks, dataset, metadata, plan, output, reference_groups=...)` accepts the unchanged original 8 CellBench or 6 GSE tasks. `source_profiles` groups existing pure libraries by RNA input or repeat, allocates the original total pseudocount across groups, and certifies exact nesting of the original pooled reference. All pooled/SLSQP-multireference/cone fits and original gain calibration are retained. Any necessary failed fit invalidates that method's whole fold, without dropping difficult rows. Original pooled aggregate RMSE replay is mandatory. Large contributions and LP duals are stored losslessly through saved geometry/coordinates and exact sparse nonzero multipliers.
