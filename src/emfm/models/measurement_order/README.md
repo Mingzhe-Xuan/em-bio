@@ -1,0 +1,24 @@
+# Optional measurement-order model
+
+`PowerObservation(R)` takes all original positive normalized pure-source gene
+profiles. For a known composition `theta`, type scales `eta` and positive power
+`beta`, it models a physical mixture before a shared power response:
+
+`p_g ∝ [sum_k theta_k (R_gk exp eta_k)^(1/beta)]^beta`.
+
+`components` returns normalized log probabilities and analytic scores. `fit`
+fits type scales, optionally power, on known calibration wells. `predict`
+scores independent wells without refitting. `information` projects the power
+score against type-yield nuisance scores and reports local information.
+
+Pure samples give the same pure profile at every power and type scale. The
+linear `beta=1` submodel uses the same calibration likelihood and labels.
+The last type scale is zero to fix a gauge. No hard bound or prior on power
+creates artificial identification. Failed/nonstationary trials remain visible.
+
+This is a phenomenological power-mean family and direct likelihood fitting,
+not a new EM algorithm or a validated UMI collision model. Shared power,
+stable source profiles and transferable type scales are optional assumptions;
+arbitrary gene-specific assay bias remains a competing explanation. Local
+information conditional on a source estimate does not establish biological
+truth, global uniqueness or uncertainty coverage. Original models are unchanged.

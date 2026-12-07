@@ -1,5 +1,10 @@
 # 下一可选假设：同一活动对不同细胞类型有不同影响
 
+状态更新：来源阶段已实现并完成原全部来源检验，见
+[完整结果](deconvolution-type-gain-source-results-v1.md)。Baron有支持，Kang/
+CellBench不能稳定胜过共同增益，GSE不可检验；暂不推广为统一query模型。
+下文保留原始候选推导，作为可选假设与消融记录。
+
 这是[单位证据近似失败](deconvolution-source-unit-programs-results-v1.md)之后的
 待检验方向，尚未实现，不覆盖旧方法，不宣称多因子log-linear或EM原创。
 

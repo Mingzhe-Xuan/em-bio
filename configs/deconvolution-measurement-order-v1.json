@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scope": "Optional source and known-balanced-anchor feasibility; no query fits or method selection by query truth",
+  "original_protocol_commit": "9d77fda556dcb00d5da2b13c0e560ca78ec4475a",
+  "dataset": "cellbench",
+  "original_folds": 8,
+  "training": "Original pure sources and mixture 1 at other amounts only",
+  "validation": "Original mixture 2 at other amounts; frozen prediction only",
+  "evaluation": "Original skewed queries excluded from every statistical computation in this phase",
+  "optimizer": {"max_iter": 2000, "tolerance": 1e-7},
+  "nonlinear_starts_beta": [1.0, 0.5, 2.0],
+  "assumption": "Shared positive phenomenological power response after physical RNA mixing; not a verified UMI collision law",
+  "controls": ["linear_no_calibration", "linear_MLE_calibration", "power_MLE_calibration", "balanced_gene_bias_control"],
+  "selection": "No setting selected by query accuracy; failed/nonstationary folds remain in all denominators",
+  "novelty": "Power means and numerical MLE are established tools; biological mechanism and methodological contribution remain unproved"
+}
