@@ -27,3 +27,10 @@ class ExternalFrozenTest(unittest.TestCase):
             r=subprocess.run([sys.executable,'scripts/external_baselines/'+script,*args],capture_output=True,text=True,env=env)
             self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr)
             self.assertNotIn('FileNotFoundError',r.stderr)
+
+    def test_resource_range_recovery_guard_before_inventory_read(self):
+        env={k:v for k,v in os.environ.items() if k not in ['SLURM_JOB_ID','EMFM_JOB_SOURCE_COMMIT']}
+        args=[sys.executable,'scripts/external_baselines/recover_payloads.py']
+        for key in ['inventory','resource-root','storage-root','inventory-sha256','expected-source','run-id']:args+=['--'+key,'missing']
+        r=subprocess.run(args,capture_output=True,text=True,env=env)
+        self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr);self.assertNotIn('FileNotFoundError',r.stderr)
