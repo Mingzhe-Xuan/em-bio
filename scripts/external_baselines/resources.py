@@ -31,7 +31,8 @@ def main():
             'scanpy==1.8.2','anndata==0.8.0','matplotlib==3.6.3','seaborn==0.11.2','pydeseq2==0.3.1',
             'numpy-groupies==0.9.22','umap-learn==0.5.2','tqdm==4.62.3','upsetplot==0.8.0','ipywidgets==7.6.5',
             'matplotlib-inline==0.1.6','matplotlib-venn==0.11.6']
-        env=os.environ.copy();env.update(UV_CACHE_DIR=str(args.storage_root/'cache/uv-external'),UV_HTTP_TIMEOUT='30',UV_NO_PROGRESS='1')
+        env=os.environ.copy();env.update(UV_CACHE_DIR=str(args.storage_root/'cache/uv-external'),UV_HTTP_TIMEOUT='30',UV_NO_PROGRESS='1',
+                                        UV_CONCURRENT_DOWNLOADS='2',UV_CONCURRENT_BUILDS='1',UV_HTTP_RETRIES='1')
         with http_relay() as proxy:
             env.update(ALL_PROXY='socks5h://127.0.0.1:1080',HTTP_PROXY=proxy,HTTPS_PROXY=proxy)
             cmd=['cache/fm-python-bootstrap/uv','--no-config','pip','install','--python',str(target/'bin/python')]
@@ -59,7 +60,7 @@ def main():
         (output/'apt-snapshot.json').write_text(json.dumps(packages,indent=2))
         def download(a):
             path=fetch_deb(a,debs);print('R_RESOURCE_READY',a['package'],a['version'],flush=True);return path
-        with ThreadPoolExecutor(max_workers=4) as pool:archives=list(pool.map(download,packages))
+        with ThreadPoolExecutor(max_workers=2) as pool:archives=list(pool.map(download,packages))
         if not (target/'r-runtime-ready.json').exists():
             if prefix.exists():raise FileExistsError('Partial R prefix retained; inspect before recovery')
             prefix.mkdir()
