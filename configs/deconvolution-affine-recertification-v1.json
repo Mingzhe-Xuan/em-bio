@@ -1,0 +1,23 @@
+{
+  "version": "deconvolution-affine-recertification-v1",
+  "score_tolerance": 1e-06,
+  "parents": {
+    "cellbench": {
+      "category": "deconvolution-affine-cone-native",
+      "run_id": "fixed-benchmark-affine-cone-cellbench-ragged-v2",
+      "source_commit": "585a738535222db683e77182d1cab5b9609a0141",
+      "job_id": "3642",
+      "manifest_sha256": "d51e07913ad57e2df2f283ab4bac1ef178c96af0cc7d3afa88aede48ae119591",
+      "status_sha256": "328df18d5805c5a21615a6b67b98de434b0580b4e6d83376c0cc00aa242cade9"
+    },
+    "gse220605": {
+      "category": "deconvolution-affine-cone-native",
+      "run_id": "fixed-benchmark-affine-cone-gse220605-v1",
+      "source_commit": "1634f339d745ce18e457e74e9a0029d8829db35b",
+      "job_id": "3641",
+      "manifest_sha256": "71f3274c82ad22107f95d4691f0bef6d1e81e30496730ce52ae73cb5d27211f1",
+      "status_sha256": "0a72ec09365f1724e4e4e30dc7238311291f2d4702b5040b9dc2ca168447efa2"
+    }
+  },
+  "scope": "Same fit points and predictions; sharper proven coordinate bound only, zero optimization or target-based selection"
+}
