@@ -71,6 +71,12 @@ def summarize(records):
     methods = sorted(records[0]['methods'])
     summary = {'folds': len(records), 'new_query_fits': 0, 'methods': [],
                'scope': 'Known balanced-anchor prediction only; no query accuracy or biological replication'}
+    summary['power_parameters'] = [
+        {'fold': r.get('fold'), 'source': r.get('source'),
+         'beta': r['methods']['power_MLE_calibration'].get('fit', {}).get('beta'),
+         'fit_qualified': r['methods']['power_MLE_calibration']['validation']['qualified'],
+         'information': r['methods']['power_MLE_calibration'].get('information')}
+        for r in records]
     for name in methods:
         qualified = [r['methods'][name]['validation'] for r in records
                      if r['methods'][name]['validation']['qualified']]

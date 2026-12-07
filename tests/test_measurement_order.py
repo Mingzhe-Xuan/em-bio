@@ -77,6 +77,8 @@ class MeasurementOrderTest(unittest.TestCase):
         summary = summarize(records)
         self.assertIsNone(next(m for m in summary['methods'] if m['method'] == 'power_MLE_calibration')['mean_equal_well_NLL'])
         self.assertFalse(summary['power_vs_linear']['complete_comparison'])
+        self.assertFalse(summary['power_parameters'][0]['fit_qualified'])
+        self.assertIsNone(summary['power_parameters'][0]['beta'])
 
     def test_evaluation_counts_and_truth_do_not_change_known_anchor_diagnostic(self):
         counts = np.tile(np.arange(1., 18.), (12, 1))
