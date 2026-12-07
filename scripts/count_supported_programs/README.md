@@ -32,3 +32,10 @@ source-unit evidence and collapsed EM, with `unit-only-v1` and
 `collapse-only-v1` configurations as fixed ablations. The existing run entry
 points and all parent pins stay the same; outputs use separate source-unit
 program categories. Original defaults and configurations remain unchanged.
+
+`diagnose_units.py --parents-json ... --expected-source ... --storage-root ...
+--run-id ...` is a Slurm-only zero-refit diagnostic for completed source-unit
+experiments. Each explicit parent record supplies a unique label, dataset,
+input directory, status, exact source, protocol and manifest/status SHA-256.
+Every original artifact is verified before trace parsing. Source-fit failure
+is separated from downstream bulk failure and all original attempts remain.

@@ -14,3 +14,8 @@ adapters; absence returns no weights and preserves all old defaults. Full-source
 and A/B weights are learned separately, never from a validation side or query.
 Availability and all gene/type weights are persisted with program audits.
 No new benchmark, target, gene panel or calibration budget is introduced.
+
+`diagnostics.summarize` classifies frozen source-fit and bulk failures while
+retaining every source geometry/case, validation direction and bulk attempt.
+It copies only already produced weight-availability/minimum/median scalars,
+not raw weight vectors, and never refits or chooses query methods.
