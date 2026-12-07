@@ -25,3 +25,7 @@ fixed; fit_fold never uses its values. Old pooled RMSE must replay before a
 run is accepted. Fractional GSE expression uses a working score and nominal
 cell fractions; CellBench targets nominal RNA mass. Timing includes calibration,
 with repeated cached raw-count timing explicitly marked.
+
+The diagnostic.diagnose function summarizes complete query eligibility without
+refitting or using query truth. Actual trace parsing is restricted to the
+Slurm diagnostic entry point and follows full parent status/source/SHA checks.

@@ -17,3 +17,9 @@ run-ID and source flags. It requires all original 8/6 folds and preserves their
 source, complete calibration and evaluation roles. A successful run must replay
 the original pooled-count RMSE and retains every failed model/fold. Outputs
 include compressed query traces and a producer scalar summary.
+
+The zero-refit diagnose.py accepts a complete query --input, --status and
+--expected-parent-source, plus the usual current source/storage/run-ID flags.
+It verifies every parent artifact before parsing actual traces inside Slurm.
+Its scalar summary distinguishes failed calibration, skipped queries and
+first-order numerical failure, retaining all original row/fold denominators.
