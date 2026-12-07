@@ -6,6 +6,23 @@ import re
 import subprocess
 
 
+def validate_resource_store(directory):
+    """Opaque SFTP payloads must match the complete publisher-checked manifest."""
+    root=Path(directory)
+    manifest=json.loads((root/'resource-manifest.json').read_text())
+    if manifest.get('schema_version')!=1 or not manifest.get('publisher_hashes_verified') or not manifest.get('files'):
+        raise ValueError('Publisher-verified resource manifest required')
+    for name,a in manifest['files'].items():
+        p=root/name
+        if not p.resolve().is_relative_to(root.resolve()) or p.is_symlink() or p.stat().st_size!=a['size']:
+            raise ValueError('Safe exact offline resource size required')
+        digest=hashlib.sha256()
+        with p.open('rb') as stream:
+            for block in iter(lambda:stream.read(2**20),b''):digest.update(block)
+        if digest.hexdigest()!=a['sha256']:raise ValueError('Every offline resource publisher SHA256 required')
+    return manifest
+
+
 def apt_records(text):
     records=[]
     for paragraph in text.strip().split('\n\n'):

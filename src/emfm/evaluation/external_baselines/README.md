@@ -16,3 +16,18 @@ Technical pure RNA libraries remain explicitly technical. Methods requiring
 cell-level variances or biological donor replication must declare any working
 input adaptation; no new cells or donors are fabricated. Native stop criteria
 are recorded and are not silently replaced by another algorithm.
+
+`advanced.py` uses unchanged RNA-Sieve `find_mixtures`, BLADE `Framework`,
+BayesPrism installed namespace, DCQ and BLEND EMMAP functions. Joint inference
+methods run each complete fold as a batch; their query predictions cannot be
+reused across different transductive batches. Source variances use actual cells
+on Kang/Baron and actual technical libraries on the two native RNA benchmarks.
+RNA-Sieve/BLADE native cell coefficients are retained and converted explicitly
+using inferred RNA profile mass. This is a task readout adaptation, not evidence
+of biological cell variance in technical wells. BLADE selects positive source
+log-CPM variance genes to define its native prior; all author search/restart
+budgets are preserved. BLEND uses real source donor/type aggregated references
+and the original EMMAP core with native reference-support filtering, not its
+default mixSQP or full edgeR bulk-filtering pipeline. DCQ relative output is
+retained as inapplicable to an absolute fraction score; a separately named
+positive-part normalization adaptation is run without altering DCQ.

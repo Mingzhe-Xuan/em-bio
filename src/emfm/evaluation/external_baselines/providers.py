@@ -24,14 +24,23 @@ class Provider:
     def __init__(self,method,source_cache,archive_cache,rscript,seed=20261208):
         self.method,self.source_cache,self.archive_cache,self.rscript,self.seed=method,source_cache,archive_cache,rscript,seed
         self.source_record={}
+        from .advanced import METHODS
+        self.batch_dependent=method in METHODS
+        if method in METHODS:
+            key={'blend-emmap-core':'blend','dcq-relative':'dcq','dcq-positive-adaptation':'dcq'}.get(method,method)
+            self.author_root,self.source_record=author_source(key,source_cache)
         if method.startswith('epic'):
             self.author_root,self.source_record=author_source('epic',source_cache)
         if method.startswith('dwls'):
             self.solver,self.source_record=load_author_dwls(archive_cache,'configs/deconversation-dwls-source-v1.json')
 
-    def infer(self,queries,profile,source,types,seed):
+    def infer(self,queries,profile,source,types,seed,metadata=None):
         start=perf_counter();x=np.asarray(queries,float);k=profile.shape[1];details={}
-        if self.method=='emixed-rna':
+        from .advanced import METHODS,infer
+        if self.method in METHODS:
+            q,eligible,details=infer(self.method,self.author_root,self.rscript,x,profile,source,types,seed,metadata or {})
+            details['author']=self.source_record
+        elif self.method=='emixed-rna':
             result=author_emixed_rna(x,profile,self.archive_cache,self.rscript)
             q=result['native_read_fractions'];eligible=np.ones(len(x),bool)
             details={a:b for a,b in result.items() if a not in ['native_read_fractions','paper_cell_size_corrected_fractions']}

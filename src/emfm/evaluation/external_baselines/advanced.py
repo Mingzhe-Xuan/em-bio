@@ -1,0 +1,113 @@
+"""Task adapters for unchanged statistical author implementations.
+
+These functions see source measurements and query counts only. Labels used for
+evaluation/calibration are deliberately absent from this interface.
+"""
+import importlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import numpy as np
+from scipy import sparse
+from scipy.io import mmwrite
+
+METHODS = ('rna-sieve', 'blade', 'bayesprism', 'blend-emmap-core', 'dcq-relative', 'dcq-positive-adaptation')
+
+
+class NativeReadoutError(ValueError):
+    def __init__(self,message,detail):
+        super().__init__(message);self.author_detail=detail
+
+
+def reference_moments(source, types, k, log_cpm=False):
+    source=sparse.csr_matrix(source,dtype=float);types=np.asarray(types)
+    if len(types)!=source.shape[0] or not np.isfinite(source.data).all() or np.any(source.data<0):
+        raise ValueError('Actual nonnegative source rows and aligned types required')
+    if log_cpm:
+        totals=np.asarray(source.sum(axis=1)).ravel()
+        if np.any(totals<=0):raise ValueError('CPM requires positive source libraries')
+        source=source.multiply(1e6/totals[:,None]).tocsr();source.data=np.log1p(source.data)
+    means=[];variances=[];counts=[]
+    for j in range(k):
+        y=source[types==j]
+        if y.shape[0]<2:raise ValueError('Variance baseline requires at least two actual source units per type')
+        mean=np.asarray(y.mean(axis=0)).ravel()
+        var=np.maximum(np.asarray(y.multiply(y).mean(axis=0)).ravel()-mean**2,0)
+        means.append(mean);variances.append(var);counts.append(y.shape[0])
+    return np.column_stack(means),np.column_stack(variances),np.asarray(counts)[None,:]
+
+
+def rna_readout(alpha, mass):
+    alpha=np.asarray(alpha,float);mass=np.asarray(mass,float)
+    if mass.shape not in [(alpha.shape[1],),alpha.shape] or np.any(mass<=0) or not np.isfinite(mass).all():
+        raise ValueError('Explicit positive model RNA mass required for cell-to-RNA conversion')
+    q=alpha*mass
+    if np.any(q<0) or not np.isfinite(q).all() or np.any(q.sum(axis=1)<=0):raise ValueError('Invalid model coefficients')
+    return q/q.sum(axis=1,keepdims=True)
+
+
+def grouped_reference(source,types,groups,k):
+    """Real donor/type or real pure-library groups; no matched donor invention."""
+    types=np.asarray(types);groups=np.asarray(groups);rows=[];axis=[]
+    if len(groups)!=len(types):raise ValueError('Actual source group axis required')
+    for j in range(k):
+        for group in sorted(set(groups[types==j].tolist())):
+            rows.append(sparse.csr_matrix(source[(types==j)&(groups==group)].sum(axis=0)))
+            axis.append(j)
+    return sparse.vstack(rows,format='csr'),np.asarray(axis)
+
+
+def infer(method,root,rscript,x,profile,source,types,seed,metadata):
+    k=profile.shape[1];cpu=max(1,int(os.environ.get('SLURM_CPUS_PER_TASK','1')))
+    np.random.seed(seed);detail={'native_defaults_preserved':True,'source_unit':metadata.get('source_unit'),
+                               'technical_references_are_not_cells':metadata.get('dataset') in ['cellbench','gse220605']}
+    if method=='rna-sieve':
+        sys.path.insert(0,str(root));algo=importlib.import_module('rnasieve.algo')
+        mean,var,n=reference_moments(source,types,k);visible=np.any(x>0,axis=0)
+        first,_=algo.find_mixtures(mean[visible].copy(),var[visible].copy(),n,x[:,visible].T,
+                                  num_process=cpu)
+        alpha,number,phi=first
+        q=rna_readout(alpha,np.asarray(phi).sum(axis=0))
+        detail.update(native_cell_coefficients=np.asarray(alpha).tolist(),estimated_cell_number=np.asarray(number).tolist(),
+                      readout='native alpha times inferred phi gene mass, normalized to RNA; original nonzero-query filter',
+                      selected_genes=int(visible.sum()))
+        return q,np.ones(len(x),bool),detail
+    if method=='blade':
+        sys.path.insert(0,str(root));module=importlib.import_module('Deconvolution.BLADE')
+        mean,var,n=reference_moments(source,types,k,log_cpm=True)
+        # A zero log-variance gives an improper zero-scale prior in the author
+        # model. The input adaptation selects defined priors using source only.
+        visible=np.all(var>0,axis=1)
+        if visible.sum()<k:raise ValueError('Insufficient source-variable genes for defined BLADE priors')
+        y=x[:,visible].T/x.sum(axis=1)[None,:]*1e6
+        model,_,setting,_=module.Framework(mean[visible],np.sqrt(var[visible]),y,Njob=cpu)
+        alpha=module.ExpF(model.Beta,k)
+        mass=np.exp(model.Nu+.5*np.square(model.Omega)[None,:,:]).sum(axis=1)
+        q=rna_readout(alpha,mass)
+        detail.update(native_cell_coefficients=np.asarray(alpha).tolist(),best_setting=setting,
+                      selected_genes=int(visible.sum()),preprocessing='source-only log1p CPM mean/SD; require positive SD in every type',
+                      readout='native ExpF times posterior lognormal RNA mass; normalized')
+        return q,np.ones(len(x),bool),detail
+    if method not in METHODS:raise ValueError('Unknown advanced author method')
+    with tempfile.TemporaryDirectory(prefix='external-author-',dir=os.environ.get('TMPDIR')) as directory:
+        folder=Path(directory)
+        np.savetxt(folder/'profile.tsv',profile*1e6,delimiter='\t')
+        np.savetxt(folder/'queries.tsv',x,delimiter='\t')
+        if method=='bayesprism':reference,ref_types=source,types
+        else:reference,ref_types=grouped_reference(source,types,metadata['source_groups'],k)
+        mmwrite(folder/'reference.mtx',sparse.coo_matrix(reference.T))
+        np.savetxt(folder/'types.tsv',np.asarray(ref_types,int),fmt='%d')
+        command=[str(rscript),'--vanilla','scripts/external_baselines/advanced_core.R',method,str(root),str(folder),str(cpu),str(seed)]
+        r=subprocess.run(command,capture_output=True,text=True,timeout=82800,env={**os.environ,'LC_ALL':'C'})
+        if r.returncode:raise RuntimeError('Original '+method+' failed: '+r.stderr[-3000:])
+        q=np.loadtxt(folder/'output.tsv',ndmin=2,delimiter='\t')
+        flags=np.loadtxt(folder/'codes.tsv',ndmin=1)==0
+        detail.update(command=command,R_stderr=r.stderr[-3000:],source_reference_rows=reference.shape[0])
+        if (folder/'native.tsv').exists():detail['native_coefficients']=np.loadtxt(folder/'native.tsv',ndmin=2).tolist()
+        if (folder/'details.txt').exists():detail['native_details']=(folder/'details.txt').read_text()
+        if method=='dcq-relative':
+            raise NativeReadoutError('DCQ native output is relative abundance, not an absolute simplex; native coefficients retained in author JSON',detail)
+        return q,flags,detail

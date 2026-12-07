@@ -20,3 +20,12 @@ Package extraction, R relocation, author package installation, sourceCpp and
 namespace checks run in Slurm. Package versions, checksums, installation output
 and Python freeze/check records belong to the private environment and generated
 result directory, never ordinary Git.
+# Offline fallback
+
+`resources.py --offline-store <task-cache>` installs only publisher-verified
+wheel/deb payloads received by SFTP. Every file is checked against the complete
+resource manifest before installation; offline mode has no network fallback.
+The R vendor dependency/version snapshot travels with its exact Ubuntu hashes.
+This supports unstable reverse proxies without changing scientific packages or
+author inference budgets. All package installation/extraction/compilation stays
+inside Slurm, in the same new private virtual environments.
