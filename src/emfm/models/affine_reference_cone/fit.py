@@ -4,9 +4,14 @@ import numpy as np
 from scipy.optimize import minimize,linprog,brentq
 
 
-def linear_certificate(prepared,coordinates):
+def linear_certificate(prepared,coordinates,*,norm_bound_mode='legacy_two'):
     started=perf_counter();answer=prepared.evaluate(coordinates);gradient=answer['gradient']
-    result=linprog(gradient,A_ub=-prepared.scaled_sparse_constraint,b_ub=np.zeros(prepared.genes*prepared.types),
+    if norm_bound_mode not in ('legacy_two','sharp'):raise ValueError('Explicit audited coordinate norm bound required')
+    if norm_bound_mode=='sharp':
+        from .certificate import sharp_coordinate_bound
+        norm_bound=sharp_coordinate_bound(prepared.bases)['coefficient_norm_bound']
+    else:norm_bound=2.
+    result=linprog(gradient,A_ub=-prepared.scaled_sparse_constraint,b_ub=np.zeros(prepared.constraint.shape[0]),
         A_eq=prepared.mass[None,:],b_eq=[1.],bounds=[(None,None)]*prepared.dimension,method='highs',
         options={'dual_feasibility_tolerance':1e-9,'primal_feasibility_tolerance':1e-9})
     if not result.success:return {'converged':False,'status':'linear_oracle_failed','message':str(result.message),'seconds':perf_counter()-started}
@@ -18,21 +23,22 @@ def linear_certificate(prepared,coordinates):
     # This residual correction makes the dual bound independent of primal LP feasibility.
     residual_norm=float(np.linalg.norm(residual))
     if not np.isfinite(residual_norm):return {'converged':False,'status':'nonfinite_dual_residual','seconds':perf_counter()-started}
-    dual_lower=mass_dual-2*residual_norm;gap=float(gradient@coordinates-dual_lower)
+    dual_lower=mass_dual-norm_bound*residual_norm;gap=float(gradient@coordinates-dual_lower)
     if gap< -1e-8:raise FloatingPointError('Dual bound exceeds feasible gradient value')
     return {'converged':True,'status':'numerical_LP_dual_bound','gap':max(0.,gap),'dual_mass_multiplier':mass_dual,
         'dual_nonnegative_cone_multipliers':multiplier,'dual_residual_norm':residual_norm,
         'linear_objective_lower_bound':dual_lower,'global_objective_lower_bound':answer['objective']-max(0.,gap),
-        'coefficient_norm_bound':2.,'constraint_scaling':'positive_source_anchor','oracle_coordinates':np.asarray(result.x),'oracle_iterations':int(result.nit),
+        'coefficient_norm_bound':norm_bound,'constraint_scaling':'positive_source_anchor','oracle_coordinates':np.asarray(result.x),'oracle_iterations':int(result.nit),
         'message':str(result.message),'seconds':perf_counter()-started}
 
 
 def fit_affine_cone(prepared,*,initial_joint_weights=None,max_iterations=2000,score_tolerance=1e-6,
-                    max_fw_steps=1000,trial_extension_threshold=1e-12):
+                    max_fw_steps=1000,trial_extension_threshold=1e-12,initial_span_coordinates=None,certificate_norm_bound='legacy_two'):
     started=perf_counter()
     if (type(max_iterations) is not int or max_iterations<1 or type(max_fw_steps) is not int or max_fw_steps<0
         or not np.isfinite(score_tolerance) or score_tolerance<=0 or not 0<trial_extension_threshold<1):raise ValueError('Explicit positive numerical controls required')
-    b=prepared.anchor.copy() if initial_joint_weights is None else prepared.from_joint_weights(initial_joint_weights)
+    if initial_span_coordinates is not None and initial_joint_weights is not None:raise ValueError('Choose one explicit initialization representation')
+    b=(prepared.anchor.copy() if initial_joint_weights is None else prepared.from_joint_weights(initial_joint_weights)) if initial_span_coordinates is None else np.asarray(initial_span_coordinates,float).copy()
     b,initial_repair=prepared.repair(b);initial=prepared.evaluate(b);history=[initial['objective']];trials=[];oracle_steps=[];surrogate_extensions=0
     f=prepared.frequency;positive=f>0;threshold=trial_extension_threshold
     def trial_objective(x):
@@ -57,7 +63,7 @@ def fit_affine_cone(prepared,*,initial_joint_weights=None,max_iterations=2000,sc
     except (ValueError,FloatingPointError) as exc:proposal['rejection']=type(exc).__name__+': '+str(exc)
     trials.append(proposal);certificate=None;stop='convex_gap_budget_exhausted'
     for step in range(max_fw_steps+1):
-        certificate=linear_certificate(prepared,b);small={k:v for k,v in certificate.items() if k not in ['dual_nonnegative_cone_multipliers','oracle_coordinates']};small['step']=step;oracle_steps.append(small)
+        certificate=linear_certificate(prepared,b,norm_bound_mode=certificate_norm_bound);small={k:v for k,v in certificate.items() if k not in ['dual_nonnegative_cone_multipliers','oracle_coordinates']};small['step']=step;oracle_steps.append(small)
         if not certificate['converged']:stop=certificate['status'];break
         if certificate['gap']<=score_tolerance:stop='convex_gap_passed';break
         if step==max_fw_steps:break
