@@ -25,3 +25,9 @@ type-weighted scores; no query accuracy chooses a method or stopping rule.
 
 Real source learning, validation, bulk fitting and rescoring run through Slurm.
 These mechanism diagnostics are not new benchmarks or evidence of novelty.
+
+`diagnostics.summarize_source_validation` reads frozen validation records and
+classifies EM fixed-point, empty hard-program, exception and scoring failures.
+Every direction and unavailable geometry remains in its original denominator.
+It performs no new fits; numerical failure alone does not establish biological
+misspecification. Trial summaries retain convergence settings and outcomes.

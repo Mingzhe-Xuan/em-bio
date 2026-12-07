@@ -18,3 +18,11 @@ unchanged. Actual source count evidence excludes duplicate padding. All fixed
 source starts and size-matched random groups are saved; empty programs or failed
 EM/source fits remain in full denominators. Generated NPZ/gzip/JSON artifacts
 belong in ignored result directories, not ordinary Git.
+
+`diagnose.py` runs through Slurm on a completed native parent. Supply
+`--parent-input`, `--parent-status`, their frozen `--parent-manifest-sha` and
+`--parent-status-sha`, `--parent-source`, `--expected-source`, `--storage-root`
+and a unique `--run-id`. It verifies the successful parent source, protocol and
+all artifact hashes before reading the source-validation trace. Its output
+classifies every source-fit/score failure without refitting or selecting a
+query method; outputs use the separate count-program-diagnostics category.
