@@ -59,3 +59,16 @@ reading evaluation fractions. `readouts.py` provides a separately named optional
 conditional-to-full conversion; its biological assumption is transfer of those
 type-specific source gene shares. Original native calibration, when present,
 must be recomputed on the permitted calibration labels for each declared readout.
+Optional native weighted MEAD and BLEND settings preserve earlier providers.
+`mead-native-weighted` executes the unedited default source preprocessing,
+vashr weights and point equation (intervals omitted), requires actual biological
+donors, and declares its source retained-RNA transfer for the original target.
+Technical library IDs are never relabelled as biological donors.
+`blend-default-full-rna` uses the installed original default mixSQP pipeline,
+including its own gene filter. Its native within-type reference-mixture weights
+invert each retained-reference RNA share, assuming the fixed full source
+profiles transfer. `blend-emmap-full-rna` applies the same declared readout to
+the unmodified EMMAP core. Native coefficients/weights are retained. The legacy
+`blend-emmap-core` remains available as a modeled-panel diagnostic. A one-query
+BLEND API workaround internally repeats only that query to preserve native
+matrix dimensions; it never increases the number of evaluation units.

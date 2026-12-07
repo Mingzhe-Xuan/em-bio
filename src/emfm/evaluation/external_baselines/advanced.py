@@ -14,7 +14,8 @@ import numpy as np
 from scipy import sparse
 from scipy.io import mmwrite
 
-METHODS = ('rna-sieve', 'blade', 'bayesprism', 'blend-emmap-core', 'dcq-relative', 'dcq-positive-adaptation', 'mead-core')
+METHODS = ('rna-sieve', 'blade', 'bayesprism', 'blend-emmap-core', 'blend-emmap-full-rna',
+           'blend-default-full-rna', 'dcq-relative', 'dcq-positive-adaptation', 'mead-core','mead-native-weighted')
 
 
 class NativeReadoutError(ValueError):
@@ -119,7 +120,13 @@ def infer(method,root,rscript,x,profile,source,types,seed,metadata):
             mean,var,unit=mead_reference(source,types,metadata['source_groups'],k,metadata.get('dataset') in ['kang','baron'])
             np.savetxt(folder/'profile.tsv',mean,delimiter='\t');np.savetxt(folder/'variance.tsv',var,delimiter='\t')
             detail.update(reference_uncertainty=unit,scope='Author MEAD_est unweighted point-estimation interface; not full vashr-weighted/SCE preprocessing pipeline')
-        if method=='bayesprism':reference,ref_types=source,types
+        if method=='mead-native-weighted':
+            if metadata.get('dataset') not in ['kang','baron']:
+                raise ValueError('Native MEAD preprocessing/vashr requires biological donor references; technical libraries are not matched biological donors')
+            groups=np.asarray(metadata['source_groups']);paired=[g for g in sorted(set(groups.tolist())) if all(np.any((groups==g)&(types==j)) for j in range(k))]
+            if len(paired)<2:raise ValueError('Native MEAD requires at least two actual complete biological reference donors')
+            np.savetxt(folder/'groups.tsv',groups,fmt='%s')
+        if method in ['bayesprism','mead-native-weighted']:reference,ref_types=source,types
         else:reference,ref_types=grouped_reference(source,types,metadata['source_groups'],k)
         if method!='mead-core':
             mmwrite(folder/'reference.mtx',sparse.coo_matrix(reference.T))
@@ -131,6 +138,20 @@ def infer(method,root,rscript,x,profile,source,types,seed,metadata):
         flags=np.loadtxt(folder/'codes.tsv',ndmin=1)==0
         detail.update(command=command,R_stderr=r.stderr[-3000:],source_reference_rows=reference.shape[0])
         if (folder/'native.tsv').exists():detail['native_coefficients']=np.loadtxt(folder/'native.tsv',ndmin=2).tolist()
+        if method in ['blend-emmap-full-rna','blend-default-full-rna']:
+            from .readouts import reference_mixture_to_full_rna
+            retained=np.loadtxt(folder/'retained.tsv',ndmin=1)
+            weights=np.loadtxt(folder/'reference-weights.tsv',ndmin=2)
+            q=reference_mixture_to_full_rna(q,[weights[:,ref_types==j] for j in range(k)],
+                                          [retained[ref_types==j] for j in range(k)])
+            detail.update(source_retained_reference_rna=retained.tolist(),native_reference_weights=weights.tolist(),
+                          readout='Full original-panel RNA extrapolation under fixed full source profiles; native within-type reference mixtures invert visible-panel normalization. Native coefficients retained.')
+        if method=='mead-native-weighted':
+            from .readouts import conditional_to_full_rna
+            retained=np.loadtxt(folder/'retained.tsv',ndmin=1)
+            q=conditional_to_full_rna(q,retained)
+            detail.update(source_retained_type_rna=retained.tolist(),readout='Original-panel RNA under explicit type-specific retained source RNA transfer assumption; native filtered-panel coefficients retained',
+                          scope='Unedited native MEAD preprocessing, MEAD_getX vashr weights and MEAD_est point pipeline; calc_var=False only omits intervals; requires actual biological donors')
         if (folder/'details.txt').exists():detail['native_details']=(folder/'details.txt').read_text()
         if method=='dcq-relative':
             raise NativeReadoutError('DCQ native output is relative abundance, not an absolute simplex; native coefficients retained in author JSON',detail)

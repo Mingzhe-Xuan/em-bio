@@ -9,6 +9,11 @@ from emfm.evaluation.external_baselines.advanced import reference_moments,rna_re
 
 
 class AdvancedExternalTest(unittest.TestCase):
+    def test_native_weighted_mead_does_not_invent_biological_donors(self):
+        with self.assertRaisesRegex(ValueError,'biological donor'):
+            infer('mead-native-weighted','author','Rscript',np.array([[10.,20.]]),np.eye(2),
+                  sparse.eye(4,2,format='csr'),np.array([0,0,1,1]),1,
+                  {'dataset':'cellbench','source_groups':np.array(['a','b','c','d'])})
     def test_mead_real_donor_covariance_and_technical_diagonal_have_distinct_units(self):
         x=sparse.csr_matrix([[9,1],[1,9],[7,3],[3,7]])
         types=np.array([0,1,0,1]);groups=np.array(['a','a','b','b'])

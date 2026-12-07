@@ -7,6 +7,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--method',choices=['count-pooled-squarem','emixed-rna','dwls-author-python','dwls-mean-cpm','epic','epic-variance',
                                     'rna-sieve','blade','bayesprism','blend-emmap-core','dcq-relative','dcq-positive-adaptation','mead-core',
+                                    'blend-emmap-full-rna','blend-default-full-rna','mead-native-weighted',
                                     'geneformer-v1-nnls','geneformer-cancer104m-nnls','state600m-nnls','state100m-nnls'],required=True)
     p.add_argument('--dataset',choices=['all','kang','baron','cellbench','gse220605'],default='all')
     for name in ['input','input-status','source-cache','archive-cache','rscript','storage-root']:p.add_argument('--'+name,type=Path,required=True)
