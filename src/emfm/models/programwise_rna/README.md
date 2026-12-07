@@ -34,3 +34,11 @@ Conditional mixtures, gene programs, adaptive expression and EM all have prior
 work; this optional hypothesis and implementation do not establish novelty.
 `allow_fractional_counts=True` explicitly permits a working likelihood for the
 original GSE RSEM weights; the integer default remains strict.
+
+`readout.feasible_type_bounds` provides optional dual-certified outer ranges
+over nonnegative source weights at a frozen fitted observed-support probability.
+It can certify a boundary point even when the sufficient ambient-nullspace
+check fails. Selected real rows give a relaxation, and dual residual/RHS rounding
+margins protect the bounds; an optimizer success flag alone is insufficient.
+These are fitted-mean identifiability ranges, not statistical confidence
+intervals or a new model. Legacy rank checks and fit parameters stay unchanged.

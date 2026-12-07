@@ -19,3 +19,8 @@ they cannot be removed from full-fold metrics. Every reference library remains
 in the model. Ragged-source full-type grouping omits artificial padding columns;
 common grouping only uses actual aligned groups and can legitimately be
 unavailable when none vary. All original methods and defaults remain.
+
+`replay_readouts.py` additionally requires `--program-input`/`--program-status`
+for the complete original program producer. Default plan:
+`configs/deconvolution-programwise-physical-readout-v1.json`. It performs zero
+new fits and preserves old predictions while auditing boundary identifiability.

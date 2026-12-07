@@ -14,3 +14,10 @@ Calibration applies to aggregated post-response RNA shares, never to an
 unweighted average of within-group cell fractions. Fractional GSE RSEM counts
 require explicit working-likelihood permission. Failed source group construction
 or type-readout identification cannot become a partial-fold success.
+
+`readout_replay.py` optionally checks physical type ranges at the original
+biological fitted points. It replays original references, observed program
+masses, likelihood and fractions, preserves every old row, and changes no
+parameter or score. Original inner convergence and likelihood-gap thresholds
+remain required. Readout ranges replace only the sufficient ambient rank gate
+in separately named rows, with explicit provenance and no confidence claim.
