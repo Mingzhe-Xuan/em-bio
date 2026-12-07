@@ -58,7 +58,13 @@ def native_source_halves(task, units, *, identity, seed):
 def source_reference(counts, smoothing, *, group_names=None):
     columns=[]
     for k, x in enumerate(counts):
-        raw=np.asarray(x,float)+smoothing[k];columns.append(raw/raw.sum(axis=0,keepdims=True))
+        # Preserve the original per-source vector arithmetic. Matrix-axis
+        # reductions can change fixed signatures for fractional, wide-range RNA.
+        normalized=[]
+        for d in range(x.shape[1]):
+            raw=np.asarray(x[:,d])+smoothing[k]
+            normalized.append(raw/raw.sum())
+        columns.append(np.column_stack(normalized))
     width=max(p.shape[1] for p in columns)
     padded=[np.column_stack([p,np.repeat(p[:,:1],width-p.shape[1],axis=1)]) for p in columns]
     reference=np.stack(padded,axis=1)

@@ -38,6 +38,15 @@ def tiny_case():
 
 
 class CountProgramStudyTests(unittest.TestCase):
+    def test_fractional_wide_range_reference_replays_vector_arithmetic_exactly(self):
+        task,g,_,meta=native_tiny();genes=2048
+        values=np.full((8,genes),.00001);values[:,0]=1e12
+        task={**task,'counts':sparse.csr_matrix(values),'genes':np.arange(genes)}
+        r,_,_,_,audit=complete_group_profiles(task,g,meta['pseudocount'])
+        counts,_=native_source_counts(task,audit)
+        rebuilt,_=source_reference(counts,[.25,.25],group_names=audit['actual_groups_by_type'])
+        np.testing.assert_array_equal(rebuilt,r)
+
     def test_actual_ragged_counts_exclude_padding_and_query_libraries(self):
         task,g,_,meta=native_tiny();task={**task,'reference':np.array([0,1,2])}
         r,_,_,_,audit=complete_group_profiles(task,g,meta['pseudocount'])
