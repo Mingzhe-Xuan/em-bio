@@ -1,9 +1,12 @@
 import hashlib,json,tempfile,unittest
 from pathlib import Path
-from emfm.infrastructure.external_baselines.driver import private_driver_environment
+from emfm.infrastructure.external_baselines.driver import private_driver_environment,native_cuda_maps
 
 
 class PrivateDriverTest(unittest.TestCase):
+    def test_native_driver_mapping_does_not_confuse_bundled_cuda_runtime(self):
+        text='aa-bb r-xp 0 0 1 /private/libcuda.so.580.178.04\ncc-dd r-xp 0 0 2 /torch/libcudart.so.12\nee-ff r-xp 0 0 3 /torch/libcublas.so.12\n'
+        self.assertEqual(native_cuda_maps(text),text.splitlines()[:1])
     def test_optional_environment_only_and_exact_kernel_and_sha(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);target=root/'driver';library=target/'runtime/usr/lib/x86_64-linux-gnu';library.mkdir(parents=True)

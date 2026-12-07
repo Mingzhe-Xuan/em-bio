@@ -36,12 +36,12 @@ def main():
     for name in ['libcuda.so.1','libnvidia-ml.so.1']:
         if not (library/name).resolve().is_relative_to(target.resolve()) or spec['kernel_driver'] not in (library/name).resolve().name:raise ValueError('Matching native library symlinks required')
     env=os.environ.copy();env['LD_LIBRARY_PATH']=str(library)+((':'+env['LD_LIBRARY_PATH']) if env.get('LD_LIBRARY_PATH') else '')
-    code="import ctypes,json,torch;from pathlib import Path;c=ctypes.CDLL('libcuda.so.1');status=c.cuInit(0);assert status==0,status;assert torch.cuda.is_available() and torch.cuda.device_count()==1;x=torch.ones((128,128),device='cuda');y=x@x;torch.cuda.synchronize();assert float(y.sum())==2097152.;print(json.dumps({'cuda_matrix_test_passed':True,'gpu':torch.cuda.get_device_name(0),'capability':torch.cuda.get_device_capability(0),'libcuda_maps':[s for s in Path('/proc/self/maps').read_text().splitlines() if 'libcuda' in s]}))"
+    code="import ctypes,json,torch;from pathlib import Path;from emfm.infrastructure.external_baselines.driver import native_cuda_maps;c=ctypes.CDLL('libcuda.so.1');status=c.cuInit(0);assert status==0,status;assert torch.cuda.is_available() and torch.cuda.device_count()==1;x=torch.ones((128,128),device='cuda');y=x@x;torch.cuda.synchronize();assert float(y.sum())==2097152.;print(json.dumps({'cuda_matrix_test_passed':True,'gpu':torch.cuda.get_device_name(0),'capability':torch.cuda.get_device_capability(0),'libcuda_maps':native_cuda_maps(Path('/proc/self/maps').read_text())}))"
     r=subprocess.run(['/home/xmz/projects/em-bio/.venv-fm/bin/python','-c',code],capture_output=True,text=True,env=env,timeout=180)
     (output/'validation.json').write_text(json.dumps({'returncode':r.returncode,'stdout':r.stdout,'stderr':r.stderr},indent=2))
     if r.returncode:raise RuntimeError('Matching private native validation failed: '+r.stderr[-2000:])
     result=json.loads(r.stdout.strip().splitlines()[-1])
-    if not all(str(library) in line for line in result['libcuda_maps']):raise ValueError('Actual CUDA library must come from private matching package')
+    if not result['libcuda_maps'] or not all(str(library) in line for line in result['libcuda_maps']):raise ValueError('Actual CUDA library must come from private matching package')
     record={'kernel_driver':spec['kernel_driver'],'package_sha256':spec['sha256'],**result,'libraries':{
         q.name:{'size':q.stat().st_size,'sha256':sha256_file(q)} for q in library.iterdir() if q.is_file()}}
     (target/'native-driver-ready.json').write_text(json.dumps(record,indent=2))

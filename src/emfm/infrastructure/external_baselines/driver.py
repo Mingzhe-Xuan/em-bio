@@ -4,6 +4,10 @@ from pathlib import Path
 from emfm.data.download import sha256_file
 
 
+def native_cuda_maps(text):
+    return [line for line in text.splitlines() if line.split() and Path(line.split()[-1]).name.startswith('libcuda.so.')]
+
+
 def private_driver_environment(environment,target,kernel_text,allowed_root=Path('/data/users/xmz/em-bio/environments/external-baselines-v1')):
     target=Path(target)
     if target.is_symlink() or not target.resolve().is_relative_to(Path(allowed_root).resolve()):raise ValueError('Owned task runtime only')
