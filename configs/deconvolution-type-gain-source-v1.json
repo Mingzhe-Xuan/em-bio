@@ -1,0 +1,40 @@
+{
+  "version": "deconvolution-type-gain-source-v1",
+  "seed": 20261207,
+  "original_count_protocol": "configs/deconvolution-count-supported-programs-v1.json",
+  "count_partition_parents": {
+    "kang-baron": {
+      "category": "deconvolution-count-supported-programs",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "source_commit": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "protocol": "configs/deconvolution-count-supported-programs-v1.json"
+    },
+    "cellbench": {
+      "category": "deconvolution-count-supported-programs-native",
+      "manifest_sha256": "c16781bdcc61a3c71c708e2f9b477f9b2679eadb63823142d18a818a9d1ecc71",
+      "status_sha256": "cdedcd4e45c699b50d8321e2d6d16a90e9cce62fda077cf1779ffa74013a33ad",
+      "source_commit": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "protocol": "configs/deconvolution-count-supported-programs-v1.json"
+    },
+    "gse220605": {
+      "category": "deconvolution-count-supported-programs-native",
+      "manifest_sha256": "a6eda64f92dd508ebab46a28d43eceb0675f06d182530e3eb0fb4bcff4cc8edc",
+      "status_sha256": "ca06c3fef6cab3af186f3cc639c8268c375939ffe2e6665adf40d2cd46891121",
+      "source_commit": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "protocol": "configs/deconvolution-count-supported-programs-v1.json"
+    }
+  },
+  "original_native_folds": {
+    "cellbench": 8,
+    "gse220605": 6
+  },
+  "type_gain_prior_strength": 1.0,
+  "type_gain_fit": {
+    "max_outer_iterations": 300,
+    "max_inner_iterations": 1000,
+    "gradient_tolerance": 1e-07,
+    "objective_tolerance": 1e-11
+  },
+  "scope": "Original four benchmarks, all source cases/geometries/folds. Reuse original count gene programs including frozen training-half partitions; no new query fit. Proper source program-mass multinomial likelihood tests low-dimensional type-specific gains. Same donor/input RNA mass are documented aligned contexts; unverified repeat labels never create biological pairing. All failures/unavailable units and both weighting metrics retained; standard association/logit fitting is not a novelty claim."
+}
