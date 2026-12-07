@@ -1,0 +1,161 @@
+{
+  "raw_input": {
+    "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+    "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+    "source_commit": "5ffc1a648842e9a8612d1264c702a0342bf40aad"
+  },
+  "fit_settings": {
+    "max_iterations": 2000,
+    "score_tolerance": 1e-06,
+    "objective_tolerance": 1e-11,
+    "root_tolerance": 1e-12,
+    "monotonic_tolerance": 1e-10
+  },
+  "datasets": {
+    "kang": {
+      "expected_pools": 16,
+      "minimum_converged_pools": 14,
+      "required_improved_donors": 6,
+      "expected_donors": 8
+    },
+    "baron": {
+      "expected_pools": 4,
+      "minimum_converged_pools": 4,
+      "required_improved_donors": 3,
+      "expected_donors": 4
+    }
+  },
+  "seed_floor": 1e-08,
+  "parents": {
+    "baseline": {
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "source_commit": "705606926ac1dfbac14e040387406ac33397aac3",
+      "category": "deconvolution-program-screen",
+      "protocol": "configs/deconvolution-program-screen-labeled-v2.json"
+    },
+    "kang": {
+      "manifest_sha256": "adef114c510b83c01ae15a52fa5c255bb51fece38f42e964aa1026b7f14c91c6",
+      "status_sha256": "d25056205d061277fddeb3fb16c280bf8a7c6a7366b905aca7fb3c42a69ca995",
+      "source_commit": "a8e40404f5c90a34771f22b1dc0b86a6b677bc0c",
+      "category": "deconvolution-template-context-validation",
+      "protocol": "configs/deconvolution-template-context-validation-v1.json"
+    },
+    "baron": {
+      "manifest_sha256": "a4bf46251ce707d7be0e3b24624ab153ca61fbc4ad3097cd76fac46cfb5b2fe4",
+      "status_sha256": "499085e3334afd10ffd77d33ff453657abe81dbf23b5ad43283ed1b901343c39",
+      "source_commit": "ebbc3c5de56b9b2a71e8f15dcb21fe0779fe626e",
+      "category": "deconvolution-baron-audit",
+      "protocol": "configs/deconvolution-baron-audit-v1.json"
+    },
+    "pancreas": {
+      "manifest_sha256": "d587fce2958414d496ed9125d0deaabcf9c976eef6db2402d2dde8e3ea1d65d8",
+      "status_sha256": "2fd6f7744888d346299c0acde19a7db8bf95c774897106d7a5afe326fc243c04",
+      "source_commit": "f27807694c33ca99f9f0cad5c10adb065f0924db",
+      "category": "deconvolution-baron-context-validation",
+      "protocol": "configs/deconvolution-baron-context-validation-v1.json"
+    },
+    "profile": {
+      "manifest_sha256": "e0de6620ddd337eebdaa0991066561074b885549f10dc6afe826ee66c863d869",
+      "status_sha256": "3076d6cad7c64b5e97fefe3725727c3e87ca255ec8c635254827156d1cee08f8",
+      "source_commit": "e2e9b5c8ccd1303dcf253bfccef2a3c671bb2b26",
+      "category": "deconvolution-program-profile",
+      "protocol": "configs/deconvolution-program-profile-v1.json"
+    },
+    "coherent": {
+      "manifest_sha256": "2a7070b06814eea39ee6c3239d2aa68fbe7ce31d52d1a3e5cfcdef97984563c5",
+      "status_sha256": "259b4ec17c317295704359c97d0cd80d91f95c92512dc0a21819dfe27c4ddae3",
+      "source_commit": "5fc4df9283dbe52cddffaa6dce321682fb3fadd2",
+      "category": "deconvolution-coherent-reference-cone",
+      "protocol": "configs/deconvolution-coherent-reference-cone-v1.json"
+    },
+    "program": {
+      "manifest_sha256": "e27baa3cd98f2c35d466997f5afa98b33127ac6e6c1e1105688836ec92e08352",
+      "status_sha256": "44e17026437469cc8aee2643d57968812495eb335cbf67dcc661c9b60ff2d4ea",
+      "source_commit": "b376016ceeae0beaac7d4bd861c2b2b1b80247ae",
+      "category": "deconvolution-programwise-rna",
+      "protocol": "configs/deconvolution-programwise-rna-v1.json"
+    }
+  },
+  "seed": 20261207,
+  "parent_fraction_replay_tolerance": 1e-05,
+  "expected_pools": 20,
+  "native_parent_RMSE_tolerance": 1e-07,
+  "native_datasets": {
+    "cellbench": {
+      "folds": 8,
+      "original_pooled_RMSE": 0.0761697204
+    },
+    "gse220605": {
+      "folds": 6,
+      "original_pooled_RMSE": 0.0191257779
+    }
+  },
+  "user_success_rule": "Overall improvement on a majority of existing benchmarks; legacy donor-wise gates descriptive, no large-margin/all-benchmark requirement",
+  "version": "deconvolution-count-supported-programs-v1",
+  "program_groups": 4,
+  "program_em_settings": {
+    "max_em_maps": 20000,
+    "em_tolerance": 1e-10
+  },
+  "profile_controls": [
+    "raw_free",
+    "old_log_context",
+    "program_4"
+  ],
+  "coherent_controls": [
+    "shared_simplex",
+    "shared_affine"
+  ],
+  "controls": [
+    "raw_free",
+    "old_log_context",
+    "program_4",
+    "shared_simplex",
+    "shared_affine",
+    "shared_type4"
+  ],
+  "new_methods": [
+    "shared_count4",
+    "shared_count_random4"
+  ],
+  "methods": [
+    "raw_free",
+    "old_log_context",
+    "program_4",
+    "shared_simplex",
+    "shared_affine",
+    "shared_type4",
+    "shared_count4",
+    "shared_count_random4"
+  ],
+  "primary_method": "shared_count4",
+  "native_methods": [
+    "pooled_squarem",
+    "template_strict",
+    "shared_common4",
+    "shared_type4",
+    "shared_count4",
+    "shared_count_random4"
+  ],
+  "expected_new_fits": 40,
+  "expected_prediction_rows": 160,
+  "scope": "Source count evidence learns four gene response programs; only partitions enter unchanged shared-amplitude bulk estimator. Independent training cells/pure-library source validation first, not a query selector; report failed mechanism/empty group/all original folds. Same four fixed benchmarks, genes, targets, calibration. GSE fractional source weights explicitly working criterion, no exact sampling/coverage claim. No novelty claim.",
+  "readout_range_tolerance": 1e-07,
+  "program_controls": [
+    "shared_type4"
+  ],
+  "count_program_prior": {
+    "profile_prior": 1.0,
+    "weight_prior": 1.0
+  },
+  "count_program_fit": {
+    "max_iterations": 2000,
+    "objective_tolerance": 1e-11,
+    "parameter_tolerance": 1e-08
+  },
+  "biological_reference_pseudocount": {
+    "kang": 0.5,
+    "baron": 0.5
+  }
+}

@@ -1,0 +1,58 @@
+"""Count-supported partitions, leaving the bulk estimator unchanged."""
+import hashlib
+import numpy as np
+from emfm.models.count_supported_programs import ConditionalPrograms, fit_programs
+from emfm.models.program_profile import matched_random_partition
+from emfm.evaluation.programwise_rna.fitting import prepare_programs, fit_program_case as old_fit_case
+
+
+def identity_seed(plan, identity):
+    return int.from_bytes(hashlib.sha256((str(plan['seed'])+'|'+identity).encode()).digest()[:8], 'big')
+
+
+def prepare_count_programs(reference, source_counts, plan, identity, *, common_reference=None,
+                           allow_fractional_counts=False):
+    widths = [x.shape[1] for x in source_counts]
+    parts, audit = prepare_programs(reference, plan, identity, common_reference=common_reference,
+                                    actual_template_counts=widths)
+    try:
+        model = ConditionalPrograms(source_counts, plan['program_groups'],
+                                    allow_fractional_counts=allow_fractional_counts, **plan['count_program_prior'])
+        starts = [(name, parts[name]) for name in ('type','common') if name in parts]
+        starts.append(('balanced_random', np.random.default_rng(identity_seed(plan, identity)).permutation(np.arange(model.genes)%model.groups)))
+        fit = fit_programs(model, starts, **plan['count_program_fit'])
+    except (ValueError,RuntimeError,FloatingPointError,np.linalg.LinAlgError) as exc:
+        fit = {'converged':False,'status':'source_program_exception','labels':None,'error':type(exc).__name__+': '+str(exc)}
+    if fit['converged']:
+        parts['count'] = np.asarray(fit['labels'])
+        parts['count_random'] = matched_random_partition(parts['count'], seed=identity_seed(plan, identity+'|count-random'))
+    audit['count'] = {k:v for k,v in fit.items() if k not in ['profiles','responsibilities','labels']}
+    audit['count']['profile_prior'] = plan['count_program_prior']
+    audit['count']['program_sizes'] = np.bincount(fit['labels']) if fit['labels'] is not None else None
+    return parts, audit, fit
+
+
+def fitted_partition_model(counts, labels, plan):
+    labels = np.asarray(labels); groups = len(np.unique(labels))
+    model = ConditionalPrograms(counts, groups, **plan['count_program_prior'])
+    responsibility = np.eye(groups)[labels]
+    profiles, weights = model.m_step(responsibility)
+    return {'profiles':profiles, 'weights':weights, 'responsibilities':responsibility, 'labels':labels}, model.exposures
+
+
+def fit_case(counts, reference, method, parts, plan, *, raw_joint, allow_fractional_counts=False):
+    key = 'count_random' if method == 'shared_count_random4' else 'count' if method == 'shared_count4' else 'common' if method == 'shared_common4' else 'type'
+    if key not in parts:
+        return {'converged':False, 'status':'source_partition_ineligible', 'program_partition':key}
+    fit = old_fit_case(counts, reference, 'shared_type4', {'type':parts[key]}, plan,
+                       raw_joint=raw_joint, allow_fractional_counts=allow_fractional_counts)
+    return {**fit, 'program_partition':key, 'bulk_estimator_unchanged':True,
+            'source_count_programs_used':key in ('count','count_random')}
+
+
+def save_fit_arrays(arrays, name, reference, parts, fit):
+    arrays[name+'_reference'] = reference
+    for key,g in parts.items(): arrays[name+'_'+key] = g
+    if 'responsibilities' in fit:arrays[name+'_gene_responsibilities'] = fit['responsibilities']
+    if 'weights' in fit:arrays[name+'_program_weights'] = fit['weights']
+    for k,p in enumerate(fit.get('profiles',[])): arrays[name+'_source_program_type'+str(k)] = p
