@@ -33,7 +33,7 @@ class Provider:
         self.batch_dependent=self.batch_dependent or method in FROZEN_METHODS
         if method in METHODS:
             key={'blend-emmap-core':'blend','blend-emmap-full-rna':'blend','blend-default-full-rna':'blend',
-                 'dcq-relative':'dcq','dcq-positive-adaptation':'dcq','mead-core':'mead','mead-native-weighted':'mead'}.get(method,method)
+                 'dcq-relative':'dcq','dcq-positive-adaptation':'dcq','mead-core':'mead','mead-native-weighted':'mead','buddi-author-core':'buddi'}.get(method,method)
             self.author_root,self.source_record=author_source(key,source_cache)
         if method.startswith('epic'):
             self.author_root,self.source_record=author_source('epic',source_cache)

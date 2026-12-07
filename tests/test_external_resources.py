@@ -40,3 +40,6 @@ class ExternalResourcesTest(unittest.TestCase):
         r=subprocess.run([sys.executable,'scripts/external_baselines/resources.py','--kind','r','--storage-root','missing',
                           '--run-id','tiny','--expected-source','fake'],capture_output=True,text=True,env=env)
         self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr);self.assertNotIn('FileNotFoundError',r.stderr)
+        r=subprocess.run([sys.executable,'scripts/external_baselines/resources.py','--kind','buddi-core','--storage-root','missing',
+                          '--run-id','tiny','--expected-source','fake'],capture_output=True,text=True,env=env)
+        self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr);self.assertNotIn('FileNotFoundError',r.stderr)

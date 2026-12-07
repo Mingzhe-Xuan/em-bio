@@ -72,3 +72,14 @@ the unmodified EMMAP core. Native coefficients/weights are retained. The legacy
 `blend-emmap-core` remains available as a modeled-panel diagnostic. A one-query
 BLEND API workaround internally repeats only that query to preserve native
 matrix dimensions; it never increases the number of evaluation units.
+
+`buddi-author-core` runs unchanged native buddi3 models, 100 epochs, batch500,
+native losses and the original interface's legacy Adam. Its separate explicit
+RNA-task adaptation uses 2048 source-generated RNA mixtures and known generated
+RNA labels, actual complete donor profiles for biological sources, or unpaired
+technical library profiles. The MinMax/log1p CPM preprocessing includes unlabeled
+queries, so this is labelled transductive. No evaluated proportion labels enter
+inference. One unknown query is internally repeated only for the native sampler;
+it remains one evaluation unit. This is not the full perturbation pipeline.
+The `buddi-core` resource option creates a separate TF2.13 CPU environment and
+keeps the original heavier `buddi` package set untouched.

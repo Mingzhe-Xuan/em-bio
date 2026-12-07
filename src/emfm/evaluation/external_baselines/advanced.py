@@ -15,7 +15,7 @@ from scipy import sparse
 from scipy.io import mmwrite
 
 METHODS = ('rna-sieve', 'blade', 'bayesprism', 'blend-emmap-core', 'blend-emmap-full-rna',
-           'blend-default-full-rna', 'dcq-relative', 'dcq-positive-adaptation', 'mead-core','mead-native-weighted')
+           'blend-default-full-rna', 'dcq-relative', 'dcq-positive-adaptation', 'mead-core','mead-native-weighted','buddi-author-core')
 
 
 class NativeReadoutError(ValueError):
@@ -84,6 +84,9 @@ def infer(method,root,rscript,x,profile,source,types,seed,metadata):
     k=profile.shape[1];cpu=max(1,int(os.environ.get('SLURM_CPUS_PER_TASK','1')))
     np.random.seed(seed);detail={'native_defaults_preserved':True,'source_unit':metadata.get('source_unit'),
                                'technical_references_are_not_cells':metadata.get('dataset') in ['cellbench','gse220605']}
+    if method=='buddi-author-core':
+        from .buddi import infer as buddi_infer
+        return buddi_infer(root,x,source,types,k,seed,metadata)
     if method=='rna-sieve':
         sys.path.insert(0,str(root));algo=importlib.import_module('rnasieve.algo')
         mean,var,n=reference_moments(source,types,k);visible=np.any(x>0,axis=0)

@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--kind',choices=['python','r','buddi'],required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--kind',choices=['python','r','buddi','buddi-core'],required=True)
     p.add_argument('--offline-store',type=Path)
     p.add_argument('--storage-root',type=Path,required=True);p.add_argument('--run-id',required=True);p.add_argument('--expected-source',required=True)
     args=p.parse_args()
@@ -28,14 +28,17 @@ def main():
         health={'network_used':False,'mode':'publisher-verified SFTP resource store','manifest_sha256':sha256_file(args.offline_store/'resource-manifest.json')}
     else:health=network_health()
     (output/'network-health.json').write_text(json.dumps(health,indent=2))
-    if args.kind in ['python','buddi']:
-        target=ensure_venv(environments/('python' if args.kind=='python' else 'buddi'),args.kind)
+    if args.kind in ['python','buddi','buddi-core']:
+        target=ensure_venv(environments/args.kind,args.kind)
         packages=['numpy==1.23.5','scipy==1.10.1','pandas==1.5.3','scikit-learn==1.2.2','numba==0.57.1','cvxpy==1.4.4','joblib==1.4.2','altair==4.2.2'] if args.kind=='python' else [
             'tensorflow-cpu==2.13.0','tensorflow-estimator==2.13.0','numpy==1.23.5','scipy==1.10.1','pandas==1.5.3',
             'numba==0.57.1','scikit-learn==1.2.2',
             'scanpy==1.8.2','anndata==0.8.0','matplotlib==3.6.3','seaborn==0.11.2','pydeseq2==0.3.1',
             'numpy-groupies==0.9.22','umap-learn==0.5.2','tqdm==4.62.3','upsetplot==0.8.0','ipywidgets==7.6.5',
             'matplotlib-inline==0.1.6','matplotlib-venn==0.11.6']
+        if args.kind=='buddi-core':packages=[
+            'tensorflow-cpu==2.13.0','tensorflow-estimator==2.13.0','numpy==1.23.5','scipy==1.10.1','pandas==1.5.3',
+            'scikit-learn==1.2.2','matplotlib==3.6.3','seaborn==0.11.2','tqdm==4.62.3','ipywidgets==7.6.5']
         env=os.environ.copy();env.update(UV_CACHE_DIR=str(args.storage_root/'cache/uv-external'),UV_HTTP_TIMEOUT='30',UV_NO_PROGRESS='1',
                                         UV_CONCURRENT_DOWNLOADS='2',UV_CONCURRENT_BUILDS='1',UV_HTTP_RETRIES='1')
         from contextlib import nullcontext
