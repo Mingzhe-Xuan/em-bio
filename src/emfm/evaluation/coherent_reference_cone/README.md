@@ -17,3 +17,8 @@ are required and are not a global optimality or global identification claim.
 
 `diagnostic.py` summarizes scalar fit statuses and failure evidence from bounded
 prefixes; it never uses query truth or promotes the prefix to a full score.
+
+`feasible_source_starts=True` optionally contracts an infeasible reference-weight
+initialization toward the all-source baseline, using only source profiles. The
+line fraction is recorded; the final statistical family and gates are unchanged.
+Absent this option the original v1 initializer remains available as an ablation.

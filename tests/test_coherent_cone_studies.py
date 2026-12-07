@@ -13,7 +13,7 @@ import numpy as np
 from emfm.evaluation.coherent_reference_cone.inputs import complete_group_profiles
 from emfm.evaluation.coherent_reference_cone.native import run_native_coherent
 from emfm.evaluation.coherent_reference_cone import run_coherent
-from emfm.evaluation.coherent_reference_cone.fitting import fit_shared
+from emfm.evaluation.coherent_reference_cone.fitting import fit_shared,feasible_reference_start
 from emfm.models.coherent_reference_cone import CoherentReferenceCone
 from emfm.models.template_gene_context import TemplateGeneContext
 from emfm.models.template_gene_context.ecme import fit_strict_free
@@ -26,6 +26,22 @@ def plan():
 
 
 class CoherentStudyTests(unittest.TestCase):
+    def test_shifted_baseline_initialization_contracts_source_only_without_changing_family(self):
+        r=np.array([[.85,.05,.05,.05],[.05,.85,.05,.05],[.05,.05,.85,.05],[.05,.05,.05,.85]]).reshape(4,2,2)
+        base=r[:,:,0];y=np.rint((base@np.array([.4,.6]))*1e6);model=CoherentReferenceCone(y,base,r)
+        rho=np.array([.99,.01])
+        with self.assertRaises(ValueError):model.from_reference_coordinates(rho)
+        x,audit=feasible_reference_start(model,rho);self.assertLess(audit['source_line_contraction'],1.)
+        self.assertFalse(audit['query_counts_or_truth_used']);self.assertGreater(audit['initial_profile_minimum'],0)
+        self.assertGreater(model.profiles(x).min(),0)
+        x2,unchanged=feasible_reference_start(model,np.array([.5,.5]));self.assertEqual(unchanged['source_line_contraction'],1.)
+        np.testing.assert_allclose(model.profiles(x2),base,atol=1e-14)
+        p=plan();p['feasible_source_starts']=True
+        for method in ['shared_simplex','shared_affine','permuted_simplex','permuted_affine']:
+            fit=fit_shared(y,base,r,method,p,'shifted')
+            self.assertEqual(len(fit['attempts']),3);self.assertNotEqual(fit['status'],'all_starts_failed')
+            self.assertTrue(all(not a['query_counts_or_truth_used'] for a in fit['source_start_audit']))
+
     def test_ragged_alignment_uses_only_real_complete_groups_and_all_source_base(self):
         task,g,_,_=native_tiny();task={**task,'reference':np.array([0,1,2])}
         r,base,weights,aligned,audit=complete_group_profiles(task,g,.5)
