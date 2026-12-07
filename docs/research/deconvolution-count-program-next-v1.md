@@ -1,5 +1,9 @@
 # 下一独立假设：程序应由来源计数证据决定
 
+本页保留原始候选草案。现已[实现并冻结协议](deconvolution-count-supported-programs-v1.md)，
+完成[原四组完整实验](deconvolution-count-supported-programs-results-v1.md)：Baron/GSE改善，
+Kang/Cell未超过强对照。下文“尚未实现”描述草案写成时的状态。
+
 本候选尚未实现或验证，不覆盖旧 log 分组、预算范围或任何基线。
 [预算负结果](deconvolution-program-budget-results-v1.md)表明：单独
 收紧独立程序的自由度未获多数收益，真实查询又经常超出经验范围。
