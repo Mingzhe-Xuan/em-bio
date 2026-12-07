@@ -17,3 +17,8 @@ and the standard storage/run-ID/current-source arguments. It keeps every failed
 fold in the producer summary. count-pooled-squarem is a mandatory original
 native baseline replay, not an external algorithm. Both DWLS signatures and
 both EPIC variability settings are predetermined, with no evaluation selection.
+
+install_authors.py defaults to BayesPrism. The optional --group weighted,
+blend or all installs the pinned source dependency closure in topological order
+inside the task-private R library, with exact versions and source markers.
+Compilation is Slurm-only; an unrelated existing package is never overwritten.
