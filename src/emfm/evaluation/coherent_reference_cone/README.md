@@ -14,3 +14,6 @@ six GSE220605 folds and the original calibration budgets. No new benchmark.
 
 Joint coherent fits are nonconvex; block stationarity and a local type-rank check
 are required and are not a global optimality or global identification claim.
+
+`diagnostic.py` summarizes scalar fit statuses and failure evidence from bounded
+prefixes; it never uses query truth or promotes the prefix to a full score.

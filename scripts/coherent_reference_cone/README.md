@@ -14,3 +14,9 @@ EM on the same affine family. Shared simplex and typewise-permuted references ar
 matched controls. Failed qualifications and all three starts are retained, and
 no partial qualified subset is promoted to an all-fold score. New settings are
 optional and do not alter the original methods or benchmark definitions.
+
+`diagnose.py` reads bounded prefixes of completed fit records from the three
+original v1 producers under Slurm. It distinguishes rejected proposals, unmet
+stationarity bounds, local rank failures and inner EM failures without using
+truth or refitting. Prefix provenance and incompleteness are explicit; this is
+not a complete benchmark score.
