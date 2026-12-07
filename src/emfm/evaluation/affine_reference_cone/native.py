@@ -19,15 +19,23 @@ def source_profiles(task,reference_groups,pseudocount):
     x=task['counts'];rows=np.asarray(task['reference']);pure=np.asarray(task['pure']);groups=np.asarray(reference_groups)
     if (len(groups)!=x.shape[0] or len(set(rows))!=len(rows) or set(rows)&(set(task['calibration'])|set(task['evaluation']))
         or np.any(pure[rows]<0) or pseudocount<=0):raise ValueError('Original disjoint pure reference rows/groups required')
-    labels=sorted(set(groups[rows].tolist()));types=task['labels'].shape[1];columns=[];masses=[];audit=[]
+    labels=sorted(set(groups[rows].tolist()));types=task['labels'].shape[1];columns=[];masses=[];audit=[];type_groups=[]
     for k in range(types):
         rr=[];totals=[]
-        for group in labels:
+        present=[group for group in labels if np.any((pure[rows]==k)&(groups[rows]==group))]
+        if not present:raise ValueError('Every type needs actual permitted reference libraries')
+        type_groups.append(present)
+        for group in present:
             selected=rows[(pure[rows]==k)&(groups[rows]==group)]
-            if not len(selected):raise ValueError('Every retained technical group/type needs actual source libraries')
-            counts=np.asarray(x[selected].sum(axis=0)).ravel()+pseudocount/len(labels);total=float(counts.sum())
-            rr.append(counts/total);totals.append(total);audit.append({'type':k,'group':group,'source_ids':task['ids'][selected].tolist(),'pseudocount_per_gene':pseudocount/len(labels)})
+            counts=np.asarray(x[selected].sum(axis=0)).ravel()+pseudocount/len(present);total=float(counts.sum())
+            rr.append(counts/total);totals.append(total);audit.append({'type':k,'group':group,'source_ids':task['ids'][selected].tolist(),'pseudocount_per_gene':pseudocount/len(present)})
         columns.append(np.column_stack(rr));masses.append(np.asarray(totals)/sum(totals))
+    width=max(c.shape[1] for c in columns);padding=[]
+    for k in range(types):
+        extra=width-columns[k].shape[1];padding.append(extra)
+        if extra:
+            columns[k]=np.column_stack([columns[k],np.repeat(columns[k][:,:1],extra,axis=1)])
+            masses[k]=np.r_[masses[k],np.zeros(extra)]
     reference=np.stack(columns,axis=1);pooling=np.stack(masses)
     pooled=np.einsum('gkd,kd->gk',reference,pooling)
     old=[]
@@ -35,7 +43,9 @@ def source_profiles(task,reference_groups,pseudocount):
         counts=np.asarray(x[rows[pure[rows]==k]].sum(axis=0)).ravel()+pseudocount;old.append(counts/counts.sum())
     error=float(np.max(np.abs(pooled-np.column_stack(old))))
     if error>1e-12:raise ValueError('Original pooled reference must be exactly nested with unchanged total smoothing')
-    return reference,pooled,pooling,{'groups':labels,'source_libraries':audit,'pooled_reference_replay_max_error':error,'replicates_are_not_biological_donors':True}
+    return reference,pooled,pooling,{'groups':labels,'actual_groups_by_type':type_groups,'source_libraries':audit,
+        'exact_duplicate_padding_by_type':padding,'padding_adds_no_profile_span_or_source_libraries':True,
+        'pooled_reference_replay_max_error':error,'replicates_are_not_biological_donors':True}
 
 
 def _compact_fit(fit):
@@ -63,6 +73,7 @@ def run_native_cone(tasks,dataset,metadata,plan,output,*,reference_groups):
                 name='geometry'+str(len(geometries));geometries[profile_key]=(geometry,name)
                 arrays[name+'_reference']=r;arrays[name+'_design']=geometry.design;arrays[name+'_type_slices']=np.asarray([[sl.start,sl.stop] for sl in geometry.slices]);arrays[name+'_pooled']=pooled;arrays[name+'_pooling_weights']=pooling
                 audits.append({'geometry':name,'source':task['source'],'first_fold':task['fold'],**audit,'identification':geometry.identification})
+                np.savez_compressed(output/'reference-geometries.npz',**arrays);write_json(output/'reference-audits.json',audits)
             geometry,name=geometries[profile_key];geometry_seconds+=perf_counter()-before
             for row in rows:
                 y=task['counts'][row].toarray().ravel();key=(profile_key,str(task['ids'][row]),hashlib.sha256(y.tobytes()).hexdigest());keys.append(key)
@@ -86,6 +97,9 @@ def run_native_cone(tasks,dataset,metadata,plan,output,*,reference_groups):
                     distinct_seconds[method]+=elapsed;fits[method]+=1
                     trace.write(json.dumps({'geometry':name,'sample_id':str(task['ids'][row]),'method':method,'fit':_compact_fit(fit),'attempt_wall_seconds':elapsed},default=serializable,allow_nan=False)+'\n')
                 trace.flush()
+                if len(cache)%20==0:
+                    write_json(output/'fit-progress.json',{'unique_count_cases':len(cache),'fit_attempts':fits,'distinct_fit_seconds':distinct_seconds,'last_cone_status':cone['status']})
+                    print(json.dumps({'native_cases_complete':len(cache),'last_cone_status':cone['status']}),flush=True)
             for method in methods:
                 records=[cache[key][method][0] for key in keys];complete=all(r['converged'] for r in records);gain=None;pred=None
                 if complete:
@@ -99,6 +113,7 @@ def run_native_cone(tasks,dataset,metadata,plan,output,*,reference_groups):
                     'sample_ids':task['ids'][task['evaluation']],'raw_RNA_shares':np.stack([r['weights'] for r in records[nc:]]) if all('weights' in r for r in records[nc:]) else None,
                     'converged':complete,'target':metadata['target']},default=serializable,allow_nan=False)+'\n');predictions.flush()
             print(json.dumps({'native_fold_complete':dataset+'|'+task['fold'],'unique_cases':len(cache),'cone_certified_so_far':sum(v['affine_cone'][0]['converged'] for v in cache.values())}),flush=True)
+            write_json(output/'fold-progress.json',fold_metrics);write_json(output/'calibrations.json',calibrations)
     metrics=[]
     for method in methods:
         selected=[r for r in fold_metrics if r['method']==method];complete=all(r['all_fits_certified'] and r['MSE'] is not None for r in selected)

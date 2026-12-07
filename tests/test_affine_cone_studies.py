@@ -45,6 +45,18 @@ class AffineConeStudyTests(unittest.TestCase):
         np.testing.assert_array_equal(r,again[0])
         with self.assertRaises(ValueError):source_profiles({**task,'reference':np.r_[task['reference'],task['evaluation'][0]]},g,.5)
 
+    def test_ragged_technical_reference_groups_preserve_all_real_libraries(self):
+        task,g,_,meta=native_tiny();task={**task,'reference':np.array([0,1,2])}
+        r,pooled,weights,audit=source_profiles(task,g,.5)
+        self.assertEqual(r.shape,(4,2,2));self.assertEqual(audit['exact_duplicate_padding_by_type'],[0,1])
+        np.testing.assert_array_equal(r[:,1,0],r[:,1,1]);self.assertEqual(weights[1,1],0.)
+        used=[name for row in audit['source_libraries'] for name in row['source_ids']]
+        self.assertEqual(sorted(used),['r0','r1','r2']);self.assertEqual(len(used),len(set(used)))
+        np.testing.assert_allclose(np.einsum('gkd,kd->gk',r,weights),pooled,atol=1e-15)
+        model=AffineReferenceCone(task['counts'][6].toarray().ravel(),r)
+        self.assertEqual(model.identification['type_reference_ranks'],[2,1]);self.assertTrue(model.identification['type_identified'])
+        source_row=task['counts'][2].toarray().ravel()+.5;np.testing.assert_allclose(pooled[:,1],source_row/source_row.sum(),atol=1e-15)
+
     def test_complete_native_calibration_and_lossless_compact_certificates(self):
         task,g,plan,meta=native_tiny()
         with tempfile.TemporaryDirectory() as folder,contextlib.redirect_stdout(io.StringIO()):
@@ -69,6 +81,17 @@ class AffineConeStudyTests(unittest.TestCase):
             result=run_native_cone([task],'cellbench',meta,plan,folder,reference_groups={'tiny':g})
             metric=next(r for r in result['metrics'] if r['method']=='affine_cone');self.assertIsNone(metric['RMSE_all_folds']);self.assertEqual(metric['certified_folds'],0)
             self.assertEqual(result['fit_attempts']['affine_cone'],4);self.assertFalse(result['better_than_controls']['pooled_squarem'])
+
+    def test_later_geometry_failure_preserves_completed_fold_and_exact_basis(self):
+        task,g,plan,meta=native_tiny();plan['native_datasets']['cellbench']['folds']=2
+        later={**task,'fold':'invalid_later','reference':np.array([0,1])}
+        with tempfile.TemporaryDirectory() as folder,contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError,'Every type'):run_native_cone([task,later],'cellbench',meta,plan,folder,reference_groups={'tiny':g})
+            for name in ['reference-geometries.npz','reference-audits.json','calibrations.json','fold-progress.json','fit-traces.jsonl.gz','predictions.jsonl.gz']:
+                self.assertTrue((Path(folder)/name).is_file(),name)
+            self.assertEqual(len(json.loads((Path(folder)/'fold-progress.json').read_text())),3)
+            with np.load(Path(folder)/'reference-geometries.npz') as z:self.assertEqual(z['geometry0_design'].shape[0],4)
+            with gzip.open(Path(folder)/'fit-traces.jsonl.gz','rt') as f:self.assertEqual(len(f.readlines()),12)
 
     def test_biological_study_preserves_controls_and_truth_only_scores(self):
         counts,r=example();raw=fit_strict_free(TemplateGeneContext(counts,r,np.empty((4,0))))
