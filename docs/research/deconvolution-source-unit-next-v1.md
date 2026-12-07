@@ -1,5 +1,12 @@
 # 下一可选检验：程序证据应按哪些独立单位计算？
 
+更新：以下保留原始候选草案；它已作为独立可选设置实现并完成原四组
+实验，见[完整结果](deconvolution-source-unit-programs-results-v1.md)。当前
+标量单位权重未带来新收益，不采用为主方法。Cell失败原因是来源EM
+预算内未合格，不能笼统解释为生物失配。下一候选见[类型增益](deconvolution-type-gain-next-v1.md)。
+
+## 原始草案
+
 这是[计数程序实验](deconvolution-count-supported-programs-results-v1.md)之后的
 候选，尚未实现或验证。不覆盖原始计数 EM、log 分组或任何旧方法，
 也不声称标准方差权重、cluster sandwich 或 quasi-EM 是原创。
