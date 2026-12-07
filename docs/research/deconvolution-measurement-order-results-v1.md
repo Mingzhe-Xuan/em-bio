@@ -2,7 +2,8 @@
 
 状态：原8fold校准及CellBench完整query已完成。非线性power未改善CellBench
 比例精度；同信息线性MLE只有小幅改善。GSE首轮因优化器中间点接口问题
-中止，修正后将以独立运行补全；不能把该中止作为生物机制负证据。
+中止；独立v2已完成全部六fold，仍有查询未通过事前驻点标准，不能报告
+新方法完整RMSE，也不能把数值失败作为该数据的生物机制负证据。
 
 动机、模型及识别边界见[原方案](deconvolution-measurement-order-next-v1.md)。
 所有设置独立可关闭，旧count/source-program实现和默认不变。
@@ -41,7 +42,8 @@ yield的似然校准，不能把这部分归于非线性，也不保证比例误
 先完成校准及预测，最后才使用query真值计算原equal-composition/equal-fold
 RMSE。旧pooled-count精度必须完整复现，不能按新测试分数选family或删fold。
 
-每个query使用对称多start SLSQP、simplex可行性及事前first-order residual。
+每个query使用对称多start SLSQP（均匀点加每类型一个主导点，Cell为4个、
+GSE为7个）、simplex可行性及事前first-order residual。
 非线性情况下这个残差不提供全局最优保证；该方法不是EM更新。GSE是
 fractional表达working score、目标为nominal cell fraction；CellBench目标为
 RNA mass。二者不能混称同一RNA计数似然或同一生物重复层次。
@@ -58,7 +60,7 @@ SHA采用。所有原query保留，无根据测试分数选beta或方法。
 |同标签线性yield-MLE|0.0759355567261|78.9029|
 |power+yield-MLE|0.0772105615854|79.3669|
 
-这里新方法采用四start SLSQP，旧count采用既有SQUAREM；旧计时的缓存
+这里Cell新方法采用四start SLSQP，旧count采用既有SQUAREM；旧计时的缓存
 重用可能在跨fold汇总中重复列示。不能当同优化器或完整FM成本比较。
 关键结果是：source/anchor NLL小幅改善不保证新组成的比例精度；power
 没有超过同信息线性子模型。不能只挑CEL-seq2或获益fold挽救主结论。
@@ -75,3 +77,31 @@ stationarity标准不放宽；另测尺度不变性、梯度反比缩放及物�
 原四组既有count方案仍只有2/4胜强统计基线，不能把线性MLE的Cell小幅
 收益拼上其他方法的获益组，称统一新方法多数胜出。强FM全面替代、完整
 cold/warm成本与顶会创新性仍未达成。power mean、MLE和多start不是原创声明。
+
+## GSE完整v2与零重拟合诊断
+
+3686/源码`015b5abe46cb5614424711ad523520f465a53ffe`，exit0，完整6fold/18unique
+query。七文件35,219字节完整SFTP/SHA采用；旧pooled校准RMSE为
+0.0191257779643，复现通过。生产者全wall time320.41秒，1CPU/8GB。
+
+|方法|合格校准fold|合格query|全部query合格的fold|完整RMSE|
+|---|---:|---:|---:|---|
+|旧count加原log-ratio校准|6/6|18/18|6/6|0.0191257779643|
+|线性yield-MLE|6/6|16/18|4/6|不可报告|
+|power+yield-MLE|6/6|15/18|3/6|不可报告|
+
+3687/源码`ee9ab6094f25cc47a8d2635a2e43e70e92b75301`在Slurm先验证3686全部
+artifact/source/status/冻结protocol后，零重拟合解析完整trace。五文件
+4,556字节完整SFTP/SHA采用，无query真值参与诊断、无新fit。
+
+全部新校准都合格，没有上游跳过。线性两条失败query在所有7个start中的
+最小first-order residual分别1.2346529e-7、1.1304782e-7；power三条为
+2.0881841e-7、1.3178528e-7、1.0248523e-7。对应所有start的SLSQP均报告
+success，但未达到事前1e-7的额外驻点标准。不能用success覆盖该标准、
+放宽阈值或删除这些点来生成完整平均。也不能声称已充分数值验证之后
+证明GSE统计精度变差。所有失败及首轮3685原输出保留。
+
+本候选没有达到主方法条件：Cell在全部数值合格时精度下降，GSE完整
+精度尚不可评。下一可选问题见[共享状态与无标签组成变化](deconvolution-shared-state-next-v1.md)。
+该后续模式的信息访问为transductive，必须独立标注并给对照相同query批次，
+不直接覆盖现有inductive比较；暂未实现或产生新结果。
