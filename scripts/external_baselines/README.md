@@ -22,3 +22,11 @@ install_authors.py defaults to BayesPrism. The optional --group weighted,
 blend or all installs the pinned source dependency closure in topological order
 inside the task-private R library, with exact versions and source markers.
 Compilation is Slurm-only; an unrelated existing package is never overwritten.
+
+`audit_blade_inputs.py` measures retained source RNA only, without evaluation
+labels. Once the original BLADE run completes, `blade_readouts.py` validates
+both completed parents and every artifact, then derives a separate zero-refit
+full-panel RNA readout under the explicit source retained-mass transfer
+assumption. Original coefficients, conditional predictions, native calibration
+budget and all parent failed folds remain preserved. Neither source audit nor
+real readout scoring may execute outside Slurm.

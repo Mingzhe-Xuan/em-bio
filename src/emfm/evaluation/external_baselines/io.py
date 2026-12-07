@@ -3,6 +3,19 @@ from pathlib import Path
 from emfm.data.download import sha256_file
 
 
+def validated_method_run(directory,status,expected_source,manifest_sha):
+    root=Path(directory);d=json.loads((root/'completed.json').read_text());s=json.loads(Path(status).read_text())
+    if (not d.get('complete') or s['exit_code']!=0 or d['source_commit']!=s['source_commit']
+            or d['source_commit']!=expected_source or d['job_id']!=s['job_id']
+            or sha256_file(root/'completed.json')!=manifest_sha):
+        raise ValueError('Exact successful immutable completed producer required')
+    for name,a in d['artifacts'].items():
+        p=root/name
+        if not p.resolve().is_relative_to(root.resolve()) or p.is_symlink() or p.stat().st_size!=a['size'] or sha256_file(p)!=a['sha256']:
+            raise ValueError('Every producer artifact SHA required')
+    return d
+
+
 def validated_bundle(directory,status,expected_source,manifest_sha):
     root=Path(directory);d=json.loads((root/'completed.json').read_text());s=json.loads(Path(status).read_text())
     if (not d['complete'] or s['exit_code']!=0 or d['source_commit']!=s['source_commit']
