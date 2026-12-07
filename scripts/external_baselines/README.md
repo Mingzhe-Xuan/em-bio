@@ -10,3 +10,10 @@ calibration budget. Native technical references are explicitly labelled.
 Evaluation truth is separate from inference inputs. Every run checks exact
 source/status/protocol and all artifact hashes; original source files are
 edited locally and synchronized by Git only.
+
+The run.py entry accepts a method, dataset (or all), complete input bundle,
+input-status/source/manifest-SHA, source-cache, archive-cache, base-R executable
+and the standard storage/run-ID/current-source arguments. It keeps every failed
+fold in the producer summary. count-pooled-squarem is a mandatory original
+native baseline replay, not an external algorithm. Both DWLS signatures and
+both EPIC variability settings are predetermined, with no evaluation selection.
