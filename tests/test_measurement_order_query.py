@@ -36,6 +36,22 @@ class QueryMeasurementTest(unittest.TestCase):
             np.testing.assert_allclose(fit['theta'],theta,atol=2e-6)
             self.assertEqual(len(fit['trials']),4)
 
+    def test_homogeneous_extension_accepts_optimizer_probes_without_relaxing_physics(self):
+        theta=np.array([.2,.3,.5]);y=np.arange(1.,20.)
+        value,gradient=query_loss_gradient(self.model,theta,y,self.cal.eta,self.cal.beta)
+        extended,scaled=query_loss_gradient(self.model,theta*1.03,y,self.cal.eta,self.cal.beta)
+        self.assertAlmostEqual(extended,value,places=13)
+        np.testing.assert_allclose(scaled,gradient/1.03,atol=1e-13)
+        self.assertAlmostEqual(float(gradient@theta),0.,places=13)
+        with self.assertRaises(ValueError):
+            self.model.components(theta*1.03,self.cal.eta,self.cal.beta)
+        step=1e-6
+        for k in range(3):
+            shift=np.eye(3)[k]*step
+            plus=query_loss_gradient(self.model,theta*1.03+shift,y,self.cal.eta,self.cal.beta)[0]
+            minus=query_loss_gradient(self.model,theta*1.03-shift,y,self.cal.eta,self.cal.beta)[0]
+            self.assertAlmostEqual((plus-minus)/(2*step),scaled[k],places=7)
+
     def test_linear_readout_matches_count_em_with_supplied_yields(self):
         cal=PowerFit(self.cal.eta,1.,True,[],0.);y=np.arange(1.,20.)
         direct=fit_query(self.model,y,cal)

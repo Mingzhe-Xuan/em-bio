@@ -7,7 +7,13 @@ from scipy.special import logsumexp
 
 def query_loss_gradient(model, theta, counts, eta, beta):
     y = np.asarray(counts, float)
-    log_p, _, _ = model.components(theta, eta, beta)
+    theta = np.asarray(theta, float)
+    if not np.isfinite(theta).all() or np.any(theta < 0) or theta.sum() <= 0:
+        raise ValueError('Positive-total nonnegative optimizer coordinates required')
+    # The normalized power model is homogeneous of degree zero in theta.
+    # This exact extension accommodates off-equality SLSQP probes while the
+    # public physical-composition validator and final feasibility stay strict.
+    log_p, _, _ = model.components(theta/theta.sum(), eta, beta)
     u = (model.log_reference + eta) / beta
     log_theta = np.full_like(theta, -np.inf)
     np.log(theta, out=log_theta, where=theta > 0)

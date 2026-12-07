@@ -1,7 +1,8 @@
 # 测量顺序假设：校准验证及原任务评测
 
-状态：原8fold校准检验已完成；尚无本方案的query准确率结论。支持很弱，
-不能据此宣称测量机制成立。下一步单独检验原CellBench/GSE的完整query。
+状态：原8fold校准及CellBench完整query已完成。非线性power未改善CellBench
+比例精度；同信息线性MLE只有小幅改善。GSE首轮因优化器中间点接口问题
+中止，修正后将以独立运行补全；不能把该中止作为生物机制负证据。
 
 动机、模型及识别边界见[原方案](deconvolution-measurement-order-next-v1.md)。
 所有设置独立可关闭，旧count/source-program实现和默认不变。
@@ -45,6 +46,32 @@ RMSE。旧pooled-count精度必须完整复现，不能按新测试分数选fami
 fractional表达working score、目标为nominal cell fraction；CellBench目标为
 RNA mass。二者不能混称同一RNA计数似然或同一生物重复层次。
 
-query结果尚未产生。原四组既有count方案仍只有2/4胜强统计基线，强FM
-全面替代、完整cold/warm成本与顶会创新性仍未达成。power mean、MLE和
-多start优化不是原创声明；如果该检验失败，保留方案与负结果继续研究。
+## CellBench完整query结果
+
+Slurm3684/源码`76d865bde77f6748b86f8ea0364f7be7e02a783e`，exit0，原8/8fold
+全部方法合格；原pooled-count RMSE完整复现。七文件136,890字节完整SFTP/
+SHA采用。所有原query保留，无根据测试分数选beta或方法。
+
+|方法|RMSE|本轮校准加query时间（秒）|
+|---|---:|---:|
+|旧count EM/SQUAREM加原校准|0.0761697203743|2.4431|
+|同标签线性yield-MLE|0.0759355567261|78.9029|
+|power+yield-MLE|0.0772105615854|79.3669|
+
+这里新方法采用四start SLSQP，旧count采用既有SQUAREM；旧计时的缓存
+重用可能在跨fold汇总中重复列示。不能当同优化器或完整FM成本比较。
+关键结果是：source/anchor NLL小幅改善不保证新组成的比例精度；power
+没有超过同信息线性子模型。不能只挑CEL-seq2或获益fold挽救主结论。
+
+## GSE首轮实现失败及修复原则
+
+3685/同源码exit1，在第二fold的SLSQP中间点调用严格simplex概率接口时
+中止。约束优化器会试探尚未满足和为1的点，这不等于最终解不可行。
+修复使用观测概率关于非负theta的精确零次齐次延拓：优化器内部归一化
+theta，同时保留原坐标的链式梯度。物理概率接口、最终可行性和事前
+stationarity标准不放宽；另测尺度不变性、梯度反比缩放及物理接口仍拒绝
+非simplex输入。首轮失败输出不覆盖，新运行需要完整六fold和原基线复现。
+
+原四组既有count方案仍只有2/4胜强统计基线，不能把线性MLE的Cell小幅
+收益拼上其他方法的获益组，称统一新方法多数胜出。强FM全面替代、完整
+cold/warm成本与顶会创新性仍未达成。power mean、MLE和多start不是原创声明。

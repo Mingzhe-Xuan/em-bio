@@ -29,3 +29,9 @@ symmetric SLSQP starts and a first-order stationarity check; for nonlinear power
 this is not a global optimality certificate or an EM step. At power one the
 readout agrees with count mixing plus the supplied type-yield conversion.
 Failed calibration skips query fitting explicitly.
+
+During constrained optimization, trial coordinates can temporarily miss the
+sum-to-one equality. The objective uses its exact homogeneous extension to
+positive-total nonnegative coordinates. This leaves the simplex likelihood and
+gradient unchanged; the public physical validator and final feasibility/KKT
+criteria remain strict. It does not clip compositions into feasibility.
