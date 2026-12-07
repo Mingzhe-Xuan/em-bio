@@ -7,7 +7,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['inventory','resource-root','storage-root']:p.add_argument('--'+name,type=Path,required=True)
     for name in ['inventory-sha256','expected-source','run-id']:p.add_argument('--'+name,required=True)
-    p.add_argument('--max-bytes',type=int,default=4*2**20);a=p.parse_args()
+    p.add_argument('--max-bytes',type=int,default=4*2**20)
+    p.add_argument('--chunk-bytes',type=int,default=2**20)
+    p.add_argument('--range-seconds',type=int,default=30)
+    a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:p.error('Resource recovery requires Slurm and exact source')
     import shutil
     from emfm.data.download import sha256_file,curl_chunk
@@ -16,11 +19,13 @@ def main():
     from emfm.infrastructure.persistent_workspace import persistent_task_output
     if sha256_file(a.inventory)!=a.inventory_sha256:raise ValueError('Exact verified inventory required')
     spec=json.loads(a.inventory.read_text())
-    if not spec.get('publisher_hashes_verified') or not spec.get('files') or a.max_bytes<1:raise ValueError('Publisher-verified finite resource recovery required')
+    if (not spec.get('publisher_hashes_verified') or not spec.get('files') or a.max_bytes<1
+            or not 1<=a.chunk_bytes<=2**20 or not 1<=a.range_seconds<=120):raise ValueError('Publisher-verified finite resource recovery required')
     root=a.resource_root.resolve();allowed=a.storage_root/'cache/external-baselines'
     if not root.is_relative_to(allowed.resolve()):raise ValueError('Task resource cache only')
     output,storage=persistent_task_output(Path.cwd(),a.storage_root,'external-baseline-resources',a.run_id,estimated_output_bytes=16*2**20,scratch_bytes=512*2**20)
-    record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'inventory_sha256':a.inventory_sha256,'max_bytes':a.max_bytes,'storage':storage}
+    record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'inventory_sha256':a.inventory_sha256,
+            'max_bytes':a.max_bytes,'chunk_bytes':a.chunk_bytes,'range_seconds':a.range_seconds,'storage':storage}
     (output/'config.json').write_text(json.dumps(record,indent=2));health=network_health();(output/'network-health.json').write_text(json.dumps(health,indent=2))
     used=0;ready=[];work=allowed/'http-recovery-parts';work.mkdir(parents=True,exist_ok=True)
     with http_relay() as proxy:
@@ -43,8 +48,8 @@ def main():
                         target.write(block);remaining-=len(block)
             offset=temporary.stat().st_size if temporary.exists() else 0
             while offset<item['size'] and used<a.max_bytes:
-                end=min(item['size'],offset+2**20,offset+a.max_bytes-used)-1
-                b=curl_chunk(item['publisher_url'],offset,end,item['size'],max_time=30,retries=0)
+                end=min(item['size'],offset+a.chunk_bytes,offset+a.max_bytes-used)-1
+                b=curl_chunk(item['publisher_url'],offset,end,item['size'],max_time=a.range_seconds,retries=0)
                 with temporary.open('ab') as stream:stream.write(b)
                 offset+=len(b);used+=len(b)
                 progress={'ready':ready,'current':name,'verified_range_prefix_bytes':offset,'network_bytes':used}
