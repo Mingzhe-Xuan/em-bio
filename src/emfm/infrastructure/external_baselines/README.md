@@ -38,3 +38,12 @@ new R adapters and protocol/author manifests resolve from that export, while
 the working directory and persistent-workspace identity remain canonical.
 Status records identify the submitted scientific commit. This lets serial GPU
 jobs retain their submitted code when main advances during the queue wait.
+
+GPU recovery is optional: `prepare_native_driver.py` verifies the official
+Launchpad package hash and the actually loaded kernel version, creates a new
+task Python venv, then only extracts native user-space libraries there. It does
+not invoke system package installation. A ready marker requires a separately
+launched CUDA initialization and actual matrix test using that private library.
+`snapshot.py --cuda-runtime <validated-task-venv>` selects it only for that job
+and rechecks the unchanged kernel and library hashes. Without that option the
+original process environment remains in use.

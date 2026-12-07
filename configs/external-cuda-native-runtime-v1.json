@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kernel_driver": "580.178.04",
+  "package": "libnvidia-compute-580",
+  "package_version": "580.178.04-0ubuntu0.22.04.1",
+  "filename": "libnvidia-compute-580_580.178.04-0ubuntu0.22.04.1_amd64.deb",
+  "size": 60010442,
+  "sha256": "de37b454a2f63c30c7cae3eef7e506356e4654706963029246d45b6b341025c7",
+  "publisher_url": "https://launchpad.net/ubuntu/+archive/primary/+files/libnvidia-compute-580_580.178.04-0ubuntu0.22.04.1_amd64.deb",
+  "publisher_metadata": "https://api.launchpad.net/devel/ubuntu/+archive/primary/+binarypub/249427345?ws.op=binaryFileUrls&include_meta=true",
+  "scope": "Optional task-private native user-space library matching the already loaded kernel; extraction only, no system driver installation or kernel changes"
+}
