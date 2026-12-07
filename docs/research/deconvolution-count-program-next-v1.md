@@ -31,6 +31,10 @@ T[g,k]，基线 alpha 消去：
     X[g,k,:] | T[g,k], z_g=m ~ Multinomial(T[g,k], pi[m,k,:])
     pi[m,k,d] proportional to E[k,d] * exp(beta[m,k,d]).
 
+这个采样推导只适用于真实整数计数。原 GSE 的 RSEM 非整数期望计数
+必须显式作为 working weighted likelihood，不取整，也不能宣称同样的
+精确 Poisson 采样或不确定性保证。仍保留原 GSE 全折进行实证检验。
+
 来源模板不是新细胞类型，z 是基因的候选响应程序，不改变解卷积目标。
 各类型保留自己的响应方向，不能先跨类型平均而消去相反响应。
 每类型只用实际来源，不能把补齐的重复模板当计数证据。
