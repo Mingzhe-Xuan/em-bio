@@ -5,7 +5,8 @@ from .fitting import prepare_count_programs, fitted_partition_model
 from .inputs import source_reference
 
 
-def validate_source_halves(halves, audit, plan, identity, *, smoothing, group_names=None):
+def validate_source_halves(halves, audit, plan, identity, *, smoothing, group_names=None,
+                           evidence_weights_by_half=None):
     if halves is None or not audit['eligible']:
         return {'eligible':False, 'split_audit':audit, 'directions':[], 'query_truth_used':False}
     records=[]
@@ -14,7 +15,8 @@ def validate_source_halves(halves, audit, plan, identity, *, smoothing, group_na
         r,common=source_reference(x,smoothing,group_names=group_names)
         try:
             parts,part_audit,fit=prepare_count_programs(r,x,plan,identity+'|'+training,
-                                                       common_reference=common)
+                                                       common_reference=common,
+                                                       evidence_weights=None if evidence_weights_by_half is None else evidence_weights_by_half[training])
         except (ValueError,RuntimeError,FloatingPointError,np.linalg.LinAlgError) as exc:
             records.append({'direction':training+'->'+validation,'eligible':False,'error':str(exc)})
             continue

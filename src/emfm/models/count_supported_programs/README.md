@@ -34,3 +34,15 @@ invalidate the pure sampling premise and must be reported.
 
 Conditional multinomial mixtures, gene programs and EM have extensive prior
 work. This optional hypothesis has no novelty or foundation-model victory claim.
+
+Optional `evidence_weights[K][G]` applies positive weights at most one only to
+source program evidence. Physical source exposures and the objective's RNA
+denominator remain the original raw counts; the result is a composite working
+criterion, not an exact new sampling likelihood. Default `None` is unchanged.
+
+Optional `collapse_uninformative=True` marginalizes zero-source-count gene
+labels from the weight update, preserving the same observed MAP objective.
+Both augmentations initialize at the original identical parameters. Zero genes
+remain in the bulk panel and retain prior-only membership; no empty group is
+repaired. Default `False` preserves the original EM. The independent settings
+and frozen ablations are described in the source-unit research protocol.

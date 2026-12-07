@@ -11,13 +11,15 @@ def identity_seed(plan, identity):
 
 
 def prepare_count_programs(reference, source_counts, plan, identity, *, common_reference=None,
-                           allow_fractional_counts=False):
+                           allow_fractional_counts=False, evidence_weights=None):
     widths = [x.shape[1] for x in source_counts]
     parts, audit = prepare_programs(reference, plan, identity, common_reference=common_reference,
                                     actual_template_counts=widths)
     try:
         model = ConditionalPrograms(source_counts, plan['program_groups'],
-                                    allow_fractional_counts=allow_fractional_counts, **plan['count_program_prior'])
+                                    allow_fractional_counts=allow_fractional_counts,
+                                    evidence_weights=evidence_weights, **plan['count_program_prior'],
+                                    **plan.get('count_program_model',{}))
         starts = [(name, parts[name]) for name in ('type','common') if name in parts]
         starts.append(('balanced_random', np.random.default_rng(identity_seed(plan, identity)).permutation(np.arange(model.genes)%model.groups)))
         fit = fit_programs(model, starts, **plan['count_program_fit'])
@@ -28,6 +30,8 @@ def prepare_count_programs(reference, source_counts, plan, identity, *, common_r
         parts['count_random'] = matched_random_partition(parts['count'], seed=identity_seed(plan, identity+'|count-random'))
     audit['count'] = {k:v for k,v in fit.items() if k not in ['profiles','responsibilities','labels']}
     audit['count']['profile_prior'] = plan['count_program_prior']
+    audit['count']['evidence_weights_supplied'] = evidence_weights is not None
+    audit['count']['source_model_options'] = plan.get('count_program_model',{})
     audit['count']['program_sizes'] = np.bincount(fit['labels']) if fit['labels'] is not None else None
     return parts, audit, fit
 

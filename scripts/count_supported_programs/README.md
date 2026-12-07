@@ -26,3 +26,9 @@ and a unique `--run-id`. It verifies the successful parent source, protocol and
 all artifact hashes before reading the source-validation trace. Its output
 classifies every source-fit/score failure without refitting or selecting a
 query method; outputs use the separate count-program-diagnostics category.
+
+The optional `--plan configs/deconvolution-source-unit-programs-v1.json` uses
+source-unit evidence and collapsed EM, with `unit-only-v1` and
+`collapse-only-v1` configurations as fixed ablations. The existing run entry
+points and all parent pins stay the same; outputs use separate source-unit
+program categories. Original defaults and configurations remain unchanged.

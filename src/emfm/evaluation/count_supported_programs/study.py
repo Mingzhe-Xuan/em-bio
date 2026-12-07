@@ -9,6 +9,7 @@ from emfm.evaluation.coherent_reference_cone.study import aggregate
 from .inputs import biological_source_halves,source_reference
 from .validation import validate_source_halves,validation_summary
 from .fitting import prepare_count_programs,fit_case,save_fit_arrays
+from emfm.evaluation.source_unit_programs import biological_evidence
 
 
 def run_count_program_study(cases,plan,output,*,parent_profile_fits,parent_coherent_fits,parent_program_fits):
@@ -28,10 +29,15 @@ def run_count_program_study(cases,plan,output,*,parent_profile_fits,parent_coher
             replays.append(np.allclose(replay,r,atol=1e-14,rtol=0))
             before=perf_counter()
             halves,split_audit=biological_source_halves(case,seed=plan['seed'])
-            validation=validate_source_halves(halves,split_audit,plan,case['dataset']+'|'+case['case_id'],smoothing=smoothing)
+            half_evidence={side:biological_evidence(case,plan,side=side) for side in ('A','B')} if plan.get('source_evidence_policy') else None
+            validation=validate_source_halves(halves,split_audit,plan,case['dataset']+'|'+case['case_id'],smoothing=smoothing,
+                        evidence_weights_by_half=None if half_evidence is None else {s:v[0] for s,v in half_evidence.items()})
+            if half_evidence is not None:validation['source_evidence_by_training_half']={s:v[1] for s,v in half_evidence.items()}
             validation_seconds=perf_counter()-before;validations.append({'dataset':case['dataset'],**validation})
             validation_file.write(json.dumps({**identity,'validation':validation,'seconds':validation_seconds},default=serializable,allow_nan=False)+'\n');validation_file.flush()
-            before=perf_counter();parts,audit,count_fit=prepare_count_programs(r,source,plan,case['dataset']+'|'+case['case_id']);prep=perf_counter()-before
+            before=perf_counter();weights,evidence_audit=biological_evidence(case,plan)
+            parts,audit,count_fit=prepare_count_programs(r,source,plan,case['dataset']+'|'+case['case_id'],evidence_weights=weights);prep=perf_counter()-before
+            audit['source_evidence']=evidence_audit
             save_fit_arrays(arrays,name,r,parts,count_fit);np.savez_compressed(output/'program-references.npz',**arrays)
             audits.append({**identity,'source_only':True,'preparation_seconds':prep,'independent_validation_seconds':validation_seconds,'programs':audit})
             write_json(output/'program-audits.json',audits)

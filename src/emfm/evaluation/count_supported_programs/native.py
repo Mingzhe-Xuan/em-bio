@@ -17,6 +17,7 @@ from emfm.evaluation.programwise_rna.fitting import compact_fit
 from .fitting import fit_case as fit_program_case,prepare_count_programs,save_fit_arrays
 from .inputs import native_source_counts,native_source_halves,source_reference
 from .validation import validate_source_halves,validation_summary
+from emfm.evaluation.source_unit_programs import native_evidence
 
 
 def run_native_count_programs(tasks,dataset,metadata,plan,output,*,reference_groups):
@@ -34,10 +35,15 @@ def run_native_count_programs(tasks,dataset,metadata,plan,output,*,reference_gro
                 if not np.allclose(reconstructed,r,atol=1e-14,rtol=0):raise ValueError('Actual source counts must replay original references')
                 halves,split_audit=native_source_halves(task,units,identity=key,seed=plan['seed'])
                 validation_started=perf_counter()
-                validation=validate_source_halves(halves,split_audit,plan,name,smoothing=smoothing,group_names=audit['actual_groups_by_type'])
+                half_evidence={side:native_evidence(task,units,plan,split_audit=split_audit,side=side) for side in ('A','B')} if plan.get('source_evidence_policy') and split_audit['eligible'] else None
+                validation=validate_source_halves(halves,split_audit,plan,name,smoothing=smoothing,group_names=audit['actual_groups_by_type'],
+                            evidence_weights_by_half=None if half_evidence is None else {s:v[0] for s,v in half_evidence.items()})
+                if half_evidence is not None:validation['source_evidence_by_training_half']={s:v[1] for s,v in half_evidence.items()}
                 validation_seconds+=perf_counter()-validation_started
                 validations.append(validation);validation_file.write(json.dumps({'geometry':name,'source':task['source'],'validation':validation},default=serializable,allow_nan=False)+'\n');validation_file.flush()
-                parts,part_audit,count_fit=prepare_count_programs(r,source,plan,name,common_reference=common,allow_fractional_counts=dataset=='gse220605');geometries[key]=(name,parts)
+                weights,evidence_audit=native_evidence(task,units,plan,allow_fractional_counts=dataset=='gse220605')
+                parts,part_audit,count_fit=prepare_count_programs(r,source,plan,name,common_reference=common,allow_fractional_counts=dataset=='gse220605',evidence_weights=weights);geometries[key]=(name,parts)
+                part_audit['source_evidence']=evidence_audit
                 save_fit_arrays(arrays,name,r,parts,count_fit);arrays[name+'_baseline']=base;arrays[name+'_common_reference']=common;arrays[name+'_pooling']=pooling
                 audits.append({'geometry':name,'source':task['source'],'first_fold':task['fold'],'reference':audit,'programs':part_audit})
                 np.savez_compressed(output/'program-references.npz',**arrays);write_json(output/'program-audits.json',audits)

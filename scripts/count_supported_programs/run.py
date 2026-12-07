@@ -43,7 +43,8 @@ def main():
         return {key:{'case':value,'audit':audits[key],'free':fits[key]} for key,value in cases.items()}
     baseline=json.loads(Path(plan['parents']['baseline']['protocol']).read_text());cohort=json.loads((args.baseline_input/'cohort.json').read_text())
     baron_plan=json.loads(Path(plan['parents']['pancreas']['protocol']).read_text())
-    output,storage=persistent_task_output(Path.cwd(),args.storage_root,'deconvolution-count-supported-programs',args.run_id,estimated_output_bytes=32*2**20,scratch_bytes=128*2**20)
+    category='deconvolution-source-unit-programs' if plan.get('source_evidence_policy') or plan.get('count_program_model') else 'deconvolution-count-supported-programs'
+    output,storage=persistent_task_output(Path.cwd(),args.storage_root,category,args.run_id,estimated_output_bytes=64*2**20,scratch_bytes=128*2**20)
     record={'source_commit':args.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'protocol':plan,'protocol_sha256':sha256_file(args.plan),'storage':storage}
     (output/'config.json').write_text(json.dumps(record,indent=2))
     kang_counts=sparse.load_npz(args.raw_input/'counts-cells-by-genes.npz');kang_meta=pd.read_csv(args.raw_input/'metadata.csv.gz')

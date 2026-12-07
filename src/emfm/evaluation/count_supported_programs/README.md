@@ -31,3 +31,8 @@ classifies EM fixed-point, empty hard-program, exception and scoring failures.
 Every direction and unavailable geometry remains in its original denominator.
 It performs no new fits; numerical failure alone does not establish biological
 misspecification. Trial summaries retain convergence settings and outcomes.
+
+An explicit optional source-evidence policy invokes the separate
+[unit adapters](../source_unit_programs/README.md) on full or training-half
+units. `count_program_model` supplies optional model settings, including zero
+gene collapse. With neither setting, the original numerical path is unchanged.

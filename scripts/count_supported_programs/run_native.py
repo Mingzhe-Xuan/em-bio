@@ -30,7 +30,8 @@ def main():
         data,_,_=load_independent_cache(parent)
         if not np.array_equal(data['sample_ids'],tasks[0]['ids']):raise ValueError('Exact original GSE record order required')
         groups[args.dataset]=data['repeats'].astype(str)
-    output,storage=persistent_task_output(Path.cwd(),args.storage_root,'deconvolution-count-supported-programs-native',args.run_id,estimated_output_bytes=128*2**20,scratch_bytes=512*2**20)
+    category='deconvolution-source-unit-programs-native' if plan.get('source_evidence_policy') or plan.get('count_program_model') else 'deconvolution-count-supported-programs-native'
+    output,storage=persistent_task_output(Path.cwd(),args.storage_root,category,args.run_id,estimated_output_bytes=128*2**20,scratch_bytes=512*2**20)
     record={'source_commit':args.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'protocol':plan,'protocol_sha256':sha256_file(args.plan),
         'dataset':args.dataset,'parent_protocol_sha256':sha256_file(parent_path),'original_source':metadata['source'],'storage':storage}
     (output/'config.json').write_text(json.dumps(record,indent=2))
