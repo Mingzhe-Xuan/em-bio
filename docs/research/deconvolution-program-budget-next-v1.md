@@ -1,5 +1,9 @@
 # 下一可选假设：限制类型内程序 RNA 预算
 
+此处保留原始设计草案。现已完成[推导与实现](deconvolution-program-budget-v1.md)
+和[原四组完整实验](deconvolution-program-budget-results-v1.md)；主假设未获多数
+收益，经验范围无法普遍迁移。下面“尚未实现”的措辞反映草案写成时的状态。
+
 这是由[程序 RNA 实验](deconvolution-programwise-rna-results-v1.md)失败提出的
 独立候选，尚未实现或验证，不代替旧设置，也不预先声称新颖性。
 
