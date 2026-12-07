@@ -22,3 +22,10 @@ stable source profiles and transferable type scales are optional assumptions;
 arbitrary gene-specific assay bias remains a competing explanation. Local
 information conditional on a source estimate does not establish biological
 truth, global uniqueness or uncertainty coverage. Original models are unchanged.
+
+The separate query.fit_query holds calibrated power and type yields fixed and
+estimates physical composition on the simplex, including zero faces. It uses
+symmetric SLSQP starts and a first-order stationarity check; for nonlinear power
+this is not a global optimality certificate or an EM step. At power one the
+readout agrees with count mixing plus the supplied type-yield conversion.
+Failed calibration skips query fitting explicitly.

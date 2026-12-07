@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scope": "All original native query folds; optional shared-power response versus identical-information linear calibration",
+  "original_protocol_commit": "51b3a6ce8146dc69b1f0c9f78a549aff609d9f9b",
+  "datasets": {
+    "cellbench": {"folds": 8, "original_pooled_RMSE": 0.0761697204, "strong_statistical_RMSE": 0.0761697203891933},
+    "gse220605": {"folds": 6, "original_pooled_RMSE": 0.0191257779, "strong_statistical_RMSE": 0.01755561390}
+  },
+  "calibration_optimizer": {"max_iter": 2000, "tolerance": 1e-7},
+  "query_optimizer": {"max_iter": 1000, "tolerance": 1e-12, "kkt_tolerance": 1e-7},
+  "query_starts": "Uniform and each type dominant 0.51 with remaining mass equal, symmetric across types",
+  "replay_tolerance": 1e-7,
+  "selection": "No model selected by evaluation labels; every method and failed fold retained",
+  "working_score": "GSE fractional expression is not an exact multinomial count likelihood",
+  "mechanism": "Shared phenomenological power is unproved; pure source stability and transferable type yield are assumptions"
+}

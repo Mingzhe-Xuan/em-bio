@@ -16,3 +16,12 @@ does not print a full mean when any fold fails stationarity. Fits, all starts,
 local expected information, actual source/calibration/validation IDs and
 equal-well as well as RNA-weighted scores are saved. The folds share wells;
 eight validation directions are not eight independent biological populations.
+
+The separate query.run_queries compares all original native query folds after
+calibration on the original complete training role. It compares old count EM
+plus original mean/log-ratio calibration, linear likelihood calibration and
+the optional power model. Evaluation truth is used only after predictions are
+fixed; fit_fold never uses its values. Old pooled RMSE must replay before a
+run is accepted. Fractional GSE expression uses a working score and nominal
+cell fractions; CellBench targets nominal RNA mass. Timing includes calibration,
+with repeated cached raw-count timing explicitly marked.

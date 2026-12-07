@@ -10,3 +10,10 @@ factory verifies every original cache artifact. Outputs use a new persistent
 directory and include all eight folds, source/calibration IDs, failed trials,
 validation scores and an artifact manifest. No original configuration changes.
 No new query fit, target, gene set, sample or calibration label is introduced.
+
+The separate run_query.py --dataset cellbench|gse220605 uses the query protocol
+configs/deconvolution-measurement-order-query-v1.json and the same storage,
+run-ID and source flags. It requires all original 8/6 folds and preserves their
+source, complete calibration and evaluation roles. A successful run must replay
+the original pooled-count RMSE and retains every failed model/fold. Outputs
+include compressed query traces and a producer scalar summary.
