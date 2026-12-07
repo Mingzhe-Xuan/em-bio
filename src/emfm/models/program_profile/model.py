@@ -5,9 +5,9 @@ from scipy.optimize import minimize
 
 
 class ProgramProfile:
-    def __init__(self,counts,reference,groups):
+    def __init__(self,counts,reference,groups,*,allow_fractional_counts=False):
         self.counts=np.asarray(counts,float);r=np.asarray(reference,float);g=np.asarray(groups)
-        if (self.counts.ndim!=1 or not np.isfinite(self.counts).all() or np.any(self.counts<0) or np.any(self.counts!=np.rint(self.counts)) or self.counts.sum()<=0
+        if (self.counts.ndim!=1 or not np.isfinite(self.counts).all() or np.any(self.counts<0) or (not allow_fractional_counts and np.any(self.counts!=np.rint(self.counts))) or self.counts.sum()<=0
             or r.ndim not in (2,3) or r.shape[0]!=len(self.counts) or not np.isfinite(r).all() or np.any(r<=0)
             or not np.allclose(r.sum(axis=0),1.,atol=1e-10,rtol=0) or g.shape!=self.counts.shape
             or not np.issubdtype(g.dtype,np.integer) or not np.array_equal(np.unique(g),np.arange(len(np.unique(g))))):

@@ -54,3 +54,7 @@ gene counts and gene/type(/template) positive normalized references.
 pre-response weights, profiled amplitudes, all optimizer attempts, costs and
 identification checks. No silent clipping of biological inputs, fallback to a
 different model or truth-dependent start/partition selection is performed.
+
+Optional `allow_fractional_counts=True` permits the identical conditional
+objective as a working likelihood for original fractional RSEM count weights.
+The default still requires integer counts. No counts are rounded or rescaled.
