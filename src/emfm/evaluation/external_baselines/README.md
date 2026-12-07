@@ -42,3 +42,10 @@ pseudomixture supervised and LoRA readouts already reported. Native raw and
 original-calibrated outputs are both retained. Very deep State reference pools
 use the native unambiguous raw-count path; other rows use the existing log path,
 with every row format recorded and no downsampling.
+
+MEAD has a separately named `mead-core` working baseline: the original documented
+`MEAD_est(w=NULL, calc_var=FALSE)` point interface. On biological data its mean
+and full covariance use actual complete donor/type groups; on technical data
+the documented diagonal `Vg` interface receives independent reference-library
+mean variances. It does not fabricate donor pairing or stand in for MEAD's full
+SCE filtering and vashr-weighted pipeline. Both scope and units are recorded.

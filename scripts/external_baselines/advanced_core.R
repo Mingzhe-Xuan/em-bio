@@ -4,13 +4,21 @@ method <- args[1]; author <- args[2]; folder <- args[3]
 cpu <- as.integer(args[4]);set.seed(as.numeric(args[5]) %% .Machine$integer.max)
 readmat <- function(name) as.matrix(read.table(file.path(folder,name),sep="\t",header=FALSE))
 profile <- readmat("profile.tsv");bulk <- t(readmat("queries.tsv"))
-reference <- as.matrix(Matrix::readMM(file.path(folder,"reference.mtx")))
-types <- scan(file.path(folder,"types.tsv"),quiet=TRUE)+1
+if(method!="mead-core"){
+  reference <- as.matrix(Matrix::readMM(file.path(folder,"reference.mtx")))
+  types <- scan(file.path(folder,"types.tsv"),quiet=TRUE)+1
+}
 genes <- paste0("g",seq_len(nrow(profile)));cts <- paste0("t",seq_len(ncol(profile)))
 dimnames(profile) <- list(genes,cts);dimnames(bulk) <- list(genes,paste0("s",seq_len(ncol(bulk))))
-dimnames(reference) <- list(genes,paste0("r",seq_len(ncol(reference))))
+if(method!="mead-core") dimnames(reference) <- list(genes,paste0("r",seq_len(ncol(reference))))
 codes <- rep(0,ncol(bulk));details <- character()
-if(method %in% c("dcq-relative","dcq-positive-adaptation")){
+if(method=="mead-core"){
+  source(file.path(author,"R","estimation_func.R"))
+  uncertainty <- readmat("variance.tsv")
+  result <- MEAD_est(y=bulk,X=profile,Vg=uncertainty,w=NULL,calc_var=FALSE)
+  output <- t(result$p_hat)
+  details <- "Unmodified author MEAD_est; documented w=NULL uniform-weight point setting, calc_var=FALSE omits intervals without changing point equation. Not full SCE/vashr pipeline. Biological paired or explicitly technical diagonal reference uncertainty."
+}else if(method %in% c("dcq-relative","dcq-positive-adaptation")){
   source(file.path(author,"R","deconvolution.R"))
   result <- dcq(profile,sweep(bulk,2,colSums(bulk),"/")*1e6,data.frame(gene=genes))
   native <- result$average

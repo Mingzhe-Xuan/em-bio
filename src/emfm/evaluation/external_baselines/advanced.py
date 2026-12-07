@@ -14,7 +14,7 @@ import numpy as np
 from scipy import sparse
 from scipy.io import mmwrite
 
-METHODS = ('rna-sieve', 'blade', 'bayesprism', 'blend-emmap-core', 'dcq-relative', 'dcq-positive-adaptation')
+METHODS = ('rna-sieve', 'blade', 'bayesprism', 'blend-emmap-core', 'dcq-relative', 'dcq-positive-adaptation', 'mead-core')
 
 
 class NativeReadoutError(ValueError):
@@ -60,6 +60,25 @@ def grouped_reference(source,types,groups,k):
     return sparse.vstack(rows,format='csr'),np.asarray(axis)
 
 
+def mead_reference(source,types,groups,k,biological):
+    source=sparse.csr_matrix(source,dtype=float);types=np.asarray(types);groups=np.asarray(groups)
+    totals=np.asarray(source.sum(axis=1)).ravel();valid=totals>0
+    x=source[valid].multiply(1/totals[valid,None]).tocsr();t=types[valid];g=groups[valid]
+    if biological:
+        paired=[v for v in sorted(set(g.tolist())) if all(np.any((g==v)&(t==j)) for j in range(k))]
+        if len(paired)<2:raise ValueError('At least two actual complete biological donor/type reference groups required')
+        values=np.stack([np.column_stack([np.asarray(x[(g==v)&(t==j)].mean(axis=0)).ravel() for j in range(k)]) for v in paired])
+        mean=values.mean(axis=0);center=values-mean
+        cov=np.einsum('ngk,ngl->gkl',center,center)/(len(paired)*(len(paired)-1))
+        variance=np.column_stack([cov[:,i,j] for j in range(k) for i in range(k)])
+        detail={'covariance':'Actual paired donor means, complete donor/type groups only; covariance of the reference mean','groups':paired}
+    else:
+        mean,var,n=reference_moments(x,t,k)
+        variance=var*n/(n-1)/n
+        detail={'covariance':'Independent technical source-library reference mean variances, native diagonal Vg interface; no biological donor claim'}
+    return mean,variance,detail
+
+
 def infer(method,root,rscript,x,profile,source,types,seed,metadata):
     k=profile.shape[1];cpu=max(1,int(os.environ.get('SLURM_CPUS_PER_TASK','1')))
     np.random.seed(seed);detail={'native_defaults_preserved':True,'source_unit':metadata.get('source_unit'),
@@ -96,10 +115,15 @@ def infer(method,root,rscript,x,profile,source,types,seed,metadata):
         folder=Path(directory)
         np.savetxt(folder/'profile.tsv',profile*1e6,delimiter='\t')
         np.savetxt(folder/'queries.tsv',x,delimiter='\t')
+        if method=='mead-core':
+            mean,var,unit=mead_reference(source,types,metadata['source_groups'],k,metadata.get('dataset') in ['kang','baron'])
+            np.savetxt(folder/'profile.tsv',mean,delimiter='\t');np.savetxt(folder/'variance.tsv',var,delimiter='\t')
+            detail.update(reference_uncertainty=unit,scope='Author MEAD_est unweighted point-estimation interface; not full vashr-weighted/SCE preprocessing pipeline')
         if method=='bayesprism':reference,ref_types=source,types
         else:reference,ref_types=grouped_reference(source,types,metadata['source_groups'],k)
-        mmwrite(folder/'reference.mtx',sparse.coo_matrix(reference.T))
-        np.savetxt(folder/'types.tsv',np.asarray(ref_types,int),fmt='%d')
+        if method!='mead-core':
+            mmwrite(folder/'reference.mtx',sparse.coo_matrix(reference.T))
+            np.savetxt(folder/'types.tsv',np.asarray(ref_types,int),fmt='%d')
         command=[str(rscript),'--vanilla',str(Path(__file__).resolve().parents[4]/'scripts/external_baselines/advanced_core.R'),method,str(root),str(folder),str(cpu),str(seed)]
         r=subprocess.run(command,capture_output=True,text=True,timeout=82800,env={**os.environ,'LC_ALL':'C'})
         if r.returncode:raise RuntimeError('Original '+method+' failed: '+r.stderr[-3000:])

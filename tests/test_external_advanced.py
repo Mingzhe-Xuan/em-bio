@@ -2,12 +2,33 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 import tempfile
+import shutil
 import numpy as np
 from scipy import sparse
-from emfm.evaluation.external_baselines.advanced import reference_moments,rna_readout,grouped_reference,infer,NativeReadoutError
+from emfm.evaluation.external_baselines.advanced import reference_moments,rna_readout,grouped_reference,infer,NativeReadoutError,mead_reference
 
 
 class AdvancedExternalTest(unittest.TestCase):
+    def test_mead_real_donor_covariance_and_technical_diagonal_have_distinct_units(self):
+        x=sparse.csr_matrix([[9,1],[1,9],[7,3],[3,7]])
+        types=np.array([0,1,0,1]);groups=np.array(['a','a','b','b'])
+        mean,cov,detail=mead_reference(x,types,groups,2,True)
+        np.testing.assert_allclose(mean,[[.8,.2],[.2,.8]])
+        np.testing.assert_allclose(cov,[[.01,-.01,-.01,.01],[.01,-.01,-.01,.01]],atol=1e-15)
+        _,diagonal,detail=mead_reference(x,types,groups,2,False)
+        self.assertEqual(diagonal.shape,(2,2));np.testing.assert_allclose(diagonal,.01)
+        with self.assertRaises(ValueError):mead_reference(x,types,['a','b','c','d'],2,True)
+
+    def test_unedited_mead_core_tiny_real_r_call(self):
+        from emfm.evaluation.external_baselines.providers import Provider
+        rscript=shutil.which('Rscript')
+        if not rscript:self.skipTest('Local R unavailable; integration remains Slurm-only')
+        x=sparse.csr_matrix([[9,1],[1,9],[7,3],[3,7]])
+        provider=Provider('mead-core','cache/external-baselines/author-sources','unused',rscript)
+        q,flags,detail,_=provider.infer(np.array([[50.,50.]]),np.array([[.8,.2],[.2,.8]]),x,np.array([0,1,0,1]),1,
+            {'dataset':'kang','source_groups':np.array(['a','a','b','b'])})
+        np.testing.assert_allclose(q,[[.5,.5]],atol=1e-12);self.assertTrue(flags.all())
+        self.assertIn('MEAD_est',detail['scope'])
     def test_raw_moments_match_actual_rows_not_donor_pseudoreplication(self):
         x=np.array([[2.,0,1],[4,0,3],[1,8,1],[1,4,3]])
         mean,var,n=reference_moments(sparse.csr_matrix(x),[0,0,1,1],2)

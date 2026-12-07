@@ -22,7 +22,8 @@ class ExternalFrozenTest(unittest.TestCase):
     def test_snapshot_and_316m_guards_precede_any_resource_read(self):
         env={k:v for k,v in os.environ.items() if k not in ['SLURM_JOB_ID','EMFM_JOB_SOURCE_COMMIT']}
         for script,args in [('snapshot.py',['--source','a'*40,'--environment','missing','scripts/missing.py']),
-                            ('download_316m.py',['--storage-root','missing','--expected-source','missing','--run-id','missing'])]:
+                            ('download_316m.py',['--storage-root','missing','--expected-source','missing','--run-id','missing']),
+                            ('diagnose_runtime.py',['--kind','cuda','--expected-source','missing','--run-id','missing'])]:
             r=subprocess.run([sys.executable,'scripts/external_baselines/'+script,*args],capture_output=True,text=True,env=env)
             self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr)
             self.assertNotIn('FileNotFoundError',r.stderr)
