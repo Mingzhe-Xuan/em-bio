@@ -1,4 +1,10 @@
 import unittest
+import importlib.util
+import os
+from pathlib import Path
+import tempfile
+import types
+from unittest.mock import patch
 from emfm.evaluation.coherent_reference_cone.diagnostic import summarize_fit_records
 
 
@@ -15,6 +21,19 @@ class CoherentDiagnosticTests(unittest.TestCase):
     def test_empty_or_nonfinite_diagnostics_reject(self):
         with self.assertRaises(ValueError):summarize_fit_records([])
         with self.assertRaises(ValueError):summarize_fit_records([{'sample_id':'a','method':'m','fit':{'converged':False,'status':'bad','stationarity':{'theta_gap':float('nan')}}}])
+
+    def test_actual_cli_reservation_satisfies_real_workspace_budget_contract(self):
+        from emfm.infrastructure import persistent_workspace as workspace
+        spec=importlib.util.spec_from_file_location('coherent_diagnostic_cli','scripts/coherent_reference_cone/diagnose.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        class Reserved(Exception):pass
+        allocate=workspace.persistent_task_output
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'workspace.json').write_text('{}');outputs=[]
+            def reserve(*args,**kwargs):
+                outputs.append(allocate(*args,**kwargs));raise Reserved()
+            with patch.dict(os.environ,{'SLURM_JOB_ID':'tiny','EMFM_JOB_SOURCE_COMMIT':'abc'}),patch('sys.argv',['diagnose','--storage-root',str(root),'--run-id','tiny','--expected-source','abc']),patch.object(workspace,'validated_persistent_root',return_value=root),patch.object(workspace,'_private_directory'),patch.object(workspace,'_uid',return_value=0),patch('shutil.disk_usage',return_value=types.SimpleNamespace(free=2**40)),patch.object(workspace,'persistent_task_output',side_effect=reserve):
+                with self.assertRaises(Reserved):module.main()
+            self.assertTrue(outputs[0][0].is_dir());self.assertGreaterEqual(outputs[0][1]['scratch_bytes'],64*2**20)
 
 
 if __name__=='__main__':unittest.main()

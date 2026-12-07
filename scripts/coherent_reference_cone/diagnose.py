@@ -14,7 +14,7 @@ def main():
     from emfm.evaluation.coherent_reference_cone.diagnostic import summarize_fit_records
     from emfm.data.download import sha256_file
     from emfm.infrastructure.persistent_workspace import validated_persistent_root,persistent_task_output
-    root=validated_persistent_root(Path.cwd(),args.storage_root);output,storage=persistent_task_output(Path.cwd(),args.storage_root,'deconvolution-coherent-diagnostic',args.run_id,estimated_output_bytes=4*2**20,scratch_bytes=2**20)
+    root=validated_persistent_root(Path.cwd(),args.storage_root);output,storage=persistent_task_output(Path.cwd(),args.storage_root,'deconvolution-coherent-diagnostic',args.run_id,estimated_output_bytes=4*2**20,scratch_bytes=64*2**20)
     parents=[]
     for dataset in ['kang-baron','cellbench','gse220605']:
         receipt=Path('logs/deconvolution-coherent-cone-'+dataset+'-v1-submission.json');r=json.loads(receipt.read_text());category='deconvolution-coherent-reference-cone' if dataset=='kang-baron' else 'deconvolution-coherent-cone-native'
