@@ -10,6 +10,7 @@ def main():
     p.add_argument('--max-bytes',type=int,default=4*2**20)
     p.add_argument('--chunk-bytes',type=int,default=2**20)
     p.add_argument('--range-seconds',type=int,default=30)
+    p.add_argument('--range-retries',type=int,default=0)
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:p.error('Resource recovery requires Slurm and exact source')
     import shutil
@@ -20,12 +21,12 @@ def main():
     if sha256_file(a.inventory)!=a.inventory_sha256:raise ValueError('Exact verified inventory required')
     spec=json.loads(a.inventory.read_text())
     if (not spec.get('publisher_hashes_verified') or not spec.get('files') or a.max_bytes<1
-            or not 1<=a.chunk_bytes<=2**20 or not 1<=a.range_seconds<=120):raise ValueError('Publisher-verified finite resource recovery required')
+            or not 1<=a.chunk_bytes<=2**20 or not 1<=a.range_seconds<=120 or not 0<=a.range_retries<=3):raise ValueError('Publisher-verified finite resource recovery required')
     root=a.resource_root.resolve();allowed=a.storage_root/'cache/external-baselines'
     if not root.is_relative_to(allowed.resolve()):raise ValueError('Task resource cache only')
     output,storage=persistent_task_output(Path.cwd(),a.storage_root,'external-baseline-resources',a.run_id,estimated_output_bytes=16*2**20,scratch_bytes=512*2**20)
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'inventory_sha256':a.inventory_sha256,
-            'max_bytes':a.max_bytes,'chunk_bytes':a.chunk_bytes,'range_seconds':a.range_seconds,'storage':storage}
+            'max_bytes':a.max_bytes,'chunk_bytes':a.chunk_bytes,'range_seconds':a.range_seconds,'range_retries':a.range_retries,'storage':storage}
     (output/'config.json').write_text(json.dumps(record,indent=2));health=network_health();(output/'network-health.json').write_text(json.dumps(health,indent=2))
     used=0;ready=[];work=allowed/'http-recovery-parts';work.mkdir(parents=True,exist_ok=True)
     with http_relay() as proxy:
@@ -49,7 +50,7 @@ def main():
             offset=temporary.stat().st_size if temporary.exists() else 0
             while offset<item['size'] and used<a.max_bytes:
                 end=min(item['size'],offset+a.chunk_bytes,offset+a.max_bytes-used)-1
-                b=curl_chunk(item['publisher_url'],offset,end,item['size'],max_time=a.range_seconds,retries=0)
+                b=curl_chunk(item['publisher_url'],offset,end,item['size'],max_time=a.range_seconds,retries=a.range_retries)
                 with temporary.open('ab') as stream:stream.write(b)
                 offset+=len(b);used+=len(b)
                 progress={'ready':ready,'current':name,'verified_range_prefix_bytes':offset,'network_bytes':used}
