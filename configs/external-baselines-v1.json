@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "Complete original four-benchmark external author-method matrix; no changed target, gene input panel, outer fold or calibration budget",
+  "datasets": {"kang":16,"baron":4,"cellbench":8,"gse220605":6},
+  "seed": 20261208,
+  "methods": ["emixed-rna","dwls-author-python","epic","dcq","bayesprism","rna-sieve","blade","mead","blend","buddi","state600m","state100m","state600m-lora","geneformer-v1","geneformer-cancer104m","geneformer-316m","deconversation-geneformer-v1"],
+  "cibersort": {"status":"unavailable_license","reason":"User confirmed no authorized CIBERSORT.R; continue all other methods"},
+  "biological_target": "Original selected-panel observed RNA/UMI source fractions",
+  "native_target": {"cellbench":"Original nominal RNA mass fractions","gse220605":"Original nominal cell-number fractions"},
+  "calibration": "No held-out biological calibration; original native training-only mean-share/log-ratio source-yield correction, raw and corrected predictions retained",
+  "fairness": "No evaluation labels enter fit, source selection, hyperparameter selection or calibration; method-native unsupported input assumptions explicitly recorded",
+  "author_versions": "Fixed commits and file hashes in configs/external-baseline-author-sources-v1.json; source cache and generated outputs ignored",
+  "failure_policy": "Full denominators, all failures and unsupported reasons retained; complete RMSE only when all original folds are eligible",
+  "runtime": "Real count statistics, evaluation, training, model encoding and compilation only Slurm; one GPU at a time"
+}

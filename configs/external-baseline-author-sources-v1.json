@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "methods": {
+    "epic": {
+      "name": "epic",
+      "repository": "GfellerLab/EPIC",
+      "revision": "50a4f404f96c2842b2891b517b4e3bfaa6c64b8f",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 858,
+          "git_blob_sha1": "15dc86b55620952857d07d4b6638ee339daafa28",
+          "sha256": "4d1871284d64d6fb0b6da44090005caa0a0fc904053536008ab213e76b9ec435"
+        },
+        {
+          "path": "LICENSE",
+          "size": 7641,
+          "git_blob_sha1": "c7fc87827535e023cc44cd6b38c1e060358bb560",
+          "sha256": "4cba81ceb651a5949af28554c67a91ea40c49cdbf7b61af4bcddb2d99516acfc"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 62,
+          "git_blob_sha1": "ed5a8f1565efc7bdccb1c398a403e807f15bd557",
+          "sha256": "a1dabdf89742c8c420cc5eae6895752637c63a4c7a3011b3763e8d097893ac82"
+        },
+        {
+          "path": "R/EPIC_descr.R",
+          "size": 6586,
+          "git_blob_sha1": "a1efb78ba4718322e36ceacf09f3761f1f0d1d79",
+          "sha256": "96b5985ddb6d45f2bbb27d580c855926ccdd6fd44cdbd11ae86dbf9666e57fad"
+        },
+        {
+          "path": "R/EPIC_fun.R",
+          "size": 25044,
+          "git_blob_sha1": "7a3ebf07ce552e53098aec1dc811f4c5b8b5ab71",
+          "sha256": "cdb81d7581bdfaac550b262d39280e609550cbe0b0772c8747083d3721067d4a"
+        },
+        {
+          "path": "README.Rmd",
+          "size": 9255,
+          "git_blob_sha1": "66de99ce9c1c7b97a7666f057aa2c97b5f6d8862",
+          "sha256": "b6a76543b08bd2e51ca974a023d0fc1fd76afcc10f591f83da0539fd5b0d0e47"
+        },
+        {
+          "path": "README.md",
+          "size": 9026,
+          "git_blob_sha1": "250cab01af210a59f74d8eae86c22e8a666dfc89",
+          "sha256": "e7c77f44a15b7301448eea67bfa692006a5deeee9f6eaedd1a8c669dbf329475"
+        },
+        {
+          "path": "inst/doc/EPIC.R",
+          "size": 904,
+          "git_blob_sha1": "680d6aa8f319927ffdeef55a2cfe3ab363a3734a",
+          "sha256": "fdc5b11f58954206f686a992e7ba47126b520c359b567af79e19a456819cd853"
+        }
+      ],
+      "source_url": "https://github.com/GfellerLab/EPIC/tree/50a4f404f96c2842b2891b517b4e3bfaa6c64b8f",
+      "acquired_at": "2026-12-07T17:07:51.526981+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "dcq": {
+      "name": "dcq",
+      "repository": "cran/ComICS",
+      "revision": "3e0b1f9fcc5d5b0ce868ce5ae95eedca66f1f840",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 1094,
+          "git_blob_sha1": "e8e1b7732e4ab739483fd3074336bfae12d28eb9",
+          "sha256": "fc28b2ca74a65a1ba7b9ee0c00de8ebe9f2f9468dcce7d6d456c9d3ac1b3b526"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 76,
+          "git_blob_sha1": "b1dbe32434133d859f94d6be94714f7eba9ed1e6",
+          "sha256": "bfa89f07e47cbfb911c644c1afdf62681cae0abe57b775d120f12fa0ae0c639b"
+        },
+        {
+          "path": "R/IterativeFilteration.R",
+          "size": 3475,
+          "git_blob_sha1": "7c9ccc4cea964bf900b5c096784a6a2156183fec",
+          "sha256": "a93c2aa4deeb3583b1c954157eea9e4c42996bf225797f4b23fd3e0e1a82bee7"
+        },
+        {
+          "path": "R/deconvolution.R",
+          "size": 5374,
+          "git_blob_sha1": "e65a45802d2401b12313c304f9b9bc47a8973de9",
+          "sha256": "324c9621d88dcd653813960d029fbd68c4b0bdfc7aed8c5529f26e59645bf31f"
+        },
+        {
+          "path": "R/helperFunc.R",
+          "size": 4139,
+          "git_blob_sha1": "88a074d1d2b8816460085c453b4df4e530f53385",
+          "sha256": "face4c4e74f6d7fb331935fe244131264cf9435482282bf2f159d23490fbc0a8"
+        },
+        {
+          "path": "R/vocal.R",
+          "size": 6929,
+          "git_blob_sha1": "c9fe763aa736b5b1b4a52ab2ae4f7ca03734ffd8",
+          "sha256": "37b5f8213d1a9185228d702247c85d1a05f5b1c94020697ef0254372d98c1bba"
+        },
+        {
+          "path": "R/zzz.R",
+          "size": 87,
+          "git_blob_sha1": "ba54812fb9143f5336d2d1a63df10b805c8375ba",
+          "sha256": "fad25fdbb44ceb8fafbee4885fd4c896c65b784356eb682d9d42b99f2d996fc6"
+        }
+      ],
+      "source_url": "https://github.com/cran/ComICS/tree/3e0b1f9fcc5d5b0ce868ce5ae95eedca66f1f840",
+      "acquired_at": "2026-12-07T17:07:51.567608+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "bayesprism": {
+      "name": "bayesprism",
+      "repository": "Danko-Lab/BayesPrism",
+      "revision": "19052052a6f30833b27e2148294459b0ba2f923e",
+      "files": [
+        {
+          "path": "BayesPrism/DESCRIPTION",
+          "size": 585,
+          "git_blob_sha1": "043076af0cd612b12967595ce4bfce46e1b0ec7b",
+          "sha256": "ac9351ff71bd8d89df22e7a77c530e46a329a5a0b8e34aa0bdcfb3176c05e395"
+        },
+        {
+          "path": "BayesPrism/NAMESPACE",
+          "size": 777,
+          "git_blob_sha1": "13ee9e7d6d06be5cac57ba71a9ba149de58bf378",
+          "sha256": "23d0d38ad7f9fc83a6a1ce5e5ba9f04e1ca7fcb36f64a189a75cc6404169e1bf"
+        },
+        {
+          "path": "BayesPrism/R/JointPost_functions.R",
+          "size": 4863,
+          "git_blob_sha1": "62f6ec22ff5b366eaca6637c7699c79b52ae90b8",
+          "sha256": "13011a4fc7d3931c434cae6ed26208bb751e9c96c102edbb9d31194768104349"
+        },
+        {
+          "path": "BayesPrism/R/Rcgminu.R",
+          "size": 15606,
+          "git_blob_sha1": "bdff42d61d656e8ae1feea1ecc54a80a2b6cf923",
+          "sha256": "5aff94c1339386c4348b8d7ec6ba6b3a61730773ed688acf4e8afe4b0826de64"
+        },
+        {
+          "path": "BayesPrism/R/classes.R",
+          "size": 12685,
+          "git_blob_sha1": "f1f80a91fe7fd43cbb5c20a75424dfeeb6bc5913",
+          "sha256": "c28c1d03b1156a48635ff70b96b263a7e0a2b305dbebc8ea0d80ff8fa9cbf47c"
+        },
+        {
+          "path": "BayesPrism/R/embedding_learning.R",
+          "size": 15218,
+          "git_blob_sha1": "37417bbb5f435283a61d6da50a4deaa530a75620",
+          "sha256": "cfae82285e21bca4a413c758c43129032c59836a9113b4818147883ca0128a28"
+        },
+        {
+          "path": "BayesPrism/R/extract_result.R",
+          "size": 1689,
+          "git_blob_sha1": "8cb7b701ab809f979ea5b95edd6861f7cdd6ab68",
+          "sha256": "d9e23ef6895174b4b702c33a00fbf134aeadb51c1d7183a848a027e53c8f2d3d"
+        },
+        {
+          "path": "BayesPrism/R/generic.R",
+          "size": 1626,
+          "git_blob_sha1": "c92b8c8441debfd391f0f3cd4f349a08a692684a",
+          "sha256": "84c99d628bfd8c5c6f8caaf5034beb44014e4eebb48f861429f148c26b6f70a3"
+        },
+        {
+          "path": "BayesPrism/R/new_prism.R",
+          "size": 8760,
+          "git_blob_sha1": "bf6774c6e7d0eaa78ec6a746d6a31673bfcde697",
+          "sha256": "e84493f7853018153e1b46aa3a7e01a69abe43d37f326fdd43664ee864fe0396"
+        },
+        {
+          "path": "BayesPrism/R/optim_functions_MAP.R",
+          "size": 2762,
+          "git_blob_sha1": "65c11706f1b67cb9e40d4149fead672420bc973f",
+          "sha256": "597fd8d482f6e63503cc747b659702464460ca41b3b8c0896d229cc65832934f"
+        },
+        {
+          "path": "BayesPrism/R/optim_functions_MLE.R",
+          "size": 2371,
+          "git_blob_sha1": "4a2f64f8877a7fb2f6cef9a799f86946057b7475",
+          "sha256": "7a9052bca3a71574706a1177a43bd014a0a85392723cc0237949c452ad7bb1a4"
+        },
+        {
+          "path": "BayesPrism/R/plot_functions.R",
+          "size": 14819,
+          "git_blob_sha1": "50a4f03f8089b8c408f955e8d5dd4dde17068e7d",
+          "sha256": "cc416f0e465aa968881ab8551e6ee60613d3d09417a5cda635e503c15ef8bec6"
+        },
+        {
+          "path": "BayesPrism/R/process_input.R",
+          "size": 10983,
+          "git_blob_sha1": "d488e8e1223fbce23b700cc16cce3586fd4ccf2f",
+          "sha256": "29b411c5c5ce7452bad02b6377512be9fa2ad428fc5dc744518a9a59f87a9a37"
+        },
+        {
+          "path": "BayesPrism/R/run_gibbs.R",
+          "size": 14159,
+          "git_blob_sha1": "da3c2331519fad8eccb7fd74591bf08ec06e89d6",
+          "sha256": "211298478a48d380b5813e5af30ce71bb5de3bc9f52815be5dbf9cff184d334d"
+        },
+        {
+          "path": "BayesPrism/R/run_prism.R",
+          "size": 8276,
+          "git_blob_sha1": "cde39255041127470f1215d37bbca6844a9aec65",
+          "sha256": "b63645bdebd2ee325b46508f705a0017f706efd79cccba33ab856c5595422a47"
+        },
+        {
+          "path": "BayesPrism/R/run_prism_st.R",
+          "size": 1567,
+          "git_blob_sha1": "78e3c810522023c91c486756a968360aef02f834",
+          "sha256": "09f0e1a680ff25d9cd965f39c9e0d8cbf49178ea092f6d461a2f2ac8318a516c"
+        },
+        {
+          "path": "BayesPrism/R/update_reference.R",
+          "size": 4776,
+          "git_blob_sha1": "bd07cf28f18099c057b57909394810ed90d4ef84",
+          "sha256": "b22c97fb083b15ae578bbcb7adf0e233434d04eb37fa8c3bea1b15da2ca03e05"
+        },
+        {
+          "path": "README.md",
+          "size": 11097,
+          "git_blob_sha1": "2588ab4437200cbacc80025ed5d84c1ddb06950a",
+          "sha256": "8062e96794cb3b8cc560be8afc5057f2d5168d77824097dc00ac63b93e56a104"
+        }
+      ],
+      "source_url": "https://github.com/Danko-Lab/BayesPrism/tree/19052052a6f30833b27e2148294459b0ba2f923e",
+      "acquired_at": "2026-12-07T17:07:53.402935+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "blade": {
+      "name": "blade",
+      "repository": "tgac-vumc/BLADE",
+      "revision": "56acec2cbcfc20804187c2a95dc99e3aed0debba",
+      "files": [
+        {
+          "path": "Deconvolution/BLADE.py",
+          "size": 52929,
+          "git_blob_sha1": "ee3ecf1f305deb0635a2596506e3ec9b3c1108bc",
+          "sha256": "0bb500c7f3ab66f47928cbdba6c7e831bd882031eb90e3db9c83fee2633e6657"
+        },
+        {
+          "path": "LICENSE",
+          "size": 1066,
+          "git_blob_sha1": "3354afda2c4677a1d39474d2f49cf1c95bf2c774",
+          "sha256": "a2bbb5883e89e798fd8d1156a1cfe8447eff11468e4c2b20ab30a54d0c1b9dfb"
+        },
+        {
+          "path": "PGFdeconvolution/LogNormalvsNB_TCGA.R",
+          "size": 5484,
+          "git_blob_sha1": "f9caa6015c24e94c1d627be30a5bac3c2abd3aee",
+          "sha256": "10cccd9d1fe15281b021433c0543c5f79fb33a7f4ee4a9258307dd526185faad"
+        },
+        {
+          "path": "PGFdeconvolution/README.md",
+          "size": 847,
+          "git_blob_sha1": "8defbf41f6541b8b7f7c0a9a3abf5e0dfc4cab2a",
+          "sha256": "7b87573d2e1b0e21081e7904933fe07fbac0b71ad272f1f4dc4290de163f7491"
+        },
+        {
+          "path": "PGFdeconvolution/install.R",
+          "size": 140,
+          "git_blob_sha1": "255c11f7646e5527da0040871333a85e258db156",
+          "sha256": "eb264e93da93deda06dbad686288b3fc461c6b9d262ece536fb74cc1e33ac124"
+        },
+        {
+          "path": "PGFdeconvolution/source_estmusigmadist2.R",
+          "size": 14207,
+          "git_blob_sha1": "fd19b55c91939d672ccac62341b0ed093d51bdf5",
+          "sha256": "06b1caa4ed10061fb8f91e47cc848b11895361cd77becbfce15ea830f04de332"
+        },
+        {
+          "path": "README.md",
+          "size": 7492,
+          "git_blob_sha1": "609a95e2b91fba0195b681aecea847a9c8bbd678",
+          "sha256": "2e5a6af7b746a177743fd54f0a9d36dd6c64acc5358da29b97e1101a13e0cadd"
+        },
+        {
+          "path": "environment.yml",
+          "size": 228,
+          "git_blob_sha1": "dd28e966e811a2e2942838a00d2dcb63f30f5afa",
+          "sha256": "d994bc753c83aed370ba3bbf3c63dabf1d3182d0c7fc77c3f7177207d02ca2de"
+        },
+        {
+          "path": "setup.py",
+          "size": 903,
+          "git_blob_sha1": "95c57694dc94bdcb311f6f0f517116fd602e2043",
+          "sha256": "27bc413070718f02597285531b4d3056a835f1a0ec6e2808a33dadb622552766"
+        }
+      ],
+      "source_url": "https://github.com/tgac-vumc/BLADE/tree/56acec2cbcfc20804187c2a95dc99e3aed0debba",
+      "acquired_at": "2026-12-07T17:07:54.142886+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "rna-sieve": {
+      "name": "rna-sieve",
+      "repository": "songlab-cal/rna-sieve",
+      "revision": "1b9def7b76e0c9747b6495bd6305a4360ab1fcda",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "size": 35147,
+          "git_blob_sha1": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "path": "README.md",
+          "size": 1927,
+          "git_blob_sha1": "51c24204f55fbc614298a5d5958f888be8b37456",
+          "sha256": "a1f199f81c80e3dc2bee8199a9cbae738415e10fd5b0fb012328f451db4e021f"
+        },
+        {
+          "path": "requirements.txt",
+          "size": 32,
+          "git_blob_sha1": "c69f34bcf8eec129087375c3536fa396f21aa8ab",
+          "sha256": "3f8d9567e3356c85ddaffb500236015e219cca86ffce8169cc03f08b33e3be8b"
+        },
+        {
+          "path": "rnasieve/__init__.py",
+          "size": 427,
+          "git_blob_sha1": "59a39f302dab6eca41904a96e282cf143e1511dc",
+          "sha256": "83f0c4a83ebfce835fa130cd0d8f034df7ac3cdfa432e55cc38286ed526c0996"
+        },
+        {
+          "path": "rnasieve/algo.py",
+          "size": 16262,
+          "git_blob_sha1": "1dfdda2915ec701f37dc8a8abd6a1cb5cf107099",
+          "sha256": "0a2dc7416e2266dc3a42ddddb9f6bd24875975317ab4090a15c85411bd90faa4"
+        },
+        {
+          "path": "rnasieve/helper.py",
+          "size": 1473,
+          "git_blob_sha1": "211887490ce7c566f023b6501b77ff5c1cd952a4",
+          "sha256": "c6038c8359fd357a75cfabddf92248977ce9b052f1720a2db9de105c8b08be93"
+        },
+        {
+          "path": "rnasieve/model.py",
+          "size": 6671,
+          "git_blob_sha1": "82b7a2eebddcbe1a4ec3d7591e2540b901c04f71",
+          "sha256": "39e1c1cf8ce1d9cff49ce6c62f0b2b21803286c5c8d56154b7203e610a42b269"
+        },
+        {
+          "path": "rnasieve/preprocessing.py",
+          "size": 11998,
+          "git_blob_sha1": "3bfa144ed1433528f2604105002f1b4b3b21b251",
+          "sha256": "d406b28f75a7aac4a2a20deb56147f2b7be069ca714c64359e41b6855379bcfc"
+        },
+        {
+          "path": "rnasieve/stats.py",
+          "size": 12328,
+          "git_blob_sha1": "217abada18f7240fab01d22f0cbdf693f596a117",
+          "sha256": "321c19d19e29d20af288cafc707af1a2939be9c8976e7bc8bf2bea07f1a49bdc"
+        },
+        {
+          "path": "setup.cfg",
+          "size": 40,
+          "git_blob_sha1": "b88034e414bc7b80d686e3c94d516305348053ea",
+          "sha256": "d4ef8a1566ce43a6411113cbcfeb425255e23942b4e126f598aaa8f812dd035c"
+        },
+        {
+          "path": "setup.py",
+          "size": 1235,
+          "git_blob_sha1": "cba0fa0f8fd2a5366ec84139fe04ab7b4aa0cffa",
+          "sha256": "83d182f919c6bf2ac5d5746515b45eef345a4625a1c246244482ff303ba518fe"
+        }
+      ],
+      "source_url": "https://github.com/songlab-cal/rna-sieve/tree/1b9def7b76e0c9747b6495bd6305a4360ab1fcda",
+      "acquired_at": "2026-12-07T17:07:54.457137+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "mead": {
+      "name": "mead",
+      "repository": "DongyueXie/MEAD",
+      "revision": "d66fa10491fb86de720a173e64b5cb26eeeefcd7",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 362,
+          "git_blob_sha1": "a988a206154c1cdbbd88a0266afcc6ed20840a96",
+          "sha256": "ae36d7638c04eee8e354173f7c237c606ce4c74257ad252099e90b7793654f83"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 273,
+          "git_blob_sha1": "cbb78247a06d994f64011776490ddb0b2e645637",
+          "sha256": "af24e968ddaf31eaefaa66aca3273a1221eb442832fc0f0f066e7cc9c3a8c629"
+        },
+        {
+          "path": "R/MEAD.R",
+          "size": 3524,
+          "git_blob_sha1": "2ee59f855acfe6bf1fda82892908c071b949b449",
+          "sha256": "1e40bb40938485cbbf701131a610ecc271318673d18de6515bb694007261bce6"
+        },
+        {
+          "path": "R/estimation_func.R",
+          "size": 9286,
+          "git_blob_sha1": "9894adec493e21b7772912caf6c9da381d952c17",
+          "sha256": "6f7ca70ee63eedf53e32e19ec9f28f8931b3533b48f198cc405cd7ac825f0e95"
+        },
+        {
+          "path": "R/get_R01.R",
+          "size": 1526,
+          "git_blob_sha1": "f14a432920107a31808515c9c413e0be86803dd2",
+          "sha256": "ed69029e2eb774e4c14a1582af701f712385c99c96d92d56c5a5ccb5027442ef"
+        },
+        {
+          "path": "R/ols_hc3.R",
+          "size": 2752,
+          "git_blob_sha1": "035e4b51c8bd22fde7cb730933c157e053f01c84",
+          "sha256": "3f4deb9f01c8a510fc3be85e45aaff66086ad90fd91d80e348691060f809e21b"
+        },
+        {
+          "path": "R/preprocessing.R",
+          "size": 5566,
+          "git_blob_sha1": "24d4933d971905cfea97fdb3308f242e23d9323f",
+          "sha256": "86f0792c33729cf74607bf3aace4669ce6402f08886f0e3d951c8218569397eb"
+        },
+        {
+          "path": "README.Rmd",
+          "size": 711,
+          "git_blob_sha1": "0bb58df9b2026d3206d77f3b9e0770de6ceb3cde",
+          "sha256": "de082b8415f44929b8f164455adcdd355fefb5aeacc95076549170bc70617345"
+        },
+        {
+          "path": "README.md",
+          "size": 519,
+          "git_blob_sha1": "5e4ce440c3bdd48d7a6fb8bdf856eb60722ff7ba",
+          "sha256": "457c92a1beba6f6387baae4d7b1e346b71341e764e292ffe6cbe631c2f9322b9"
+        }
+      ],
+      "source_url": "https://github.com/DongyueXie/MEAD/tree/d66fa10491fb86de720a173e64b5cb26eeeefcd7",
+      "acquired_at": "2026-12-07T17:07:56.101164+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "blend": {
+      "name": "blend",
+      "repository": "Penghuihuang2000/BLEND",
+      "revision": "4ffb1f38c5d0ff4b33740d78b55b14876d4106fd",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 934,
+          "git_blob_sha1": "02f9ac860d7db0281cc1d6ca7596a444f3b441c1",
+          "sha256": "ac35ebd6ed5368f37d4e2444b8be5256623fa1f10aba3f6a16c5ee3cc8c04411"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 542,
+          "git_blob_sha1": "cf611e12270740fafba803d7383316a7887a8423",
+          "sha256": "d0b59300928c476bbada56d97034f0f820c4d85000be46a47e51fd892fea4185"
+        },
+        {
+          "path": "R/BLEND.R",
+          "size": 5889,
+          "git_blob_sha1": "320d1927d4c9aef21a34deb96d1bb3b9c84deb4e",
+          "sha256": "9204900103e97d947bd53991b3b219c07a84877ef8f708e721e84355d4ba885e"
+        },
+        {
+          "path": "R/BLEND_EMMAP.R",
+          "size": 1944,
+          "git_blob_sha1": "4b439c7dd01183fb4c5fec0208530838ef838339",
+          "sha256": "300347de576c3df2a1a76b7e8585cb1247054c63dc5dc95c9f2edd6f6c3e9bf8"
+        },
+        {
+          "path": "R/BLEND_GIBBS.R",
+          "size": 2673,
+          "git_blob_sha1": "b191d8df1701126a0df783773ead6138c5554335",
+          "sha256": "0eca1a43517f239f2b246cdd78d80c0bfd91c705d8ec57354bdc2d0d413020d0"
+        },
+        {
+          "path": "R/BLEND_mixSQP.R",
+          "size": 1537,
+          "git_blob_sha1": "7c862fc54bb14628cc86ada55935033e8d13b82e",
+          "sha256": "946b3d4bce33a5d3bb8c4b18f4435a63fdf5d13e355a8d6009a5ee857f79b4dd"
+        },
+        {
+          "path": "R/RcppExports.R",
+          "size": 327,
+          "git_blob_sha1": "c9759efa7f00257db36bc565ccac8d952d20a54a",
+          "sha256": "898c43db557a0c00531fddfacf4b1da0a1fcc648e0e03ef88a975b23abe61646"
+        },
+        {
+          "path": "README.md",
+          "size": 6049,
+          "git_blob_sha1": "7b24567b0e10ed58d3c5bbecc77119a115722221",
+          "sha256": "e7e3831f9c3e27c19a5c6b10d4337a44aeaef8eb81c932f1334e8c8a037cea45"
+        },
+        {
+          "path": "src/RcppExports.cpp",
+          "size": 1690,
+          "git_blob_sha1": "c6ed472762b5f76304a148870541540247beb6a1",
+          "sha256": "09defb94469978b19e4af96e2fc7df574d5b85ee1b2954df35f4c96b04a6e360"
+        },
+        {
+          "path": "src/code.cpp",
+          "size": 1413,
+          "git_blob_sha1": "8f6c1286b16131787b65adce1eefa0e0e532f5cd",
+          "sha256": "a2b521e320daf84ae41315a1f855f1a7288bdb31e8d962bed348c2393edc3949"
+        }
+      ],
+      "source_url": "https://github.com/Penghuihuang2000/BLEND/tree/4ffb1f38c5d0ff4b33740d78b55b14876d4106fd",
+      "acquired_at": "2026-12-07T17:07:57.425743+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "buddi": {
+      "name": "buddi",
+      "repository": "greenelab/buddi",
+      "revision": "fc15e8425f0fbaf7ed61dcf482320397a2861b77",
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 1504,
+          "git_blob_sha1": "5241f043153d6b55223535100abc3c3b0fa1c3e6",
+          "sha256": "2b1c90ce1415240f735d91fc0e441f48a628ca81a970f9365a5500a166b9f374"
+        },
+        {
+          "path": "README.md",
+          "size": 2976,
+          "git_blob_sha1": "632e384aacd3db72b9f978aa8df9fa43bfac057c",
+          "sha256": "2664e3f7c4d39005aded191c9bfdb9458dcc897f5726f9b67546290b963e00b9"
+        },
+        {
+          "path": "buddi/__init__.py",
+          "size": 34,
+          "git_blob_sha1": "8dee4bf82514a765d3b4052d8a8c9cc33a4114e1",
+          "sha256": "6728002245fa35b8da83573359d41afb23fe18cd66044ffdb2cdb55e1fff2457"
+        },
+        {
+          "path": "buddi/_version.py",
+          "size": 22,
+          "git_blob_sha1": "3dc1f76bc69e3f559bee6253b24fc93acee9e1f9",
+          "sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+        },
+        {
+          "path": "buddi/buddi.py",
+          "size": 45026,
+          "git_blob_sha1": "bc52e112aa28716da425b9bca40f8bb584ad9d9d",
+          "sha256": "986d140bd8a17447aa8d4851ce10d02fa632962fd5d14df0612e79d5d4569783"
+        },
+        {
+          "path": "buddi/comparator_models/__init__.py",
+          "size": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "buddi/comparator_models/cvae.py",
+          "size": 18000,
+          "git_blob_sha1": "84a590d9048b016f8871f4cc6ce4a5a2e9c47463",
+          "sha256": "93996dcc7cdb51600233dea0b46e174bba816b6b15f67bcbd3124f25952befc6"
+        },
+        {
+          "path": "buddi/comparator_models/models/__init__.py",
+          "size": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "buddi/comparator_models/models/cvae3.py",
+          "size": 4849,
+          "git_blob_sha1": "8908a281e7d91e5586d7f308ce8ba9c96fe297e9",
+          "sha256": "c4bce63d97bb8132833314978a2657a0cd6aafc0662547bf8e7fc10bc72a8fab"
+        },
+        {
+          "path": "buddi/comparator_models/models/cvae4.py",
+          "size": 4954,
+          "git_blob_sha1": "0c6fc863c7722b9cd337eca1eafcf21b45c6fa9e",
+          "sha256": "fdfe7000c94a0e58c0e8f31e2cc0c6e8032b2a9327ab878f6ccdcd5aa023fa9e"
+        },
+        {
+          "path": "buddi/comparator_models/models/vae4.py",
+          "size": 4650,
+          "git_blob_sha1": "1608db4c8fbff1c5b87c71fd1493118c95bba37e",
+          "sha256": "36cd9360da616849eac38cbc678e06ba6ab4fd4a8fbcb9a76f82e4950ed2b4be"
+        },
+        {
+          "path": "buddi/comparator_models/vae.py",
+          "size": 13359,
+          "git_blob_sha1": "3ff94ab2c88dbefed7b5ef1e8c813d9e4e8f79d3",
+          "sha256": "24b9cc3ba2298c06d8b284e5a794c1cddaaac9e6c3e9791364a7b5ba358d5458"
+        },
+        {
+          "path": "buddi/models/__init__.py",
+          "size": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "buddi/models/buddi3.py",
+          "size": 14043,
+          "git_blob_sha1": "d041f39c1084fb9561dfcd892edeff7e85418e51",
+          "sha256": "3f0c75a8f22509868130a4173143d04b74eb953f8d0ed229d0ac0efe472459f2"
+        },
+        {
+          "path": "buddi/models/buddi4.py",
+          "size": 15309,
+          "git_blob_sha1": "904f4c94b8efaaf9e76386d1a01f7e10d163afb0",
+          "sha256": "b94bc3691ac97ada0da167d87fb5d0bc060fe3a0ad8f01ffd5358950b19859a8"
+        },
+        {
+          "path": "buddi/plotting/__init__.py",
+          "size": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "buddi/plotting/validation_plotting.py",
+          "size": 40144,
+          "git_blob_sha1": "05f4b99e4251e29e4befc71d5dc5e8bd29dadced",
+          "sha256": "8a5f5f5da2ad57ccad762fb138d1bee55d539afb4c1242e9b3ce4993195e9ef6"
+        },
+        {
+          "path": "buddi/preprocessing/__init__.py",
+          "size": 0,
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "buddi/preprocessing/sc_preprocess.py",
+          "size": 22335,
+          "git_blob_sha1": "fa98eac5651bd14a881bddc95cf59f92f3dd9439",
+          "sha256": "c7e4be017cdbe9160d580a3ceac14f6e777f6016e1f0a66710c6cad8c75565f6"
+        },
+        {
+          "path": "setup.py",
+          "size": 1230,
+          "git_blob_sha1": "ce7d1c8584c907b8798239e9c58919dcb1864844",
+          "sha256": "177a8a9803d9b9961635cb8d0987da1c59b7b1ca1491d38ef365f9dd9d5813b1"
+        }
+      ],
+      "source_url": "https://github.com/greenelab/buddi/tree/fc15e8425f0fbaf7ed61dcf482320397a2861b77",
+      "acquired_at": "2026-12-07T17:07:58.856324+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    }
+  },
+  "bundle": {
+    "filename": "author-sources-v1.zip",
+    "bytes": 186364,
+    "sha256": "df556deef1f48d0f0a20bac83b5012cdf5134e110dd0038e368ea8b288b52618"
+  },
+  "scope": "Original author source, immutable Git commits and Git-blob/SHA256 per file; no method reimplementation; CIBERSORT omitted per user no-authorized-script answer"
+}
