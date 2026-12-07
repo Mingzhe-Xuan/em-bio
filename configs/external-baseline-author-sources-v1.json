@@ -672,6 +672,760 @@
       "source_url": "https://github.com/mengyin/vashr/tree/4eaae3edf86b3c0fadc3c57bcb65a71d2a9c3755",
       "acquired_at": "2026-12-07T18:18:45.453456+00:00",
       "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "ashr": {
+      "name": "ashr",
+      "repository": "stephens999/ashr",
+      "revision": "d3c2b4e43ed3989e0b887000a203ddcb90f3f4be",
+      "files": [
+        {
+          "path": ".travis.yml",
+          "size": 519,
+          "git_blob_sha1": "1636a194ba7bbce179e0a46323f5f1f7dfddcd93",
+          "sha256": "8c907e08413bd9c523166990201c3ea2679d41846aae152a49c40b035b46c28e"
+        },
+        {
+          "path": "DESCRIPTION",
+          "size": 2027,
+          "git_blob_sha1": "1076932669f3305d61e5655b6f95cb6c96fde2a7",
+          "sha256": "79441f1be77bfb931eff600b7df532d9e24e9f88ee7e8cc67a3a0870d8135307"
+        },
+        {
+          "path": "LICENSE",
+          "size": 32472,
+          "git_blob_sha1": "94a045322262546cfb9d72561e1d587b5c2ffb1e",
+          "sha256": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 3848,
+          "git_blob_sha1": "151f8fe59198f775b58aa27f9976f554624f4b78",
+          "sha256": "566295ccb9b6a3931f3490dff3084399a7a5bbc3879ccc9f2b0a4ed40d4bbe36"
+        },
+        {
+          "path": "R/RcppExports.R",
+          "size": 603,
+          "git_blob_sha1": "78fadc297cafea7e436e860b31884de4ac5d00d3",
+          "sha256": "aa0b62672185f450ed8a1ddb783607c3eabfd82603625e2dc871582ab8ed776e"
+        },
+        {
+          "path": "R/ash.R",
+          "size": 34194,
+          "git_blob_sha1": "5bd0a0569f3d2a0494e8f60aa6497f97abf294e6",
+          "sha256": "491a553c4e081a4e03f9c7a98c1153519ca6ac3de509ef1d59fdacd220fc23b5"
+        },
+        {
+          "path": "R/ashCI.R",
+          "size": 4244,
+          "git_blob_sha1": "aeb2f5016d5b2ca31d541525d5516ec0cb06192a",
+          "sha256": "66afebe67af365e2e7c977c57ed497877e94bd815093b1cb859e3ef68637c381"
+        },
+        {
+          "path": "R/ash_estmode.R",
+          "size": 457,
+          "git_blob_sha1": "b4fc59435efb90bea0ffd0d93be080a669f84f77",
+          "sha256": "14247021e8bd96fe7f56b0ef51cb8870c41834c5acfbdc1aef7aea81cf90102e"
+        },
+        {
+          "path": "R/ash_pois.R",
+          "size": 1431,
+          "git_blob_sha1": "050674c2fd6f009361820ec8ac16bfadbf4f7b05",
+          "sha256": "df10eb22f12c122a331a3043d0239702b84b068d79431f7fc21dcbab0bdb6f5b"
+        },
+        {
+          "path": "R/ashr-package.R",
+          "size": 430,
+          "git_blob_sha1": "acbb5a6da71ad0d0fba8222f755b0151002ca3da",
+          "sha256": "4e96060d3927158a8b2e81b6287cae7772fd437724d93a89932abc73f6980df6"
+        },
+        {
+          "path": "R/ashutility.R",
+          "size": 10235,
+          "git_blob_sha1": "de9d338251b82fd62b503f8f3a2a1ff3bf9402f5",
+          "sha256": "a659f3fb8a3954aae2af2078ec025038af4149c49cd0f19c1aa1f94a267a26f4"
+        },
+        {
+          "path": "R/get_functions.R",
+          "size": 1906,
+          "git_blob_sha1": "aa0f9c211296e758cb036ffb9de17de53a17996d",
+          "sha256": "83e81919a3fa4943cb671ca102922f0695e4f6c2478e56f05258e2c1220f077a"
+        },
+        {
+          "path": "R/igmix.R",
+          "size": 2751,
+          "git_blob_sha1": "7ea10e5e27e08bed664c21d19b9bc90ec5b2a393",
+          "sha256": "1ba6e0c9981a45d101d5da0b8e31b22909c6e11bd2249c16848bf14ae946126f"
+        },
+        {
+          "path": "R/lik.R",
+          "size": 9392,
+          "git_blob_sha1": "e1fcbaf21a3718526fe34743411e702c7149f3de",
+          "sha256": "7c7afd1cc12d6769efa4663ca2627b81e6887d6cb207d6a2976eb31b685faef6"
+        },
+        {
+          "path": "R/logF.R",
+          "size": 3256,
+          "git_blob_sha1": "988c6ad02508d1c431160526eda86a19d68be512",
+          "sha256": "292a1569658e0613f60e6474cce2acf1071a06b3c8cc2a2d89d6271b0e2364e2"
+        },
+        {
+          "path": "R/mix.R",
+          "size": 16597,
+          "git_blob_sha1": "0f457ff560fe73fedce76d6bda56001528d4fef3",
+          "sha256": "3f8b5c58c15f43d9de273ab094c9a001eb068b669311f787efecc09378c02ff0"
+        },
+        {
+          "path": "R/mix_opt.R",
+          "size": 16534,
+          "git_blob_sha1": "5ba1d790b053f6c0d77cf22c04e3169bc713b93d",
+          "sha256": "21064288d6ee2c55aa019dbca7995a65352def72555038ecedac420c7169c93d"
+        },
+        {
+          "path": "R/normalmix.R",
+          "size": 5762,
+          "git_blob_sha1": "baa3c1a0c1c4f185780b6d370288d00db7965384",
+          "sha256": "0ffeed3c5ef55fcedd9f692967a81b09b07aab47232cf76b579d90b71e6d661c"
+        },
+        {
+          "path": "R/output.R",
+          "size": 4245,
+          "git_blob_sha1": "214e79bd498773da4a5f734f5d2b5699e18ea037",
+          "sha256": "da173bc645111dca5ca723c0612209244f8916b40934ae224cd665c2bdb7189d"
+        },
+        {
+          "path": "R/process_args.R",
+          "size": 2395,
+          "git_blob_sha1": "d7f257f39fc72806a7102b54675ea6591684115e",
+          "sha256": "8cef11f73cd79ff6936da29a1627e9305f8950f6c202b9ccdcb0da26fb01ded1"
+        },
+        {
+          "path": "R/set_data.R",
+          "size": 1701,
+          "git_blob_sha1": "5ddcee8079cd1ced02615e0acc540998f3d2ef0d",
+          "sha256": "3126beb92e432f74429b2155a3660ac05449f894bbd5e30c856805a6a2f7bc8b"
+        },
+        {
+          "path": "R/tnormalmix.R",
+          "size": 6754,
+          "git_blob_sha1": "c1d433379dfbdab6a062f5391bdd21f6b2d42a75",
+          "sha256": "9d2ce445cf3ae34c1e19e26fdec540ae8f227bea92b1eccc79cda0b9bf7b4914"
+        },
+        {
+          "path": "R/truncbeta.R",
+          "size": 1725,
+          "git_blob_sha1": "80807a4471171bcbfccd76996a4049c05290993a",
+          "sha256": "fa6257ea643ef162620bd99703443694d1d6598479646fdf2f97c05326f8e724"
+        },
+        {
+          "path": "R/truncgamma.R",
+          "size": 1980,
+          "git_blob_sha1": "64dc6a52ec4c1bfc001a03cc1867a2608fa3bca8",
+          "sha256": "beb92ec6ec5ad7a98220208787154697859b8766ac7b5a28307f1bcc8e37e507"
+        },
+        {
+          "path": "R/truncgen.R",
+          "size": 1137,
+          "git_blob_sha1": "15928d3e660b99f94edf64f70b102309d811122b",
+          "sha256": "2a9483338f104c74094b2558614de9b805f3f755fcd51b296044b3701d014038"
+        },
+        {
+          "path": "R/truncnorm.R",
+          "size": 10837,
+          "git_blob_sha1": "eb70aa3e43f96248d2bd800acfa68f6c17b51e8f",
+          "sha256": "07a96b38cafba669917eda8f3ddcc6c6c3846bff754607f6d664bd9ac9fb89de"
+        },
+        {
+          "path": "R/trunct.R",
+          "size": 670,
+          "git_blob_sha1": "a3e67f7a1f0b2771a9a56a1d91404dacc5a33247",
+          "sha256": "da74f11845e15d793e2fd135b89d98c11b0a3f844a02110d7a159b87e8e5d291"
+        },
+        {
+          "path": "R/unimix.R",
+          "size": 7724,
+          "git_blob_sha1": "11d6014c4586572dcd0a5e51febd9451e0c418eb",
+          "sha256": "5645028a319a3298b077f525873ac6a7e0891d3aee4997ffe757a5eabd6734b2"
+        },
+        {
+          "path": "README.md",
+          "size": 2730,
+          "git_blob_sha1": "516795bfe32230347b0d02c261c5b7a5dbfca8c2",
+          "sha256": "baee80297e0df2e20c808c967eed88607ece691f58f4e9e4316aa7bee0a40ccd"
+        },
+        {
+          "path": "appveyor.yml",
+          "size": 1239,
+          "git_blob_sha1": "dd4b662094e723b111973b5c5ad3afb4454d7c32",
+          "sha256": "99779a118b8af36d9d1b1366ddb5243daa9631e55ac5bff17d1ae80da2be7e8f"
+        },
+        {
+          "path": "codecov.yml",
+          "size": 15,
+          "git_blob_sha1": "69cb76019a474330e99666f147ecb85e44de1ce6",
+          "sha256": "e62e0f13f9025642a52f9fcb12ca0c31d5e05f78e97224f55b3d70d47c73b549"
+        },
+        {
+          "path": "src/MixSquarem.cpp",
+          "size": 7943,
+          "git_blob_sha1": "9e3ed6d4ed69672d86674031ea52a6af676c64ad",
+          "sha256": "cf0a1007544270b804b5e0c8d8e07f518b1b585f0ee5a4cd4945097577baa297"
+        },
+        {
+          "path": "src/RcppExports.cpp",
+          "size": 1360,
+          "git_blob_sha1": "c04dc3a4916e4a97ccf6abfc9d5806900e016115",
+          "sha256": "cd9106dbfbc7895c8b19e8076b4c909e03e66b36c5efa63675dcacb5c3a95ee0"
+        }
+      ],
+      "source_url": "https://github.com/stephens999/ashr/tree/d3c2b4e43ed3989e0b887000a203ddcb90f3f4be",
+      "acquired_at": "2026-12-07T19:40:52.525454+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "mixsqp": {
+      "name": "mixsqp",
+      "repository": "stephenslab/mixsqp",
+      "revision": "5146a57b2e2ae8a1ba2254bd8724998b87a92772",
+      "files": [
+        {
+          "path": ".travis.yml",
+          "size": 494,
+          "git_blob_sha1": "19a5ca560d99161c63c74ee62a752f3ec6913089",
+          "sha256": "cae01ee98a108994800683e9e9995676fa97b16396265ebfb2bf1e11fa076871"
+        },
+        {
+          "path": "DESCRIPTION",
+          "size": 1771,
+          "git_blob_sha1": "98ae0e23d50d51e3bcd8ee29a714bc46aebc73ea",
+          "sha256": "b5c3e8fb547026bba63c065c4d132821793aac115963625cd67dc20a2c97236b"
+        },
+        {
+          "path": "LICENSE",
+          "size": 101,
+          "git_blob_sha1": "22bb77a5667360864a754d1f85617908889fc8a5",
+          "sha256": "640c58c22aa10e0777a4b95486f6d518ceaba5ce8fc3dff6c405b227f5e82601"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 332,
+          "git_blob_sha1": "2713d28acf64749df1355326ffbee59acce6c64e",
+          "sha256": "f08af336cf04b16a31a590b142577bfe3f1d3404bc7619777720cc98fb0f3774"
+        },
+        {
+          "path": "R/RcppExports.R",
+          "size": 845,
+          "git_blob_sha1": "5e029881240b4fd38d0481a821321796b35ec00a",
+          "sha256": "ae27a4a73a72038d2443aa4a97f671392b4747decbeb60bf78f32b5ebc9f6def"
+        },
+        {
+          "path": "R/datasim.R",
+          "size": 5340,
+          "git_blob_sha1": "3d04b35c76c6fe2e385d309df34f8d6fd179aae0",
+          "sha256": "e771dd50c4caa0cef9b7750e4bda8fb67538d9a780d14f6896ae4fa71437cd46"
+        },
+        {
+          "path": "R/misc.R",
+          "size": 5309,
+          "git_blob_sha1": "c7fa56a12a288d4e32579b85bc48085d65848ed2",
+          "sha256": "25928a05a6412997f17ba466bc8eb086d44d3daa98e23e18314798036ba0f767"
+        },
+        {
+          "path": "R/mixsqp-package.R",
+          "size": 518,
+          "git_blob_sha1": "eda9c1bcd8f0a91397c878da6b9c6254c7b7560a",
+          "sha256": "6c2387fa64dc2f406fa4930046d56a89e9da1f7fd6ba753ff62c3b214c5f0f1e"
+        },
+        {
+          "path": "R/mixsqp.R",
+          "size": 28369,
+          "git_blob_sha1": "32588e8962c130bc9728e86806dc63de90e6ced3",
+          "sha256": "ccc763fd11b3b13c4715463ba00dacacbf413f52e621e027f077838ba6052762"
+        },
+        {
+          "path": "R/objective.R",
+          "size": 2648,
+          "git_blob_sha1": "983c511a0fad2663c24e7d35be2b4792515d6c2a",
+          "sha256": "85e96cfd3e68e9e672ea3cc780ab18685696b3fba2e3d47b8453cc306045b513"
+        },
+        {
+          "path": "R/tacks.R",
+          "size": 978,
+          "git_blob_sha1": "a3cd264241956ba6c0458d5e0a644002a7e9b698",
+          "sha256": "c42aee692792916b52e651ff95579ae85167e4cc247f4932472bae8c910bc7c6"
+        },
+        {
+          "path": "R/tsvd.R",
+          "size": 1178,
+          "git_blob_sha1": "5b81f78349a8c8160e26a809cae8222831593315",
+          "sha256": "fe7f7968cebc3b314eeb50e746e3e1e051fff21e3c79a36424032650a2ce32bc"
+        },
+        {
+          "path": "R/zzz.R",
+          "size": 191,
+          "git_blob_sha1": "15725fbabb2f6d7902a1a611d6778d1662b610d5",
+          "sha256": "a6fe25221dd204c9a123e7237588b16dda7532d0fc1d5d3aa767b07036d157f4"
+        },
+        {
+          "path": "README.md",
+          "size": 6877,
+          "git_blob_sha1": "5bf80cdac9766cb2873930c04963a6f1cefb9bde",
+          "sha256": "68359404d343d2b4918ae750e16f8179fc0264aca21e12fb79c1c2ac1490e441"
+        },
+        {
+          "path": "_pkgdown.yml",
+          "size": 418,
+          "git_blob_sha1": "bca68fdf65124c7a7abc330d9af186d7e3bba60f",
+          "sha256": "81d1ab4639cf70d20a2821246810d30f5eed0a767d316594e6de8d1e40b14230"
+        },
+        {
+          "path": "appveyor.yml",
+          "size": 1133,
+          "git_blob_sha1": "1731d2e2ab508cfba872a5e3d7c4eead7d58fb61",
+          "sha256": "e9d105d5468a83268e445072c0b50bf404865929ad36df9e315c8c6353552aad"
+        },
+        {
+          "path": "inst/code/test.rmosek.R",
+          "size": 505,
+          "git_blob_sha1": "2d852f06f94824805013ba685562bc45b213d8ee",
+          "sha256": "e05b2051d5cee656f09c0f38129e4ff5b70962d497ef257e430bd2b5bdca950e"
+        },
+        {
+          "path": "src/Makevars",
+          "size": 216,
+          "git_blob_sha1": "de0db84743d78bb9247dc9b440ad1bbbe1472f40",
+          "sha256": "1c4ca5a289fee7091a3b12edaf8ed61298595232cbfe05e4ba795a2b1dd2a297"
+        },
+        {
+          "path": "src/Makevars.win",
+          "size": 216,
+          "git_blob_sha1": "de0db84743d78bb9247dc9b440ad1bbbe1472f40",
+          "sha256": "1c4ca5a289fee7091a3b12edaf8ed61298595232cbfe05e4ba795a2b1dd2a297"
+        },
+        {
+          "path": "src/RcppExports.cpp",
+          "size": 4736,
+          "git_blob_sha1": "82f4451a92307592f57fc93c1699300b0f5a98e1",
+          "sha256": "50f46837003a8f62f895f0db7d281d2fad6c4f11a53a49100d818fb66a2f41fc"
+        },
+        {
+          "path": "src/misc.cpp",
+          "size": 547,
+          "git_blob_sha1": "cf4351ffa5c271f1c0e76fe8726b92beeec33319",
+          "sha256": "71adcac55cd0f5a628690af07433f5aea8e8dccbfd34b6f0b3c016e66917f515"
+        },
+        {
+          "path": "src/misc.h",
+          "size": 269,
+          "git_blob_sha1": "543d7dcdee9d534898f1b17bfbcab650f2e842a1",
+          "sha256": "0298149f8e60e746dd88f874945606c51d5015c7870039194c2fb7248c290fed"
+        },
+        {
+          "path": "src/mixem.cpp",
+          "size": 1842,
+          "git_blob_sha1": "61aceefd159dcc32a1d10761b0c9a41552a597c3",
+          "sha256": "958173c71c5edb7d637fa9cf195df5a140a8ef2150b4265dce79ef4478bbe822"
+        },
+        {
+          "path": "src/mixem.h",
+          "size": 224,
+          "git_blob_sha1": "aa80e674719334c9c5c574ddee7b3fa169629600",
+          "sha256": "b588f47811c78c9f6352ee6e8faaf6e74d1b580e9acb9ab1f808fbcf878b483d"
+        },
+        {
+          "path": "src/mixsqp.cpp",
+          "size": 13341,
+          "git_blob_sha1": "ae7153a33c25b4f428c0b9c63295da054dde0e0c",
+          "sha256": "50b60c96904e2690bd591356e8dbf32f42d5bc2c77c11898eb1b423a999b9acd"
+        },
+        {
+          "path": "src/objective.cpp",
+          "size": 1129,
+          "git_blob_sha1": "0e2058480ef0dfaa2ad2c96006b65dc761bab953",
+          "sha256": "f92e2d5b53115094019f5b0e473103c33971c3d78a18712f3d353d2ea869bea1"
+        },
+        {
+          "path": "src/objective.h",
+          "size": 472,
+          "git_blob_sha1": "ea9b55968cd0e84c53505cca40b91706bd2f76d8",
+          "sha256": "44372736a84e895814bd6a454ee7d2e91f498a1b2f9748c98ba40fa619b77786"
+        }
+      ],
+      "source_url": "https://github.com/stephenslab/mixsqp/tree/5146a57b2e2ae8a1ba2254bd8724998b87a92772",
+      "acquired_at": "2026-12-07T19:40:58.498344+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "etrunct": {
+      "name": "etrunct",
+      "repository": "cran/etrunct",
+      "revision": "4f18780f6db7b370696fcd57cc9fddaebdf6f0a6",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 560,
+          "git_blob_sha1": "e67111de6860ce46bc86a0f602a404ee39f09fb1",
+          "sha256": "415acbcec2e3658aff74f748df5d57cf95f676461beaf1cd98ae0c6f673dd299"
+        },
+        {
+          "path": "LICENSE",
+          "size": 46,
+          "git_blob_sha1": "ff8e75c5f390e00ab51f8af54ee979931cf81fc0",
+          "sha256": "d5695d565cb828037ae095dd242b5a2b45918cf9fd7e2794a04d37663755fbe2"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 63,
+          "git_blob_sha1": "9cca126b3a8eee57435f19e66c1df47d6d6bc874",
+          "sha256": "80b4f994d6fc8675808fa0422cf5ff54d883d0ea85bc113927d16090e29516f3"
+        },
+        {
+          "path": "R/trunct.R",
+          "size": 1991,
+          "git_blob_sha1": "c1cdcc3f44df1c7e12bd17e24bc8b073404caf95",
+          "sha256": "43da65d05ad883f92b12a7598a9efd5c46195da57d7fb719f7f414908dc1b6f0"
+        }
+      ],
+      "source_url": "https://github.com/cran/etrunct/tree/4f18780f6db7b370696fcd57cc9fddaebdf6f0a6",
+      "acquired_at": "2026-12-07T19:41:00.805864+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "truncnorm": {
+      "name": "truncnorm",
+      "repository": "cran/truncnorm",
+      "revision": "f59117ae8f25ac064a19587687cd5e51a5ba6ee8",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 943,
+          "git_blob_sha1": "b112b337d1ce4e26ad3eab04ef3fa9762bad07cf",
+          "sha256": "76c4f2402deec67aef29120b91a2cb09c3d797d26bf586aac54e90d6668d43b6"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 172,
+          "git_blob_sha1": "d81a4318efc5b402424e235e743f8fb03e2b7faa",
+          "sha256": "af5d2250fd9245f6f3c825f2be3532a8c8bc533ad56ff8984b49d5a8b4fb41b4"
+        },
+        {
+          "path": "R/truncnorm.R",
+          "size": 1456,
+          "git_blob_sha1": "a0b0f8dfcee94b4b42811de4706827bc67c75377",
+          "sha256": "fa59914a6785434e7603c9dd068f0ea59db06464a5ffef53c50bbd12a30f0150"
+        },
+        {
+          "path": "README.md",
+          "size": 558,
+          "git_blob_sha1": "5523186dd69f6fc176390e89143c9f19cd22917c",
+          "sha256": "b2ac1883d49954dda19351a238df37833a9271edde13aff5e7b8deace1d6c86f"
+        },
+        {
+          "path": "src/exports.c",
+          "size": 975,
+          "git_blob_sha1": "4d9e2f66ccab84630a1ff8a524773096fae8b899",
+          "sha256": "341e80045ef3d47f2b1ce4232e6869b0c2f165981e06c48d2bdc2d7e657c1c03"
+        },
+        {
+          "path": "src/rtruncnorm.c",
+          "size": 5575,
+          "git_blob_sha1": "0c8c23a8283a411e06e2e61b7b4761358a992c45",
+          "sha256": "ad8a9460d19b2734f7aed82035055644cd3bd54e1837750373893ba373cf93f5"
+        },
+        {
+          "path": "src/sexp_macros.h",
+          "size": 1782,
+          "git_blob_sha1": "3a12d1cddbaeea0139730f0c99c4713eea9cf4b1",
+          "sha256": "fa4ef087aeab7cf01d6419a796b73e6e74fbb525f38a5d5cadfd209adf41d30e"
+        },
+        {
+          "path": "src/truncnorm.c",
+          "size": 11409,
+          "git_blob_sha1": "ad001de30e674b20b4b05f8b58387eb1e1616982",
+          "sha256": "57c5f29548a99c0c7d45ef6ecb4cd43faf409063c38ef25e5f3311db245aabf3"
+        },
+        {
+          "path": "src/zeroin.c",
+          "size": 7037,
+          "git_blob_sha1": "39e45a00f5fcc19aa4cead32759a5c08a451b445",
+          "sha256": "77780f7fd6ca870dc69fe7bb003a76c89b147f5c5278dc317d1fbfc8c52ac2e2"
+        },
+        {
+          "path": "src/zeroin.h",
+          "size": 444,
+          "git_blob_sha1": "4f9d65ea8c826237d4bbdf713ed15a808b71ea54",
+          "sha256": "3637ef29bb857de82613a4e77b2bb58736fc5810db78b2e06b6903224c9f21a4"
+        }
+      ],
+      "source_url": "https://github.com/cran/truncnorm/tree/f59117ae8f25ac064a19587687cd5e51a5ba6ee8",
+      "acquired_at": "2026-12-07T19:41:02.279324+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "squarem": {
+      "name": "squarem",
+      "repository": "cran/SQUAREM",
+      "revision": "ed07e88bb9455065279477c3d0328247b19154ae",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 941,
+          "git_blob_sha1": "86627d0c9f3b0ae1b3a3507e98fbd1376881594b",
+          "sha256": "e269afd64606c0ba3125648e121a25011f440439ba59a9d368ec6d783c673840"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 70,
+          "git_blob_sha1": "03797f4e033e122ef8ef331ba8b83eb5c1f8713a",
+          "sha256": "d5e28199ac20dd03996d7fa172281bab3244f3b6f6786d17b51b855bc398f5ed"
+        },
+        {
+          "path": "R/squarem.R",
+          "size": 20994,
+          "git_blob_sha1": "0a0b9e4bdaf23ab17d74faa37dc57abc94af9ae9",
+          "sha256": "6ed161df179af51dbca073598489fc1bb5f23a6aced425d24ccf6905d98d0cbd"
+        },
+        {
+          "path": "demo/factoranalysis.R",
+          "size": 9250,
+          "git_blob_sha1": "f7664d4bf7e69260fffb4e982606e5d71cc9681c",
+          "sha256": "19dcea4e60d8865e3b10a4508845d6f7c1cae510d1d8ce57cba69cbadaef24f9"
+        },
+        {
+          "path": "demo/intcensoring.R",
+          "size": 4724,
+          "git_blob_sha1": "cc098c930c432d4c33f7f41cf922990791e4c263",
+          "sha256": "0d80cb1ac1124eed5ba31fd06726e739f16737b24bb8ff15bc64a63ef54cc4fd"
+        },
+        {
+          "path": "demo/mmlogistic.R",
+          "size": 5621,
+          "git_blob_sha1": "ec883f8e2e39b789bdba9c6727889a34df4131df",
+          "sha256": "4188765c8d6c6b9cc6a211ee231d88d893cff1302d922d1a4814b2afe6ade398"
+        },
+        {
+          "path": "demo/poissonmix.R",
+          "size": 4010,
+          "git_blob_sha1": "56bf2ad6c41575a9e60cd972abe8e42eb3a4fba3",
+          "sha256": "0566b9770e9ad0b8f40a817bb4361e4ea4ce05f949245c6bd094a6db9344a5ae"
+        },
+        {
+          "path": "demo/squarem.R",
+          "size": 2165,
+          "git_blob_sha1": "e33abd5cbe44e5db7abb5ef6ffc31869d9c93074",
+          "sha256": "17703b4e3808c55745c5aaf52f75d1eeb84bcc6d75aa113f6d48e51526334a29"
+        },
+        {
+          "path": "inst/doc/SQUAREM.R",
+          "size": 4838,
+          "git_blob_sha1": "83d54e305862771e989268a4ad0595119dc5bbf4",
+          "sha256": "bbbfd19a771143deeeacc499d738dd9bd0a4b2ccc28f62500622b8c2793e0548"
+        }
+      ],
+      "source_url": "https://github.com/cran/SQUAREM/tree/ed07e88bb9455065279477c3d0328247b19154ae",
+      "acquired_at": "2026-12-07T19:41:03.434836+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "qvalue": {
+      "name": "qvalue",
+      "repository": "StoreyLab/qvalue",
+      "revision": "e8614232f05dd3db0951fafe3b2a33b8284b2aff",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 1480,
+          "git_blob_sha1": "a08efe9b49246dd68b2b95a40b15fe150be69514",
+          "sha256": "403bcef813f99e6050be6c58278c892dd6765d13b9ab3d4a9b03541d492de46e"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 426,
+          "git_blob_sha1": "facc601d671274dcf77956a31f9e0dae9946f81e",
+          "sha256": "40e02c638c4021472934e0850c96c52b97f6bdbf1abd94a4737585d4bca4f580"
+        },
+        {
+          "path": "R/empPvals.R",
+          "size": 3710,
+          "git_blob_sha1": "7fc45eaff7b0759b8fc2862760ed200bd24e51ce",
+          "sha256": "d9611bbe6360fd83e73cb2027287a830eba04ec9372d670cb26662a646a5f8b6"
+        },
+        {
+          "path": "R/hedenfalk.R",
+          "size": 2072,
+          "git_blob_sha1": "75b981c7b868aa5a9f8ad9ad9b28f9464ea1cc43",
+          "sha256": "23f131cc122afe6c5b9a2e978cef4e1ae2f431451ba4cf89b2432958b92e9e49"
+        },
+        {
+          "path": "R/hist_qvalue.R",
+          "size": 3751,
+          "git_blob_sha1": "efb2db6788b2e25c3712b9fa8a2778567b6a3fc8",
+          "sha256": "b455a64ee715bad6e7f361ba54cfecbcb47c329b587fe3e1d02721714d4fa8a7"
+        },
+        {
+          "path": "R/lfdr.R",
+          "size": 4115,
+          "git_blob_sha1": "cd21d8e8797435320f61d9ad72ff9407e1e60584",
+          "sha256": "7657234cf78fe72e32f0533d44ecc4c9ea53a97e4cb518dd2341da1336fceee9"
+        },
+        {
+          "path": "R/multiplot.R",
+          "size": 1584,
+          "git_blob_sha1": "25a986e488d1b5593c56392c30c090b1e48cc037",
+          "sha256": "d282f79405c3cea534ab4cea5a8a2d2d6c6befea087474a06c6e1559761d2c67"
+        },
+        {
+          "path": "R/pi0est.R",
+          "size": 6239,
+          "git_blob_sha1": "e4dabc31b544add17ebbdf3cd331dda244644f32",
+          "sha256": "0ce66b1798ff2ca01e83609ebb254f3b061fed7f5fe477da55a4f3a39eb14826"
+        },
+        {
+          "path": "R/plot_qvalue.R",
+          "size": 6422,
+          "git_blob_sha1": "500d0c23767b277d5b72feca2cfa1b9113d7e89c",
+          "sha256": "8af51b30b9ac32e56cee7509b0e1203bea2499631c34f7ca1cd710291db0feea"
+        },
+        {
+          "path": "R/qvalue.R",
+          "size": 6171,
+          "git_blob_sha1": "093520e2c8ab005680ceedef1a337c3c9251f2d1",
+          "sha256": "d246ac8455ff91827ee507bb80dc5d3b7a077b7c7e43a1fc58f67bd477e14b46"
+        },
+        {
+          "path": "R/qvalue_trunc.R",
+          "size": 1782,
+          "git_blob_sha1": "e517ece2d8cce47bd9c23db5ebfcc9ea6081c5f0",
+          "sha256": "754f44669a58b2523ab0620e8248cde2a1be628eb0255c2447b3b681ec1c550c"
+        },
+        {
+          "path": "R/summary_qvalue.R",
+          "size": 3163,
+          "git_blob_sha1": "146a249c2b354458cfefb9394fdf788ffcfca653",
+          "sha256": "680dc25855a13f8716fc01cb3585279fd468cf16e24969a3e6de8503e526dc65"
+        },
+        {
+          "path": "R/write_qvalue.R",
+          "size": 1976,
+          "git_blob_sha1": "7cecc98d6a1d47bed29881731450db5be1e2e21c",
+          "sha256": "c71556981ccf55ae9a6d15d5167474abff07529fea57fcfd820d2afe794c71b4"
+        },
+        {
+          "path": "README.md",
+          "size": 6569,
+          "git_blob_sha1": "5e979a1e72902192db62dc79ac827d5581f207a2",
+          "sha256": "d1adb0bf84efd646b19b7a8f845c3e489fd0e72f69ddfa731a18274c16016941"
+        }
+      ],
+      "source_url": "https://github.com/StoreyLab/qvalue/tree/e8614232f05dd3db0951fafe3b2a33b8284b2aff",
+      "acquired_at": "2026-12-07T19:41:04.877738+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "invgamma": {
+      "name": "invgamma",
+      "repository": "cran/invgamma",
+      "revision": "b9159efb080ff0c34d8b0fbe2071d3800d68d08d",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 952,
+          "git_blob_sha1": "aed6188a4dce5f7be93ebc75693e52072c6c3038",
+          "sha256": "384e1879807986a1e59efb5b701843182336a5e6c5fe7ac9dd9e89809e28cf50"
+        },
+        {
+          "path": "LICENSE",
+          "size": 55,
+          "git_blob_sha1": "0abc1b4ec6fca31e0f593842a276129dbf36b536",
+          "sha256": "af94b5e1241173bd44c3cd899b8a825e75bdc155065cd96d7fc47aa9eae816ed"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 546,
+          "git_blob_sha1": "6c1a1b74ff0193a4b91cdcc5e8361e1fbb28e5d1",
+          "sha256": "ad4fc5e14c213874cb0007f56aa7efbcf26a5fc5fad3a9547ab721a82a8f7914"
+        },
+        {
+          "path": "R/attach.R",
+          "size": 242,
+          "git_blob_sha1": "8bde57f8edb527a1c9a5926000a4c68882b8fdc7",
+          "sha256": "3dee0826504370d93dbfbc6c2f97ff60da0a2e5165a832682e1064bda15432a9"
+        },
+        {
+          "path": "R/invchisq.R",
+          "size": 2408,
+          "git_blob_sha1": "61642b80b8d65a39ed304abc9b4a8bc36ca50351",
+          "sha256": "ba0718d41b108f9865fbf2eeea76a84c1e64915e3b38378655b144f72954a6a8"
+        },
+        {
+          "path": "R/invexp.R",
+          "size": 1917,
+          "git_blob_sha1": "66fcbeaa8b7a00bf1f168138cbd025dbb8fab516",
+          "sha256": "38e4d9b4346a1db087e3cace2c2b48838cf52facfb99820b390fab90691ca15c"
+        },
+        {
+          "path": "R/invgamma.R",
+          "size": 4390,
+          "git_blob_sha1": "48f170cf4ea3fe8552710a9e96773df39ba9488a",
+          "sha256": "bcc9f0a0f5b45f830b01d70aca09bd84acbf17aff3ff282bda28b232a40a61fe"
+        },
+        {
+          "path": "README.md",
+          "size": 11995,
+          "git_blob_sha1": "ba433cbdff52efc717db798e0d47fc1f80269189",
+          "sha256": "5407bced6516f42fb5df83bcab1e5f94f557ff21976e1256b496267c0a0cfb44"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-10-1.png",
+          "size": 91759,
+          "git_blob_sha1": "e16a4aefaf7eeb8ba5ec30a3cd913b6e4be85db4",
+          "sha256": "2aff61bf3f41ee7a375ae80852b4b8c0915d6a85745d82d838d4b75b2d973e45"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-14-1.png",
+          "size": 124236,
+          "git_blob_sha1": "d068a071f0af0020c98b725c7aeaff485d6289d9",
+          "sha256": "3f1db267a478ace98ec5d9b299573a693cfd98efc67c1b1cceb97a90b2003690"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-15-1.png",
+          "size": 607924,
+          "git_blob_sha1": "6ec3e7bea102e84463bca9cadd08d1f19268a2a6",
+          "sha256": "ad9098e9643406c7c82c5d464568a34d06241606a4753a79f8c06bf0808b1b4b"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-16-1.png",
+          "size": 138636,
+          "git_blob_sha1": "c3041f2dc996322687faf7766b324c1a809c23bd",
+          "sha256": "9eb3053743fd4c28a85c121f5d4c4f5aa8e10f41b6f756b10adabe5c872cf44f"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-17-1.png",
+          "size": 841496,
+          "git_blob_sha1": "c85e3c2840eab48c279378c72f8738b393f6c073",
+          "sha256": "6f75197ff384775c412ba0af35def35a54a78f46fc278b2677c4677f9b4c45d6"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-18-1.png",
+          "size": 790881,
+          "git_blob_sha1": "640db2181c65416123160b45a5272c54d164f915",
+          "sha256": "88ab86fe3451b368118b0f433f4e12d70672f0716f0af1ec4acdda9716c72ab8"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-19-1.png",
+          "size": 67920,
+          "git_blob_sha1": "dbe55c53c4754c20135fdf4ac6fa83112ea5603f",
+          "sha256": "e23fdcaeb6ecd7439057b541ef3c090e4c4f66ed2eee9f43fed1072c522eb50b"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-4-1.png",
+          "size": 70228,
+          "git_blob_sha1": "c64678f5f716d9853296b41c590e0428e8499ec3",
+          "sha256": "cf23620eedf108c5ffe3e8bf8d55184bcaec25c608369615f696a6f229da9dad"
+        },
+        {
+          "path": "tools/README-unnamed-chunk-9-1.png",
+          "size": 86113,
+          "git_blob_sha1": "b6c70a0dd1dba72fe788a27ef7c34e6d9461e774",
+          "sha256": "c8c00a0ce445ace7949dc72cc68c8b31900982376670c2094471381b4761f7fe"
+        }
+      ],
+      "source_url": "https://github.com/cran/invgamma/tree/b9159efb080ff0c34d8b0fbe2071d3800d68d08d",
+      "acquired_at": "2026-12-07T19:41:09.882644+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
     }
   },
   "bundle": {

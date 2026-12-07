@@ -49,3 +49,13 @@ and full covariance use actual complete donor/type groups; on technical data
 the documented diagonal `Vg` interface receives independent reference-library
 mean variances. It does not fabricate donor pairing or stand in for MEAD's full
 SCE filtering and vashr-weighted pipeline. Both scope and units are recorded.
+
+Readout audit: the initial BLADE adapter multiplies native coefficients by RNA
+mass over its selected positive-variance genes. This is conditional selected-panel
+RNA, and is retained as a legacy diagnostic rather than silently treated as the
+complete original-panel target. The author coefficients are preserved. The
+source-only `audit_blade_inputs.py` measures retained type RNA shares without
+reading evaluation fractions. `readouts.py` provides a separately named optional
+conditional-to-full conversion; its biological assumption is transfer of those
+type-specific source gene shares. Original native calibration, when present,
+must be recomputed on the permitted calibration labels for each declared readout.
