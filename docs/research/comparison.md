@@ -29,8 +29,9 @@ CellBench 与 GSE220605 继续使用原来的参考／校准／评估角色和�
 | 我们的尝试 | 来源定义的硬 RNA 预算，零扩张主设置 | 未合格，4/16 | 0.031198 | 0.078618 | 0.017830 |
 | 我们最近的尝试 | 计数学习程序＋原共享幅度模型，shared_count4 | 0.037293 | 0.021210 | 0.079434 | 0.016163 |
 | 我们的负对照 | 上述计数程序的等大小随机分组 | 0.073253 | 0.024991 | 0.077610 | 0.017665 |
-| 外部方法，原生作者函数 | EMixed RNA核心＋同信息校准 | — | — | 0.076637 | 0.019980 |
-| 外部方法，作者 Python 函数 | DWLS＋同信息校准，pooled签名设置 | — | — | 0.088251 | — |
+| 外部方法，原生作者函数 | EMixed RNA核心＋同信息校准 | 0.061662 | 0.029246 | 0.076637 | 0.019980 |
+| 外部方法，作者 Python 函数 | DWLS＋同信息校准，pooled签名设置 | 0.046473 | 0.036417 | 0.088251 | 0.039034 |
+| 外部方法，作者 Python 函数 | DWLS＋同信息校准，各类型平均 CPM 签名 | 0.050396 | 0.038058 | 0.089980 | 0.038877 |
 | 通用统计对照 | 原始表达＋训练内选择 linear/RBF | — | — | 0.097971 | 0.026226 |
 | 通用统计对照 | 原始表达 NNLS＋校准 | — | — | 0.163536 | 0.263813 |
 | 我们实现的监督控制 | 原始表达＋伪混合监督 MLP | — | — | 0.131438 | 0.248365 |
@@ -62,7 +63,7 @@ CellBench 与 GSE220605 继续使用原来的参考／校准／评估角色和�
 - 输入构建作业 3688：固定源码 `9d42714`，34 个原划分，完整输入清单 SHA256 为 `7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8`。[协议](../../configs/external-baselines-v1.json)与[输入模块](../../src/emfm/data/external_baselines/README.md)保留实际来源单位、基因轴、查询 ID，并将评估真值单独保存。
 - 计数回放 3689、EPIC 3693/3694：固定运行源码 `ea2cbcc`，均退出 0，均遍历 34 个划分。退出 0 表示脚本完成，不能代替作者收敛合格。计数模型复现原 CellBench/GSE220605 结果，误差小于 `1e-7`。运行目录分别为 `count-pooled-squarem-all-v1`、`epic-all-v1`、`epic-variance-all-v1`；完整清单、状态、预测与作者诊断保留在实验产物中，生成物不提交普通 Git。
 - EPIC 使用[固定作者版本](https://github.com/GfellerLab/EPIC/tree/50a4f404f96c2842b2891b517b4e3bfaa6c64b8f)，完整自定义参考，已知类型约束 `withOtherCells=FALSE`，读出 `mRNAProportions`，不套用默认免疫细胞大小。两种权重设置均完整列出，不按评估分数择优；只有作者 `convergeCode==0` 的整个划分才合格。上述不合格项不能算作我们胜出。
-- EMixed 3690、DWLS pooled 3691、DWLS mean-CPM 3692 正在补跑全部四个数据集。表中原有 EMixed/DWLS 的 native 两数据集结果暂作历史结果保留，待本次统一回放完成后替换并核对。
+- EMixed 3690、DWLS pooled 3691、DWLS mean-CPM 3692 均以固定源码 `ea2cbcc` 完成全部四个数据集，均退出 0，均为 34/34 划分合格、754 个不重复作者查询拟合。EMixed 以及 pooled DWLS 的既有 native 分数在本次统一运行中复现。两种 DWLS 签名设置都列出，不按评估结果选版本。[EMixed 作者核心说明](../../src/emfm/models/author_emixed.py)与[DWLS 固定来源](../../configs/deconversation-dwls-source-v1.json)明确只调用未修改的作者函数，不声称完整论文管线已经复现。
 - 用户已确认没有可使用的授权 `CIBERSORT.R`，指示先跑其他方法。因此 CIBERSORT 是明确的授权例外；不使用自制 SVR 冒充原实现。
 - 其余统计方法与 BuDDI 正在准备独立运行环境；两轮资源安装因 SSH 代理中断退出，属于资源准备失败，没有形成这些方法的准确率证据。现改为发布者 SHA 验证的本地下载与 SFTP 离线安装。统计拟合和编译仍只在 Slurm 执行。[固定作者源码清单](../../configs/external-baseline-author-sources-v1.json)与[适配说明](../../src/emfm/evaluation/external_baselines/README.md)记录原生接口和任务适配。
 - RNA-Sieve/BLADE 的细胞系数需要显式转换到相应 RNA 目标；技术纯 RNA 参考不能被称作单细胞生物方差。MEAD 的真实供者重复要求也不能靠把技术孔编号当成匹配供者来满足。DCQ 原生相对变化与其比例适配版分开列出。这些适用性限制不会通过修改 benchmark 真值消除。

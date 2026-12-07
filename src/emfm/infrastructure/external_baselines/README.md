@@ -29,3 +29,12 @@ The R vendor dependency/version snapshot travels with its exact Ubuntu hashes.
 This supports unstable reverse proxies without changing scientific packages or
 author inference budgets. All package installation/extraction/compilation stays
 inside Slurm, in the same new private virtual environments.
+
+Queued external jobs can use `slurm_snapshot.sh <full-published-commit>` with
+`--environment <absolute-python> <tracked-script> <arguments>`. Inside Slurm the
+launcher exports that exact already-pulled Git object to a private temporary
+source directory; it never patches the canonical server checkout. Imports,
+new R adapters and protocol/author manifests resolve from that export, while
+the working directory and persistent-workspace identity remain canonical.
+Status records identify the submitted scientific commit. This lets serial GPU
+jobs retain their submitted code when main advances during the queue wait.

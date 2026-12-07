@@ -6,7 +6,8 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--method',choices=['count-pooled-squarem','emixed-rna','dwls-author-python','dwls-mean-cpm','epic','epic-variance',
-                                    'rna-sieve','blade','bayesprism','blend-emmap-core','dcq-relative','dcq-positive-adaptation'],required=True)
+                                    'rna-sieve','blade','bayesprism','blend-emmap-core','dcq-relative','dcq-positive-adaptation',
+                                    'geneformer-v1-nnls','geneformer-cancer104m-nnls','state600m-nnls','state100m-nnls'],required=True)
     p.add_argument('--dataset',choices=['all','kang','baron','cellbench','gse220605'],default='all')
     for name in ['input','input-status','source-cache','archive-cache','rscript','storage-root']:p.add_argument('--'+name,type=Path,required=True)
     for name in ['input-source','input-manifest-sha256','run-id','expected-source']:p.add_argument('--'+name,required=True)
@@ -24,7 +25,7 @@ def main():
                                           estimated_output_bytes=128*2**20,scratch_bytes=512*2**20)
     record={'source_commit':args.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'storage':storage,'method':args.method,
             'input_source':args.input_source,'input_job':parent['job_id'],'input_manifest_sha256':args.input_manifest_sha256,
-            'protocol_sha256':sha256_file(Path('configs/external-baselines-v1.json'))}
+            'protocol_sha256':sha256_file(Path(__file__).resolve().parents[2]/'configs/external-baselines-v1.json')}
     (output/'config.json').write_text(json.dumps(record,indent=2))
     datasets=['kang','baron','cellbench','gse220605'] if args.dataset=='all' else [args.dataset]
     summary=run(args.input,index,provider,output,datasets)

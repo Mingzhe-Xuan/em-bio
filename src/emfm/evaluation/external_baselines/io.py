@@ -22,7 +22,8 @@ def validated_bundle(directory,status,expected_source,manifest_sha):
     return folds,d
 
 
-def author_source(name,cache,manifest='configs/external-baseline-author-sources-v1.json'):
+def author_source(name,cache,manifest=None):
+    if manifest is None:manifest=Path(__file__).resolve().parents[4]/'configs/external-baseline-author-sources-v1.json'
     spec=json.loads(Path(manifest).read_text())['methods'][name];root=Path(cache)/name/spec['revision']
     for a in spec['files']:
         p=root/a['path']

@@ -37,7 +37,7 @@ def run(directory,index,provider,output,selected_datasets):
         folder=Path(directory)/item['directory'];nc=item['calibration_rows'];record={'dataset':dataset,'fold':item['fold'],'method':provider.method}
         try:
             with np.load(folder/'input.npz',allow_pickle=False) as z:
-                x=z['queries'];profile=z['pooled_profile'];labels=z['calibration_labels'];types=z['source_types'];source_groups=z['source_groups']
+                x=z['queries'];profile=z['pooled_profile'];labels=z['calibration_labels'];types=z['source_types'];source_groups=z['source_groups'];gene_ids=z['gene_ids']
             source=sparse.load_npz(folder/'source-counts.npz');keys=[];missing=[]
             signature_key=hashlib.sha256(profile.tobytes()).hexdigest()
             if getattr(provider,'batch_dependent',False):
@@ -49,7 +49,7 @@ def run(directory,index,provider,output,selected_datasets):
                 if key not in cache:missing.append(i)
             if missing:
                 seed=int.from_bytes(hashlib.sha256((str(provider.seed)+'|'+dataset+'|'+item['fold']).encode()).digest()[:4],'big')
-                metadata={**item,'source_groups':source_groups}
+                metadata={**item,'source_groups':source_groups,'gene_ids':gene_ids}
                 if getattr(provider,'batch_dependent',False):
                     q,eligible,detail,seconds=provider.infer(x[missing],profile,source,types,seed,metadata)
                 else:q,eligible,detail,seconds=provider.infer(x[missing],profile,source,types,seed)
@@ -64,7 +64,8 @@ def run(directory,index,provider,output,selected_datasets):
             prediction,gain=calibrated_prediction(dataset,raw,labels,cal_groups)
             with np.load(folder/'evaluation.npz',allow_pickle=False) as z:truth,groups=z['truth'],z['groups']
             mse=fraction_mse(prediction,truth,groups) if complete else None
-            record.update(qualified=complete,MSE=mse,source_unit=item['source_unit'],target=item['target'])
+            record.update(qualified=complete,MSE=mse,source_unit=item['source_unit'],target=item['target'],
+                          native_uncalibrated_MSE=fraction_mse(raw[nc:],truth,groups) if complete else None)
             np.savez_compressed(output/(item['directory']+'-predictions.npz'),prediction=prediction,raw=raw,truth=truth,ids=np.asarray(item['query_ids'][nc:]))
             (output/(item['directory']+'-calibration.json')).write_text(json.dumps(gain,default=lambda a:a.tolist() if hasattr(a,'tolist') else a,indent=2))
         except (ValueError,RuntimeError,FloatingPointError,TimeoutExpired,np.linalg.LinAlgError,OSError) as exc:

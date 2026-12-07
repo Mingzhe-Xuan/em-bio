@@ -31,3 +31,14 @@ and the original EMMAP core with native reference-support filtering, not its
 default mixSQP or full edgeR bulk-filtering pipeline. DCQ relative output is
 retained as inapplicable to an absolute fraction score; a separately named
 positive-part normalization adaptation is run without altering DCQ.
+
+`frozen.py` adds a separate, uniform native frozen-encoder/author-NNLS control
+on all four datasets. Exact duplicate input gene IDs are summed without count
+loss before native dictionary mapping. Source references are actual pooled
+counts; query fractions never enter the encoder/readout. Geneformer uses the
+native last-layer mean view and State its native concatenated main/dataset
+features. These rows must stay separate from the stronger train-selected kernel,
+pseudomixture supervised and LoRA readouts already reported. Native raw and
+original-calibrated outputs are both retained. Very deep State reference pools
+use the native unambiguous raw-count path; other rows use the existing log path,
+with every row format recorded and no downsampling.

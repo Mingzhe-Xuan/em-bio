@@ -25,7 +25,12 @@ class Provider:
         self.method,self.source_cache,self.archive_cache,self.rscript,self.seed=method,source_cache,archive_cache,rscript,seed
         self.source_record={}
         from .advanced import METHODS
+        from .frozen import METHODS as FROZEN_METHODS
+        if method in FROZEN_METHODS:
+            from .frozen import FrozenNNLS
+            self.frozen=FrozenNNLS(method,archive_cache)
         self.batch_dependent=method in METHODS
+        self.batch_dependent=self.batch_dependent or method in FROZEN_METHODS
         if method in METHODS:
             key={'blend-emmap-core':'blend','dcq-relative':'dcq','dcq-positive-adaptation':'dcq'}.get(method,method)
             self.author_root,self.source_record=author_source(key,source_cache)
@@ -37,7 +42,9 @@ class Provider:
     def infer(self,queries,profile,source,types,seed,metadata=None):
         start=perf_counter();x=np.asarray(queries,float);k=profile.shape[1];details={}
         from .advanced import METHODS,infer
-        if self.method in METHODS:
+        if hasattr(self,'frozen'):
+            q,eligible,details=self.frozen.infer(x,profile,source,types,metadata)
+        elif self.method in METHODS:
             q,eligible,details=infer(self.method,self.author_root,self.rscript,x,profile,source,types,seed,metadata or {})
             details['author']=self.source_record
         elif self.method=='emixed-rna':
@@ -62,7 +69,7 @@ class Provider:
                 np.savetxt(folder/'profile.tsv',profile*1e6,delimiter='\t')
                 np.savetxt(folder/'queries.tsv',x/x.sum(axis=1,keepdims=True)*1e6,delimiter='\t')
                 if variability is not None:np.savetxt(folder/'variability.tsv',variability,delimiter='\t')
-                command=[str(self.rscript),'--vanilla','scripts/external_baselines/author_core.R',self.method,str(self.author_root),str(folder)]
+                command=[str(self.rscript),'--vanilla',str(Path(__file__).resolve().parents[4]/'scripts/external_baselines/author_core.R'),self.method,str(self.author_root),str(folder)]
                 r=subprocess.run(command,capture_output=True,text=True,timeout=7200,env={**os.environ,'LC_ALL':'C'})
                 if r.returncode:raise RuntimeError('Original EPIC failed: '+r.stderr[-2000:])
                 q=np.loadtxt(folder/'output.tsv',ndmin=2,delimiter='\t')

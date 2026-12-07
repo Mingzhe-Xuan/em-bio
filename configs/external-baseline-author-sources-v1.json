@@ -632,6 +632,46 @@
       "source_url": "https://github.com/greenelab/buddi/tree/fc15e8425f0fbaf7ed61dcf482320397a2861b77",
       "acquired_at": "2026-12-07T17:07:58.856324+00:00",
       "scope": "Unmodified author source text resources; no biological dataset download"
+    },
+    "vashr": {
+      "name": "vashr",
+      "repository": "mengyin/vashr",
+      "revision": "4eaae3edf86b3c0fadc3c57bcb65a71d2a9c3755",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 558,
+          "git_blob_sha1": "614a41529fc1fb2a052d535099e59a2b114a3187",
+          "sha256": "5738511d7ee6370224d3402c493469dca4cb811828e4bb8699cd992d441d8414"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 207,
+          "git_blob_sha1": "55607c671f1f4f1a6abc57532a94da944c4228d9",
+          "sha256": "75a6c3ffee37d40f511d3e9c33a81cef86aef7e6dd46bcd538f353b32262b51d"
+        },
+        {
+          "path": "R/vash.R",
+          "size": 28013,
+          "git_blob_sha1": "493ad6560c4c66dcff7b853e604a29867418ffdd",
+          "sha256": "ee11008173a84e1ebba54eb617715315d22020680a592b82a18610550b469617"
+        },
+        {
+          "path": "README.md",
+          "size": 2036,
+          "git_blob_sha1": "d376792a4db3f97817bb59974fb837df04533586",
+          "sha256": "a05491f756b537d898fd077bdd49b5b7911dfaffd6d3f23bdac661164495dfb3"
+        },
+        {
+          "path": "inst/README.md",
+          "size": 12,
+          "git_blob_sha1": "32d46ee883b58d6a383eed06eb98f33aa6530ded",
+          "sha256": "dbcc210d7f4962499db6d4cfa18658e26d05ee700c962a811cac911f095e22fd"
+        }
+      ],
+      "source_url": "https://github.com/mengyin/vashr/tree/4eaae3edf86b3c0fadc3c57bcb65a71d2a9c3755",
+      "acquired_at": "2026-12-07T18:18:45.453456+00:00",
+      "scope": "Unmodified author source text resources; no biological dataset download"
     }
   },
   "bundle": {

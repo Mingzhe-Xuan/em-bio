@@ -100,7 +100,7 @@ def infer(method,root,rscript,x,profile,source,types,seed,metadata):
         else:reference,ref_types=grouped_reference(source,types,metadata['source_groups'],k)
         mmwrite(folder/'reference.mtx',sparse.coo_matrix(reference.T))
         np.savetxt(folder/'types.tsv',np.asarray(ref_types,int),fmt='%d')
-        command=[str(rscript),'--vanilla','scripts/external_baselines/advanced_core.R',method,str(root),str(folder),str(cpu),str(seed)]
+        command=[str(rscript),'--vanilla',str(Path(__file__).resolve().parents[4]/'scripts/external_baselines/advanced_core.R'),method,str(root),str(folder),str(cpu),str(seed)]
         r=subprocess.run(command,capture_output=True,text=True,timeout=82800,env={**os.environ,'LC_ALL':'C'})
         if r.returncode:raise RuntimeError('Original '+method+' failed: '+r.stderr[-3000:])
         q=np.loadtxt(folder/'output.tsv',ndmin=2,delimiter='\t')
