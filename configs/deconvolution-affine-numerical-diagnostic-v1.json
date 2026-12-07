@@ -1,0 +1,70 @@
+{
+  "version": "deconvolution-affine-numerical-diagnostic-v1",
+  "parents": [
+    {
+      "label": "gse220605-v1",
+      "category": "deconvolution-affine-cone-native",
+      "run_id": "fixed-benchmark-affine-cone-gse220605-v1",
+      "job_id": "3641",
+      "source_commit": "1634f339d745ce18e457e74e9a0029d8829db35b",
+      "exit_code": 0,
+      "status": "job-3641-status.json",
+      "receipt": "deconvolution-affine-cone-gse220605-v1-submission.json",
+      "files": {
+        "config.json": {
+          "location": "result",
+          "size": 6631,
+          "sha256": "43c2660c30277852377142af2a7ad4705e70595908b39c00e210d898e6acc660"
+        },
+        "fit-traces.jsonl.gz": {
+          "location": "result",
+          "size": 40192,
+          "sha256": "82ad13dd5259ecceb0e341d8e88b002a5d44a84c7c10485fcf6d2d3d3008cc78"
+        },
+        "job-3641-status.json": {
+          "location": "log",
+          "size": 164,
+          "sha256": "0a72ec09365f1724e4e4e30dc7238311291f2d4702b5040b9dc2ca168447efa2"
+        },
+        "deconvolution-affine-cone-gse220605-v1-submission.json": {
+          "location": "log",
+          "size": 823,
+          "sha256": "6e0adcb29f5d36aeb0821de161b3a7dc66a7a300717d9d6b67c7286ce94d543c"
+        }
+      }
+    },
+    {
+      "label": "cellbench-prefix-v1",
+      "category": "deconvolution-affine-cone-native",
+      "run_id": "fixed-benchmark-affine-cone-cellbench-v1",
+      "job_id": "3640",
+      "source_commit": "1634f339d745ce18e457e74e9a0029d8829db35b",
+      "exit_code": 1,
+      "status": "job-3640-status.json",
+      "receipt": "deconvolution-affine-cone-cellbench-v1-submission.json",
+      "files": {
+        "config.json": {
+          "location": "result",
+          "size": 11492,
+          "sha256": "3e9888e4fdc6e3032e89f0a73e64a43bbbf17c9350829cd6a9e72e41a931845c"
+        },
+        "fit-traces.jsonl.gz": {
+          "location": "result",
+          "size": 469002,
+          "sha256": "93230eed3385eaa7453f544c142b1400462542cdcda757356c1a95800ed6c49b"
+        },
+        "job-3640-status.json": {
+          "location": "log",
+          "size": 164,
+          "sha256": "0c90262189eebcd3622f15565339cd00e6170f2bf25cb0cd525e90b4e1c0d29e"
+        },
+        "deconvolution-affine-cone-cellbench-v1-submission.json": {
+          "location": "log",
+          "size": 823,
+          "sha256": "a4cebf0e970bc9ffdb6630ebff046f4d2b04274dcdab9a718a55a700bf1c3f9d"
+        }
+      }
+    }
+  ],
+  "scope": "Frozen trace numerical failures only; zero refits or target-error selection"
+}

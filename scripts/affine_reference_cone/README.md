@@ -7,3 +7,5 @@ See [protocol](../../docs/research/deconvolution-affine-reference-cone-v1.md). T
 Flat generated artifacts use the owned persistent store and are adopted through bounded SFTP/full SHA. Native large gene arrays are stored once per source geometry; contributions are losslessly represented by saved bases and fitted coordinates, and sparse LP dual multipliers preserve every nonzero value. No real matrices are parsed or fitted locally.
 
 Unequal actual group counts across types are supported without dropping source libraries. Exact duplicate padding is numerical only, with zero pooled weight and no added profile span. Geometry/audit and completed fold/calibration checkpoints persist if a later fold fails. Failed run prefixes, statuses and receipts remain distinct from successful complete runs.
+
+`diagnose_native.py --plan configs/deconvolution-affine-numerical-diagnostic-v1.json --storage-root ... --run-id ... --expected-source ...` reads only the frozen, SHA-locked numerical traces under Slurm. It reports failed cone optimality/identification evidence without fitting, scoring target errors, or changing convergence thresholds.
