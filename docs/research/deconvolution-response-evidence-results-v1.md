@@ -63,7 +63,7 @@ I=\sqrt{\operatorname{mean}_{m,k}
 
 ## 可用于正文的结论
 
-部分原程序在独立供体中具有超过匹配随机程序的响应方向一致性；这不等于所有类型共享同一幅度。来源计数分配可预测、功能富集或部分一致性命中，都不足以单独证明bulk共同响应假设。机制推导与反例见[逐式比较](deconvolution-equation-comparison-v1.md)，原Reactome及配对表达图见[程序生物证据](deconvolution-program-evidence-results-v1.md)。固定组成机制实验将另外检验实际响应、模型内控制及失配场景，不能用本次图替代其误差曲线。
+部分原程序在独立供体中具有超过匹配随机程序的响应方向一致性；这不等于所有类型共享同一幅度。来源计数分配可预测、功能富集或部分一致性命中，都不足以单独证明bulk共同响应假设。机制推导与反例见[逐式比较](deconvolution-equation-comparison-v1.md)，原Reactome及配对表达图见[程序生物证据](deconvolution-program-evidence-results-v1.md)。另已完成[固定组成机制实验](deconvolution-fixed-rna-mechanism-results-v1.md)全部8供体及120曲线点：独立实测IFN最大强度下，计数程序误差高于严格free；不能用本次图替代该误差检验。
 
 匹配不能消除基因相关性，也没有建立基因标签可交换性。本分析比较匹配随机分组，不随机化生物条件，因此不声称严格随机化检验、跨全研究FDR控制、通路因果激活或组成改善的生物机制已获证明。训练参考在不同留出折重叠；独立配对生物单位为8位供体，不是200个比较或1000次置换。
 
