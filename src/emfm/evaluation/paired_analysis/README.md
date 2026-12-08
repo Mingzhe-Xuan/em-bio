@@ -22,6 +22,14 @@ deconvolution model or select a method/hyperparameter using evaluation truth.
 Real prediction loading, statistics and figures require the Slurm entry point.
 Raw arrays remain ignored artifacts. The underlying successful source/status/
 protocol and full artifact manifests must be checked before any array reads.
+
+`strong.py` validates the four additional DCQ task-adaptation, native weighted
+MEAD, default BLEND and BLADE full-panel RNA readout producers. The BLADE readout
+has its exact fitted-parent and source-only RNA audit hashes instead of an
+invented direct-fitting protocol. The optional `scripts/paired_analysis/strong.py`
+entry uses the unchanged statistics/units, all original folds and 2000 fixed
+prediction reweightings. Failed/inapplicable tasks remain null; this extension
+does not replace the old comparisons or the separate whole-reference refits.
 The input producer and its downstream method producers can have distinct
 protocol revisions; each hash must come from that producer's own manifest.
 Full-procedure donor bootstrap/refitting is a separate outstanding analysis.

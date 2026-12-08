@@ -1,0 +1,124 @@
+{
+  "version": "deconvolution-paired-strong-neighbors-v1",
+  "expected_folds": {
+    "kang": 16,
+    "baron": 4,
+    "cellbench": 8,
+    "gse220605": 6
+  },
+  "primary_method": "shared_count4",
+  "comparators": [
+    "dcq-positive-adaptation",
+    "mead-native-weighted",
+    "blend-default-full-rna",
+    "blade-source-panel-rna"
+  ],
+  "seed": 20261208,
+  "sensitivity_repeats": 2000,
+  "replay_tolerance": 1e-07,
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "main-cellbench": {
+      "job_id": "3665",
+      "source": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "manifest_sha256": "c16781bdcc61a3c71c708e2f9b477f9b2679eadb63823142d18a818a9d1ecc71",
+      "status_sha256": "cdedcd4e45c699b50d8321e2d6d16a90e9cce62fda077cf1779ffa74013a33ad",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs-native"
+    },
+    "main-gse220605": {
+      "job_id": "3664",
+      "source": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "manifest_sha256": "a6eda64f92dd508ebab46a28d43eceb0675f06d182530e3eb0fb4bcff4cc8edc",
+      "status_sha256": "ca06c3fef6cab3af186f3cc639c8268c375939ffe2e6665adf40d2cd46891121",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs-native"
+    },
+    "input-bundle": {
+      "job_id": "3688",
+      "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+      "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
+    },
+    "dcq-positive-adaptation": {
+      "job_id": "3734",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "manifest_sha256": "64df06c0eb80abb4f3ab9876868689e1952704edbb95a9c8d7b2b768eccc830f",
+      "status_sha256": "5cc994e73b1519ad9b829c661b86710532f1b009c56fb7ac1b832ab15050f28f",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "dcq-positive-adaptation"
+    },
+    "mead-native-weighted": {
+      "job_id": "3738",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "manifest_sha256": "c4c74af85bce49b7774d765e950fcd7f4d2f81fccbd42323af29d30200e14cf4",
+      "status_sha256": "5fe7fb4600a5324cbffdcf488f0b5c121e16be52d4c44ecdaf5660e58f2272ee",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "mead-native-weighted"
+    },
+    "blend-default-full-rna": {
+      "job_id": "3965",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "manifest_sha256": "9b3e7b77be1900223f7ff09e7b8e073f9bd519d0a5300f0024d3ec3fb810bff1",
+      "status_sha256": "be364a53bbe8b840b29001ab507b543ae490be10ffd2be8694e5f104a1e7ef27",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "blend-default-full-rna"
+    },
+    "blade-source-panel-rna": {
+      "job_id": "3966",
+      "source": "44dc70d749853dc7594a948e28b31ec2d25c39f9",
+      "manifest_sha256": "0e8278a8505d3a53870f5587de266f0a2b9e0bfba01b3559cd30ecc9267b7d13",
+      "status_sha256": "1864d08787f50a8b7aa696fb52e1183d755df6f37897b2b543a762e74e54f9b0",
+      "protocol_sha256": null,
+      "category": "external-baseline-runs",
+      "method": "blade-source-panel-rna",
+      "parent_manifest_sha256": "90b164485d91cdd33b4fea2fbd4402a21f3c3f89514881d71eb7009188376407",
+      "audit_manifest_sha256": "69b25850cfa1558133005b8c8dc917336798e61369d6110d8869d67a95ac2aa0"
+    }
+  },
+  "replay_RMSE": {
+    "shared_count4": {
+      "kang": 0.037293003941917355,
+      "baron": 0.021209843123101427,
+      "cellbench": 0.07943361381808542,
+      "gse220605": 0.016163475774545768
+    },
+    "dcq-positive-adaptation": {
+      "kang": 0.1379885515640525,
+      "baron": 0.09467293416412069,
+      "cellbench": 0.2372470780838484,
+      "gse220605": 0.12770812267897536
+    },
+    "mead-native-weighted": {
+      "kang": 0.042280017202304364,
+      "baron": 0.08623521588037453,
+      "cellbench": null,
+      "gse220605": null
+    },
+    "blend-default-full-rna": {
+      "kang": 0.07314160909554186,
+      "baron": 0.025771532623725283,
+      "cellbench": 0.08233284404500674,
+      "gse220605": 0.05785826880249219
+    },
+    "blade-source-panel-rna": {
+      "kang": 0.19225934035350103,
+      "baron": 0.07749252617324752,
+      "cellbench": null,
+      "gse220605": null
+    }
+  },
+  "scope": "Optional paired fixed-prediction sensitivity for four newly completed strong-neighbor/task-readout producers. Same original evaluation units/2000 weight draws, all failed/inapplicable tasks retained. Not full refitting, population confidence intervals, significance, or a replacement of old28comparisons."
+}
