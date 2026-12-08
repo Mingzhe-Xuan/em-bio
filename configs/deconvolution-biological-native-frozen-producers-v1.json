@@ -1,0 +1,34 @@
+{
+  "geneformer-v1": {
+    "job_id": "3903",
+    "source": "bd3ab0b993bc4b7341b6f4cb27be8712aa3ac6c0",
+    "run_id": "biological-original-native-frozen-geneformer-v1-v1",
+    "state_panel_policy": "publisher-default",
+    "manifest_sha256": "a9e27ac0dc21faa0888b563d4151936b4d6e81ac84cba4b40e1072ba07c4f359",
+    "status_sha256": "aba85bb2b692c8eed7cdc6fb452dd4a8d9db244cf03aa217c4e4b615812f8f1e"
+  },
+  "geneformer-cancer104m": {
+    "job_id": "3904",
+    "source": "bd3ab0b993bc4b7341b6f4cb27be8712aa3ac6c0",
+    "run_id": "biological-original-native-frozen-geneformer-cancer104m-v1",
+    "state_panel_policy": "publisher-default",
+    "manifest_sha256": "f6034bf5f2be2845c3ec4bdd5776c26a52279b2a0d601ff6e76a13bfb4348477",
+    "status_sha256": "f1ef64e0555382a13125392f9c2ee409399371190a5c40cfb4dd0c4407504b7e"
+  },
+  "state100m": {
+    "job_id": "3907",
+    "source": "3a53bd9bf49488c31b2a48bd78fc9bc8c36cce16",
+    "run_id": "biological-original-native-frozen-state100m-measured-panel-v1",
+    "state_panel_policy": "measured-panel-v1",
+    "manifest_sha256": "b4e4b28da780504d3664c28170c983d7055ca3b46cb01003df724759057f5209",
+    "status_sha256": "5e124d7301922cd67a9859fbb471048354c6d725ec87708410d86e1a1533b753"
+  },
+  "state600m": {
+    "job_id": "3908",
+    "source": "3a53bd9bf49488c31b2a48bd78fc9bc8c36cce16",
+    "run_id": "biological-original-native-frozen-state600m-measured-panel-v1",
+    "state_panel_policy": "measured-panel-v1",
+    "manifest_sha256": "95c4a37edc42effb84a176026364f8c2ac12d6cb3ba23cb5cf8d18d5237b76d8",
+    "status_sha256": "cf44ef77b77a4682fcaf0ff3a94d2d4663e3e7ad4e33dddf27bb5e51fe8a02d8"
+  }
+}
