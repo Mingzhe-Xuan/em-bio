@@ -9,6 +9,30 @@ from emfm.data.download import curl_chunk, download_file
 
 
 class DownloadTests(unittest.TestCase):
+    def test_native_chain_uses_authorized_route_and_retains_range_validation(self):
+        def response(command, **kwargs):
+            self.assertEqual(command[command.index('--preproxy')+1], 'socks5h://127.0.0.1:1080')
+            self.assertEqual(command[command.index('--proxy')+1], 'http://127.0.0.1:7897')
+            self.assertEqual(command[command.index('--noproxy')+1], '')
+            self.assertEqual(command[command.index('--max-time')+1], '30')
+            self.assertEqual(command[command.index('--retry')+1], '0')
+            Path(command[command.index('--dump-header')+1]).write_text(
+                'HTTP/1.1 206 OK\r\nContent-Range: bytes 4-7/8\r\n\r\n')
+            Path(command[command.index('--output')+1]).write_bytes(b'abcd')
+            return SimpleNamespace(stdout=b'206')
+        with patch('emfm.data.download.subprocess.run', side_effect=response):
+            self.assertEqual(curl_chunk('https://example.test/f',4,7,8,
+                                       max_time=30,retries=0,native_proxy_chain=True), b'abcd')
+            with self.assertRaisesRegex(ValueError, 'exact requested'):
+                curl_chunk('https://example.test/f',0,3,8,max_time=30,retries=0,native_proxy_chain=True)
+        for options in ({'direct':True}, {'resolve_addresses':['13.35.202.121']},
+                        {'proxy_url':'socks5h://127.0.0.1:1080'}):
+            with self.assertRaisesRegex(ValueError, 'Native task proxy'):
+                curl_chunk('https://example.test/f',4,7,8,native_proxy_chain=True,**options)
+        for value in (1,0,None,'true'):
+            with self.assertRaisesRegex(ValueError, 'Native task proxy'):
+                curl_chunk('https://example.test/f',4,7,8,native_proxy_chain=value)
+
     def test_explicit_loopback_proxy_preserves_exact_range_and_size_limits(self):
         budgets=[]
         def response(command, **kwargs):

@@ -18,11 +18,13 @@ def sha256_file(path):
 
 
 def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_addresses=None, proxy_url=None,
-               *,max_time=180,retries=2):
+               *,max_time=180,retries=2,native_proxy_chain=False):
     if type(max_time) is not int or max_time<1 or type(retries) is not int or not 0<=retries<=2:
         raise ValueError('Explicit positive range deadline and at most two retries required')
     if proxy_url is not None and (direct or resolve_addresses or proxy_url != 'socks5h://127.0.0.1:1080'):
         raise ValueError('Explicit task loopback SOCKS is incompatible with direct/DNS-cache transport')
+    if type(native_proxy_chain) is not bool or (native_proxy_chain and (direct or resolve_addresses or proxy_url)):
+        raise ValueError('Native task proxy chain requires a boolean and no alternate transport')
     resolve = None
     if resolve_addresses:
         parsed = urlsplit(url)
@@ -49,6 +51,9 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_ad
             command += ["--noproxy", "*"]
         if proxy_url is not None:
             command += ['--proxy',proxy_url,'--noproxy','']
+        if native_proxy_chain:
+            command += ['--preproxy','socks5h://127.0.0.1:1080',
+                        '--proxy','http://127.0.0.1:7897','--noproxy','']
         if resolve is not None:
             command += ["--resolve", resolve]
         if limit_rate is not None:

@@ -30,3 +30,11 @@ full-panel RNA readout under the explicit source retained-mass transfer
 assumption. Original coefficients, conditional predictions, native calibration
 budget and all parent failed folds remain preserved. Neither source audit nor
 real readout scoring may execute outside Slurm.
+
+For resource recovery, `recover_payloads.py --native-proxy-chain` is an optional
+transport through the same authorized SOCKS1080 then local HTTP7897 path as the
+compute-node health check. It uses curl's native `--preproxy` and `--proxy` instead
+of the Python HTTP relay. The default remains the relay. Every job still checks
+its compute-node network path, exact byte ranges, retained prefixes and complete
+publisher SHA before adopting a resource. The chosen transport is recorded in
+the producer config; a successful HEAD alone does not prove the payload transfer.

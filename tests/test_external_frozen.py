@@ -32,5 +32,6 @@ class ExternalFrozenTest(unittest.TestCase):
         env={k:v for k,v in os.environ.items() if k not in ['SLURM_JOB_ID','EMFM_JOB_SOURCE_COMMIT']}
         args=[sys.executable,'scripts/external_baselines/recover_payloads.py']
         for key in ['inventory','resource-root','storage-root','inventory-sha256','expected-source','run-id']:args+=['--'+key,'missing']
-        r=subprocess.run(args,capture_output=True,text=True,env=env)
-        self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr);self.assertNotIn('FileNotFoundError',r.stderr)
+        for extra in ([], ['--native-proxy-chain']):
+            r=subprocess.run(args+extra,capture_output=True,text=True,env=env)
+            self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr);self.assertNotIn('FileNotFoundError',r.stderr)
