@@ -132,7 +132,11 @@ $$
 
 模块按“产物与身份读取 → 程序描述/注释 → 容量适配 → 扰动生成/统一评测 → 作图”划分，各有 README 和接口。容量入口与[生物解释入口](../../scripts/program_evidence/README.md)已独立实现，原方法不变。解释模块重放原参考、来源RNA暴露、查询幅度和RNA读出，输出逐折来源热图、查询拟合偏移、Kang留出供体配对相对表达及全部基因/功能检验；注释不参与训练。背景为每数据库中原面板、源支持且唯一symbol可注释的基因；无命中检验保留，每折所有程序×数据库×条目联合BH，1000次表达量/真实来源单位检出率分层置换保持每层程序大小。跨折程序不自动对齐，Baron不制造处理轴，[配对表达的匹配随机检验](deconvolution-response-evidence-results-v1.md)已完成原8供体200项比较；技术任务解释仍未完成。
 
-Reactome官方human GMT已取得并冻结内容SHA，源地址为[官方当前导出](https://reactome.org/download/current/ReactomePathways.gmt.zip)。GMT为1,039,264字节，SHA-256为 `a9feaa3ae9bbb746422cba77a669813de627fb15b7d7478b67c8d57020ec26ae`；全部第二列稳定ID经资源格式检查为R-HSA。当前以下载时刻和完整内容SHA固定快照，未独立确认上游数字发行号；不能编造版本号。GO/KEGG资源尚未采用，模块接受已冻结、版本一致的人类symbol GMT，未实现GO祖先传播。资源下载/校验不是富集结果。实现前计划微型测试：轴错位、背景/映射、软成员非法计数、空程序、目标守恒、查询供体泄漏。真实分析、富集、重拟合和科学作图通过 Slurm；本地只代码/文档及微型合成检查。13项微型检查覆盖背景/重复ID、已知超几何概率、联合BH、分层置换、留出供体排除、原轴及查询幅度重放、失败分母、资源SHA、Slurm门禁和人工数据PDF/SVG产出；7项原源程序回归同时通过。**人工图只验证实现；现已另完成真实3764/3765的20案例与68张PDF及Reactome采用，见[结果](deconvolution-program-evidence-results-v1.md)。独立固定组成扰动和配对响应匹配比较已完成，分别见[机制结果](deconvolution-fixed-rna-mechanism-results-v1.md)与[响应结果](deconvolution-response-evidence-results-v1.md)；GO/KEGG、参考/测量扰动及技术任务解释仍待完成。** 进展与完整验收见[执行清单](appendix-b-execution-v1.md)。
+Reactome官方human GMT已取得并冻结内容SHA，源地址为[官方当前导出](https://reactome.org/download/current/ReactomePathways.gmt.zip)。GMT为1,039,264字节，SHA-256为 `a9feaa3ae9bbb746422cba77a669813de627fb15b7d7478b67c8d57020ec26ae`；全部第二列稳定ID经资源格式检查为R-HSA。当前以下载时刻和完整内容SHA固定快照，未独立确认上游数字发行号；不能编造版本号。
+
+GO人类UniProt GAF、与其声明日期一致的go-basic ontology，以及Enrichr的KEGG_2021_Human快照现已按[原始资源描述](../../configs/program-human-annotation-resources-v1.json)冻结完整字节SHA。GO声明的ontology日期为2026-07-26，GAF生成日期为2026-07-28，下载时间另记；KEGG是Enrichr整理的2021人类快照，不称为当前官方KEGG发行。新增[可选转换入口](../../scripts/program_evidence/README.md)严格匹配GO版本，仅沿is_a/part_of传播；NOT、非人类、非BP、obsolete及未知项有明示审计，不猜测基因别名。新7项人工转换测试与原15项解释测试通过，但真实GO转换与GO/KEGG富集尚未执行。三数据库分析将另用新运行名和每折联合BH家族，旧Reactome-only结果保持。
+
+资源下载/校验不是富集结果。实现前计划微型测试：轴错位、背景/映射、软成员非法计数、空程序、目标守恒、查询供体泄漏。真实分析、富集、重拟合和科学作图通过 Slurm；本地只代码/文档及微型合成检查。**人工图只验证实现；现已另完成真实3764/3765的20案例与68张PDF及Reactome采用，见[结果](deconvolution-program-evidence-results-v1.md)。独立固定组成扰动和配对响应匹配比较已完成，分别见[机制结果](deconvolution-fixed-rna-mechanism-results-v1.md)与[响应结果](deconvolution-response-evidence-results-v1.md)；GO/KEGG、参考/测量扰动及技术任务解释仍待完成。** 进展与完整验收见[执行清单](appendix-b-execution-v1.md)。
 
 ## 参考与关联
 

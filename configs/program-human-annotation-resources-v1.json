@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "species": "Homo sapiens",
+  "resources": {
+    "ontology": {
+      "file": "go-basic-2026-07-26.obo",
+      "url": "https://current.geneontology.org/ontology/go-basic.obo",
+      "downloaded_at": "2026-12-08T09:16:53.229199+00:00",
+      "size": 32227785,
+      "sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc",
+      "version": "GO ontology:2026-07-26",
+      "source_provenance": "Official GO go-basic; GAF-declared ontology version matched",
+      "hash_scope": "Frozen exact downloaded snapshot, not independently advertised publisher SHA"
+    },
+    "human_gaf": {
+      "file": "HUMAN-uniprot.gaf.gz",
+      "url": "https://current.geneontology.org/annotations/gaf/HUMAN-uniprot.gaf.gz",
+      "downloaded_at": "2026-12-08T09:08:27.960383+00:00",
+      "size": 12109254,
+      "sha256": "a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2",
+      "version": "Human UniProt GAF generated2026-07-28;GO2026-07-26",
+      "source_provenance": "Official GO human UniProt GAF/ontology",
+      "hash_scope": "Frozen exact downloaded snapshot, not independently advertised publisher SHA"
+    },
+    "kegg": {
+      "file": "KEGG_2021_Human.gmt",
+      "url": "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=KEGG_2021_Human",
+      "downloaded_at": "2026-12-08T09:08:27.961995+00:00",
+      "size": 209631,
+      "sha256": "566763b3402ee1f06612cc48b57e2a0f3f92a9a9e7d1871cc2da9f940e2d609a",
+      "version": "Enrichr KEGG_2021_Human snapshot sha256:566763b3402ee1f06612cc48b57e2a0f3f92a9a9e7d1871cc2da9f940e2d609a",
+      "source_provenance": "Enrichr-curated KEGG_2021_Human snapshot; not official latest KEGG release",
+      "hash_scope": "Frozen exact downloaded snapshot, not independently advertised publisher SHA"
+    },
+    "reactome": {
+      "file": "ReactomePathways.gmt",
+      "url": "https://reactome.org/download/current/ReactomePathways.gmt.zip",
+      "downloaded_at": "2026-12-08T05:39:53.062387+00:00",
+      "size": 1039264,
+      "sha256": "a9feaa3ae9bbb746422cba77a669813de627fb15b7d7478b67c8d57020ec26ae",
+      "version": "publisher-current-snapshot-sha256:a9feaa3ae9bbb746422cba77a669813de627fb15b7d7478b67c8d57020ec26ae",
+      "source_provenance": "Official Reactome human-pathway MSigDB-format export; all second-column stable IDs audited R-HSA",
+      "hash_scope": "Frozen official downloaded human snapshot, not independently advertised publisher SHA"
+    }
+  },
+  "scope": "Optional source-only annotation preprocessing. GO version-match and ancestor construction only in Slurm; enrichment is a separate new joint-BH analysis. Preserve all original programs and Reactome-only results."
+}

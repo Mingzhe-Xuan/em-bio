@@ -8,8 +8,14 @@ held-out paired **relative panel RNA** response, exact unique-symbol mapping,
 panel/source-supported overrepresentation and source-expression/detection
 matched label permutations. `annotations.py` accepts frozen human symbol GMTs
 with versions, URLs, retrieval dates, complete SHA and size. GO GMTs must state
-their ontology/annotation versions and upstream propagation; this module does
-not generate GO ancestor memberships or silently mix resource versions.
+their ontology/annotation versions and upstream propagation. The optional
+`go_resources.py` preparer requires GAF2.2's declared ontology date to equal
+the go-basic date. It builds human BP memberships using only `is_a` and
+`part_of`, excluding NOT, nonhuman, non-BP, obsolete and unknown annotations
+with explicit audit counts. It resolves ontology alternate IDs exactly but
+does not guess gene aliases or obsolete replacements. `regulates` does not
+make a regulator participate in the regulated process and is not propagated.
+Malformed/cyclic graphs, missing parents and cross-aspect edges fail loudly.
 
 Each fold jointly adjusts all supplied databases × programs × tested terms;
 all zero-hit tests remain in the family. The matched null preserves every
@@ -33,3 +39,12 @@ failures and matched-null diagnostics. PDF/SVG figures require Matplotlib,
 which is optional and must be provided by a verified private environment.
 All actual biological aggregation, enrichment and scientific plotting run
 under Slurm. Local tests use tiny artificial data only.
+
+`prepare_annotations` creates deterministic GO symbol GMT and a separate
+combined GO/Reactome/KEGG manifest. Raw resource bytes stay unchanged. GO uses
+official human UniProt GAF symbols with exact matching to the original feature
+symbols; absence or ambiguity remains a coverage limitation. The KEGG file is
+an Enrichr-curated 2021 human snapshot, not a current official KEGG export.
+Preparing resources is not an enrichment result. Running all three libraries
+creates a new per-case joint BH family; retain the original Reactome-only
+analysis separately and do not pool the two families' adjusted values.

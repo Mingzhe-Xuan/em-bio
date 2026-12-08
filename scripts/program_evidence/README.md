@@ -25,7 +25,9 @@ Annotation-manifest format:
 These are placeholders, not an acquired resource or successful experiment.
 All files require actual size/SHA. No online-service default background or
 unverified gene alias mapping is accepted. GO requires an appropriate frozen,
-already propagated human symbol-GMT; ontology construction is not implemented.
+already propagated human symbol-GMT. The optional `prepare_annotations.py`
+entry now constructs one from exact version-matched human GAF and go-basic
+resources, without changing the existing interpretation entry or its defaults.
 Per-case PDFs/SVGs use the original numeric labels independently, preserving
 uninformative/failed cases rather than selecting only attractive heatmaps.
 
@@ -39,3 +41,22 @@ FDR control, independent biological replicates or pathway activation is claimed.
 
 See [module](../../src/emfm/evaluation/program_evidence/README.md) and
 [analysis protocol](../../docs/research/deconvolution-biology-capacity-robustness-v1.md).
+
+Human annotation preparation requires the four exact raw resources in
+[the snapshot descriptor](../../configs/program-human-annotation-resources-v1.json)
+under an owned persistent cache. Run `prepare_annotations.py --resource-root
+<cache> --storage-root <root> --run-id <new-id> --expected-source <published-commit>`
+through the immutable Slurm launcher. The job verifies all raw sizes/SHA, the
+GAF-declared ontology version, and the graph before writing GO BP GMT, an audit,
+Reactome/KEGG copies and `annotation-manifest.json`. A new prepared cache is
+written under `cache/annotations/prepared/<run-id>`; existing attempts are never
+overwritten. Its printed manifest SHA can be passed to a separately named
+`run.py` analysis. Keep the earlier Reactome-only run and all original programs.
+
+The human GAF and matched ontology both declare 2026-07-26 for GO; retrieval
+time is separate from that ontology date. The descriptor freezes downloaded
+content hashes, rather than claiming independently advertised publisher SHA.
+This follows [GO's version guidance](https://geneontology.org/docs/download-go-annotations/)
+and uses the [human UniProt resource](https://geneontology.org/docs/download-go-annotations/downloads/).
+The [Enrichr library metadata](https://maayanlab.cloud/Enrichr/datasetStatistics)
+identifies `KEGG_2021_Human`; it does not establish a newer KEGG release.
