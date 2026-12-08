@@ -73,3 +73,5 @@ p_{dgk}(\rho)=(1-\rho)p^{\rm ctrl}_{dgk}+\rho p^{\rm stim}_{dgk},
 正式重复计时另外要求完整诊断计划及SHA：所有声明方法×两个原折逐项覆盖，完整产物/状态/源码/原输入父链验收，任何过程失败、选择变化或缺项都在重复拟合前阻止执行；原本不合格的作者求解输出保持删失，不转为有效快结果。单靠Slurm afterok依赖不足以通过该门禁。
 
 3970的State实际诊断另定位到临时目录过长：PyTorch在嵌套结果路径下创建multiprocessing监听地址时报AF_UNIX path too long，父进程等待队列。该记录不作为算法时间。新入口统一使用任务独占、UID核验的短/tmp目录（每worker路径≤60个UTF-8字节，为Python附加监听名留空间），结果/权重/检查点仍在持久目录；先通过真实State解释器的单worker CPU张量IPC软件探针，再重做相同预算诊断。该修复只改变临时路径，不改变任何方法、HPO、seed、误差容差或查询缓存规则。
+
+3973真实CPU张量IPC软件验证已通过。3974恢复后，State600M LoRA的Baron热查询与同次冷预测出现最大0.00068547差异，严格1e-4门槛失败保留。进一步核对原measured-panel collator可见每行先randperm再按表达排序，查询单独分词改变了原折的随机行上下文；LoRA原部署还直接调用native-token fraction readout，而首版计时用编码后的特征再线性读出。另设可选original-tokenizer-context模式：按相同原顺序/seed重新分词整个原折，跳过不含查询的GPU批，核对新token/权重/mask；冻结读出保持原查询批，LoRA按原native-token函数预测。冷缓存只作输入一致性断言，不提供forward数据；记录并计入整个CPU分词及查询GPU/头计算。原独立查询模式、错误记录、模型权重、预算、精度与容差均保持；四个State管线在两个原折上须单独重新通过完整热查询诊断。

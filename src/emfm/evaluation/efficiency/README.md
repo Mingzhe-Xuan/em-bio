@@ -45,3 +45,12 @@ contract and all prior strict failures are described in the measurement protocol
 local `/tmp` root. Actual torch CPU-tensor IPC is checked by the Slurm software
 probe before native profiling. Persistent output/checkpoint paths are unchanged;
 the earlier AF_UNIX failure is infrastructure evidence, not method runtime.
+
+`state_query.py` optionally replays original full-fold tokenization RNG context
+while skipping GPU encoding for source-only batches. New tokens/weights/masks
+are checked against cold inputs solely for integrity, then forwarded fresh.
+Frozen queries retain their original batch; adapted queries use the original
+native-token fraction readout. CPU tokenization/identity checks and synchronized
+query-forward/head costs are separately recorded inside total warm cost.
+This opt-in profiling adapter does not replace independent-query mode or alter
+the frozen/LoRA estimator, precision, source roles or original error tolerance.

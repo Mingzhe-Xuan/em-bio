@@ -81,3 +81,15 @@ State DataLoader in3970. Results/checkpoints remain persistent. `ipc_probe.py`
 first tests a real CPU tensor DataLoader transfer with one worker and a bounded
 timeout using the original State interpreter, in Slurm. Failed3970 and its
 unstarted dependent requests are retained; source/model budgets are unchanged.
+
+Optional layout `state_query_mode=original-tokenizer-context` preserves the
+original State tokenizer RNG row context and deployment readout. Its measured
+collator draws a permutation for every row before ranking tied expression.
+Freshly tokenizing only the query changes that context. The optional path
+retokenizes the entire original fold with the same author loader/seed/order,
+skips GPU encoding of source-only batches, and asserts that new query-batch
+tokens/weights/masks match the original cold inputs. Cached tokens serve only
+as assertions. Frozen heads retain the original native query batch; LoRA calls
+the original native-token fraction readout on fresh query tokens. Whole-fold
+CPU tokenization cost is charged and disclosed. The independent-query default,
+old failure, precision and numeric tolerance remain unchanged.

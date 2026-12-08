@@ -132,6 +132,7 @@ def main():
         'preflight_integrity_seconds_excluded':preflight_seconds,
         'validated_parents':validation,'unavailable_methods':unavailable,'methods':methods,'workloads':folds,
         'explicit_method_subset':a.methods,
+        'state_query_mode':layout.get('state_query_mode','independent-query'),
         'explicit_blade_stochastic_profile':a.blade_stochastic_profile,
         'complete_prior_diagnostic_proof':diagnostic_proof,
         'serialized_within_same_allocation':True,'evaluation_truth_loaded_by_workers':False}
@@ -158,7 +159,9 @@ def main():
         script='pipeline_worker.py' if native or method=='shared_count4' else 'statistical_worker.py'
         args=[executable,str(code/'scripts/efficiency'/script),'--input',str(prepared if native else Path(layout['input']['directory'])),
             '--item',str(item_path),'--output',str(destination),'--method',method,'--mode',mode,'--expected-source',a.expected_source]
-        if native:args+=['--case-index',str(next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))]
+        if native:
+            args+=['--case-index',str(next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))]
+            if method.startswith('state'):args+=['--state-query-mode',layout.get('state_query_mode','independent-query')]
         elif method!='shared_count4':
             for key in ['source-cache','archive-cache','rscript']:
                 value=layout.get('rscript_by_method',{}).get(method,layout['rscript']) if key=='rscript' else layout[key.replace('-','_')]

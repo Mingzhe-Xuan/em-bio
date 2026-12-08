@@ -23,11 +23,12 @@ def ridge_predictions(views,models,selections):
     return values
 
 
-def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output):
+def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,state_query_mode='independent-query'):
     if (mode not in ['cold','warm'] or adaptation not in ['frozen','lora','pseudo']
             or (adaptation=='lora' and not model.startswith('state'))
             or (adaptation=='pseudo' and not model.startswith('geneformer'))
-            or type(case_index) is not int or case_index<0):
+            or type(case_index) is not int or case_index<0
+            or state_query_mode not in ['independent-query','original-tokenizer-context']):
         raise ValueError('Original native model/adaptation and exact case seed required')
     import torch
     from emfm.models.biological_fm.encoding import BiologicalNativeEncoder
@@ -78,20 +79,30 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output):
             for view in views:
                 with np.load(fit_folder/(view+'_head.npz'),allow_pickle=False) as z:heads[view]={k:z[k].copy() for k in z.files}
     arrays={'cold_query_prediction__'+k:v.copy() for k,v in predictions.items()};calls=[{'label':'cold_query','qualified':True,'new_native_inference_called':True,'answer_cache_used':False}]
+    warm_context_audits=[]
     if mode=='warm':
         rows=task['evaluation'];query=counts[rows];ids=task['sample_ids'][rows].tolist()
         for i in range(6):
             label='warmup_query' if i==0 else 'warm_query_'+str(i)
             with recorder.stage(label):
-                live,_,_=encoder.encode(query,task['gene_ids'],ids)
-                if adaptation=='frozen':value=ridge_predictions(live,models,selections)
-                elif adaptation=='pseudo':
-                    value={view:predict_synthetic_head(live[view],h,device='cuda') for view,h in heads.items()}
-                    value['native-inner-selected']=value[selection['selected']['view']]
+                if model.startswith('state') and state_query_mode=='original-tokenizer-context':
+                    from .state_query import original_query_contexts,frozen_views,adapted_prediction
+                    contexts,context_audit=original_query_contexts(encoder,counts,task,captured);warm_context_audits.append(context_audit)
+                    from time import perf_counter
+                    torch.cuda.synchronize();query_started=perf_counter()
+                    value=(ridge_predictions(frozen_views(encoder,contexts),models,selections) if adaptation=='frozen'
+                        else {'native-inner-selected':adapted_prediction(head,contexts,budget['batch_size'])})
+                    torch.cuda.synchronize();context_audit['query_forward_and_head_seconds_cuda_synchronized']=perf_counter()-query_started
                 else:
-                    with torch.no_grad():
-                        x=torch.as_tensor(live['full'],device=head.feature_mean.device,dtype=torch.float32)
-                        value={'native-inner-selected':project_simplex_torch(head.head((x-head.feature_mean)/head.feature_scale)).cpu().numpy()}
+                    live,_,_=encoder.encode(query,task['gene_ids'],ids)
+                    if adaptation=='frozen':value=ridge_predictions(live,models,selections)
+                    elif adaptation=='pseudo':
+                        value={view:predict_synthetic_head(live[view],h,device='cuda') for view,h in heads.items()}
+                        value['native-inner-selected']=value[selection['selected']['view']]
+                    else:
+                        with torch.no_grad():
+                            x=torch.as_tensor(live['full'],device=head.feature_mean.device,dtype=torch.float32)
+                            value={'native-inner-selected':project_simplex_torch(head.head((x-head.feature_mean)/head.feature_scale)).cpu().numpy()}
             for key,prediction in value.items():
                 np.testing.assert_allclose(prediction,predictions[key],atol=1e-4,rtol=1e-4)
                 arrays[label+'_prediction__'+key]=prediction.copy()
@@ -102,6 +113,7 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output):
         'stages':recorder.records,'query_truth_loaded':False,'whole_original_fold':True,
         'native_model_loading':encoder.loading,'original_case_index':case_index,'all_fixed_views_retained':list(views),
         'independent_loader_and_native_integrity_replay_charged_in_encoding_stage':True,
+        'state_warm_query_mode':state_query_mode,'state_warm_context_audits':warm_context_audits,
         'warm_query_native_features_and_predictions_recomputed':True,'source_and_head_resident_in_warm_queries':True,
         'GPU':torch.cuda.get_device_name(0),'cuda_capability':list(torch.cuda.get_device_capability(0))}
     from .environment import runtime_versions

@@ -8,6 +8,7 @@ def main():
     for name in ['input','item','output']:p.add_argument('--'+name,type=Path,required=True)
     for name in ['method','expected-source']:p.add_argument('--'+name,required=True)
     p.add_argument('--mode',choices=['cold','warm'],required=True);p.add_argument('--case-index',type=int)
+    p.add_argument('--state-query-mode',choices=['independent-query','original-tokenizer-context'],default='independent-query')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual original-pipeline timing requires Slurm and exact submitted source')
@@ -21,7 +22,7 @@ def main():
     else:
         from emfm.evaluation.efficiency.native import run_native
         model,adaptation=a.method.split('|')
-        run_native(a.input,item,model,adaptation,a.case_index,code,mode=a.mode,output=a.output)
+        run_native(a.input,item,model,adaptation,a.case_index,code,mode=a.mode,output=a.output,state_query_mode=a.state_query_mode)
 
 
 if __name__=='__main__':main()
