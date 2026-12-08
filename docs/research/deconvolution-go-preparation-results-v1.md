@@ -11,3 +11,5 @@ GAF声明ontology版本2026-07-26，生成时间2026-07-28 19:42，与固定go-b
 后续在原20个程序案例上另行执行三数据库的联合BH家族及表达/检出率匹配置换。原Reactome-only和Reactome/KEGG结果、程序、预测及主表保持；不复制旧q值，不把三套分析拼成更显著的发现。GO结果未实际通过完整验收前，论文仍标为待完成。
 
 构建使用源码 `bc61f77bd3d0cafc4b53d0217608e2fd4682a7e4`、[原始资源清单](../../configs/program-human-annotation-resources-v1.json)及[可选准备入口](../../scripts/program_evidence/README.md)。3932完成清单SHA为 `2d3c13452831d344b3c22ce250ff09c596b5246c4f2cf1fee1695ba648ae036c`，全部产物已在服务器核验；本地采用的清单、准备审计、完成与退出记录4文件位于忽略目录 `results/native-task-records/20261209_go_preparation/3932`，均通过完整SHA。先前网络失败3789/3919及原始临时文件保留，不改写为成功。
+
+后续3933/3934已完成[原20案例三库联合分析及图形验收](deconvolution-go-reactome-kegg-results-v1.md)；准备阶段记录与原始资源保持。

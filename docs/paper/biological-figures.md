@@ -24,6 +24,8 @@ B图是类型内、面板内的相对表达，并非每细胞绝对RNA量。首�
 
 独立响应比较仅13/192项程序×类型×供体方向一致性达到匹配阈值，8项较小类型交互比较均未达到阈值；见[全供体一致性图](../../results/native-task-records/20261208_response_evidence/3779/response_coherence.pdf)和[交互残差图](../../results/native-task-records/20261208_response_evidence/3779/response_interaction.pdf)。因此不能把功能富集写成“各细胞类型共享同样的生物响应已得到验证”。
 
+另已完成[GO BP/Reactome/KEGG三库分析](../research/deconvolution-go-reactome-kegg-results-v1.md)及[首例三库功能图](../../results/native-task-records/20261209_go_reactome_kegg/3934/case0-enrichment.pdf)：86,900检验，20/20普通命中、14/20匹配支持。三库与原两库是不同校正家族，不能合并择优；六个零匹配案例及全部20张新图保留。GO的翻译、免疫及IFN注释提供功能描述，仍不改变独立响应和组成误差结论。
+
 ## 图2：程序数是表达偏移容量，不是真实通路数
 
 固定比较 (M=1,2,4,8,16)，保留主设置M4。已有四组完整图：[Kang](../../results/native-task-records/20261208_capacity_evidence/3771/capacity_evidence_kang.pdf)、[Baron](../../results/native-task-records/20261208_capacity_evidence/3771/capacity_evidence_baron.pdf)、[CellBench](../../results/native-task-records/20261208_capacity_evidence/3771/capacity_evidence_cellbench.pdf)、[GSE220605](../../results/native-task-records/20261208_capacity_evidence/3771/capacity_evidence_gse220605.pdf)。图同时报告误差、合格比例、来源分组稳定性、留出来源预测和成本，不能只画最优RMSE。
@@ -55,4 +57,4 @@ Kang/Baron/GSE的较低点误差分别位于M2/M4/M8；CellBench M8/M16只有5/8
 
 可以陈述：**计数支持的程序给表达偏移提供了一种受限的统计表示；部分程序具有功能结构，在部分任务和压力条件下有助于定量，但程序稳定性、实际响应共享程度与参考供体支持决定其适用边界。**
 
-还不能陈述：程序对应稳定真实通路、富集证明活性、共同响应已被普遍验证、所有扰动均更鲁棒，或生物图已经证明顶会级原创性。GO BP真实转换/富集、尚未采用的测量曲线及更强外部近邻继续补齐，原负面结果保留。
+还不能陈述：程序对应稳定真实通路、富集证明活性、共同响应已被普遍验证、所有扰动均更鲁棒，或生物图已经证明顶会级原创性。GO BP三库联合分析和测量曲线均已完成采用；技术程序解释及更强外部近邻仍待补，原负面结果保留。
