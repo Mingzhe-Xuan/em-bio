@@ -44,6 +44,7 @@ def main():
     baseline=json.loads(Path(plan['parents']['baseline']['protocol']).read_text());cohort=json.loads((args.baseline_input/'cohort.json').read_text())
     baron_plan=json.loads(Path(plan['parents']['pancreas']['protocol']).read_text())
     category='deconvolution-source-unit-programs' if plan.get('source_evidence_policy') or plan.get('count_program_model') else 'deconvolution-count-supported-programs'
+    if plan.get('program_capacity'):category='deconvolution-program-capacity'
     output,storage=persistent_task_output(Path.cwd(),args.storage_root,category,args.run_id,estimated_output_bytes=64*2**20,scratch_bytes=128*2**20)
     record={'source_commit':args.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'protocol':plan,'protocol_sha256':sha256_file(args.plan),'storage':storage}
     (output/'config.json').write_text(json.dumps(record,indent=2))

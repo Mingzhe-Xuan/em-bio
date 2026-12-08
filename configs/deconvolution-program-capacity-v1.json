@@ -1,0 +1,16 @@
+{
+  "version": "deconvolution-program-capacity-v1",
+  "base_protocol": "configs/deconvolution-count-supported-programs-v1.json",
+  "base_protocol_canonical_sha256": "a7e994bd7dfc1c8c238e6433c781f3f19ca5cf8153197edd393b9a4f30ea740b",
+  "program_counts": [1, 2, 4, 8, 16],
+  "expected_units": {"kang": 16, "baron": 4, "cellbench": 8, "gse220605": 6},
+  "primary_M4_RMSE": {
+    "kang": 0.03729300,
+    "baron": 0.02120984,
+    "cellbench": 0.07943361,
+    "gse220605": 0.01616348
+  },
+  "replay_tolerance": 1e-7,
+  "selection": "No outer-query or cross-benchmark selection; preserve main M4",
+  "scope": "Fixed program-count sweep only; original benchmark and full failures retained"
+}

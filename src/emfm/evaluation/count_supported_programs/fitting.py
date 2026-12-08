@@ -45,7 +45,12 @@ def fitted_partition_model(counts, labels, plan):
 
 
 def fit_case(counts, reference, method, parts, plan, *, raw_joint, allow_fractional_counts=False):
-    key = 'count_random' if method == 'shared_count_random4' else 'count' if method == 'shared_count4' else 'common' if method == 'shared_common4' else 'type'
+    aliases = plan.get('program_method_partitions', {})
+    legacy = {'shared_count_random4': 'count_random', 'shared_count4': 'count',
+              'shared_common4': 'common', 'shared_type4': 'type'}
+    if set(aliases) & set(legacy) or any(v not in {'count', 'count_random', 'common', 'type'} for v in aliases.values()):
+        raise ValueError('Optional program aliases must preserve legacy names and use known partitions')
+    key = aliases.get(method, legacy.get(method, 'type'))
     if key not in parts:
         return {'converged':False, 'status':'source_partition_ineligible', 'program_partition':key}
     fit = old_fit_case(counts, reference, 'shared_type4', {'type':parts[key]}, plan,
