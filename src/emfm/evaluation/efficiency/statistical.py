@@ -42,6 +42,10 @@ def run_provider(directory,item,method,provider_factory,*,mode,output,recorder=N
                 raw,eligible,detail,_=provider.infer(data['queries'].copy(),data['pooled_profile'],source,data['source_types'],seed,metadata)
             else:raw,eligible,detail,_=provider.infer(data['queries'].copy(),data['pooled_profile'],source,data['source_types'],seed)
             if method=='blade-source-panel-rna':
+                from .stochastic import blade_contract
+                import os
+                arrays[label+'_native_conditional']=np.asarray(raw).copy()
+                detail['timing_native_budget']=blade_contract(provider.author_root,int(os.environ.get('SLURM_CPUS_PER_TASK','0')))
                 from emfm.evaluation.external_baselines.providers import source_cpm
                 from emfm.evaluation.external_baselines.advanced import reference_moments
                 from emfm.evaluation.external_baselines.readouts import conditional_to_full_rna

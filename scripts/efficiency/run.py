@@ -8,7 +8,8 @@ def main():
     for name in ['layout','storage-root']:p.add_argument('--'+name,type=Path,required=True)
     for name in ['layout-sha256','expected-source','run-id']:p.add_argument('--'+name,required=True)
     p.add_argument('--diagnostic-only',action='store_true');p.add_argument('--diagnostic-mode',choices=['cold','warm'],default='cold')
-    p.add_argument('--methods',nargs='+');a=p.parse_args()
+    p.add_argument('--methods',nargs='+');p.add_argument('--blade-stochastic-profile',action='store_true')
+    p.add_argument('--diagnostics-plan',type=Path);p.add_argument('--diagnostics-plan-sha256');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual native efficiency comparison requires Slurm and exact source')
     import csv,hashlib,platform,subprocess,sys,time
@@ -53,6 +54,13 @@ def main():
         if d['method']!=method or d['input_manifest_sha256']!=layout['input']['manifest_sha256']:
             raise ValueError('Same method/target/original source/calibration/query parent required')
         records=json.loads((folder/'folds.json').read_text());methods.append(method)
+        if method=='blade-source-panel-rna' and a.blade_stochastic_profile:
+            audit_folder,audit_done=parent(layout['blade_rna_audit'],'external-baseline-resources')
+            if (layout['blade_rna_audit']['manifest_sha256']!=d['audit_manifest_sha256']
+                    or audit_done['input_manifest_sha256']!=layout['input']['manifest_sha256']
+                    or audit_done['source_statistics_only'] is not True or audit_done['no_evaluation_labels_read'] is not True):
+                raise ValueError('Exact complete source-only BLADE retained RNA audit required')
+            mass_audits=json.loads((audit_folder/'source-mass-audit.json').read_text())
         for item in folds:
             r=next(r for r in records if r['dataset']==item['dataset'] and r['fold']==item['fold'])
             path=folder/(item['directory']+'-predictions.npz')
@@ -60,6 +68,10 @@ def main():
                 with np.load(path,allow_pickle=False) as z:predictions={'':z['prediction'].copy()};ids=z['ids'].copy()
             else:predictions={};ids=np.asarray(item['query_ids'])
             anchors[(method,item['dataset'])]={'sample_ids':ids,'qualified':r['qualified'],'predictions':predictions}
+            if method=='blade-source-panel-rna' and a.blade_stochastic_profile:
+                matched=[r for r in mass_audits if r['dataset']==item['dataset'] and r['fold']==item['fold']]
+                if len(matched)!=1 or matched[0]['components']!=item['components']:raise ValueError('Exact original source audit type/fold axes required')
+                anchors[(method,item['dataset'])]['source_mass_audit']=matched[0]
     for model in settings['native_models']:
         for adaptation in ['frozen','lora' if model.startswith('state') else 'pseudo']:
             method=model+'|'+adaptation;category='biological-fm-native-'+adaptation
@@ -76,6 +88,30 @@ def main():
                 expected['selection']=json.loads((folder/item['directory']/'selection.json').read_text())
                 anchors[(method,item['dataset'])]=expected
     methods=method_subset(methods,a.methods)
+    if a.blade_stochastic_profile and 'blade-source-panel-rna' not in methods:raise ValueError('Explicit BLADE stochastic profile needs its actual original workload')
+    diagnostic_proof=None
+    if not a.diagnostic_only:
+        from emfm.evaluation.efficiency.diagnostics import check_coverage
+        if (a.diagnostics_plan is None or a.diagnostics_plan_sha256 is None
+                or a.diagnostics_plan.is_symlink() or not a.diagnostics_plan.resolve().is_relative_to(root/'cache/efficiency-v1')
+                or sha256_file(a.diagnostics_plan)!=a.diagnostics_plan_sha256):
+            raise ValueError('Repeated profiling requires an exact complete prior diagnostic plan')
+        plan=json.loads(a.diagnostics_plan.read_text());batches=[];proofs=[]
+        current={json.dumps(s,sort_keys=True) for s in validation}
+        for spec in plan:
+            directory,status=Path(spec['directory']),Path(spec['status'])
+            if (directory.is_symlink() or not directory.resolve().is_relative_to(root/'runs/deconvolution-efficiency')
+                    or status.is_symlink() or not status.resolve().is_relative_to(repo/'logs')):
+                raise ValueError('Owned exact diagnostic producers required')
+            manifest=sha256_file(directory/'completed.json')
+            done=validated_method_run(directory,status,spec['source'],manifest)
+            cfg=json.loads((directory/'config.json').read_text())
+            if (done['job_id']!=spec['job_id'] or cfg['protocol_sha256']!=sha256_file(code/'configs/deconvolution-efficiency-v1.json')
+                    or not {json.dumps(s,sort_keys=True) for s in cfg['validated_parents']}<=current):
+                raise ValueError('Same original source/input parents and resource protocol required')
+            batches.append((spec['methods'],cfg,json.loads((directory/'measurements.json').read_text())))
+            proofs.append({**spec,'manifest_sha256':manifest,'status_sha256':sha256_file(status)})
+        diagnostic_proof={**check_coverage(batches,methods,folds),'producers':proofs,'plan_sha256':a.diagnostics_plan_sha256}
     if int(os.environ.get('SLURM_CPUS_PER_TASK','0'))!=settings['cpus_per_task']:raise ValueError('Identical original12-worker CPU allocation required')
     if int(os.environ.get('SLURM_MEM_PER_NODE','0'))!=settings['host_memory_GiB']*1024:
         raise ValueError('Identical explicitly frozen Slurm host memory allocation required')
@@ -96,6 +132,8 @@ def main():
         'preflight_integrity_seconds_excluded':preflight_seconds,
         'validated_parents':validation,'unavailable_methods':unavailable,'methods':methods,'workloads':folds,
         'explicit_method_subset':a.methods,
+        'explicit_blade_stochastic_profile':a.blade_stochastic_profile,
+        'complete_prior_diagnostic_proof':diagnostic_proof,
         'serialized_within_same_allocation':True,'evaluation_truth_loaded_by_workers':False}
     (output/'config.json').write_text(json.dumps(record,indent=2));blocks=[]
     for method in methods:
@@ -130,8 +168,13 @@ def main():
                 report=json.loads((destination/'timings.json').read_text());row['report']=report
                 with np.load(destination/'outputs.npz',allow_pickle=False) as z:arrays={k:z[k] for k in z.files}
                 expected=anchors[(method,dataset)]
-                row['replay']=replay_outputs(report,arrays,expected,
-                    atol=settings['primary_replay_atol'] if method=='shared_count4' else settings['replay_atol'],rtol=settings['replay_rtol'])
+                if method=='blade-source-panel-rna' and a.blade_stochastic_profile:
+                    from emfm.evaluation.efficiency.stochastic import validate_blade_stochastic
+                    details={r['label']:json.loads((destination/(r['label']+'-author.json')).read_text()) for r in report['calls']}
+                    row['replay']=validate_blade_stochastic(report,arrays,expected,details)
+                else:
+                    row['replay']=replay_outputs(report,arrays,expected,
+                        atol=settings['primary_replay_atol'] if method=='shared_count4' else settings['replay_atol'],rtol=settings['replay_rtol'])
                 if native:
                     selection=json.loads((destination/'selection.json').read_text())
                     if selection_signature(selection)!=selection_signature(expected['selection']):raise ValueError('Original training-selected views and hyperparameters must replay')

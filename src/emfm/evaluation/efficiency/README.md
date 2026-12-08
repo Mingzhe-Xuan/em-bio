@@ -31,3 +31,12 @@ first-query latency. Native loader/encoding integrity replays are explicitly
 charged and marked in their own stages. Full-producer validation belongs in the
 outer controller, outside measured workers. Measurements require original
 prediction, eligibility and selection replay before acceptance.
+
+`stochastic.py` provides an explicit BLADE-only source/default-budget/identity/
+qualification/RNA-transfer validator for its original parallel random starts.
+It preserves original conditional RNA outputs and compares them to the pinned
+source-mass audit. It never claims numeric replay or modifies the author RNG.
+Strict replay remains the default for every pipeline. `diagnostics.py` requires
+complete, nonoverlapping prior warm-diagnostic method/query coverage before
+formal repetitions; original unqualified results remain censored. The optional
+contract and all prior strict failures are described in the measurement protocol.

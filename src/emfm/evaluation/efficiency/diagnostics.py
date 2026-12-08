@@ -1,0 +1,31 @@
+"""Complete predeclared diagnostic coverage before repeated profiling."""
+
+
+def check_coverage(batches,methods,workloads):
+    if not methods or len(set(methods))!=len(methods):raise ValueError('Unique full requested timing method coverage required')
+    expected={(m,w['dataset'],w['fold']) for m in methods for w in workloads};seen=set();censored=[]
+    for scope,config,rows in batches:
+        if (len(scope)!=len(set(scope)) or not set(scope)<=set(methods) or config.get('diagnostic_only') is not True
+                or config.get('diagnostic_mode')!='warm' or config['workloads']!=workloads
+                or not set(scope)<=set(config['methods'])):
+            raise ValueError('Exact prior full-workload warm diagnostic and declared method scope required')
+        selected=[r for r in rows if r['method'] in scope]
+        required={(m,w['dataset'],w['fold']) for m in scope for w in workloads}
+        keys=[(r['method'],r['dataset'],r['fold']) for r in selected]
+        if len(keys)!=len(set(keys)) or set(keys)!=required or seen&set(keys):
+            raise ValueError('Every declared method/query diagnostic exactly once, no successful subset allowed')
+        for row,key in zip(selected,keys):
+            replay=row.get('replay',{})
+            if not row['process']['complete'] or row.get('mode')!='warm':raise ValueError('Every full diagnostic process must complete')
+            stochastic=(key[0]=='blade-source-panel-rna' and config.get('explicit_blade_stochastic_profile') is True
+                and replay.get('stochastic_contract_and_RNA_readout_verified') is True)
+            if not (replay.get('prediction_replay_passed') is True or stochastic):
+                raise ValueError('Numerical replay or explicit source-verified BLADE stochastic contract required')
+            if row.get('replay_error'):raise ValueError('No ignored selection/replay failure allowed')
+            if not row['accepted']:
+                if replay.get('original_qualified') is not False:raise ValueError('Qualified diagnostic cannot be replaced by a failed timing')
+                censored.append(key)
+        seen.update(keys)
+    if seen!=expected:raise ValueError('All predeclared timing methods and both original folds must be covered')
+    return {'complete_declared_diagnostic_coverage':True,'method_query_pairs':len(seen),
+        'original_unqualified_pairs_to_remain_censored':censored,'successful_subset_used':False}

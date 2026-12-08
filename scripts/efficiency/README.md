@@ -54,3 +54,22 @@ diagnostics are retained and cannot enter valid timing summaries.
 `--diagnostic-mode warm` additionally tests resident fresh-query encoding and
 all five warm outputs while still retaining a single source fit and the first
 query. It remains a diagnostic, with no five-cold-process median.
+
+Repeated profiling requires an exact `--diagnostics-plan` and SHA. The gate
+verifies complete original input/source parents, full diagnostic artifacts,
+both fixed workloads and every declared method once. Missing/failed replay or
+changed selection blocks repeated profiling; originally unqualified solver
+outputs remain explicitly censored. An afterok dependency alone is insufficient.
+
+`--blade-stochastic-profile` is a separate, opt-in validator for the unchanged
+author BLADE stochastic pipeline. Strict numerical replay and its failed records
+remain unchanged. The pinned Framework runs 162 default grid fits and 10 final
+restarts; its parallel BLADE_job calls Optimize, whose Gamma initialization has
+no per-task seed argument. Exact repeated predictions cannot be assumed.
+The optional profile instead requires exact source SHA/defaults/12 workers,
+every native call qualified, identical IDs, finite full simplexes and exact
+conditional-to-full-panel RNA transfer against the independently pinned source
+audit. It records distance from original predictions and within-block variation,
+with no exact-replay or population-CI claim. Every other method retains strict
+numeric replay. A new stochastic-contract warm diagnostic precedes its formal
+five-cold/five-warm measurements; old strict failures are never relabeled.
