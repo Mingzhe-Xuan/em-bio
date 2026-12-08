@@ -11,7 +11,7 @@
   "primary_replay_atol": 0.0000001,
   "per_process_timeout_seconds": 14400,
   "cpus_per_task": 12,
-  "host_memory_GiB": 64,
+  "host_memory_GiB": 48,
   "gpu_count": 1,
   "statistical_methods": ["emixed-rna", "dwls-author-python", "dwls-mean-cpm", "epic", "epic-variance", "mead-core", "rna-sieve", "dcq-positive-adaptation", "mead-native-weighted", "blend-emmap-full-rna", "blend-default-full-rna", "blade-source-panel-rna", "bayesprism-full-rna"],
   "native_models": ["state100m", "state600m", "geneformer-v1", "geneformer-cancer104m"],

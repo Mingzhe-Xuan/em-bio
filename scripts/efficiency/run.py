@@ -74,10 +74,13 @@ def main():
                 expected['selection']=json.loads((folder/item['directory']/'selection.json').read_text())
                 anchors[(method,item['dataset'])]=expected
     if int(os.environ.get('SLURM_CPUS_PER_TASK','0'))!=settings['cpus_per_task']:raise ValueError('Identical original12-worker CPU allocation required')
+    if int(os.environ.get('SLURM_MEM_PER_NODE','0'))!=settings['host_memory_GiB']*1024:
+        raise ValueError('Identical explicitly frozen Slurm host memory allocation required')
     preflight_seconds=time.perf_counter()-started
     output,storage=persistent_task_output(repo,a.storage_root,'deconvolution-efficiency',a.run_id,estimated_output_bytes=16*2**30,scratch_bytes=2**30)
     hardware={'hostname':platform.node(),'platform':platform.platform(),'cpu_affinity':sorted(os.sched_getaffinity(0)),
         'Slurm_CPUS_PER_TASK':os.environ['SLURM_CPUS_PER_TASK'],'controller_python':sys.version,
+        'Slurm_MEM_PER_NODE_MiB':int(os.environ['SLURM_MEM_PER_NODE']),
         'thread_limits':{n:os.environ.get(n) for n in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']},
         'concurrent_jobs_at_start':subprocess.check_output(['squeue','-h','-w',platform.node(),'-o','%A %T %C %j'],text=True),
         'lscpu':subprocess.check_output(['lscpu'],text=True),
