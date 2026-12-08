@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 import numpy as np
 import pandas as pd
 from scipy import sparse
@@ -188,6 +189,8 @@ class EvidenceIOTests(unittest.TestCase):
         from emfm.evaluation.program_evidence.figures import plot
         from emfm.evaluation.paired_analysis.study import write_rows
         c,a,au,f,d,s,db=tiny_case()
+        db={'tiny':{str(i)+' / '+'A very long biological pathway label with additional mechanistic details '*3:
+                    set('ABCD') for i in range(12)}}
         result=describe_case(c,a,'case0',au,f,d,s,db)
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
@@ -196,12 +199,39 @@ class EvidenceIOTests(unittest.TestCase):
             for name in ['source_response','query_amplitudes','heldout_response','enrichment_all']:
                 write_rows(root/(name+'.tsv'),[{**identity,**r} for r in result[name]])
             before={p.name:p.read_bytes() for p in root.glob('*.tsv')}
-            paths=plot(root)
+            with warnings.catch_warnings():
+                warnings.filterwarnings('error',message='.*[Ll]ayout.*',category=UserWarning)
+                paths=plot(root)
             self.assertEqual(len(paths),8)
             for name in paths:
                 data=(root/name).read_bytes()
                 self.assertTrue(data.startswith(b'%PDF') if name.endswith('.pdf') else b'<svg' in data)
             self.assertEqual(before,{p.name:p.read_bytes() for p in root.glob('*.tsv')})
+
+    def test_summary_does_not_create_cross_fold_inference(self):
+        from emfm.evaluation.program_evidence.summary import summarize
+        from emfm.evaluation.paired_analysis.study import write_rows
+        c,a,au,f,d,s,db=tiny_case();result=describe_case(c,a,'case0',au,f,d,s,db)
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);out=root/'report';out.mkdir()
+            identity={k:c[k] for k in ['dataset','case_id','donor','condition']}
+            (root/'case_evidence.json').write_text(json.dumps([{**identity,'program_sizes':result['program_sizes']}]))
+            for name in ['program_gene_mapping','heldout_response','enrichment_all']:
+                write_rows(root/(name+'.tsv'),[{**identity,**r} for r in result[name]])
+            before=(root/'enrichment_all.tsv').read_bytes()
+            report=summarize(root,out)
+            self.assertEqual(report['qualified_cases'],1);self.assertEqual(report['heldout_paired_donors'],1)
+            self.assertEqual(report['total_program_term_tests'],4)
+            self.assertFalse(report['new_pvalues_or_model_refits']);self.assertFalse(report['across_fold_FDR_control_claim'])
+            self.assertEqual(before,(root/'enrichment_all.tsv').read_bytes())
+
+    def test_replot_cli_requires_slurm(self):
+        env=os.environ.copy();env.pop('SLURM_JOB_ID',None);env.pop('EMFM_JOB_SOURCE_COMMIT',None)
+        command=[sys.executable,'scripts/program_evidence/replot.py','--parent','absent','--status','absent',
+                 '--parent-source','x','--parent-manifest-sha256','x','--storage-root','absent',
+                 '--run-id','x','--expected-source','x']
+        r=subprocess.run(command,env=env,capture_output=True,text=True)
+        self.assertNotEqual(r.returncode,0);self.assertIn('require Slurm',r.stderr)
 
 
 if __name__ == '__main__':

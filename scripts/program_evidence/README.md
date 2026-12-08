@@ -29,5 +29,13 @@ already propagated human symbol-GMT; ontology construction is not implemented.
 Per-case PDFs/SVGs use the original numeric labels independently, preserving
 uninformative/failed cases rather than selecting only attractive heatmaps.
 
+`replot.py` validates a successful exact parent and all artifact SHAs, copies
+the scientific tables byte-for-byte to a separate result directory, and repairs
+figure layout without repeating enrichment or model fitting. Its descriptive
+report counts fold-wise ORA/matched-null BH discoveries at 0.05, retains every
+program, and reports annotation coverage. Cross-fold recurrence is descriptive:
+references overlap and numeric program labels are not aligned. No across-fold
+FDR control, independent biological replicates or pathway activation is claimed.
+
 See [module](../../src/emfm/evaluation/program_evidence/README.md) and
 [analysis protocol](../../docs/research/deconvolution-biology-capacity-robustness-v1.md).

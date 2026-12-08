@@ -1,6 +1,7 @@
 """Standard plotting of separately identified folds; no pooled program IDs."""
 import csv
 import json
+import textwrap
 from pathlib import Path
 import numpy as np
 
@@ -55,14 +56,21 @@ def plot(output):
                 term=r['database'],r['term']
                 if term in display:
                     values[int(r['program']),display.index(term)]=-np.log10(max(float(r['q_ORA']),1e-300))
-            fig,ax=plt.subplots(figsize=(9,6))
-            artist=ax.imshow(values,aspect='auto',cmap='viridis',vmin=0)
-            ax.set_xticks(np.arange(len(display)))
-            ax.set_xticklabels([d+' / '+t for d,t in display],rotation=70,ha='right',fontsize=6)
-            ax.set_yticks(np.arange(len(values)));ax.set_yticklabels(['P'+str(i) for i in range(len(values))])
-            ax.set_title(case['dataset']+' / '+case['case_id']+'\nAnnotation overrepresentation; top 12 terms for display only',fontsize=10)
-            fig.colorbar(artist,ax=ax,label='-log10 joint-family ORA q; all terms retained in TSV')
-            fig.tight_layout()
+            matched=np.zeros_like(values)
+            for r in terms:
+                term=r['database'],r['term']
+                if term in display:
+                    matched[int(r['program']),display.index(term)]=-np.log10(max(float(r['q_expression_matched']),1e-300))
+            fig,axes=plt.subplots(1,2,figsize=(14,max(6,len(display)*.55)),sharey=True,layout='constrained')
+            upper=max(float(values.max()),float(matched.max()),1.)
+            names=[textwrap.fill(d+' / '+t,width=64,break_long_words=False) for d,t in display]
+            for ax,matrix,title in zip(axes,[values,matched],['Overrepresentation','Expression/detection-matched null']):
+                artist=ax.imshow(matrix.T,aspect='auto',cmap='viridis',vmin=0,vmax=upper)
+                ax.set_xticks(np.arange(len(values)));ax.set_xticklabels(['P'+str(i) for i in range(len(values))])
+                ax.set_yticks(np.arange(len(display)));ax.set_yticklabels(names,fontsize=7)
+                ax.set_title(title,fontsize=10)
+            fig.suptitle(case['dataset']+' / '+case['case_id']+'\nTop 12 ORA terms for display only; full adjusted families retained',fontsize=10)
+            fig.colorbar(artist,ax=axes,label='-log10 joint-family q; zero color does not establish absence of function')
             for ext in ('pdf','svg'):
                 path=output/('case'+str(index)+'-enrichment.'+ext);fig.savefig(path);files.append(path.name)
             plt.close(fig)
