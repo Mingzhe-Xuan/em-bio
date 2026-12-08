@@ -1,4 +1,4 @@
-import os,subprocess,sys,tempfile,unittest
+import ast,os,subprocess,sys,tempfile,unittest,types
 from pathlib import Path
 import numpy as np
 from emfm.models.biological_fm.evaluation import score_original_cases
@@ -67,6 +67,23 @@ class BiologicalNativeEvaluationTests(unittest.TestCase):
         for key in ['producers','runs-root','original-input','original-status','storage-root','run-id','expected-source']:args.extend(['--'+key,'absent'])
         r=subprocess.run(args,env=env,capture_output=True,text=True);self.assertNotEqual(r.returncode,0)
         self.assertIn('requires Slurm',r.stderr);self.assertNotIn('FileNotFoundError',r.stderr)
+
+    def test_actual_evaluator_reservation_obeys_owned_workspace_contract(self):
+        from unittest.mock import patch
+        import test_persistent_workspace as existing
+        from emfm.infrastructure.persistent_workspace import persistent_task_output
+        script=Path(__file__).resolve().parents[1]/'scripts/biological_fm/score_frozen.py'
+        calls=[n for n in ast.walk(ast.parse(script.read_text())) if isinstance(n,ast.Call)
+               and isinstance(n.func,ast.Name) and n.func.id=='persistent_task_output']
+        self.assertEqual(len(calls),1)
+        kwargs={k.arg:eval(compile(ast.Expression(k.value),str(script),'eval'),{'__builtins__':{}},{}) for k in calls[0].keywords}
+        fixture=existing.PersistentWorkspaceTests('test_exact_owned_root_actual_filesystem_budget_and_exclusive_output')
+        fixture.setUp()
+        try:
+            with patch('shutil.disk_usage',return_value=types.SimpleNamespace(free=2**40)):
+                output,record=persistent_task_output(fixture.repo,fixture.root,'tiny-evaluation','tiny',**kwargs)
+            self.assertTrue(output.is_dir());self.assertGreaterEqual(record['scratch_bytes'],64*2**20)
+        finally:fixture.doCleanups()
 
 
 if __name__=='__main__':unittest.main()

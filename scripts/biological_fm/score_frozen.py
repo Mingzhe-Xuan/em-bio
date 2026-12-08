@@ -44,7 +44,7 @@ def main():
             raise ValueError('Exact disclosed native input compatibility policy required')
         accepted[model]=(folder,json.loads((folder/'index.json').read_text()))
     output,storage=persistent_task_output(Path.cwd(),a.storage_root,'biological-fm-native-frozen-evaluation',a.run_id,
-        estimated_output_bytes=2**20,scratch_bytes=2**20)
+        estimated_output_bytes=2**20)
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'producers':spec,
             'producer_plan_sha256':sha256_file(plan),'original_input_manifest_sha256':parent['manifest_sha256'],'storage':storage}
     (output/'config.json').write_text(json.dumps(record,indent=2));rows=[];metrics=[]
