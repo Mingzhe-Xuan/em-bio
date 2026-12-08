@@ -62,3 +62,11 @@ uses all2-width/3-checkpoint head candidates. Whole-donor inner validation and
 zero extra mixture labels remain explicit. The persistent output category is
 `biological-fm-native-pseudo`; native loading/replay and every saved head must
 pass before separate read-only scoring can adopt the result.
+
+`score_adapted.py` waits for a committed exact producer plan for all four fully
+completed adaptations. Supply that plan, the common persistent `--runs-root`,
+the unchanged original3688 input/status, storage, run and exact source. All
+four complete20-case producers must pass full SHA, budget, parent and per-case
+replay gates before truth loading. It performs no fitting or reselection and
+retains every fixed/native-selected readout in a separate persistent
+`biological-fm-native-adapted-evaluation` run.

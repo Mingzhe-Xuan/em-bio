@@ -62,3 +62,10 @@ shares and original biological targets are panel RNA/read shares, with identity
 conversion and no additional real mixture or cell-fraction labels. Actual
 validation remains source-only pure donor labels. Synthesis is technical
 reference sampling, not independent biology or experimental mixtures.
+
+`adapted_evaluation.py` accepts complete20-case adapted producers only, with
+exact source/status/artifact hashes, original budgets and prepared/native
+parents. Diagnostics and frozen readouts cannot substitute for adaptation.
+Every case must retain all37 LoRA checkpoints or1024 pseudo rows and all native
+view/head candidates, plus saved checkpoint replay. Query truth is only read
+by a separate scorer after all four producers pass these checks.
