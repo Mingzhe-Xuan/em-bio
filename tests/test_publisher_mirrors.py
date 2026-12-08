@@ -36,8 +36,8 @@ class PublisherMirrorTests(unittest.TestCase):
         from unittest.mock import patch
         script=Path('scripts/external_baselines/recover_payloads.py').absolute()
         spec=importlib.util.spec_from_file_location('tiny_mirror_recovery',script);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-        for corrupt in [False,True]:
-            with self.subTest(corrupt=corrupt),tempfile.TemporaryDirectory() as d:
+        for corrupt,http1 in [(c,h) for c in [False,True] for h in [False,True]]:
+            with self.subTest(corrupt=corrupt,http1=http1),tempfile.TemporaryDirectory() as d:
                 root=Path(d);store=root/'cache/external-baselines/r';store.mkdir(parents=True);output=root/'output';output.mkdir()
                 payload=b'01234567';sha=hashlib.sha256(payload).hexdigest()
                 manifest={'publisher_hashes_verified':True,'files':{'a.deb':{'size':8,'sha256':sha,
@@ -46,10 +46,13 @@ class PublisherMirrorTests(unittest.TestCase):
                 prefix=store/'a.deb.sftp-partial';prefix.write_bytes(payload[:3])
                 def fetch(url,start,end,total,**kwargs):
                     self.assertEqual(url,UBUNTU_MIRRORS[0]+'pool/universe/r/a.deb');self.assertEqual((start,end,total),(3,7,8))
-                    self.assertEqual(kwargs['proxy_url'],'socks5h://127.0.0.1:1080');return b'wrong' if corrupt else payload[start:end+1]
+                    self.assertEqual(kwargs['proxy_url'],'socks5h://127.0.0.1:1080')
+                    self.assertEqual(kwargs.get('http1_only',False),http1)
+                    return b'wrong' if corrupt else payload[start:end+1]
                 argv=['recover','--inventory',str(path),'--inventory-sha256',hashlib.sha256(original).hexdigest(),
                     '--resource-root',str(store),'--storage-root',str(root),'--expected-source','a'*40,'--run-id','tiny',
                     '--direct-socks','--ubuntu-mirror',UBUNTU_MIRRORS[0]]
+                if http1:argv.append('--http1-only')
                 with patch.dict(os.environ,{'SLURM_JOB_ID':'tiny','EMFM_JOB_SOURCE_COMMIT':'a'*40}),patch('sys.argv',argv),\
                      patch('emfm.infrastructure.persistent_workspace.persistent_task_output',return_value=(output,{})),\
                      patch('emfm.infrastructure.external_baselines.resources.network_health',return_value={'http_status':'200'}),\
@@ -62,6 +65,7 @@ class PublisherMirrorTests(unittest.TestCase):
                         module.main();self.assertEqual((store/'a.deb').read_bytes(),payload)
                         self.assertEqual((store/'resource-manifest.json').read_bytes(),original)
                         self.assertEqual(json.loads((output/'completed.json').read_text())['ubuntu_mirror'],UBUNTU_MIRRORS[0])
+                        self.assertEqual(json.loads((output/'completed.json').read_text()).get('http1_only',False),http1)
                 self.assertEqual(prefix.read_bytes(),payload[:3]);self.assertEqual(path.read_bytes(),original)
 
 

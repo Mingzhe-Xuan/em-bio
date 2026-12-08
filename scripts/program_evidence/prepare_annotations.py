@@ -10,9 +10,14 @@ def main():
     for flag in ['resource-root','storage-root']:p.add_argument('--'+flag,type=Path,required=True)
     for flag in ['expected-source','run-id']:p.add_argument('--'+flag,required=True)
     p.add_argument('--acquire-missing',action='store_true')
+    p.add_argument('--chunk-bytes',type=int,default=2**20)
+    p.add_argument('--range-seconds',type=int,default=60)
+    p.add_argument('--http1-only',action='store_true')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual annotation graph construction requires Slurm and exact submitted source')
+    if not 1<=a.chunk_bytes<=2**20 or not 1<=a.range_seconds<=120:
+        p.error('Finite annotation ranges at most 1 MiB and 120 seconds required')
     from emfm.data.download import sha256_file
     from emfm.evaluation.program_evidence.go_resources import prepare_annotations
     from emfm.evaluation.program_evidence.annotations import frozen_annotations
@@ -36,8 +41,9 @@ def main():
             raise ValueError('Safe immutable raw resource members required')
         if not q.exists() and a.acquire_missing:
             if health is None:health=network_health(attempts=3,direct_socks=True)
-            download_file(item['url'],q,item['size'],item['sha256'],chunk_bytes=2**20,
-                fetch=lambda url,start,end,total:curl_chunk(url,start,end,total,proxy_url='socks5h://127.0.0.1:1080',max_time=60,retries=1))
+            download_file(item['url'],q,item['size'],item['sha256'],chunk_bytes=a.chunk_bytes,
+                fetch=lambda url,start,end,total:curl_chunk(url,start,end,total,proxy_url='socks5h://127.0.0.1:1080',
+                    max_time=a.range_seconds,retries=1,**({'http1_only':True} if a.http1_only else {})))
         if q.stat().st_size!=item['size'] or sha256_file(q)!=item['sha256']:
             raise ValueError('Every exact full-size raw annotation SHA required')
         paths[key]=q
@@ -45,6 +51,8 @@ def main():
         estimated_output_bytes=64*2**20,scratch_bytes=512*2**20)
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'raw_manifest_sha256':sha256_file(plan),'storage':storage,
             'acquire_missing':a.acquire_missing,'network_health':health,'snapshot_hashes_are_not_independently_advertised_publisher_hashes':True}
+    if a.http1_only:record['http1_only']=True
+    if a.acquire_missing:record.update(chunk_bytes=a.chunk_bytes,range_seconds=a.range_seconds)
     (output/'config.json').write_text(json.dumps(record,indent=2))
     prepared=output/'prepared';manifest,audit=prepare_annotations(paths,spec['resources'],prepared)
     cache=root/'cache'/'annotations'/'prepared'/a.run_id

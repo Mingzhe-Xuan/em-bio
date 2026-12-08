@@ -18,7 +18,9 @@ def sha256_file(path):
 
 
 def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_addresses=None, proxy_url=None,
-               *,max_time=180,retries=2,native_proxy_chain=False):
+               *,max_time=180,retries=2,native_proxy_chain=False,http1_only=False):
+    if type(http1_only) is not bool:
+        raise ValueError('Explicit boolean HTTP/1.1 transport option required')
     if type(max_time) is not int or max_time<1 or type(retries) is not int or not 0<=retries<=2:
         raise ValueError('Explicit positive range deadline and at most two retries required')
     if proxy_url is not None and (direct or resolve_addresses or proxy_url != 'socks5h://127.0.0.1:1080'):
@@ -47,6 +49,8 @@ def curl_chunk(url, start, end, total, limit_rate=None, direct=False, resolve_ad
                    "--range", f"{start}-{end}", "--max-filesize", str(end - start + 1),
                    "--dump-header", str(header), "--output", str(body),
                    "--write-out", "%{http_code}"]
+        if http1_only:
+            command += ['--http1.1']
         if direct:
             command += ["--noproxy", "*"]
         if proxy_url is not None:

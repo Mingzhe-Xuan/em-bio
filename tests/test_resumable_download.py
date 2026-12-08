@@ -9,6 +9,23 @@ from emfm.data.download import curl_chunk, download_file
 
 
 class DownloadTests(unittest.TestCase):
+    def test_optional_http1_keeps_default_negotiation_and_all_range_checks(self):
+        for flag in [False,True]:
+            def response(command, **kwargs):
+                self.assertEqual('--http1.1' in command,flag)
+                self.assertIn(command[command.index('--range')+1],['4-7','0-3'])
+                self.assertEqual(command[command.index('--max-filesize')+1],'4')
+                Path(command[command.index('--dump-header')+1]).write_text('HTTP/1.1 206 OK\r\nContent-Range: bytes 4-7/8\r\n\r\n')
+                Path(command[command.index('--output')+1]).write_bytes(b'abcd')
+                return SimpleNamespace(stdout=b'206')
+            with patch('emfm.data.download.subprocess.run',side_effect=response):
+                self.assertEqual(curl_chunk('https://example.test/f',4,7,8,http1_only=flag),b'abcd')
+                with self.assertRaisesRegex(ValueError,'exact requested'):
+                    curl_chunk('https://example.test/f',0,3,8,http1_only=flag)
+        for flag in [1,0,None,'true']:
+            with self.assertRaisesRegex(ValueError,'boolean HTTP'):
+                curl_chunk('https://example.test/f',4,7,8,http1_only=flag)
+
     def test_native_chain_uses_authorized_route_and_retains_range_validation(self):
         def response(command, **kwargs):
             self.assertEqual(command[command.index('--preproxy')+1], 'socks5h://127.0.0.1:1080')

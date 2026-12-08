@@ -14,6 +14,7 @@ def main():
     p.add_argument('--range-retries',type=int,default=0)
     p.add_argument('--network-health-attempts',type=int,default=1,choices=(1,2,3))
     p.add_argument('--ubuntu-mirror',help='Optional approved HTTPS transport mirror; original inventory and all publisher hashes remain unchanged')
+    p.add_argument('--http1-only',action='store_true',help='Explicit HTTP/1.1 transport for paths with HTTP/2 framing failures')
     transport=p.add_mutually_exclusive_group()
     transport.add_argument('--native-proxy-chain',action='store_true')
     transport.add_argument('--direct-socks',action='store_true')
@@ -37,6 +38,7 @@ def main():
             'max_bytes':a.max_bytes,'chunk_bytes':a.chunk_bytes,'range_seconds':a.range_seconds,'range_retries':a.range_retries,
             'native_proxy_chain':a.native_proxy_chain,'direct_socks':a.direct_socks,'network_health_attempts':a.network_health_attempts,'storage':storage}
     if a.ubuntu_mirror is not None:record['ubuntu_mirror']=a.ubuntu_mirror
+    if a.http1_only:record['http1_only']=True
     (output/'config.json').write_text(json.dumps(record,indent=2))
     health=network_health(attempts=a.network_health_attempts,**({'direct_socks':True} if a.direct_socks else {}))
     (output/'network-health.json').write_text(json.dumps(health,indent=2))
@@ -65,6 +67,7 @@ def main():
                 end=min(item['size'],offset+a.chunk_bytes,offset+a.max_bytes-used)-1
                 b=curl_chunk(resource_request_url(item['publisher_url'],a.ubuntu_mirror),offset,end,item['size'],max_time=a.range_seconds,
                              retries=a.range_retries,native_proxy_chain=a.native_proxy_chain,
+                             **({'http1_only':True} if a.http1_only else {}),
                              **({'proxy_url':'socks5h://127.0.0.1:1080'} if a.direct_socks else {}))
                 with temporary.open('ab') as stream:stream.write(b)
                 offset+=len(b);used+=len(b)

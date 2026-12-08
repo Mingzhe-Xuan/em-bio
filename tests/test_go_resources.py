@@ -140,8 +140,8 @@ class GOResourceTests(unittest.TestCase):
         entry=Path('scripts/program_evidence/prepare_annotations.py').absolute()
         spec=importlib.util.spec_from_file_location('tiny_go_prepare',entry)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-        for acquire,corrupt in [(False,False),(True,False),(True,True)]:
-            with self.subTest(acquire=acquire,corrupt=corrupt),tempfile.TemporaryDirectory() as directory:
+        for acquire,corrupt,http1 in [(False,False,False),(True,False,False),(True,True,False),(True,False,True),(True,True,True)]:
+            with self.subTest(acquire=acquire,corrupt=corrupt,http1=http1),tempfile.TemporaryDirectory() as directory:
                 root=Path(directory);obo,gaf=write_inputs(root,[gaf_row()])
                 sources={'ontology':obo,'human_gaf':gaf}
                 for key in ['reactome','kegg']:
@@ -156,8 +156,11 @@ class GOResourceTests(unittest.TestCase):
                 output=root/'output';output.mkdir()
                 args=['prepare','--raw-manifest',str(plan),'--resource-root',str(cache),'--storage-root',str(root),
                       '--expected-source','a'*40,'--run-id','unit']+(['--acquire-missing'] if acquire else [])
+                if http1:args+=['--http1-only','--chunk-bytes','64','--range-seconds','45']
                 def fetch(url,start,end,total,**kwargs):
-                    self.assertEqual(kwargs,{'proxy_url':'socks5h://127.0.0.1:1080','max_time':60,'retries':1})
+                    expected={'proxy_url':'socks5h://127.0.0.1:1080','max_time':45 if http1 else 60,'retries':1}
+                    if http1:expected['http1_only']=True;self.assertLessEqual(end-start+1,64)
+                    self.assertEqual(kwargs,expected)
                     data=payload[url.rsplit('/',1)[1]];self.assertEqual(total,len(data))
                     return b'x'*(end-start+1) if corrupt else data[start:end+1]
                 with patch.dict(os.environ,{'SLURM_JOB_ID':'tiny','EMFM_JOB_SOURCE_COMMIT':'a'*40}), \
@@ -175,10 +178,12 @@ class GOResourceTests(unittest.TestCase):
                         self.assertTrue((cache/(obo.name+'.partial')).exists())
                         self.assertFalse((output/'completed.json').exists())
                     else:
-                        module.main();self.assertEqual(request.call_count,2)
+                        module.main()
+                        self.assertEqual(request.call_count,sum((len(payload[k])+63)//64 for k in ['ontology','human_gaf']) if http1 else 2)
                         done=json.loads((output/'completed.json').read_text())
                         self.assertTrue(done['complete']);self.assertTrue(done['acquire_missing'])
                         self.assertEqual(done['ontology_version'],'2026-07-26')
+                        self.assertEqual(done.get('http1_only',False),http1)
                         manifest=Path(done['cache'])/'annotation-manifest.json'
                         self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(),done['annotation_manifest_sha256'])
                         self.assertTrue((output/'GO_BP-human-propagated.gmt').exists())

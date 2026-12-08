@@ -69,3 +69,9 @@ complete size/SHA before any annotation parsing. Existing mismatched files
 fail without overwrite. These pins identify retrieved snapshots; they are
 not advertised publisher hashes. Preparation cannot silently replace an
 upstream resource if its current URL has changed content.
+
+For diagnosed HTTP/2 framing failures, `--http1-only` explicitly requests
+HTTP/1.1; default protocol negotiation is preserved. `--chunk-bytes` and
+`--range-seconds` bound optional acquisition ranges (defaults 1 MiB/60 seconds,
+maximum 1 MiB/120 seconds). Retained prefixes and full resource SHA checks
+remain mandatory. Resource acquisition and GO construction still run in Slurm.

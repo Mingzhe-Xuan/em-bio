@@ -54,6 +54,11 @@ original inventory and all publisher SHA/size/version pins; the completed
 resource manifest is byte-identical to that original inventory. Default URLs,
 transport choices and every prefix/full-file check remain available unchanged.
 
+`--http1-only` explicitly requests HTTP/1.1 when a resource path has a diagnosed
+HTTP/2 framing failure. Default negotiation is unchanged. Use the existing
+range size/deadline options for bounded requests; no truncated body can extend
+a verified prefix and full publisher hashes are still required for adoption.
+
 `run.py --method bayesprism-full-rna` is a separate optional full original-panel
 RNA readout of the unchanged default BayesPrism pipeline. Preserve the legacy
 `bayesprism` run and use a new run ID. The native selected gene IDs/final theta,
