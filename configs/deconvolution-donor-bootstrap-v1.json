@@ -1,0 +1,83 @@
+{
+  "version": "deconvolution-donor-bootstrap-v1",
+  "primary_method": "shared_count4",
+  "methods": [
+    "shared_count4",
+    "emixed-rna"
+  ],
+  "pilot_repeats": 200,
+  "seed": 20261209,
+  "minimum_training_donors": 2,
+  "replay_tolerance": 1e-07,
+  "datasets": {
+    "kang": {
+      "donors": [
+        "101",
+        "1015",
+        "1016",
+        "1039",
+        "107",
+        "1244",
+        "1256",
+        "1488"
+      ],
+      "conditions_per_donor": 2,
+      "conditions": [
+        "ctrl",
+        "stim"
+      ]
+    },
+    "baron": {
+      "donors": [
+        "human1",
+        "human2",
+        "human3",
+        "human4"
+      ],
+      "conditions_per_donor": 1,
+      "conditions": null
+    }
+  },
+  "model_plan": "configs/deconvolution-count-supported-programs-v1.json",
+  "model_plan_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+  "author_manifest": "configs/emixed-source-v1.json",
+  "author_manifest_sha256": "e6e94462bdf84a5c0874b826252ab42b7e69d284a9cb5a37aa36800943bac9af",
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "input-bundle": {
+      "job_id": "3688",
+      "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+      "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
+    },
+    "emixed-rna": {
+      "job_id": "3690",
+      "source": "ea2cbcc3a6aa9d55a87c574dbf4871f2fabc4baa",
+      "manifest_sha256": "1e28fd8458c0f31f9b70880a5c4f06b22b35978adbd4c0eb9b54448d208f4f23",
+      "status_sha256": "c8583c4df989ad5b576b6703eb6de338f5ddba558349f9296302f05af1f6e122",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "emixed-rna"
+    }
+  },
+  "replay_RMSE": {
+    "kang": {
+      "shared_count4": 0.037293003941917355,
+      "emixed-rna": 0.06166151751578245
+    },
+    "baron": {
+      "shared_count4": 0.021209843123101427,
+      "emixed-rna": 0.029245594625254813
+    }
+  },
+  "scope": "Optional global original-donor paired empirical bootstrap with unchanged M4/reference/author refits conditional on original panels and development choices. All query identity copies excluded, repeat copies not independent donors. Retain all unsupported and failed draws.200-draw pilot is not a nominal population confidence interval or coverage guarantee. No main-table replacement or successful-subset quantiles."
+}
