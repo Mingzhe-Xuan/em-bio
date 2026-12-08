@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "parent": {
+    "package": "libnvidia-compute-580",
+    "package_version": "580.178.04-0ubuntu0.22.04.1",
+    "size": 60010442,
+    "sha256": "de37b454a2f63c30c7cae3eef7e506356e4654706963029246d45b6b341025c7",
+    "kernel_driver": "580.178.04"
+  },
+  "prefix": {
+    "size": 11534336,
+    "sha256": "270815c5568a52d2265d68673e371201547e77309a556914f1e18b428a573856"
+  },
+  "data_member": {
+    "name": "data.tar.zst",
+    "offset": 1456,
+    "declared_size": 60008985
+  },
+  "library": {
+    "member": "usr/lib/x86_64-linux-gnu/libcuda.so.580.178.04",
+    "tar_offset": 4608,
+    "tar_data_offset": 5120,
+    "name": "libcuda.so.580.178.04",
+    "size": 96284520,
+    "sha256": "dcdf334aeb177c95b3385b797c9b871d03a287895713c6d107f79096b0985aa9"
+  },
+  "gzip": {
+    "name": "libcuda.so.580.178.04.gz",
+    "size": 15689157,
+    "sha256": "d1aefca0e00a5d86ca1a0f8a27266f3eabe82faed6cace0a77a678453457c400",
+    "compresslevel": 6,
+    "header_hex": "1f8b080000000000000a"
+  },
+  "scope": "Optional reconstruction of exact selected ELF from a full-SHA-pinned canonical package prefix; not complete package validation. Original whole parent verified locally before provenance derivation; all target raw and canonical gzip hashes mandatory."
+}
