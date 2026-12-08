@@ -19,3 +19,10 @@ paired-unit figures. Use an environment with existing NumPy; `--plots` also need
 Matplotlib. This entry point computes frozen-prediction sensitivity only.
 Full global donor-cluster resampling with source/program/calibration refitting
 remains a separate experiment, not an alternative label for these quantiles.
+
+The optional `--plan configs/deconvolution-paired-analysis-rnasieve-v1.json`
+adds the complete original RNA-Sieve producer (job3732) to these same comparisons.
+It preserves all twelve original comparisons, seeds, repeat counts and weights;
+the complete design is then sixteen comparisons. Add its named parent to LAYOUT.
+The original default plan is unchanged. `--plots` exports the paired descriptive
+unit errors; it does not turn fixed-prediction quantiles into confidence intervals.

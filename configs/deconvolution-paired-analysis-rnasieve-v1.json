@@ -1,0 +1,122 @@
+{
+  "version": "deconvolution-paired-analysis-rnasieve-v1",
+  "expected_folds": {
+    "kang": 16,
+    "baron": 4,
+    "cellbench": 8,
+    "gse220605": 6
+  },
+  "primary_method": "shared_count4",
+  "comparators": [
+    "emixed-rna",
+    "dwls-author-python",
+    "dwls-mean-cpm",
+    "rna-sieve"
+  ],
+  "seed": 20261208,
+  "sensitivity_repeats": 2000,
+  "replay_tolerance": 1e-07,
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "main-cellbench": {
+      "job_id": "3665",
+      "source": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "manifest_sha256": "c16781bdcc61a3c71c708e2f9b477f9b2679eadb63823142d18a818a9d1ecc71",
+      "status_sha256": "cdedcd4e45c699b50d8321e2d6d16a90e9cce62fda077cf1779ffa74013a33ad",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs-native"
+    },
+    "main-gse220605": {
+      "job_id": "3664",
+      "source": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "manifest_sha256": "a6eda64f92dd508ebab46a28d43eceb0675f06d182530e3eb0fb4bcff4cc8edc",
+      "status_sha256": "ca06c3fef6cab3af186f3cc639c8268c375939ffe2e6665adf40d2cd46891121",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs-native"
+    },
+    "emixed-rna": {
+      "job_id": "3690",
+      "source": "ea2cbcc3a6aa9d55a87c574dbf4871f2fabc4baa",
+      "manifest_sha256": "1e28fd8458c0f31f9b70880a5c4f06b22b35978adbd4c0eb9b54448d208f4f23",
+      "status_sha256": "c8583c4df989ad5b576b6703eb6de338f5ddba558349f9296302f05af1f6e122",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "emixed-rna"
+    },
+    "dwls-author-python": {
+      "job_id": "3691",
+      "source": "ea2cbcc3a6aa9d55a87c574dbf4871f2fabc4baa",
+      "manifest_sha256": "c7a89756626a38eb5a33837754958f9598e63acefb035384a2d1d8161e575f0e",
+      "status_sha256": "7b2190c9957f1956931dbc4782e2166c018b05e7c29a70f445ec7af793419311",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "dwls-author-python"
+    },
+    "dwls-mean-cpm": {
+      "job_id": "3692",
+      "source": "ea2cbcc3a6aa9d55a87c574dbf4871f2fabc4baa",
+      "manifest_sha256": "b10cf9d482acad0181ea717b2741dcb7d484fc5551d42fc1862367c953d88ffa",
+      "status_sha256": "09e4c31940a4afca6275e34b4d8a5f603ca884de5357a96ed75b93e09de3c68b",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "dwls-mean-cpm"
+    },
+    "input-bundle": {
+      "job_id": "3688",
+      "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+      "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
+    },
+    "rna-sieve": {
+      "job_id": "3732",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "manifest_sha256": "840054a5262431138ae47acc9de6f605e8760ee182c55d8d4e60ce335c835fa3",
+      "status_sha256": "9789c0e8e4b253d80fb554b28cc6a8f0d5639286b79a41ff0f1b56ba6f7c7fb9",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "rna-sieve"
+    }
+  },
+  "replay_RMSE": {
+    "shared_count4": {
+      "kang": 0.037293003941917355,
+      "baron": 0.021209843123101427,
+      "cellbench": 0.07943361381808542,
+      "gse220605": 0.016163475774545768
+    },
+    "emixed-rna": {
+      "kang": 0.06166151751578245,
+      "baron": 0.029245594625254813,
+      "cellbench": 0.07663665739339234,
+      "gse220605": 0.019979659896483124
+    },
+    "dwls-author-python": {
+      "kang": 0.04647305440915026,
+      "baron": 0.03641690111545276,
+      "cellbench": 0.0882508628952234,
+      "gse220605": 0.039033941299613545
+    },
+    "dwls-mean-cpm": {
+      "kang": 0.05039633854086254,
+      "baron": 0.038058115298326936,
+      "cellbench": 0.0899800783346364,
+      "gse220605": 0.03887735176320897
+    },
+    "rna-sieve": {
+      "kang": 0.035725388608118344,
+      "baron": 0.042120456434213645,
+      "cellbench": 0.08867677291358853,
+      "gse220605": 0.025810514608238213
+    }
+  },
+  "scope": "Original weights/identities, paired fixed-prediction effects/influence and sensitivity only. No nominal population CI, equivalence, new biological replication or full-procedure refitting claimed."
+}

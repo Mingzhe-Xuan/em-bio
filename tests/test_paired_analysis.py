@@ -76,6 +76,26 @@ def tiny_originals(root):
 
 
 class PairedStatisticsTests(unittest.TestCase):
+    def test_optional_rnasieve_extension_preserves_original_analysis(self):
+        original = json.loads(Path('configs/deconvolution-paired-analysis-v1.json').read_text())
+        extended = json.loads(Path('configs/deconvolution-paired-analysis-rnasieve-v1.json').read_text())
+        self.assertEqual(extended['comparators'], original['comparators'] + ['rna-sieve'])
+        # Adding a comparator must not select a different weighting, seed or repeat budget.
+        back = deepcopy(extended)
+        back['version'] = original['version']
+        back['comparators'].remove('rna-sieve')
+        del back['parents']['rna-sieve'], back['replay_RMSE']['rna-sieve']
+        self.assertEqual(back, original)
+        parent = extended['parents']['rna-sieve']
+        self.assertEqual(parent['job_id'], '3732')
+        self.assertEqual(parent['manifest_sha256'],
+                         '840054a5262431138ae47acc9de6f605e8760ee182c55d8d4e60ce335c835fa3')
+        self.assertEqual(parent['status_sha256'],
+                         '9789c0e8e4b253d80fb554b28cc6a8f0d5639286b79a41ff0f1b56ba6f7c7fb9')
+        self.assertEqual(parent['protocol_sha256'], original['parents']['emixed-rna']['protocol_sha256'])
+        self.assertNotEqual(parent['protocol_sha256'], original['parents']['input-bundle']['protocol_sha256'])
+        self.assertEqual(set(extended['replay_RMSE']['rna-sieve']), set(original['expected_folds']))
+
     def test_macro_rmse_is_root_of_weighted_mse_not_mean_of_roots(self):
         result = pair_summary([0., .04], [.01, .01], [.75, .25], ['a', 'b'], repeats=50, seed=7)
         self.assertAlmostEqual(result['RMSE_a'], .1)
