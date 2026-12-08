@@ -1,0 +1,21 @@
+# Original-unit paired error analysis
+
+Submit `run.py --layout LAYOUT.json --layout-sha256 SHA --storage-root ROOT
+--run-id UNIQUE --expected-source COMMIT [--plots]` through the immutable Slurm
+snapshot launcher. The frozen plan pins original count-program biology/native
+producers, original four-dataset input bundle and complete EMixed/two DWLS runs.
+LAYOUT maps those named parents to owned run directories and durable job statuses;
+it contains paths only, not replacement scientific settings.
+
+Every producer's source/job/protocol/status and complete artifact SHA is checked
+before prediction arrays are read. The score replay uses the existing1e-7
+tolerance. Expected16/4/8/6folds and exact sample/type/target identities must match;
+all failures remain explicit. Calibration is already included in predictions
+and is not refit or retuned by this analysis.
+
+Outputs: paired sample/unit TSV, delta MSE and delta RMSE JSON, identity audit,
+complete failure summary, sensitivity assumptions/seeds and optional PNG/SVG
+paired-unit figures. Use an environment with existing NumPy; `--plots` also needs
+Matplotlib. This entry point computes frozen-prediction sensitivity only.
+Full global donor-cluster resampling with source/program/calibration refitting
+remains a separate experiment, not an alternative label for these quantiles.
