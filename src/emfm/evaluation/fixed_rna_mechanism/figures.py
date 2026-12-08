@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 
 
-def plot_curves(output):
+def plot_curves(output,*,x_label='Expression perturbation strength'):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -24,7 +24,7 @@ def plot_curves(output):
         axes[0].set_ylabel('Donor macro RMSE (RNA contribution)');axes[0].set_ylim(bottom=0)
         axes[1].set_ylabel('Paired MSE increment from own zero anchor');axes[1].axhline(0,color='gray',linewidth=.8)
         for ax in axes:
-            ax.set_xlabel('Expression perturbation strength');ax.grid(alpha=.2)
+            ax.set_xlabel(x_label);ax.grid(alpha=.2)
         axes[0].legend(fontsize=7)
         fig.suptitle(scenario.replace('_',' ')+'\nComplete points require '+str(summary['independent_donors'])+
                      ' whole donors; missing points are failures; noise draws are not donors',fontsize=10)

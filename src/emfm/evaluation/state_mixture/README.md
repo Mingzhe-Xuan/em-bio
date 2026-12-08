@@ -22,3 +22,10 @@ See the [protocol](../../../../docs/research/deconvolution-completion-evidence-v
 and [entry point](../../../../scripts/state_mixture/README.md). This is conditional
 semisynthetic evidence from the same development cohort, not a physical bulk or
 new independent donor cohort.
+
+`summary.summarize_state_mixture` additionally validates the full donor/state/
+noise/method design and invariant type RNA quotas. It reports complete five-point
+trapezoidal MSE/excess-MSE areas and prediction L1 drift from each method's own
+paired zero-state prediction. Any missing required point leaves an area null.
+The cell-half log-response Pearson values use all original panel genes and are
+descriptive measurement agreement, not program validation or population tests.
