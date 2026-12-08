@@ -1,0 +1,30 @@
+{
+  "state100m": {
+    "job_id": "3913",
+    "source": "678daf55b9e70c1c90be9729f1d74e1b6ade563b",
+    "run_id": "biological-original-lora-state100m-all-v1",
+    "manifest_sha256": "6a30c398375f094400afa8d5260486685da28a721a073f7a4e077bf0364b73f3",
+    "status_sha256": "7986656344e03e2f6ad8109a1db993f6e9c4aaa08cf9da3b272dafd1d184a82a"
+  },
+  "state600m": {
+    "job_id": "3914",
+    "source": "ca7646ec44a8f7824246d9d57e7a8f3e1debea87",
+    "run_id": "biological-original-lora-state600m-all-v1",
+    "manifest_sha256": "d8900a14262467061aadfcacd61eab365ce68560f29a250f764212617540dbb3",
+    "status_sha256": "23a1209246020c21f8d5d014e53bb531ad9e596fcae02eedaf69f5dcaec68d0f"
+  },
+  "geneformer-v1": {
+    "job_id": "3915",
+    "source": "ca7646ec44a8f7824246d9d57e7a8f3e1debea87",
+    "run_id": "biological-original-pseudo-geneformer-v1-all-v1",
+    "manifest_sha256": "2ec0574209e5635069f14806a6f477d205a4c7d460953eab7db58d505e87ff6d",
+    "status_sha256": "8b18433e84fcf3aa84e34648c3eec4eb4547e714a322a02ecedb83a84ba5fbae"
+  },
+  "geneformer-cancer104m": {
+    "job_id": "3916",
+    "source": "ca7646ec44a8f7824246d9d57e7a8f3e1debea87",
+    "run_id": "biological-original-pseudo-geneformer-cancer104m-all-v1",
+    "manifest_sha256": "4887f598d3a8cc50bfcbb2a741fbda0d600ca358fa70aac5af9180a3e4e63bb6",
+    "status_sha256": "bbd678ee844043b11228c8a312f7021db502b4e809371fbc64966c9a1ae60366"
+  }
+}
