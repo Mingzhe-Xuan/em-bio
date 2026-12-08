@@ -22,6 +22,18 @@ def method_subset(methods,requested):
     return [m for m in methods if m in requested]
 
 
+def worker_temp_path(root,position):
+    path=PurePosixPath(root)
+    if (not path.is_absolute() or PurePosixPath('/tmp') not in path.parents
+            or not path.name.startswith('emfm-e-') or '..' in path.parts
+            or type(position) is not int or not 0<=position<100000):
+        raise ValueError('Unique owned short /tmp/emfm-e- root and literal trial index required')
+    value=str(path/('t'+str(position).zfill(4)))
+    # Python appends pymp/listener names before binding an AF_UNIX socket.
+    if len(value.encode('utf-8'))>60:raise ValueError('Worker TMPDIR must leave room for multiprocessing socket names')
+    return value
+
+
 def runtime_versions():
     packages={}
     for name in ['numpy','scipy','pandas','torch','transformers','scikit-learn','joblib','cvxpy','state','geneformer']:

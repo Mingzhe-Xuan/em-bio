@@ -12,14 +12,14 @@ def main():
     p.add_argument('--diagnostics-plan',type=Path);p.add_argument('--diagnostics-plan-sha256');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual native efficiency comparison requires Slurm and exact source')
-    import csv,hashlib,platform,subprocess,sys,time
+    import csv,hashlib,platform,subprocess,sys,time,tempfile
     import numpy as np
     from emfm.data.download import sha256_file
     from emfm.data.biological_fm.cache import load_prepared
     from emfm.evaluation.external_baselines.io import validated_bundle,validated_method_run
     from emfm.evaluation.efficiency.telemetry import measure_process
     from emfm.evaluation.efficiency.comparison import first_original_folds,replay_outputs,selection_signature,summarize_timings
-    from emfm.evaluation.efficiency.environment import worker_environment,method_subset
+    from emfm.evaluation.efficiency.environment import worker_environment,method_subset,worker_temp_path
     from emfm.infrastructure.persistent_workspace import validated_persistent_root,persistent_task_output
     code=Path(__file__).resolve().parents[2];repo=Path.cwd();root=validated_persistent_root(repo,a.storage_root)
     settings=json.loads((code/'configs/deconvolution-efficiency-v1.json').read_text())
@@ -135,6 +135,10 @@ def main():
         'explicit_blade_stochastic_profile':a.blade_stochastic_profile,
         'complete_prior_diagnostic_proof':diagnostic_proof,
         'serialized_within_same_allocation':True,'evaluation_truth_loaded_by_workers':False}
+    scratch=tempfile.TemporaryDirectory(prefix='emfm-e-'+os.environ['SLURM_JOB_ID']+'-',dir='/tmp')
+    if Path(scratch.name).is_symlink() or Path(scratch.name).stat().st_uid!=os.getuid():raise ValueError('Only task-owned local IPC scratch allowed')
+    record['worker_scratch']={'root':scratch.name,'purpose':'Short local TMPDIR for multiprocessing IPC, not result/checkpoint storage',
+        'maximum_worker_TMPDIR_UTF8_bytes':60,'persistent_results_unchanged':True}
     (output/'config.json').write_text(json.dumps(record,indent=2));blocks=[]
     for method in methods:
         for item in folds:
@@ -159,7 +163,7 @@ def main():
             for key in ['source-cache','archive-cache','rscript']:
                 value=layout.get('rscript_by_method',{}).get(method,layout['rscript']) if key=='rscript' else layout[key.replace('-','_')]
                 args+=['--'+key,value]
-        env=os.environ.copy();temporary=trial/'temporary';temporary.mkdir();env['TMPDIR']=str(temporary)
+        env=os.environ.copy();temporary=Path(worker_temp_path(scratch.name,position));temporary.mkdir(mode=0o700);env['TMPDIR']=str(temporary)
         env['R_MAKEVARS_USER']=layout['r_makevars']
         run=measure_process(args,stdout=trial/'stdout.txt',stderr=trial/'stderr.txt',timeout=settings['per_process_timeout_seconds'],env=env,cwd=repo)
         row=dict(method=method,dataset=dataset,fold=item['fold'],mode=mode,repeat=repeat,trial=trial.name,process=run,accepted=False)
@@ -189,6 +193,7 @@ def main():
     (output/'summary.json').write_text(json.dumps(summary,indent=2))
     (output/'completed.json').write_text(json.dumps({**record,'complete':True,'artifacts':{
         q.relative_to(output).as_posix():{'size':q.stat().st_size,'sha256':sha256_file(q)} for q in output.rglob('*') if q.is_file()}},indent=2))
+    scratch.cleanup()
     print(json.dumps({'output':str(output),'summary':summary}),flush=True)
 
 

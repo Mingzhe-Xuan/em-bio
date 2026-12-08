@@ -73,3 +73,11 @@ audit. It records distance from original predictions and within-block variation,
 with no exact-replay or population-CI claim. Every other method retains strict
 numeric replay. A new stochastic-contract warm diagnostic precedes its formal
 five-cold/five-warm measurements; old strict failures are never relabeled.
+
+IPC scratch uses a unique task-owned `/tmp/emfm-e-<job>-<random>/tNNNN` with a
+60-byte UTF-8 path budget. Python appends its own multiprocessing listener paths;
+a deep persistent run/trial TMPDIR caused actual AF_UNIX failures and a waiting
+State DataLoader in3970. Results/checkpoints remain persistent. `ipc_probe.py`
+first tests a real CPU tensor DataLoader transfer with one worker and a bounded
+timeout using the original State interpreter, in Slurm. Failed3970 and its
+unstarted dependent requests are retained; source/model budgets are unchanged.
