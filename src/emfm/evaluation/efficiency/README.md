@@ -54,3 +54,12 @@ native-token fraction readout. CPU tokenization/identity checks and synchronized
 query-forward/head costs are separately recorded inside total warm cost.
 This opt-in profiling adapter does not replace independent-query mode or alter
 the frozen/LoRA estimator, precision, source roles or original error tolerance.
+
+`reporting.py` verifies the entire randomized formal design before producing
+complete-group timing tables. It suppresses every summary for a method/workload
+with any invalid repetition. Same-query accuracy is scored only after fitting,
+using the training-selected native readout; it is not the full benchmark macro
+RMSE. Technical timing ranges are not population confidence intervals. Fixed
+native views share one pipeline cost and BLADE's explicit stochastic contract
+is labeled separately. The read-only Slurm collector audits all producer files
+and never runs new estimator fits.
