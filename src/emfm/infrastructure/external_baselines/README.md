@@ -21,6 +21,9 @@ check by default. An explicit budget of at most three attempts records each
 failed status and error before a later success; exhaustion raises before any
 payload request. This accommodates transient CONNECT timeouts without treating
 a listening port or an earlier successful range as current network health.
+`direct_socks=True` optionally checks the same dedicated SOCKS1080 holder
+without the second HTTP7897 proxy. This uses native SOCKS remote DNS and the
+same TLS/HTTP200 requirement and deadlines. The original chain is the default.
 
 Package extraction, R relocation, author package installation, sourceCpp and
 namespace checks run in Slurm. Package versions, checksums, installation output

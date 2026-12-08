@@ -48,5 +48,16 @@ class NetworkHealthBudgetTests(unittest.TestCase):
                 with self.assertRaises(ValueError):network_health(attempts=value)
         run.assert_not_called()
 
+    def test_direct_socks_health_has_no_second_proxy_and_preserves_exact_deadlines(self):
+        with patch('emfm.infrastructure.external_baselines.resources.subprocess.run',return_value=reply()) as run:
+            result=network_health(direct_socks=True)
+        command=run.call_args.args[0]
+        self.assertEqual(command[:3],['curl','--proxy','socks5h://127.0.0.1:1080'])
+        self.assertNotIn('--preproxy',command);self.assertNotIn('http://127.0.0.1:7897',command)
+        self.assertEqual(command[command.index('--connect-timeout')+1],'10')
+        self.assertEqual(command[command.index('--max-time')+1],'25')
+        self.assertEqual(command[-1],'https://github.com/');self.assertTrue(result['direct_socks'])
+        with self.assertRaises(ValueError):network_health(direct_socks='true')
+
 
 if __name__=='__main__':unittest.main()

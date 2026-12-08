@@ -41,6 +41,11 @@ the producer config; a successful HEAD alone does not prove the payload transfer
 `--network-health-attempts {1,2,3}` optionally budgets up to three fresh compute
 health checks, recording every attempt. Its default remains one; no timeout,
 TLS requirement, byte-range check or publisher checksum is relaxed.
+`--direct-socks` is a separate optional transport through that same dedicated
+SOCKS1080 holder without HTTP7897. It is exclusive with `--native-proxy-chain`,
+uses a matching fresh direct-SOCKS compute-node health check, and never starts
+the HTTP relay. All exact-range and full publisher SHA checks are unchanged;
+the original relay/chain defaults remain available for comparison.
 
 `run.py --method bayesprism-full-rna` is a separate optional full original-panel
 RNA readout of the unchanged default BayesPrism pipeline. Preserve the legacy

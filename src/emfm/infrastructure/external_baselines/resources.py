@@ -52,19 +52,21 @@ def ensure_venv(target,kind):
     return target
 
 
-def network_health(*,attempts=1):
+def network_health(*,attempts=1,direct_socks=False):
     if type(attempts) is not int or not 1<=attempts<=3:
         raise ValueError('One to three explicit compute-node health attempts required')
+    if type(direct_socks) is not bool:raise ValueError('Explicit boolean direct-SOCKS transport required')
     cmd=['curl','--preproxy','socks5h://127.0.0.1:1080','--proxy','http://127.0.0.1:7897',
          '--head','--fail','--silent','--show-error','--connect-timeout','10','--max-time','25',
          '--output','/dev/null','--write-out','%{http_code}','https://github.com/']
+    if direct_socks:cmd=['curl','--proxy','socks5h://127.0.0.1:1080',*cmd[5:]]
     history=[]
     for _ in range(attempts):
         r=subprocess.run(cmd,capture_output=True,text=True)
         history.append({'returncode':r.returncode,'http_status':r.stdout.strip(),'stderr':r.stderr[-500:]})
         if not r.returncode and r.stdout.strip()=='200':
             return {'command':cmd,'http_status':r.stdout.strip(),'compute_node_path_verified':True,
-                    'attempt_budget':attempts,'attempts':history}
+                    'attempt_budget':attempts,'attempts':history,'direct_socks':direct_socks}
     raise RuntimeError('Compute-node proxy path unavailable after bounded health attempts: '+json.dumps(history))
 
 
