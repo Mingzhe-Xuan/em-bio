@@ -104,4 +104,6 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output):
         'independent_loader_and_native_integrity_replay_charged_in_encoding_stage':True,
         'warm_query_native_features_and_predictions_recomputed':True,'source_and_head_resident_in_warm_queries':True,
         'GPU':torch.cuda.get_device_name(0),'cuda_capability':list(torch.cuda.get_device_capability(0))}
+    from .environment import runtime_versions
+    report['runtime_versions']=runtime_versions()
     (output/'timings.json').write_text(json.dumps(report,indent=2));return report

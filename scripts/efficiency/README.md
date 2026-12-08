@@ -41,3 +41,16 @@ mode performs one cold replay per method/workload and cannot produce five-run
 efficiency summaries. Models/inputs are downloaded; OS page caches are not
 flushed. Fixed-view readouts share one complete pipeline/HPO cost. The two
 workloads do not represent total costs of the four accuracy benchmarks.
+
+The optional layout maps `native_python_by_model`, `statistical_python_by_method`
+and `rscript_by_method` retain each original successful environment. Interpreter
+paths remain literal, including virtual-environment symlinks. State and
+Geneformer have different original environments; their shared Python interface
+does not make one family's environment suitable for the other. Each measured
+worker records its actual interpreter/package versions. `--methods` explicitly
+records a recovery/additional-producer subset in configuration and schedule;
+it never represents completion of methods outside that batch. Previous failed
+diagnostics are retained and cannot enter valid timing summaries.
+`--diagnostic-mode warm` additionally tests resident fresh-query encoding and
+all five warm outputs while still retaining a single source fit and the first
+query. It remains a diagnostic, with no five-cold-process median.

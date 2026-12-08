@@ -7,7 +7,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['layout','storage-root']:p.add_argument('--'+name,type=Path,required=True)
     for name in ['layout-sha256','expected-source','run-id']:p.add_argument('--'+name,required=True)
-    p.add_argument('--diagnostic-only',action='store_true');a=p.parse_args()
+    p.add_argument('--diagnostic-only',action='store_true');p.add_argument('--diagnostic-mode',choices=['cold','warm'],default='cold')
+    p.add_argument('--methods',nargs='+');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual native efficiency comparison requires Slurm and exact source')
     import csv,hashlib,platform,subprocess,sys,time
@@ -17,6 +18,7 @@ def main():
     from emfm.evaluation.external_baselines.io import validated_bundle,validated_method_run
     from emfm.evaluation.efficiency.telemetry import measure_process
     from emfm.evaluation.efficiency.comparison import first_original_folds,replay_outputs,selection_signature,summarize_timings
+    from emfm.evaluation.efficiency.environment import worker_environment,method_subset
     from emfm.infrastructure.persistent_workspace import validated_persistent_root,persistent_task_output
     code=Path(__file__).resolve().parents[2];repo=Path.cwd();root=validated_persistent_root(repo,a.storage_root)
     settings=json.loads((code/'configs/deconvolution-efficiency-v1.json').read_text())
@@ -73,6 +75,7 @@ def main():
                         'predictions':{k:z[k].copy() for k in z.files if k!='sample_ids'}}
                 expected['selection']=json.loads((folder/item['directory']/'selection.json').read_text())
                 anchors[(method,item['dataset'])]=expected
+    methods=method_subset(methods,a.methods)
     if int(os.environ.get('SLURM_CPUS_PER_TASK','0'))!=settings['cpus_per_task']:raise ValueError('Identical original12-worker CPU allocation required')
     if int(os.environ.get('SLURM_MEM_PER_NODE','0'))!=settings['host_memory_GiB']*1024:
         raise ValueError('Identical explicitly frozen Slurm host memory allocation required')
@@ -89,14 +92,18 @@ def main():
     (output/'hardware.json').write_text(json.dumps(hardware,indent=2))
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'storage':storage,
         'protocol_sha256':sha256_file(code/'configs/deconvolution-efficiency-v1.json'),'layout_sha256':a.layout_sha256,
-        'diagnostic_only':a.diagnostic_only,'preflight_integrity_seconds_excluded':preflight_seconds,
+        'diagnostic_only':a.diagnostic_only,'diagnostic_mode':a.diagnostic_mode if a.diagnostic_only else None,
+        'preflight_integrity_seconds_excluded':preflight_seconds,
         'validated_parents':validation,'unavailable_methods':unavailable,'methods':methods,'workloads':folds,
+        'explicit_method_subset':a.methods,
         'serialized_within_same_allocation':True,'evaluation_truth_loaded_by_workers':False}
     (output/'config.json').write_text(json.dumps(record,indent=2));blocks=[]
     for method in methods:
         for item in folds:
-            for repeat in range(1 if a.diagnostic_only else settings['cold_repeats']):blocks.append((method,item,'cold',repeat))
-            if not a.diagnostic_only:blocks.append((method,item,'warm',0))
+            if a.diagnostic_only:blocks.append((method,item,a.diagnostic_mode,0))
+            else:
+                for repeat in range(settings['cold_repeats']):blocks.append((method,item,'cold',repeat))
+                blocks.append((method,item,'warm',0))
     np.random.default_rng(settings['random_order_seed']).shuffle(blocks)
     (output/'schedule.json').write_text(json.dumps([dict(method=m,dataset=i['dataset'],fold=i['fold'],mode=mode,repeat=r) for m,i,mode,r in blocks],indent=2))
     rows=[]
@@ -104,13 +111,16 @@ def main():
         trial=output/('trial-'+str(position).zfill(4));trial.mkdir();destination=trial/'worker';destination.mkdir()
         native='|' in method;dataset=item['dataset'];worker_item=(next(r for r in native_index if r['directory']==item['directory']) if native else item)
         item_path=trial/'item.json';item_path.write_text(json.dumps(worker_item,indent=2))
-        executable=layout['native_python'] if native else layout['statistical_python']
+        executable=worker_environment(layout,method)
+        if not Path(executable).is_file():raise ValueError('Original literal worker interpreter does not exist')
         script='pipeline_worker.py' if native or method=='shared_count4' else 'statistical_worker.py'
         args=[executable,str(code/'scripts/efficiency'/script),'--input',str(prepared if native else Path(layout['input']['directory'])),
             '--item',str(item_path),'--output',str(destination),'--method',method,'--mode',mode,'--expected-source',a.expected_source]
         if native:args+=['--case-index',str(next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))]
         elif method!='shared_count4':
-            for key in ['source-cache','archive-cache','rscript']:args+=['--'+key,layout[key.replace('-','_')]]
+            for key in ['source-cache','archive-cache','rscript']:
+                value=layout.get('rscript_by_method',{}).get(method,layout['rscript']) if key=='rscript' else layout[key.replace('-','_')]
+                args+=['--'+key,value]
         env=os.environ.copy();temporary=trial/'temporary';temporary.mkdir();env['TMPDIR']=str(temporary)
         env['R_MAKEVARS_USER']=layout['r_makevars']
         run=measure_process(args,stdout=trial/'stdout.txt',stderr=trial/'stderr.txt',timeout=settings['per_process_timeout_seconds'],env=env,cwd=repo)

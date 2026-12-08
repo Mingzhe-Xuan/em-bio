@@ -66,4 +66,6 @@ def run_provider(directory,item,method,provider_factory,*,mode,output,recorder=N
     report={'method':method,'dataset':item['dataset'],'fold':item['fold'],'mode':mode,'calls':calls,
         'stages':recorder.records,'whole_original_fold':True,'query_truth_loaded':False,
         'warm_means_resident_process_inputs_and_provider':True,'native_per_call_reference_estimation_still_charged':True}
+    from .environment import runtime_versions
+    report['runtime_versions']=runtime_versions()
     (output/'timings.json').write_text(json.dumps(report,indent=2));return report

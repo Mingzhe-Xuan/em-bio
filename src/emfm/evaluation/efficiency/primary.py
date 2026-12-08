@@ -56,4 +56,6 @@ def run_primary(directory,item,plan,*,mode,output,recorder=None):
     report={'method':'shared_count4','dataset':item['dataset'],'fold':item['fold'],'mode':mode,
         'stages':recorder.records,'calls':calls,'query_truth_loaded':False,'whole_original_fold':True,
         'source_programs_resident_only_in_warm_queries':True,'source_program_sizes':np.bincount(parts['count']).tolist()}
+    from .environment import runtime_versions
+    report['runtime_versions']=runtime_versions()
     (output/'timings.json').write_text(json.dumps(report,indent=2));return report
