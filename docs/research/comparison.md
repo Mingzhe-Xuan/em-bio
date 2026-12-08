@@ -100,3 +100,5 @@ CellBench 与 GSE220605 继续使用原来的参考／校准／评估角色和�
 2026-12-09新增完成：四个生物数据原预算适配均20/20案例合格，独立评分3960的28项固定/选定指标及5份文件全SHA/SFTP已采用，主表5.1原10个缺口全部补齐。另有[整供体参考重拟合](deconvolution-reference-uncertainty-results-v1.md)：固定原查询时Kang8/8、Baron4/4参考删除仍低于EMixed；同时改变查询队列时Baron3/4排名反转，保留而不作人口区间解释。原114个R依赖和基础R运行环境已实际通过校验/安装，后续作者闭包仍在验收，未完成的强近邻不能计作准确率。
 
 2026-12-09实际新增：BLEND默认3965全部34/34合格；MEAD原生权重3738、BLADE完整父3709及零重训原面板读出3966生物20/20合格，DCQ正部任务适配3734全部34/34合格。新增12个有效标量与技术输入/运行失败分母已全SHA/SFTP采用并入表；[完整结果、单位和失败](deconvolution-strong-baselines-results-v1.md)区分相对丰度、原面板RNA外推假设与方法不适用。以上日期之前的排队/环境说明是执行历史，当前状态以此及完整专报为准。BayesPrism/BLEND EMMAP未完成部分仍不报成功子集。新增[8供体状态混合机制](deconvolution-state-mixture-results-v1.md)保留全响应范围及内部反例，不扩张为未知队列显著性结论。
+
+新增强近邻的[原单位配对与权重敏感性](deconvolution-paired-strong-results-v1.md)已采用3969全部18份SHA/SFTP及4图：16项中12完整、4技术缺口为空。BLEND在Baron/GSE的原单位和有限权重范围支持较低误差，Kang/CellBench范围跨零；不从点估计写成全面稳健胜出。原EMixed参考删除重拟合与本批固定预测范围分别解释，均不伪称人口95%CI。
