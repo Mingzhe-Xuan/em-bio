@@ -68,3 +68,9 @@ and never runs new estimator fits.
 dependent Slurm entry point can therefore be scheduled while measurements are
 still running, without weakening the collector's full artifact audit or
 mistaking a queued job for an observed result.
+
+`additional.py` checks complete original fold coverage, immutable input/source
+identity and failed-fold null macro scores before later-ready statistical
+baselines can enter the same efficiency protocol. Preparation and measurement
+are separate producers; neither preparation nor passing unit tests is a timing
+result.

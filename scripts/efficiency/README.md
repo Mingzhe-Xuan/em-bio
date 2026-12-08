@@ -14,6 +14,14 @@ checksums; the subsequent collector still verifies every artifact in Slurm.
 This continuation never discovers a convenient successful job or accepts a
 diagnostic as a formal run. It does not itself imply that measurements finished.
 
+`additional.py` validates the precisely predeclared complete original BayesPrism
+and BLEND EMMAP producers when they become ready, preserving all34 fold identities
+and failed-fold null summaries. It then freezes an additional layout and queues
+the same warm-diagnostic/full-repetition/read-only-summary chain. The original
+two workloads, resources, budgets and replay tolerance remain unchanged. This
+is a separately recorded measurement batch, with its own shared-node occupancy;
+it never substitutes a successful accuracy subset or claims timings at queue time.
+
 `statistical_worker.py` replays one complete original external-baseline fold.
 It preserves every source row, all permitted calibration labels, all queries,
 the original fold seed and author Provider. It never reads `evaluation.npz`.
