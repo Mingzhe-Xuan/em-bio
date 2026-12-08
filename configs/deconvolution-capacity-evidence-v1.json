@@ -1,0 +1,199 @@
+{
+  "version": "deconvolution-capacity-evidence-v1",
+  "program_counts": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "expected_units": {
+    "kang": 16,
+    "baron": 4,
+    "cellbench": 8,
+    "gse220605": 6
+  },
+  "parents": {
+    "kang-baron-M1": {
+      "dataset": "kang-baron",
+      "M": 1,
+      "job_id": "3747",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "84839b3393075790d13b4980788985b2ed610defa43a998403572211103c6ade",
+      "child_manifest_sha256": "d6dff6505ee631ff9f32f35999bd820a724161a8d8923f9f6d56f620ae265fb0",
+      "status_sha256": "bcfcf37e23a80ac040a8a4ac104bc39bd5c0d949ecbe8422000efd10bcfdfe59",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "cfcf07da8d53d44ea675e845c1e216fba5f8b5de98893f3f7c76843ed6e3d188",
+      "child_category": "deconvolution-program-capacity"
+    },
+    "kang-baron-M2": {
+      "dataset": "kang-baron",
+      "M": 2,
+      "job_id": "3748",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "f5dfa17d326d8aa05a3e7121e726774414be3e549eb36e96a58efc5e5857705c",
+      "child_manifest_sha256": "6d4305307130b9a50baaa224e46ca7ab76a8576287839820234ffed143b0a83f",
+      "status_sha256": "2533f59ec3bb35552030e3d8d6db16525b03e5f0b87d4dc8fd3da8b8cbd4cc42",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "555599f117ac4eb6d71928a8ab5e4543ad20be18bca075c2a4a0adc8a0f7f904",
+      "child_category": "deconvolution-program-capacity"
+    },
+    "kang-baron-M4": {
+      "dataset": "kang-baron",
+      "M": 4,
+      "job_id": "3746",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "9911ea9ee14f0233d30ba319d9fd0a23a21669642f89243cca600deebb4f5506",
+      "child_manifest_sha256": "48deeb5c14889bd3deff170db766adac5cf8055eac1edcfe499d278aac2b721a",
+      "status_sha256": "ae49a1f683068dcbeefa9c38a1d73d628f4cd614d4e3909de0ea6ab57258c8a4",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "53d97a0c4c0581298b87cf90422230113139534c68c0ba521e91f31420b25c92",
+      "child_category": "deconvolution-program-capacity"
+    },
+    "kang-baron-M8": {
+      "dataset": "kang-baron",
+      "M": 8,
+      "job_id": "3749",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "aa6ba72f9f06f4b35ee24be5addcdfd6722d1718491a9a41daf455fb7c500b7a",
+      "child_manifest_sha256": "2c61893fff5f7eb563d2ace7030aaecf1b59b8e09137387a31f8087feeff6623",
+      "status_sha256": "b45fa3f134a3923072fd03d7b1a0fc3951358353e0a79146a7d7e380a6f7cb05",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "292066bdf7f16742efd1652a0b2f816fcb9b72bac1dc1bcbd7e49862463c41e0",
+      "child_category": "deconvolution-program-capacity"
+    },
+    "kang-baron-M16": {
+      "dataset": "kang-baron",
+      "M": 16,
+      "job_id": "3750",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "0200c18b54290f2c247849dea7d7f39743e40e98ebde63aba59f467bd846e5e6",
+      "child_manifest_sha256": "bfcb7003a6f480cfc5264a6ac21d040589ac891b6232a8c92dcd2bb49365a3e6",
+      "status_sha256": "eb8a336dfd48d8ef726c447fbea97e62a57af28f52447205a85d74f3332c1ece",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "9768ab7905c13c2bd31a6d05eaa2d4b304b20c8fe115db987cff56c165ed1481",
+      "child_category": "deconvolution-program-capacity"
+    },
+    "cellbench-M1": {
+      "dataset": "cellbench",
+      "M": 1,
+      "job_id": "3752",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "1e00ead8e318c4c569f2188f3cefdc9a0371c09b842be7deaf66c1a4c0123222",
+      "child_manifest_sha256": "120a6b4b3da713386bb11070aeff30b025f79aef8da63788aeb9ce312c1c3498",
+      "status_sha256": "8abb3c38c880839dd48b59468c63a3b7fd6fff169b02b2fd6a42a68a1db8bc3b",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "cfcf07da8d53d44ea675e845c1e216fba5f8b5de98893f3f7c76843ed6e3d188",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "cellbench-M2": {
+      "dataset": "cellbench",
+      "M": 2,
+      "job_id": "3753",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "d8e3f7b80c124fbe3d55211ecb101f09c1642cbe67d7653cb209093bc0f575e0",
+      "child_manifest_sha256": "e0677c96dd0cc28326db580848d3ee03ca491dae5fd963f7bd50348c597a74ee",
+      "status_sha256": "d870e7d5dec60db4b0cd226e00d00cb2de7033789682e83c931c6db14bbdb2c6",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "555599f117ac4eb6d71928a8ab5e4543ad20be18bca075c2a4a0adc8a0f7f904",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "cellbench-M4": {
+      "dataset": "cellbench",
+      "M": 4,
+      "job_id": "3751",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "d373b133c10ea4af410e98224dc301ec1f49e8ab62d5d9bfd2e0ecce22053bfd",
+      "child_manifest_sha256": "b621268424801b389a038e41ed39146ba7a5c637ae7b88debe89880893c83197",
+      "status_sha256": "ded4bcee4ed5cea72a683726ecfd396c73aba141b20cd2a6bbfc4bc102319afa",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "53d97a0c4c0581298b87cf90422230113139534c68c0ba521e91f31420b25c92",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "cellbench-M8": {
+      "dataset": "cellbench",
+      "M": 8,
+      "job_id": "3754",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "f69c215c1b73c499c0ff4adff2f34a607a9691e3a24ef4d20c91c758bcf97b18",
+      "child_manifest_sha256": "9ee0df7be21c07dc5ad3c710123ed8a0fcd95f25e659934f4c427bdf5def5b6f",
+      "status_sha256": "5e7896d07eb7eabf5a28cb07c8d8c0efaadc62986096fab336dbc130f5890fbe",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "292066bdf7f16742efd1652a0b2f816fcb9b72bac1dc1bcbd7e49862463c41e0",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "cellbench-M16": {
+      "dataset": "cellbench",
+      "M": 16,
+      "job_id": "3755",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "38d46f5686906863f4bb1d5d086ddc94874b02dd8b6a47d5528201199418ff90",
+      "child_manifest_sha256": "e7a3b26d756e2e870f042a3f305a9a91b0c978453d864267fa0b8217f499d289",
+      "status_sha256": "77a32ce63ce81b811b758eff8363dd38b5ab4af1983e7a025c483b212c24ba4b",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "9768ab7905c13c2bd31a6d05eaa2d4b304b20c8fe115db987cff56c165ed1481",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "gse220605-M1": {
+      "dataset": "gse220605",
+      "M": 1,
+      "job_id": "3757",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "2a05d32cb1967a992e39d8cf49ea4325a8827838c4505db9cabbb4d90622463e",
+      "child_manifest_sha256": "f00fab2d83b9aae38dd719669f5a666c5725944ec3e69fdd98f8a6a0a0f14658",
+      "status_sha256": "682270b4c0c61370a98809e33dd6fc134ad2551d21c22024aefdc9b322d57595",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "cfcf07da8d53d44ea675e845c1e216fba5f8b5de98893f3f7c76843ed6e3d188",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "gse220605-M2": {
+      "dataset": "gse220605",
+      "M": 2,
+      "job_id": "3758",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "cfa6546d6609544f138c2c34db766120d7bb14bbf708005bb083f5108513c45e",
+      "child_manifest_sha256": "a88b1392b02f2cec68f68f3672e7677d3ab648d562e8525ad95a9fa902f49da7",
+      "status_sha256": "4c6f5e1542d5aa5de613ceb78332af1cc53ed30834a1fb5417249d051d7f3e29",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "555599f117ac4eb6d71928a8ab5e4543ad20be18bca075c2a4a0adc8a0f7f904",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "gse220605-M4": {
+      "dataset": "gse220605",
+      "M": 4,
+      "job_id": "3756",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "5bd26970488f290beab305663e4c145ba9530e070068ef56345701f40a5fc4f4",
+      "child_manifest_sha256": "344e3cb2a40f726e4cfe4cd6c1b2050e2ec751c25c19b83ef72cd2133cc3844b",
+      "status_sha256": "259df25bcc651c3d470beed833775a2ec6c3fccc506c547afd0dc7bee3143612",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "53d97a0c4c0581298b87cf90422230113139534c68c0ba521e91f31420b25c92",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "gse220605-M8": {
+      "dataset": "gse220605",
+      "M": 8,
+      "job_id": "3759",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "bd4ad2b739e638b4c828762ef9a86876a35631bae8a4b9d234afb5a4e9dba49b",
+      "child_manifest_sha256": "9b72f4668f2e5e11639f5012e19f3b808a49f1fa8234284ff31ca6b738e2a1e3",
+      "status_sha256": "12d240e888e1aa992614702c4d4ac098d98590f5c88c447dcb0195d3139e6bc6",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "292066bdf7f16742efd1652a0b2f816fcb9b72bac1dc1bcbd7e49862463c41e0",
+      "child_category": "deconvolution-program-capacity-native"
+    },
+    "gse220605-M16": {
+      "dataset": "gse220605",
+      "M": 16,
+      "job_id": "3760",
+      "source": "0976cd07d002d9292e4197b062e8b484ff768d71",
+      "controller_manifest_sha256": "bc6a773a1014b920ae38b0929c0a7bb71bca660aca52d13ab45b6bc7741e8a8c",
+      "child_manifest_sha256": "5f32a15d3ddad0ac844f661b6e959075f53a61b61feb7ce200dc2c6d27f1d52a",
+      "status_sha256": "842596bf054a5d5f03756c2b11cea0ea17ea91952624bc0886101355247654ee",
+      "controller_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+      "child_protocol_sha256": "9768ab7905c13c2bd31a6d05eaa2d4b304b20c8fe115db987cff56c165ed1481",
+      "child_category": "deconvolution-program-capacity-native"
+    }
+  },
+  "scope": "Read-only evidence from the complete original fixed-M grid. No refitting, reselecting M, nominal CI, independent fold/half donor claim or replacement of the main method."
+}
