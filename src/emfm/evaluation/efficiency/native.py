@@ -23,10 +23,11 @@ def ridge_predictions(views,models,selections):
     return values
 
 
-def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,state_query_mode='independent-query'):
+def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,state_query_mode='independent-query',state_lora_budget_audit=False):
     if (mode not in ['cold','warm'] or adaptation not in ['frozen','lora','pseudo']
             or (adaptation=='lora' and not model.startswith('state'))
             or (adaptation=='pseudo' and not model.startswith('geneformer'))
+            or (state_lora_budget_audit and adaptation!='lora')
             or type(case_index) is not int or case_index<0
             or state_query_mode not in ['independent-query','original-tokenizer-context']):
         raise ValueError('Original native model/adaptation and exact case seed required')
@@ -52,7 +53,7 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,stat
         cpu_rng=torch.get_rng_state();cuda_rng=torch.cuda.get_rng_state_all()
     with recorder.stage('all_source_and_query_native_encoding_with_integrity_replay'):
         views,captured,encoding=encoder.encode(counts,task['gene_ids'],task['sample_ids'].tolist())
-    fit_folder=output/'fit';fit_folder.mkdir();selection=None
+    fit_folder=output/'fit';fit_folder.mkdir();selection=None;refit_audit=None
     with recorder.stage('original_source_head_selection_and_first_query'):
         if adaptation=='frozen':
             predictions,models,selections,_=fit_frozen(views,task,model,frozen['alphas'],frozen['rbf_bandwidths'])
@@ -64,6 +65,9 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,stat
             selection,audit=fit_lora_case(encoder.encoder.model,initial,views['full'],tokens,task,budget,fit_folder,case_index)
             if audit['candidate_checkpoints']!=37 or not audit['checkpoint_replay_verified'] or not audit['frozen_base_versions_unchanged']:
                 raise ValueError('Full unchanged37-checkpoint native adaptation required')
+            if state_lora_budget_audit:
+                from .state_lora import worker_audit
+                refit_audit=worker_audit(code,model,initial,task,views,captured,budget,audit)
             saved=torch.load(fit_folder/'adaptation.pt',map_location='cpu',weights_only=True)
             ridge=fit_ridge_path(views['full'][task['final_training']],task['labels'][task['final_training']],[selection['selected_ridge_alpha']])[0]
             head=NativeFractionReadout(encoder.encoder.model,ridge);head.head.load_state_dict(saved['head'],strict=True)
@@ -114,6 +118,7 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,stat
         'native_model_loading':encoder.loading,'original_case_index':case_index,'all_fixed_views_retained':list(views),
         'independent_loader_and_native_integrity_replay_charged_in_encoding_stage':True,
         'state_warm_query_mode':state_query_mode,'state_warm_context_audits':warm_context_audits,
+        'state_lora_budget_audit':refit_audit,
         'warm_query_native_features_and_predictions_recomputed':True,'source_and_head_resident_in_warm_queries':True,
         'GPU':torch.cuda.get_device_name(0),'cuda_capability':list(torch.cuda.get_device_capability(0))}
     from .environment import runtime_versions

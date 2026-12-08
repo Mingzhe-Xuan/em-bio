@@ -9,6 +9,7 @@ def main():
     for name in ['layout-sha256','expected-source','run-id']:p.add_argument('--'+name,required=True)
     p.add_argument('--diagnostic-only',action='store_true');p.add_argument('--diagnostic-mode',choices=['cold','warm'],default='cold')
     p.add_argument('--methods',nargs='+');p.add_argument('--blade-stochastic-profile',action='store_true')
+    p.add_argument('--state-lora-stochastic-profile',action='store_true')
     p.add_argument('--diagnostics-plan',type=Path);p.add_argument('--diagnostics-plan-sha256');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual native efficiency comparison requires Slurm and exact source')
@@ -86,9 +87,30 @@ def main():
                     expected={'sample_ids':z['sample_ids'].copy(),'qualified':True,
                         'predictions':{k:z[k].copy() for k in z.files if k!='sample_ids'}}
                 expected['selection']=json.loads((folder/item['directory']/'selection.json').read_text())
+                if a.state_lora_stochastic_profile and adaptation=='lora':
+                    from emfm.evaluation.efficiency.state_lora import input_digests,source_roles
+                    base=Path(layout['native'][model+'|frozen']['directory'])/item['directory']
+                    with np.load(base/'views.npz',allow_pickle=False) as z:source_views={k:z[k].copy() for k in z.files}
+                    with np.load(base/'native_inputs.npz',allow_pickle=False) as z:source_tokens={k:z[k].copy() for k in z.files}
+                    with np.load(prepared/item['directory']/'task.npz',allow_pickle=False) as z:task={k:z[k].copy() for k in z.files}
+                    expected.update(native_input_sha256=input_digests(source_views,source_tokens),source_roles=source_roles(task),
+                        scientific_files_sha256=d['scientific_files_sha256'],budget_sha256=d['budget_sha256'],
+                        original_case_index=next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))
                 anchors[(method,item['dataset'])]=expected
     methods=method_subset(methods,a.methods)
     if a.blade_stochastic_profile and 'blade-source-panel-rna' not in methods:raise ValueError('Explicit BLADE stochastic profile needs its actual original workload')
+    if a.state_lora_stochastic_profile:
+        from emfm.evaluation.efficiency.state_lora import validate_probe
+        if not any(m in ['state100m|lora','state600m|lora'] for m in methods):raise ValueError('Explicit State LoRA refit profile requires its actual workload')
+        pins=json.loads((code/'configs/deconvolution-efficiency-state-lora-probes-v1.json').read_text())
+        for model in ['state100m','state600m']:
+            spec=layout['state_lora_probes'][model];fixed=pins[model]
+            if (any(spec[k]!=fixed[k] for k in ['source','manifest_sha256','status_sha256'])
+                    or Path(spec['directory']).name!=fixed['run_id']):raise ValueError('Exact predeclared original-model numerical refit probe required')
+            folder,done=parent(spec,'efficiency-lora-probes')
+            if done['job_id']!=fixed['job_id']:raise ValueError('Exact original numerical probe job required')
+            proof=validate_probe(json.loads((folder/'summary.json').read_text()),model,atol=settings['replay_atol'])
+            for item in folds:anchors[(model+'|lora',item['dataset'])]['state_lora_probe']=proof
     diagnostic_proof=None
     if not a.diagnostic_only:
         from emfm.evaluation.efficiency.diagnostics import check_coverage,check_runtime_modes
@@ -106,7 +128,7 @@ def main():
             manifest=sha256_file(directory/'completed.json')
             done=validated_method_run(directory,status,spec['source'],manifest)
             cfg=json.loads((directory/'config.json').read_text())
-            check_runtime_modes(spec['methods'],cfg,layout,a.blade_stochastic_profile)
+            check_runtime_modes(spec['methods'],cfg,layout,a.blade_stochastic_profile,a.state_lora_stochastic_profile)
             if (done['job_id']!=spec['job_id'] or cfg['protocol_sha256']!=sha256_file(code/'configs/deconvolution-efficiency-v1.json')
                     or not {json.dumps(s,sort_keys=True) for s in cfg['validated_parents']}<=current):
                 raise ValueError('Same original source/input parents and resource protocol required')
@@ -135,6 +157,7 @@ def main():
         'explicit_method_subset':a.methods,
         'state_query_mode':layout.get('state_query_mode','independent-query'),
         'explicit_blade_stochastic_profile':a.blade_stochastic_profile,
+        'explicit_state_lora_stochastic_profile':a.state_lora_stochastic_profile,
         'complete_prior_diagnostic_proof':diagnostic_proof,
         'serialized_within_same_allocation':True,'evaluation_truth_loaded_by_workers':False}
     scratch=tempfile.TemporaryDirectory(prefix='emfm-e-'+os.environ['SLURM_JOB_ID']+'-',dir='/tmp')
@@ -163,6 +186,7 @@ def main():
         if native:
             args+=['--case-index',str(next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))]
             if method.startswith('state'):args+=['--state-query-mode',layout.get('state_query_mode','independent-query')]
+            if a.state_lora_stochastic_profile and method in ['state100m|lora','state600m|lora']:args+=['--state-lora-budget-audit']
         elif method!='shared_count4':
             for key in ['source-cache','archive-cache','rscript']:
                 value=layout.get('rscript_by_method',{}).get(method,layout['rscript']) if key=='rscript' else layout[key.replace('-','_')]
@@ -176,15 +200,18 @@ def main():
                 report=json.loads((destination/'timings.json').read_text());row['report']=report
                 with np.load(destination/'outputs.npz',allow_pickle=False) as z:arrays={k:z[k] for k in z.files}
                 expected=anchors[(method,dataset)]
+                selection=json.loads((destination/'selection.json').read_text()) if native else None
                 if method=='blade-source-panel-rna' and a.blade_stochastic_profile:
                     from emfm.evaluation.efficiency.stochastic import validate_blade_stochastic
                     details={r['label']:json.loads((destination/(r['label']+'-author.json')).read_text()) for r in report['calls']}
                     row['replay']=validate_blade_stochastic(report,arrays,expected,details)
+                elif a.state_lora_stochastic_profile and method in ['state100m|lora','state600m|lora']:
+                    from emfm.evaluation.efficiency.state_lora import validate_refit
+                    row['replay']=validate_refit(report,arrays,expected,selection,atol=settings['replay_atol'],rtol=settings['replay_rtol'])
                 else:
                     row['replay']=replay_outputs(report,arrays,expected,
                         atol=settings['primary_replay_atol'] if method=='shared_count4' else settings['replay_atol'],rtol=settings['replay_rtol'])
-                if native:
-                    selection=json.loads((destination/'selection.json').read_text())
+                if native and not (a.state_lora_stochastic_profile and method in ['state100m|lora','state600m|lora']):
                     if selection_signature(selection)!=selection_signature(expected['selection']):raise ValueError('Original training-selected views and hyperparameters must replay')
                 row['accepted']=row['replay']['valid_efficiency_observation'] and all(s['complete'] for s in report['stages'])
             except (ValueError,AssertionError,KeyError,OSError) as exc:row['replay_error']=type(exc).__name__+': '+str(exc)

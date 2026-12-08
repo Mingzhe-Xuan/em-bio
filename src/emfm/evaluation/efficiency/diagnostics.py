@@ -1,13 +1,16 @@
 """Complete predeclared diagnostic coverage before repeated profiling."""
 
 
-def check_runtime_modes(scope,config,layout,blade_stochastic):
+def check_runtime_modes(scope,config,layout,blade_stochastic,state_lora_stochastic=False):
     if any(m.startswith('state') for m in scope):
         if config.get('state_query_mode','independent-query')!=layout.get('state_query_mode','independent-query'):
             raise ValueError('The exact State query implementation must pass its prior diagnostic')
     if 'blade-source-panel-rna' in scope:
         if config.get('explicit_blade_stochastic_profile',False)!=blade_stochastic:
             raise ValueError('The exact BLADE validation contract must pass its prior diagnostic')
+    if any(m in ['state100m|lora','state600m|lora'] for m in scope):
+        if config.get('explicit_state_lora_stochastic_profile',False)!=state_lora_stochastic:
+            raise ValueError('The exact State LoRA refit contract must pass its prior diagnostic')
 
 
 def check_coverage(batches,methods,workloads):
@@ -28,8 +31,11 @@ def check_coverage(batches,methods,workloads):
             if not row['process']['complete'] or row.get('mode')!='warm':raise ValueError('Every full diagnostic process must complete')
             stochastic=(key[0]=='blade-source-panel-rna' and config.get('explicit_blade_stochastic_profile') is True
                 and replay.get('stochastic_contract_and_RNA_readout_verified') is True)
-            if not (replay.get('prediction_replay_passed') is True or stochastic):
-                raise ValueError('Numerical replay or explicit source-verified BLADE stochastic contract required')
+            state_refit=(key[0] in ['state100m|lora','state600m|lora'] and config.get('explicit_state_lora_stochastic_profile') is True
+                and replay.get('state_lora_budget_and_native_readout_verified') is True
+                and replay.get('original_independent_refit_probe_verified') is True)
+            if not (replay.get('prediction_replay_passed') is True or stochastic or state_refit):
+                raise ValueError('Numerical replay or explicit source-verified stochastic contract required')
             if row.get('replay_error'):raise ValueError('No ignored selection/replay failure allowed')
             if not row['accepted']:
                 if replay.get('original_qualified') is not False:raise ValueError('Qualified diagnostic cannot be replaced by a failed timing')

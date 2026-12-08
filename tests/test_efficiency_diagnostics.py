@@ -56,5 +56,22 @@ class DiagnosticGateTests(unittest.TestCase):
             check_runtime_modes(['blade-source-panel-rna'],{}, {},True)
         check_runtime_modes(['blade-source-panel-rna'],{'explicit_blade_stochastic_profile':True},{},True)
 
+    def test_state_refit_contract_is_bound_only_for_its_actual_family(self):
+        with self.assertRaisesRegex(ValueError,'exact State LoRA'):
+            check_runtime_modes(['state100m|lora'],{}, {},False,True)
+        check_runtime_modes(['state100m|lora'],{'explicit_state_lora_stochastic_profile':True},{},False,True)
+        check_runtime_modes(['state100m|frozen'],{}, {},False,True)
+
+    def test_state_refit_diagnostic_requires_explicit_mode_and_independent_probe(self):
+        workloads=[dict(dataset='kang',fold='first'),dict(dataset='baron',fold='human1')];method='state100m|lora'
+        cfg=dict(diagnostic_only=True,diagnostic_mode='warm',workloads=workloads,methods=[method],explicit_state_lora_stochastic_profile=True)
+        rows=[dict(method=method,**w,mode='warm',process={'complete':True},accepted=True,
+            replay=dict(prediction_replay_passed=False,state_lora_budget_and_native_readout_verified=True,original_independent_refit_probe_verified=True)) for w in workloads]
+        self.assertEqual(check_coverage([([method],cfg,rows)],[method],workloads)['method_query_pairs'],2)
+        cfg['explicit_state_lora_stochastic_profile']=False
+        with self.assertRaises(ValueError):check_coverage([([method],cfg,rows)],[method],workloads)
+        cfg['explicit_state_lora_stochastic_profile']=True;rows[0]['replay']['original_independent_refit_probe_verified']=False
+        with self.assertRaises(ValueError):check_coverage([([method],cfg,rows)],[method],workloads)
+
 
 if __name__=='__main__':unittest.main()

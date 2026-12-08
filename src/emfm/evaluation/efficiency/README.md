@@ -74,3 +74,13 @@ identity and failed-fold null macro scores before later-ready statistical
 baselines can enter the same efficiency protocol. Preparation and measurement
 are separate producers; neither preparation nor passing unit tests is a timing
 result.
+
+`state_lora.py` provides a separate opt-in original-refit contract, authorized
+only by the two pinned model-specific original-flow probes. It verifies exact
+scientific source, native inputs/features, source roles, initial adapters,
+all37 candidates and six ridges, native weights, and saved-checkpoint replay.
+Selection must still minimize the same source-only validation score over the
+complete grid; its winner may change between numerically variable refits.
+Every resident query is recomputed and strictly compared with its own fitted
+checkpoint. Original-fit prediction distances and selection changes are saved;
+neither exact independent-training replay nor population uncertainty is claimed.

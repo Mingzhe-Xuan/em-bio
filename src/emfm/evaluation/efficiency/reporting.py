@@ -50,7 +50,10 @@ def validate_design(config,rows,schedule,settings):
         deterministic=proof.get('prediction_replay_passed') is True
         stochastic=(row['method']=='blade-source-panel-rna'
                     and proof.get('stochastic_contract_and_RNA_readout_verified') is True)
-        if not (deterministic or stochastic):raise ValueError('Original numeric or explicit BLADE contract proof required')
+        state_refit=(row['method'] in ['state100m|lora','state600m|lora'] and config.get('explicit_state_lora_stochastic_profile') is True
+            and proof.get('state_lora_budget_and_native_readout_verified') is True
+            and proof.get('original_independent_refit_probe_verified') is True)
+        if not (deterministic or stochastic or state_refit):raise ValueError('Original numeric or explicit source-verified refit contract proof required')
         labels=[r['label'] for r in report['calls']]
         expected_labels=(['cold_query'] if row['mode']=='cold' else
                          (['cold_query'] if 'cold_query' in labels else [])+['warmup_query',*['warm_query_'+str(i) for i in range(1,6)]])
@@ -86,6 +89,8 @@ def collect(folder,config,rows,schedule,settings,truths):
         invalid=[r for r in records if not r['accepted']]
         result['invalid_blocks']=len(invalid)
         result['validation']='BLADE-source-budget-RNA-contract' if key[0]=='blade-source-panel-rna' else 'strict-original-prediction-and-selection-replay'
+        if key[0] in ['state100m|lora','state600m|lora'] and config.get('explicit_state_lora_stochastic_profile') is True:
+            result['validation']='State-original-refit-budget-and-fixed-checkpoint-inference-contract'
         result['accuracy_readout']='native-inner-selected' if '|' in key[0] else 'original-task-prediction'
         result['fixed_views_share_full_pipeline_cost']='|' in key[0]
         if '|' not in key[0]:result['peak_cuda_allocated_bytes']=result['peak_cuda_reserved_bytes']=None

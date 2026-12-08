@@ -30,6 +30,16 @@ It does not read query truth, change the estimator or relax a replay threshold.
 Only an actual Slurm GPU run can decide whether a profiler lifecycle/input
 difference or intrinsic training variation explains a failed cold replay.
 
+`--state-lora-stochastic-profile` opts into the model-specific original-refit
+contract after both pinned100M/600M probes pass full artifact validation. The
+worker's optional budget audit records original scientific files, native input
+and feature hashes, source roles and initial adapter hashes. All37 candidates,
+six ridges and source-only minimum-score selection remain mandatory. Refits can
+select different original candidates; the selection change and prediction
+distance are retained rather than hidden or called exact replay. Fresh warm
+queries must still match their own saved checkpoint at the unchanged tolerance.
+Strict mode remains the default, and every earlier failed record is retained.
+
 `statistical_worker.py` replays one complete original external-baseline fold.
 It preserves every source row, all permitted calibration labels, all queries,
 the original fold seed and author Provider. It never reads `evaluation.npz`.

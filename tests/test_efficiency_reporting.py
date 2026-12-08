@@ -80,5 +80,20 @@ class ReportingTests(unittest.TestCase):
         for truth in [[[.1,.1]],[[np.nan,.9]],[[1.1,-.1]]]:
             with self.assertRaisesRegex(ValueError,'simplexes'):score_same_query(arrays,truth,['q'],'m')
 
+    def test_state_refit_report_cannot_waive_other_family_or_missing_optin(self):
+        cfg,rows,schedule,settings=fixture();cfg['methods'][1]='state100m|lora';cfg['explicit_state_lora_stochastic_profile']=True
+        for r in rows+schedule:
+            if r['method']=='state100m|frozen':
+                r['method']='state100m|lora'
+                if 'report' in r:
+                    r['report']['method']='state100m|lora';r['replay']=dict(valid_efficiency_observation=True,prediction_replay_passed=False,
+                        state_lora_budget_and_native_readout_verified=True,original_independent_refit_probe_verified=True)
+        validate_design(cfg,rows,schedule,settings)
+        cfg['explicit_state_lora_stochastic_profile']=False
+        with self.assertRaisesRegex(ValueError,'contract proof'):validate_design(cfg,rows,schedule,settings)
+        cfg['explicit_state_lora_stochastic_profile']=True;rows[0]['replay']=dict(valid_efficiency_observation=True,prediction_replay_passed=False,
+            state_lora_budget_and_native_readout_verified=True,original_independent_refit_probe_verified=True)
+        with self.assertRaisesRegex(ValueError,'contract proof'):validate_design(cfg,rows,schedule,settings)
+
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,16 @@
+{
+  "state100m": {
+    "job_id": "3981",
+    "source": "7558a4efaf4fb42ca957aa2b3526cbe6f052d6e3",
+    "run_id": "appendix-efficiency-State100m-original-cached-firstcase-replay-v1",
+    "manifest_sha256": "79af927123e0cce9123a109d76598af1a365f5ec9dca111ca580cf47a3f416e2",
+    "status_sha256": "e14b6e8157eee4ce8a075a01a5663099fa092b5ba138ad49b0656cc27232ecc9"
+  },
+  "state600m": {
+    "job_id": "3982",
+    "source": "7558a4efaf4fb42ca957aa2b3526cbe6f052d6e3",
+    "run_id": "appendix-efficiency-State600m-original-cached-firstcase-replay-v1",
+    "manifest_sha256": "da5488decefb73ae010fd6914eba89230faa239c5277946f73a1c6c0bf4f8c1d",
+    "status_sha256": "69129aa5f2846d3d44da682c516225dfea11257857e5bb2fffea46687a3324e4"
+  }
+}
