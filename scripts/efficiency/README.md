@@ -22,6 +22,14 @@ two workloads, resources, budgets and replay tolerance remain unchanged. This
 is a separately recorded measurement batch, with its own shared-node occupancy;
 it never substitutes a successful accuracy subset or claims timings at queue time.
 
+`lora_probe.py` diagnoses first-original-case State adaptation with two fresh
+models and the unchanged37-checkpoint author-budget path. It uses original
+captured tokens/features, verifies scientific source fingerprints, and records
+initial adapter/RNG identities and final prediction/checkpoint differences.
+It does not read query truth, change the estimator or relax a replay threshold.
+Only an actual Slurm GPU run can decide whether a profiler lifecycle/input
+difference or intrinsic training variation explains a failed cold replay.
+
 `statistical_worker.py` replays one complete original external-baseline fold.
 It preserves every source row, all permitted calibration labels, all queries,
 the original fold seed and author Provider. It never reads `evaluation.npz`.
