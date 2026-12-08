@@ -1,0 +1,47 @@
+{
+  "version": "deconvolution-program-evidence-v1",
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "raw": {
+      "source": "5ffc1a648842e9a8612d1264c702a0342bf40aad",
+      "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+      "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+      "category": "deconvolution-program-inputs"
+    },
+    "baron": {
+      "source": "ebbc3c5de56b9b2a71e8f15dcb21fe0779fe626e",
+      "manifest_sha256": "a4bf46251ce707d7be0e3b24624ab153ca61fbc4ad3097cd76fac46cfb5b2fe4",
+      "status_sha256": "499085e3334afd10ffd77d33ff453657abe81dbf23b5ad43283ed1b901343c39",
+      "category": "deconvolution-baron-audit"
+    },
+    "baseline": {
+      "source": "705606926ac1dfbac14e040387406ac33397aac3",
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "category": "deconvolution-program-screen"
+    }
+  },
+  "expected_cases": {
+    "kang": 16,
+    "baron": 4
+  },
+  "program_groups": 4,
+  "seed": 20261208,
+  "null_repeats": 1000,
+  "strata_bins": 4,
+  "term_minimum": 10,
+  "term_maximum": 500,
+  "paired_conditions": [
+    "ctrl",
+    "stim"
+  ],
+  "heldout_pseudocount": 0.5,
+  "scope": "Optional original biological program descriptions, independent heldout relative panel response, exact-unique-symbol source-supported background enrichment. No activation, causality or full-appendix completion claim."
+}
