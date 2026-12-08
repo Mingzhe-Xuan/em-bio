@@ -51,3 +51,14 @@ remain NaN. The first original case per dataset is a separate diagnostic with
 no final refit or query prediction, but a selected inner-training checkpoint is
 saved and replayed only on validation rows; a matching successful diagnostic is required
 before all20 cases. This input adapter does not modify original technical runs.
+
+`pseudo.py` retains the original Geneformer1024-sample synthesis and all MLP
+head/view candidates. Inner synthesis uses only inner-training pure pools;
+final synthesis regenerates from all permitted source pools. Each generated
+batch requires independent native author-loader replay before head fitting.
+Recipes, generated-count hashes, native audits, feature caches, all fixed-view
+heads and query predictions are saved; selected heads replay at1e-6. Generating
+shares and original biological targets are panel RNA/read shares, with identity
+conversion and no additional real mixture or cell-fraction labels. Actual
+validation remains source-only pure donor labels. Synthesis is technical
+reference sampling, not independent biology or experimental mixtures.

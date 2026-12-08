@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "models": [
+    "geneformer-v1",
+    "geneformer-cancer104m"
+  ],
+  "expected_cases": {
+    "kang": 16,
+    "baron": 4
+  },
+  "real_mixture_label_budget": 0,
+  "pinned_files": {
+    "configs/pseudomixture-readout-v1.json": "970c25538bde67c03d234e875b403da22013f6613002782fed5f9f01908e71b7",
+    "configs/deconvolution-biological-native-frozen-v1.json": "8bdd61db51c661ee14c3711dd8cd519b29926a1eb743bde7c3a61f28074a2a5f",
+    "configs/deconvolution-biological-native-frozen-producers-v1.json": "f4427f280da43404cdce766ea2c2df1a771d01a113e9ea87566affd20bf2de11"
+  },
+  "scope": "Optional biological task adapter for the original1024 native Geneformer pseudomixture MLP control. Original allview/allhead budget retained; no EM teacher or pretrainedencoder training.",
+  "source_roles": "Original3899 pure donor/type pools only. Inner generation excludes completevalidation donor andquery; final regeneration usesallpermittedsource donors andnoquery. Original case positions determineseeds.",
+  "target": "Generating original-panel RNA/read shares withidentity conversion, consistent withoriginalbiologicalRNA target; no realmixed calibration labels. Pure source donor validation doesnot provide realmixed validation.",
+  "native_gate": "Complete native realrow producer/status/allSHA andoriginalpublisher loading plusindependentauthorloader replay on generatedtokens beforeanyheadfit; originalnativeallviews/fixedconcat retained.",
+  "selection": "Same2width x3checkpoint grid for everyview, source-onlyvalidation; allselected/fixedview finalheads andquerypredictions retained. Separate readonly scoring afterall20 cases."
+}

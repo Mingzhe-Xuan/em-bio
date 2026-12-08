@@ -53,3 +53,12 @@ and scientific source hashes must match. Outputs are separate persistent
 `biological-fm-native-lora-diagnostics` and `biological-fm-native-lora` runs.
 Query scoring remains a separate read-only job. No score is supplied by a
 diagnostic alone.
+
+`pseudo.py` runs either original Geneformer family on all20 cases, using the
+same prepared input/native roots and exact source/run/storage arguments. Its
+optional plan pins the original pseudomixture-readout-v1 budgets and native
+producer plans. Both phases generate1024 rows; every original feature view
+uses all2-width/3-checkpoint head candidates. Whole-donor inner validation and
+zero extra mixture labels remain explicit. The persistent output category is
+`biological-fm-native-pseudo`; native loading/replay and every saved head must
+pass before separate read-only scoring can adopt the result.
