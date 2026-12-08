@@ -40,3 +40,14 @@ Native model weights/inference and all head grids remain unchanged. Whole-case
 native inference/captured-token replay is still required. This input adapter
 must be disclosed alongside biological State results; it is not a change to
 the original completed technical-task baselines.
+
+`lora.py` is the original finite-budget State LoRAv2 control on the same
+biological roles. It retains the six ridge strengths, rank8, all3x3 learning
+rate paths, checkpoints1/5/25/100 and zero-step, raw-score MSE and final simplex
+prediction. Every candidate/final refit resets the original adapters and head;
+all frozen native parameters must remain unchanged. Captured-token replay
+precedes selection and saved adaptation weights replay at1e-5. Query targets
+remain NaN. The first original case per dataset is a separate diagnostic with
+no final refit or query prediction, but a selected inner-training checkpoint is
+saved and replayed only on validation rows; a matching successful diagnostic is required
+before all20 cases. This input adapter does not modify original technical runs.

@@ -34,3 +34,9 @@ Slurm; local tests use small artificial matrices only.
 `cache.py` checks the complete successful producer, all file digests, original
 16/4 case scope, whole-donor role separation, pure one-hot source targets and
 NaN query targets before the optional original native controls can fit.
+
+`native.py` loads the exact prepared and native producers using committed source,
+status and full artifact hashes, requires the same ordered20 case identities,
+and verifies captured State row IDs, protein IDs, masks and weights. Original
+case positions determine adaptation seeds even when a diagnostic selects only
+the first Kang and Baron entries. It never opens evaluation truth.

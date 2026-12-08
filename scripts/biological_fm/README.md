@@ -40,3 +40,16 @@ four-model producer plan, exact runs root and original3688 input/status, plus
 storage/run/source arguments. It requires all four successful complete20-case
 producers, native/checkpoint replay and all artifact hashes before original
 evaluation truth can be loaded. Every original native readout remains visible.
+
+`lora.py` accepts the same prepared input/status and `--native-root`, plus model,
+storage, run and exact source arguments. The optional biological LoRA plan pins
+the original native-proportion-adaptation-v2 budget and complete input/native
+producer plans. Run `--diagnostic-only` first: both original datasets receive
+their first ordered case, all37 candidates, inner-validation-only checkpoint
+replay and zero query predictions. Full
+adaptation requires `--integration-directory`, `--integration-job-id`,
+`--integration-source` and `--integration-manifest-sha256`; native/cache/budget
+and scientific source hashes must match. Outputs are separate persistent
+`biological-fm-native-lora-diagnostics` and `biological-fm-native-lora` runs.
+Query scoring remains a separate read-only job. No score is supplied by a
+diagnostic alone.

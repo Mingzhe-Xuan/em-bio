@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "models": [
+    "state100m",
+    "state600m"
+  ],
+  "expected_cases": {
+    "kang": 16,
+    "baron": 4
+  },
+  "real_mixture_label_budget": 0,
+  "pinned_files": {
+    "configs/native-proportion-adaptation-v2.json": "23441dce9ef6817c689a5b43df2094767b17876e06f9fd81a192460e7c744edf",
+    "configs/deconvolution-biological-native-frozen-v1.json": "8bdd61db51c661ee14c3711dd8cd519b29926a1eb743bde7c3a61f28074a2a5f",
+    "configs/deconvolution-biological-native-frozen-producers-v1.json": "f4427f280da43404cdce766ea2c2df1a771d01a113e9ea87566affd20bf2de11"
+  },
+  "scope": "Optional biological task adapter for the original native LoRAv2 baseline; unchanged37-checkpoint budget and source-only donor roles; not a new method or all-budget fine-tuning claim.",
+  "diagnostic_gate": "First ordered case per dataset, whole original3x3 rates/4steps andzero; actual native captured-token replay andfrozenbase unchanged; noquery predictions. Successful exact diagnostic requiredbefore full20-case run.",
+  "selection": "Only held-out actualsource donor pure labels. No realmixedvalidation/calibration targets. Same originalcase index seeds andallsource final refit; readonlyscore isseparate."
+}
