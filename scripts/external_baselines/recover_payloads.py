@@ -13,6 +13,7 @@ def main():
     p.add_argument('--range-seconds',type=int,default=30)
     p.add_argument('--range-retries',type=int,default=0)
     p.add_argument('--network-health-attempts',type=int,default=1,choices=(1,2,3))
+    p.add_argument('--ubuntu-mirror',help='Optional approved HTTPS transport mirror; original inventory and all publisher hashes remain unchanged')
     transport=p.add_mutually_exclusive_group()
     transport.add_argument('--native-proxy-chain',action='store_true')
     transport.add_argument('--direct-socks',action='store_true')
@@ -22,17 +23,20 @@ def main():
     from emfm.data.download import sha256_file,curl_chunk
     from emfm.infrastructure.external_baselines.resources import network_health
     from emfm.infrastructure.external_baselines.relay import http_relay
+    from emfm.infrastructure.external_baselines.publisher_mirrors import resource_request_url
     from emfm.infrastructure.persistent_workspace import persistent_task_output
     if sha256_file(a.inventory)!=a.inventory_sha256:raise ValueError('Exact verified inventory required')
     spec=json.loads(a.inventory.read_text())
     if (not spec.get('publisher_hashes_verified') or not spec.get('files') or a.max_bytes<1
             or not 1<=a.chunk_bytes<=2**20 or not 1<=a.range_seconds<=120 or not 0<=a.range_retries<=3):raise ValueError('Publisher-verified finite resource recovery required')
+    resource_request_url('https://archive.ubuntu.com/ubuntu/pool/probe',a.ubuntu_mirror)
     root=a.resource_root.resolve();allowed=a.storage_root/'cache/external-baselines'
     if not root.is_relative_to(allowed.resolve()):raise ValueError('Task resource cache only')
     output,storage=persistent_task_output(Path.cwd(),a.storage_root,'external-baseline-resources',a.run_id,estimated_output_bytes=16*2**20,scratch_bytes=512*2**20)
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'inventory_sha256':a.inventory_sha256,
             'max_bytes':a.max_bytes,'chunk_bytes':a.chunk_bytes,'range_seconds':a.range_seconds,'range_retries':a.range_retries,
             'native_proxy_chain':a.native_proxy_chain,'direct_socks':a.direct_socks,'network_health_attempts':a.network_health_attempts,'storage':storage}
+    if a.ubuntu_mirror is not None:record['ubuntu_mirror']=a.ubuntu_mirror
     (output/'config.json').write_text(json.dumps(record,indent=2))
     health=network_health(attempts=a.network_health_attempts,**({'direct_socks':True} if a.direct_socks else {}))
     (output/'network-health.json').write_text(json.dumps(health,indent=2))
@@ -59,7 +63,7 @@ def main():
             offset=temporary.stat().st_size if temporary.exists() else 0
             while offset<item['size'] and used<a.max_bytes:
                 end=min(item['size'],offset+a.chunk_bytes,offset+a.max_bytes-used)-1
-                b=curl_chunk(item['publisher_url'],offset,end,item['size'],max_time=a.range_seconds,
+                b=curl_chunk(resource_request_url(item['publisher_url'],a.ubuntu_mirror),offset,end,item['size'],max_time=a.range_seconds,
                              retries=a.range_retries,native_proxy_chain=a.native_proxy_chain,
                              **({'proxy_url':'socks5h://127.0.0.1:1080'} if a.direct_socks else {}))
                 with temporary.open('ab') as stream:stream.write(b)

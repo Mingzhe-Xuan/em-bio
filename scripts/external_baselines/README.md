@@ -47,6 +47,13 @@ uses a matching fresh direct-SOCKS compute-node health check, and never starts
 the HTTP relay. All exact-range and full publisher SHA checks are unchanged;
 the original relay/chain defaults remain available for comparison.
 
+`recover_payloads.py --ubuntu-mirror https://mirrors.ustc.edu.cn/ubuntu/`
+optionally uses an approved HTTPS mirror for the same pinned Ubuntu packages;
+the TUNA base is also supported. Only the requested URL changes. Keep the
+original inventory and all publisher SHA/size/version pins; the completed
+resource manifest is byte-identical to that original inventory. Default URLs,
+transport choices and every prefix/full-file check remain available unchanged.
+
 `run.py --method bayesprism-full-rna` is a separate optional full original-panel
 RNA readout of the unchanged default BayesPrism pipeline. Preserve the legacy
 `bayesprism` run and use a new run ID. The native selected gene IDs/final theta,

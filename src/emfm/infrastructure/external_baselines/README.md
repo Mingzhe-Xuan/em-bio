@@ -1,5 +1,12 @@
 # External runtime resources
 
+`publisher_mirrors.py` optionally rewrites only the transport base of fixed
+Ubuntu package URLs to the approved USTC/TUNA HTTPS mirrors. The caller must
+explicitly opt in; defaults and non-Ubuntu publishers are unchanged. The
+canonical inventory, package versions, byte ranges, sizes and full publisher
+hashes remain exact. A mirror HEAD200 is only route evidence; adoption still
+requires every full original file hash, and installation remains Slurm-only.
+
 Only new task-owned Python virtual environments may be configured. Numerical
 dependencies use fixed binary wheels, and R dependencies use versioned Ubuntu
 packages with vendor SHA256 checks. Existing FM, Geneformer, CPU and base-R
