@@ -1,0 +1,93 @@
+{
+  "version": "deconvolution-fixed-rna-mechanism-v1",
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "raw": {
+      "source": "5ffc1a648842e9a8612d1264c702a0342bf40aad",
+      "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+      "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+      "category": "deconvolution-program-inputs"
+    },
+    "baseline": {
+      "source": "705606926ac1dfbac14e040387406ac33397aac3",
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "category": "deconvolution-program-screen"
+    },
+    "input-bundle": {
+      "job_id": "3688",
+      "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+      "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
+    }
+  },
+  "donors": [
+    "101",
+    "1015",
+    "1016",
+    "1039",
+    "107",
+    "1244",
+    "1256",
+    "1488"
+  ],
+  "paired_conditions": [
+    "ctrl",
+    "stim"
+  ],
+  "program_groups": 4,
+  "pseudocount": 0.5,
+  "strata_bins": 4,
+  "seed": 20261208,
+  "noise_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "strengths": [
+    0,
+    0.25,
+    0.5,
+    1
+  ],
+  "scenarios": [
+    "shared_program_control",
+    "heldout_paired",
+    "heldout_shuffled_matched",
+    "type_specific_program_failure",
+    "within_program_conflict_failure"
+  ],
+  "methods": [
+    "raw_free",
+    "shared_count4",
+    "shared_count_random4",
+    "emixed-rna",
+    "dwls-author-python",
+    "rna-sieve"
+  ],
+  "external_methods": [
+    "emixed-rna",
+    "dwls-author-python",
+    "rna-sieve"
+  ],
+  "KL_match_tolerance": 1e-10,
+  "KL_maximum_scale": 64.0,
+  "model_plan": "configs/deconvolution-count-supported-programs-v1.json",
+  "model_plan_sha256": "79e7b9ef4bd7a87cccee3c04dd13a515ee8b197c7ad89900956bfbc85cb40e5f",
+  "baseline_manifest_sha256": {
+    "configs/emixed-source-v1.json": "0747aa0b67219f03cdb4f5ff18ccb79bff702a8a512caf85e672d41130980def",
+    "configs/deconversation-dwls-source-v1.json": "9b3e850ee4a15375b13d853881753ef7e2bc2fd75663d8eab1e7b3cac5a42f24"
+  },
+  "scope": "Optional original-eight-donor fixed realized RNA contribution mechanism, not replacement benchmark/main method. Five noise draws are not independent donors; partial successful-only accuracy forbidden."
+}
