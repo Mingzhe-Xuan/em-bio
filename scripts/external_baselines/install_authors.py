@@ -31,7 +31,7 @@ if(dir.exists(installed)){
   install.packages(source,repos=NULL,type="source",lib=library_path)
 }
 stopifnot(requireNamespace(package,quietly=TRUE),
-          as.character(packageVersion(package))==version,
+          packageVersion(package)==package_version(version),
           normalizePath(find.package(package))==normalizePath(installed))
 writeLines(source,marker)
 if(package=="ashr")stopifnot(is.function(ashr::mixSQP))

@@ -22,6 +22,12 @@ install_authors.py defaults to BayesPrism. The optional --group weighted,
 blend or all installs the pinned source dependency closure in topological order
 inside the task-private R library, with exact versions and source markers.
 Compilation is Slurm-only; an unrelated existing package is never overwritten.
+R version comparisons use native `package_version` semantics: a DESCRIPTION
+version such as `2.0-3` is equivalent to the installed representation `2.0.3`.
+Source archive hashes, exact source markers and installed-library paths remain
+mandatory. An existing unmarked package is refused even when its version agrees;
+an interrupted task installation must be separately audited and quarantined
+before the same pinned source is rebuilt.
 
 `audit_blade_inputs.py` measures retained source RNA only, without evaluation
 labels. Once the original BLADE run completes, `blade_readouts.py` validates
