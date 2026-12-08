@@ -18,3 +18,8 @@ fits and original-denominator curve points are saved with a full SHA manifest.
 Neither original queries nor scoring truth change. No gene-missingness,
 cell-subsampling, technical-cohort or population-CI claim follows from these
 two biological reference diagnostics. Seed replicates never increase donor n.
+
+`replot.py` is a separate read-only Slurm entry requiring an exact SHA-pinned
+layout of all four original producers/statuses. It preserves original plots and
+curve bytes, writes padded PDF/SVG with dataset/intervention titles to a new
+`deconvolution-reference-robustness-figures` run, and never refits or rescores.

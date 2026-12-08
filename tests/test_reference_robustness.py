@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from emfm.evaluation.donor_bootstrap.inputs import InferenceCase
 from emfm.evaluation.reference_robustness.perturb import perturbed_case
-from emfm.evaluation.reference_robustness.study import aggregate,run
+from emfm.evaluation.reference_robustness.study import aggregate,run,plots,checked_plot_points
 
 
 def case(donor='a',condition='ctrl'):
@@ -86,6 +86,33 @@ class ReferenceRobustnessTests(unittest.TestCase):
         env={k:v for k,v in os.environ.items() if k not in ['SLURM_JOB_ID','EMFM_JOB_SOURCE_COMMIT']}
         cmd=[sys.executable,'scripts/reference_robustness/run.py','--dataset','kang','--scenario','reference_depth']
         for key in ['layout','layout-sha256','archive-cache','rscript','storage-root','run-id','expected-source']:cmd+=['--'+key,'x']
+        p=subprocess.run(cmd,capture_output=True,text=True,env=env);self.assertNotEqual(p.returncode,0);self.assertIn('require Slurm',p.stderr)
+
+    def test_complete_plot_grid_and_padding(self):
+        import fitz
+        points=[dict(scenario='reference_depth',level=x,method=m,RMSE=.037+x*.002,complete=True,
+            independent_original_donors=8,expected_query_seed_rows=80,qualified_query_seed_rows=80,
+            successful_subset_score_produced=False,seeds_are_technical_not_biological_replicates=True)
+            for x in [1.,.5,.25,.1] for m in ['shared_count4','raw_free','emixed-rna']]
+        with tempfile.TemporaryDirectory() as temp:
+            plots(points,temp,dataset='kang',scenario='reference_depth')
+            with fitz.open(Path(temp)/'reference-robustness.pdf') as doc:
+                self.assertEqual(len(doc),1);page=doc[0];self.assertIn('Kang: reference RNA depth',page.get_text())
+                for block in page.get_text('dict')['blocks']:
+                    for line in block.get('lines',[]):
+                        for s in line['spans']:
+                            x0,y0,x1,y1=s['bbox'];self.assertGreaterEqual(x0,0);self.assertGreaterEqual(y0,0)
+                            self.assertLessEqual(x1,page.rect.width);self.assertLessEqual(y1,page.rect.height)
+            self.assertGreater((Path(temp)/'reference-robustness.svg').stat().st_size,1000)
+        for bad in [points[:-1],points+[points[0]]]:
+            with self.assertRaises(ValueError):checked_plot_points(bad,'kang','reference_depth')
+        points[0]['complete']=False
+        with self.assertRaises(ValueError):checked_plot_points(points,'kang','reference_depth')
+
+    def test_readonly_replot_slurm_guard(self):
+        env={k:v for k,v in os.environ.items() if k not in ['SLURM_JOB_ID','EMFM_JOB_SOURCE_COMMIT']}
+        cmd=[sys.executable,'scripts/reference_robustness/replot.py']
+        for key in ['layout','layout-sha256','storage-root','run-id','expected-source']:cmd+=['--'+key,'x']
         p=subprocess.run(cmd,capture_output=True,text=True,env=env);self.assertNotEqual(p.returncode,0);self.assertIn('require Slurm',p.stderr)
 
 

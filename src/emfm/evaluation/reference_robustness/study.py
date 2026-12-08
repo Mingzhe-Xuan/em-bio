@@ -76,17 +76,42 @@ def run(cases,genes,bootstrap_settings,model_plan,dataset,output,fit,seeds,scena
     write_json(output/'summary.json',summary);return summary
 
 
-def plots(points,output):
+def checked_plot_points(points,dataset,scenario):
+    if dataset not in ['kang','baron'] or scenario not in ['reference_depth','reference_units']:
+        raise ValueError('Original named dataset and reference intervention required')
+    levels=DEPTHS if scenario=='reference_depth' else FRACTIONS
+    keys=[(r['scenario'],r['level'],r['method']) for r in points]
+    expected={(scenario,x,m) for x in levels for m in ['shared_count4','raw_free','emixed-rna']}
+    if len(keys)!=len(set(keys)) or set(keys)!=expected:raise ValueError('Complete unique original method/retention grid required')
+    n=8 if dataset=='kang' else 4;queries=80 if dataset=='kang' else 20
+    for r in points:
+        if (r['independent_original_donors']!=n or r['expected_query_seed_rows']!=queries
+                or not 0<=r['qualified_query_seed_rows']<=queries or r['successful_subset_score_produced']
+                or not r['seeds_are_technical_not_biological_replicates']
+                or r['complete']!=(r['qualified_query_seed_rows']==queries)):
+            raise ValueError('Original donor identities and full failure denominator required')
+        if r['complete']:
+            if r['RMSE'] is None or not np.isfinite(r['RMSE']) or r['RMSE']<0:raise ValueError('Complete finite original RMSE required')
+        elif r['RMSE'] is not None:raise ValueError('No successful-subset point for incomplete original fits')
+    return points
+
+
+def plots(points,output,*,dataset=None,scenario=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     fig,axes=plt.subplots(1,2,figsize=(8,3.3),constrained_layout=True)
+    if dataset is not None or scenario is not None:
+        checked_plot_points(points,dataset,scenario)
+        fig.suptitle(dataset.title()+': '+{'reference_depth':'reference RNA depth','reference_units':'distinct reference donors'}[scenario])
     for method in sorted({r['method'] for r in points}):
         data=sorted([r for r in points if r['method']==method],key=lambda r:r['level'])
         axes[0].plot([r['level'] for r in data],[r['RMSE'] if r['complete'] else np.nan for r in data],marker='o',label=method)
         axes[1].plot([r['level'] for r in data],[r['qualified_query_seed_rows']/r['expected_query_seed_rows'] for r in data],marker='o',label=method)
     axes[0].set_ylabel('Original-panel RNA RMSE');axes[1].set_ylabel('Qualified query-seed fraction')
-    for ax in axes:ax.set_xlabel('Reference retention fraction');ax.grid(alpha=.2)
+    for ax in axes:
+        ax.set_xlabel('Reference RNA retained' if scenario=='reference_depth' else 'Nominal donor retention (rounded up)' if scenario=='reference_units' else 'Reference retention fraction')
+        ax.grid(alpha=.2)
     axes[1].set_ylim(-.02,1.02);axes[0].legend(fontsize=7)
-    for extension in ['pdf','svg']:fig.savefig(Path(output)/('reference-robustness.'+extension))
+    for extension in ['pdf','svg']:fig.savefig(Path(output)/('reference-robustness.'+extension),bbox_inches='tight',pad_inches=.15)
     plt.close(fig)
