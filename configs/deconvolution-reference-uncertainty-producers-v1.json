@@ -1,0 +1,16 @@
+{
+  "kang": {
+    "job_id": "3936",
+    "source": "6ce374444710612e1615faa51e297f8a300d29d2",
+    "run_id": "appendix-reference-uncertainty-kang-delete-one-v1",
+    "manifest_sha256": "e22812056e1d1f904def60c9c3af5bf70a1a896d89c281b6dbad4718d5fa3a6c",
+    "status_sha256": "d5d30a815688df78b298f8c20a564335a4d46517023d5a1f62a8ec7092cf25b0"
+  },
+  "baron": {
+    "job_id": "3937",
+    "source": "6ce374444710612e1615faa51e297f8a300d29d2",
+    "run_id": "appendix-reference-uncertainty-baron-delete-one-v1",
+    "manifest_sha256": "e5167c3b5b018ec97271eed06d7b2c54344b402aea2c9cd0026870236ade4f19",
+    "status_sha256": "a461290bf4471f39f146a8c5be1371c2cb92cde56b1d6513c073119570b8c19d"
+  }
+}

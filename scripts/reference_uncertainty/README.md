@@ -21,3 +21,9 @@ The default original bootstrap plan supplies unchanged input and model pins;
 the explicit new analysis choice is deletion without replacement, all original
 donors, and full refitting. No draw is silently substituted for an unsupported
 bootstrap draw. The output is finite-cohort sensitivity, not a population CI.
+
+`collect.py --producers configs/deconvolution-reference-uncertainty-producers-v1.json`
+additionally takes `--runs-root`, `--storage-root`, `--expected-source` and
+`--run-id`. It rechecks both exact producer statuses and all artifact hashes,
+retains the full 8/4 omission grids, and produces a PDF/SVG comparison figure
+in a separate summary directory. Scientific plotting also requires Slurm.
