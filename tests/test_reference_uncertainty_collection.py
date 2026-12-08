@@ -1,5 +1,5 @@
 import copy,os,subprocess,sys,unittest
-from emfm.evaluation.reference_uncertainty.collection import check_design
+from emfm.evaluation.reference_uncertainty.collection import check_design,fixed_query_reference_omissions
 
 
 def fixture():
@@ -15,6 +15,38 @@ def fixture():
 
 
 class ReferenceCollectionTests(unittest.TestCase):
+    def test_reference_only_keeps_full_query_cohort_and_uses_own_exact_anchor(self):
+        donors=['a','b','c','d'];methods=['ours','base'];anchor=[];deletions=[]
+        for donor in donors:
+            for condition in ['ctrl','stim']:
+                for method in methods:
+                    row={'donor':donor,'condition':condition,'method':method,'case_id':donor+'|'+condition,
+                        'truth':'[0.5, 0.5]','qualified':'True','MSE':.01 if method=='ours' else .04}
+                    anchor.append(row)
+                    for omitted in donors:
+                        if omitted!=donor:deletions.append({**row,'omitted':omitted,'MSE':.09 if method=='ours' else .04})
+        before=copy.deepcopy((anchor,deletions))
+        rows=fixed_query_reference_omissions(anchor,deletions,donors,methods)
+        self.assertEqual((anchor,deletions),before);self.assertEqual(len(rows),4)
+        for row in rows:
+            self.assertEqual(row['query_conditions'],8)
+            self.assertAlmostEqual(row['method_MSE']['ours'],(.01+3*.09)/4)
+            self.assertAlmostEqual(row['delta_MSE'],(.01+3*.09)/4-.04)
+        with self.assertRaises(ValueError):fixed_query_reference_omissions(anchor,deletions[:-1],donors,methods)
+        deletions[0]['qualified']='False';deletions[0]['MSE']=''
+        rows=fixed_query_reference_omissions(anchor,deletions,donors,methods)
+        failed=next(r for r in rows if r['omitted_reference_donor']==deletions[0]['omitted'])
+        self.assertIsNone(failed['delta_MSE']);self.assertFalse(failed['complete'])
+
+    def test_reference_only_rejects_changed_query_truth_duplicate_rows_or_nonfinite_scores(self):
+        donors=['a','b'];methods=['ours','base']
+        anchor=[{'donor':d,'condition':'ctrl','method':m,'case_id':d,'truth':'same','qualified':True,'MSE':.01} for d in donors for m in methods]
+        refits=[{**r,'omitted':'b' if r['donor']=='a' else 'a'} for r in anchor]
+        for column,value in [('case_id','other'),('truth','changed'),('MSE',float('nan'))]:
+            broken=copy.deepcopy(refits);broken[0][column]=value
+            with self.assertRaises(ValueError):fixed_query_reference_omissions(anchor,broken,donors,methods)
+        with self.assertRaises(ValueError):fixed_query_reference_omissions(anchor,[*refits,refits[0]],donors,methods)
+
     def test_full_design_or_failure_retained_with_null_full_range(self):
         summary,rows,donors=fixture();self.assertTrue(check_design(summary,rows,donors))
         rows[0].update(complete=False,delta_MSE=None,delta_RMSE=None);summary.update(complete_deletions=3,
