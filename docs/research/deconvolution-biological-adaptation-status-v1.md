@@ -1,6 +1,6 @@
-# Kang / Baron 原预算监督适配：运行阶段
+# Kang / Baron 原预算监督适配：已完成；保留历史阶段记录
 
-2026-12-08 阶段记录。目标是补齐5.1尚缺的10个LoRA/伪混合监督单元格；下列诊断或排队记录均不是查询准确率结果。[已完成的冻结对照](deconvolution-biological-native-frozen-results-v1.md)及原技术任务成绩保持不变。
+2026-12-08 历史阶段记录；2026-12-09四个完整适配与3960独立评分均已采用，见[最终完整报告](deconvolution-biological-native-adapted-results-v1.md)。下文运行状态为当时快照。目标是补齐5.1尚缺的10个LoRA/伪混合监督单元格；下列诊断或排队记录均不是查询准确率结果。[已完成的冻结对照](deconvolution-biological-native-frozen-results-v1.md)及原技术任务成绩保持不变。
 
 ## 原任务、原预算
 
@@ -35,6 +35,6 @@
 
 独立的 `score_adapted.py` 只接受全部四个已成功完成的20案例生产者，核验固定源版本、状态与所有产物SHA、原预算、输入和原生缓存父记录，以及每案例37个LoRA检查点或1024条合成与全部固定视图/读出。诊断结果和较弱冻结NNLS均不能替代这些适配结果。原查询身份、预测轴和simplex也单独检查；评分不训练或重新选择模型。
 
-只有取得完整结果、独立只读评分和SFTP摘要核验之后，才将10个单元格填入主表。当前不声称这些完整适配已被本文方法超过，也不据诊断验证误差作查询性能或显著性结论。
+只有取得完整结果、独立只读评分和SFTP摘要核验之后，才将10个单元格填入主表。上述历史阶段不据诊断验证误差作查询性能或显著性结论。现已满足完整门禁，最终查询点误差见上述结果报告；仍不据此作人口显著性或普遍FM优劣结论。
 
 [LoRA协议](../../configs/deconvolution-biological-lora-v1.json)、[伪混合协议](../../configs/deconvolution-biological-pseudo-v1.json)、[原模型适配模块](../../src/emfm/models/biological_fm/README.md)和[运行入口](../../scripts/biological_fm/README.md)保留具体接口。LoRA/context单元29项检查、伪混合单元23项检查、只读评分单元19项检查均通过且无跳过；这些检查包含真实微型CPU模型的训练/重放和原生数据门禁，不替代上述完整GPU实验。
