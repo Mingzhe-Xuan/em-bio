@@ -49,7 +49,7 @@ Kang/Baron/GSE的较低点误差分别位于M2/M4/M8；CellBench M8/M16只有5/8
 
 参考分子保留10%时，M4在两组上仍低于所测严格free/EMixed；仅剩两位Baron参考供体时，则略高于两者。减少RNA分子与减少独立供体并不等价，不能由前者推断普遍参考稀缺鲁棒性。[结果报告](../research/deconvolution-reference-robustness-results-v1.md)给出完整强度、实际供体数及归一化解释。
 
-查询深度、随机缺基因和参考定义marker缺失已有[单独可选实现与固定网格](../../scripts/measurement_robustness/README.md)，原模型预算不变。缺基因后在生成/评分侧重算实际保留面板RNA真值，不将原分母沿用为新真值；尚未采用真实曲线，不能先作效果结论。细胞抽样、技术任务的纯库减少和未知细胞类型仍是不同缺项。
+查询深度、随机缺基因和参考定义marker缺失现已完成[全部六项实际曲线](../research/deconvolution-measurement-robustness-results-v1.md)，原模型预算不变。缺基因后在生成/评分侧重算实际保留面板RNA真值，不沿用原分母。Kang/Baron查询分子保留10%时保持较低点误差；Baron严重缺marker时M4高于两个对照，Kang marker保留75%的M4只有75/80查询-seed记录合格。六张图同时显示完整误差与合格比例，不补失败点；不能据此声称普遍鲁棒。细胞抽样、技术任务的纯库减少和未知细胞类型仍是不同缺项。
 
 ## 当前可以怎样讲故事
 
