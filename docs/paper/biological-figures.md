@@ -62,3 +62,7 @@ Kang/Baron/GSE的较低点误差分别位于M2/M4/M8；CellBench M8/M16只有5/8
 ## 参考供体不确定性图
 
 [固定全部原查询的参考删除图](../../results/native-task-records/20261209_reference_uncertainty/3956/fixed-query-reference-effects.pdf)显示Kang的8/8和Baron的4/4种删除后，M4平均误差仍低于EMixed。[同时改变查询队列的完整删一图](../../results/native-task-records/20261209_reference_uncertainty/3956/whole-cohort-deletion-effects.pdf)保留Baron的3/4排名反转。两张图均全SHA/SFTP及Poppler/边界/逐张视觉验收，不作人口CI或独立重复解释；协议、全表和局限见[参考不确定性报告](../research/deconvolution-reference-uncertainty-results-v1.md)。
+
+## 固定组成的实际刺激状态混合
+
+[完整8供体状态响应曲线](../../results/native-task-records/20261209_completion_full/3963/heldout_state_mixture.pdf)同时显示绝对误差和相对自身零点的MSE增量；[虚假组成漂移](../../results/native-task-records/20261209_completion_full/3963/false-composition-drift.pdf)固定真实类型RNA份额，观察状态变化被误判成的组成变化。M4相对三个外部方法的正向结果与free/随机对照的反例同时保留。生成不使用程序，原8供体与全部5强度/5噪声seed均完整；2PDF全SHA、渲染及视觉验收。设计、全部数值及半合成边界见[机制专报](../research/deconvolution-state-mixture-results-v1.md)，不能替代真实外部干预或人口区间。
