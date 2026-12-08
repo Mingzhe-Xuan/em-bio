@@ -70,3 +70,21 @@ four complete20-case producers must pass full SHA, budget, parent and per-case
 replay gates before truth loading. It performs no fitting or reselection and
 retains every fixed/native-selected readout in a separate persistent
 `biological-fm-native-adapted-evaluation` run.
+
+The separate original316 control uses `frozen.py --extra-model-profile
+original316-v1 --plan configs/deconvolution-biological-native-original316-v1.json
+--model geneformer-original316 --model-directory ROOT/models/geneformer-v2-316m-external-v1`
+with the same input/status/storage/run/source arguments. The explicit directory
+must be a regular owned task model directory. All20 original cases, native
+1152-wide views, zero real mixture labels and original kernel grid are required.
+Default four-model behavior and manifests are unchanged. Queue this one-GPU
+work after the existing formal efficiency allocation; resource acquisition
+does not authorize skipping full publisher SHA or independent loader replay.
+
+Use `score_frozen.py --extra-model-profile original316-v1` with a separate
+one-model producer plan after full successful fitting. It requires the exact
+new fitting protocol and the same original3688 evaluation source, all20 cases
+and complete artifact/status hashes. This optional scorer does not claim that
+one producer completes four models, and does not modify the default scorer.
+Real316M scores and its complete efficiency measurements remain required
+before treating that baseline as completed comparison evidence.

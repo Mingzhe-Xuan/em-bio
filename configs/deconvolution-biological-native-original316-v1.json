@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "input_parent": {
+    "job_id": "3899",
+    "source": "5bc33d619fe320633f99991510a67eec7a065545",
+    "manifest_sha256": "fb91efd97e5d22741234982bb7132b1f63f4ccd76b51efecb2be87970c4bbe91",
+    "status_sha256": "157104cb4f6f5887941b916a4fccedce61b4ce95801f2388a01b6db8c7c4d399",
+    "protocol_sha256": "43554b3349f21a8db0bc254923b02502aedb01b7af3f350600a497601d91e330"
+  },
+  "expected_cases": {
+    "kang": 16,
+    "baron": 4
+  },
+  "models": [
+    "geneformer-original316"
+  ],
+  "alphas": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000
+  ],
+  "rbf_bandwidths": [
+    0.3,
+    1,
+    3
+  ],
+  "kernels": [
+    "linear",
+    "rbf"
+  ],
+  "real_mixture_label_budget": 0,
+  "selection": "Same original grid and complete native view candidates, selected only by held-out source donor pure-label macro MSE. No real mixed validation labels exist for these tasks.",
+  "target": "Original selected-panel observed RNA/UMI source fractions; no RNA-to-cell conversion or outer-label calibration",
+  "scope": "Optional original316-v1 frozen control on all original20 biological cases, unchanged original source-only roles, native-token views and kernel grid. Separate from the default original four-model protocol; no full author classification fine-tuning claim."
+}

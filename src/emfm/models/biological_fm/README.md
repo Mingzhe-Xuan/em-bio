@@ -69,3 +69,14 @@ parents. Diagnostics and frozen readouts cannot substitute for adaptation.
 Every case must retain all37 LoRA checkpoints or1024 pseudo rows and all native
 view/head candidates, plus saved checkpoint replay. Query truth is only read
 by a separate scorer after all four producers pass these checks.
+
+The independent optional `original316-v1` profile adds the already pinned
+Geneformer-V2-316M checkpoint without changing `MODELS`, the default four-model
+plan, or their prior results. `resolve_model_spec` requires that explicit profile
+and the absolute task-owned `geneformer-v2-316m-external-v1` directory. Its native
+18-layer model has1152-wide last/penultimate mean and CLS views and their fixed
+4608-wide sorted concatenation. The shared count encoder binds version/width to
+the strict publisher variant rather than assuming that every V2 model is768-wide.
+All publisher tensor, native tokenizer, independent author-loader and saved-head
+replay checks still apply. This frozen control uses the same20 source-only
+biological roles and kernel grid; it is not author classification fine-tuning.

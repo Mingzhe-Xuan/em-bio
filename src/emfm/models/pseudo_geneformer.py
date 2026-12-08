@@ -13,16 +13,14 @@ class NativePseudoGeneformer:
         import torch
         import geneformer
         from emfm.data.geneformer_inputs import verify_native_install
-        from .geneformer_embedding import load_native_geneformer
+        from .geneformer_embedding import load_native_geneformer,native_variant_shape
         if torch.cuda.device_count()!=1 or type(batch_size) is not int or batch_size<1:
             raise ValueError('One allocated CUDA GPU and positive native batch size required')
         self.directory=Path(temporary_directory)
         if not self.directory.is_dir() or self.directory.is_symlink():raise ValueError('Existing regular task temporary directory required')
         self.installed=verify_native_install(Path(geneformer.__file__).parent,'configs/geneformer-native-source.json')
         manifest=json.loads(Path(asset_manifest).read_text())
-        if manifest['variant'] not in ('Geneformer-V1-10M','Geneformer-V2-104M_CLcancer'):
-            raise ValueError('Exact supported original/cancer native model required')
-        self.version='V1' if manifest['variant']=='Geneformer-V1-10M' else 'V2'
+        self.version,shape=native_variant_shape(manifest['variant']);self.width=shape[1]
         self.tokenizer=geneformer.TranscriptomeTokenizer(custom_attr_name_dict={'sample_id':'sample_id','kind':'kind'},
             nproc=1,chunk_size=128,model_version=self.version)
         dictionary=geneformer.ENSEMBL_DICTIONARY_FILE_30M if self.version=='V1' else geneformer.ENSEMBL_DICTIONARY_FILE
@@ -71,7 +69,7 @@ class NativePseudoGeneformer:
                 'maximum_author_extractor_difference':differences,'same_token_author_extractor_replay':True,
                 'scope':'Author extractor on same retained model/tokens; independent measured-cache loader gate still required',
                 'reference_views':reference}
-        width=256 if self.version=='V1' else 768
+        width=self.width
         wanted={'mean-last','mean-penultimate'}|({'cls-last','cls-penultimate'} if self.version=='V2' else set())
         if set(views)!=wanted or any(v.shape!=(len(ids),width) or not np.isfinite(v).all() for v in views.values()):
             raise ValueError('All complete finite native pseudo feature views required')

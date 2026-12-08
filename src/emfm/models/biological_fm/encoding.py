@@ -9,14 +9,30 @@ MODELS={
  'geneformer-v1':('models/geneformer-v1-10m','configs/geneformer-v1-10m-assets.json'),
  'geneformer-cancer104m':('models/geneformer-cancer104m','configs/geneformer-v2-104m-cancer-assets.json')}
 
+EXTRA_MODELS={'geneformer-original316':('models/geneformer-v2-316m-external-v1',
+                                      'configs/geneformer-v2-316m-native-assets.json')}
+
+
+def resolve_model_spec(model,*,extra_model_profile=None,model_directory=None):
+    if extra_model_profile is None:
+        if model not in MODELS or model_directory is not None:
+            raise ValueError('Default original four models do not accept a directory override')
+        return MODELS[model]
+    if extra_model_profile!='original316-v1' or model not in EXTRA_MODELS or model_directory is None:
+        raise ValueError('Explicit original316 profile and model directory required')
+    path=Path(model_directory)
+    if not path.is_absolute() or '..' in path.parts or path.name!=Path(EXTRA_MODELS[model][0]).name:
+        raise ValueError('Exact absolute persistent original316 model directory required')
+    return str(path),EXTRA_MODELS[model][1]
+
 
 def validated_views(views,model,rows):
-    if model not in MODELS or type(rows) is not int or rows<1:raise ValueError('Exact model and positive native rows required')
+    if model not in {*MODELS,*EXTRA_MODELS} or type(rows) is not int or rows<1:raise ValueError('Exact model and positive native rows required')
     if model.startswith('state'):
         width=2048 if model=='state600m' else 1024
         wanted={'cell':width,'dataset':10,'full':width+10}
     else:
-        width=256 if model=='geneformer-v1' else 768
+        width={'geneformer-v1':256,'geneformer-cancer104m':768,'geneformer-original316':1152}[model]
         wanted={'mean-last':width,'mean-penultimate':width}
         if model!='geneformer-v1':wanted.update({'cls-last':width,'cls-penultimate':width})
         wanted['concatenated-native-views']=width*(len(wanted))
@@ -34,13 +50,15 @@ def validated_views(views,model,rows):
 
 
 class BiologicalNativeEncoder:
-    def __init__(self,model,temporary_directory,code,*,state_panel_policy='publisher-default'):
+    def __init__(self,model,temporary_directory,code,*,state_panel_policy='publisher-default',
+                 extra_model_profile=None,model_directory=None):
+        directory,manifest=resolve_model_spec(model,extra_model_profile=extra_model_profile,model_directory=model_directory)
         import torch
-        if model not in MODELS or not torch.cuda.is_available() or torch.cuda.device_count()!=1:
+        if not torch.cuda.is_available() or torch.cuda.device_count()!=1:
             raise ValueError('Original family and exactly one allocated native GPU required')
         if state_panel_policy not in ['publisher-default','measured-panel-v1']:
             raise ValueError('Explicit supported optional State panel policy required')
-        self.name=model;self.code=Path(code);self.state_panel_policy=state_panel_policy;directory,manifest=MODELS[model]
+        self.name=model;self.code=Path(code);self.state_panel_policy=state_panel_policy;self.model_directory=directory
         self.manifest=self.code/manifest;self.native_loader_gate=None
         if model.startswith('geneformer'):
             from emfm.models.pseudo_geneformer import NativePseudoGeneformer
@@ -59,7 +77,7 @@ class BiologicalNativeEncoder:
         from geneformer.emb_extractor import get_embs
         gate=self.encoder.native_gate;tokenizer=self.encoder.tokenizer
         tokens=gate['input_ids'];data=Dataset.from_dict({'input_ids':tokens,'length':[len(r) for r in tokens]})
-        oracle=perturber_utils.load_model('Pretrained',0,MODELS[self.name][0],mode='eval')
+        oracle=perturber_utils.load_model('Pretrained',0,self.model_directory,mode='eval')
         inverse={v:k for k,v in tokenizer.gene_token_dict.items()};differences={}
         for offset in (0,-1):
             for mode in (('cell',) if self.encoder.version=='V1' else ('cell','cls')):

@@ -45,7 +45,7 @@ class PseudoGeneformerTests(unittest.TestCase):
                 patch.dict('sys.modules',{'geneformer':gf,'geneformer.emb_extractor':emb,'anndata':types.SimpleNamespace(AnnData=AnnData)}), \
                 patch('emfm.models.geneformer_embedding.extract_native_geneformer',side_effect=extract):
             encoder=NativePseudoGeneformer.__new__(NativePseudoGeneformer)
-            encoder.directory=Path(directory);encoder.mapping={};encoder.tokenizer=Tokenizer();encoder.version='V2'
+            encoder.directory=Path(directory);encoder.mapping={};encoder.tokenizer=Tokenizer();encoder.version='V2';encoder.width=768
             encoder.model=types.SimpleNamespace(config=types.SimpleNamespace(num_hidden_layers=12));encoder.batch_size=4;encoder.native_gate=None
             x=sparse.csr_matrix([[1,2,3],[3,2,1],[2,3,1]]);genes=['ENSG1','ENSG2','ENSG3'];ids=['p0','p1','p2']
             views,record=encoder.encode(x,genes,ids)
