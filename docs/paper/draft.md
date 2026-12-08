@@ -180,7 +180,7 @@ Kang 和 Baron 的池由实际观测细胞聚合而成，不能称作额外采�
 
 主表列出有完整四数据集结果的 EMixed RNA 核心、RNA-Sieve 原生核心与两种 DWLS 签名。EMixed 使用固定、未修改的作者 RNA 核心函数及同信息校准；DWLS 使用 [DECONVersation 发布的固定 Python 实现](../../configs/deconversation-dwls-source-v1.json)，分别采用 pooled 和类型平均 CPM 签名。后者不等同于对 DWLS 原 R 实现的复现。RNA-Sieve采用原生推断phi的RNA质量读出及原校准角色，技术参考方差明确为工作适配。它们是明确的函数级/分支级设置，不冒充各论文全部管线复现。
 
-主表同时纳入已有完整两任务结果的 foundation model 管线。State 使用原生 SE-100M/SE-600M 编码器，Geneformer 使用 V1-10M 与癌症领域的 V2-104M_CLcancer 原权重。这是两个预训练家族、四个 checkpoint；不同尺寸、视图和读出不计作新的独立家族。原模型资产、加载和输入接口已经核验，来源分别见 [State 模型入口](https://arcinstitute.org/tools/state)和 [Geneformer 发布说明](https://huggingface.co/ctheodoris/Geneformer)。
+主表同时纳入已有完整四任务结果的 foundation model 管线。State 使用原生 SE-100M/SE-600M 编码器，Geneformer 使用 V1-10M 与癌症领域的 V2-104M_CLcancer 原权重。这是两个预训练家族、四个 checkpoint；不同尺寸、视图和读出不计作新的独立家族。原模型资产、加载和输入接口已经核验，来源分别见 [State 模型入口](https://arcinstitute.org/tools/state)和 [Geneformer 发布说明](https://huggingface.co/ctheodoris/Geneformer)。
 
 FM 对照分为三类。冻结表示加监督读出使用原训练/验证角色拟合 ridge 或训练内选择的 linear/RBF 核；Geneformer 还保留固定拼接视图，与训练内选视图分别报告。伪混合监督固定 Geneformer backbone，每折仅从允许的纯参考生成 1024 个训练混合，用生成 read 比例训练 MLP，并按原真实训练校准与内层验证选择。State 的有限预算 LoRA 则实际更新 adapter，沿用冻结协议中的候选预算和真实标签角色。这些设置检验了不同的任务适配程度；冻结 backbone 加训练头不能称为零样本预测，伪混合读出也不等同于原作者参考细胞分类微调。
 
@@ -188,7 +188,7 @@ State 的“原代表冻结读出”保留既有较强管线：CellBench 为原�
 
 主要消融在相同的共享幅度解卷积模型上比较参考程序的学习方式：旧 common log 分组、旧 type log 分组、计数学习分组，以及与计数分组大小匹配的随机分组。保持分组数、参考、求解器、初始化规则和校准预算不变，隔离程序学习的影响。
 
-已完成或待完成的其他外部方法完整保存在[比较记录](../research/comparison.md)。RNA-Sieve现已完成全部原34划分并加入主表；BayesPrism、BLADE、BLEND、MEAD原生权重管线等强近邻的统一结果仍未补齐；当前不对它们作优胜结论。EPIC 的原生收敛失败不计作本方法胜出；CIBERSORT 缺授权脚本，作为明确的可用性例外记录。FM 是主表中的另一类实际对照，其结果不替代与最相关统计方法的比较。
+已完成或待完成的其他外部方法完整保存在[比较记录](../research/comparison.md)。RNA-Sieve与BLEND默认设置已完成全部原34划分；MEAD原生权重和BLADE来源保留RNA读出已采用全部生物划分，技术任务的原生不适用或运行失败保留。BayesPrism及BLEND的EMMAP设置仍在按原完整请求运行，尚不对这两项作优胜结论。EPIC 的原生收敛失败不计作本方法胜出；CIBERSORT 缺授权脚本，作为明确的可用性例外记录。FM 是主表中的另一类实际对照，其结果不替代与最相关统计方法的比较。
 
 本稿将以下覆盖缺口作为后续比较的优先项，而非以增加 FM 设置数量替代它们：
 
@@ -430,21 +430,21 @@ free仍有更低的退化及漂移，完全刺激端点的RMSE也较低（0.1888
 - [参考程序模型](../../src/emfm/models/count_supported_programs/README.md)与[共享幅度/目标转换](../../src/emfm/models/program_profile/README.md)。
 - [外部基线完整比较及适配边界](../research/comparison.md)，[EMixed 审计](../research/emixed-audit.md)与[EMixed 已完成比较](../research/emixed-comparison.md)。
 - [State CellBench 完整冻结与适配记录](../research/cellbench-state-pilot.md)、[GSE220605 State 比较](../research/independent-mixture-audit.md)及[有限预算 LoRA 补充记录](../research/paper-status.md)。
-- [Geneformer V1 全部外层结果](../research/geneformer-v1-comparison.md)、[癌症104M完整比较](../research/geneformer-cancer104-comparison.md)及[两模型的伪混合监督控制](../research/pseudomixture-controls.md)。FM 结果来自这些已完成原生管线，不来自仍等待资源验收的新四数据集作业。
+- [Geneformer V1 原技术任务结果](../research/geneformer-v1-comparison.md)、[癌症104M原技术任务比较](../research/geneformer-cancer104-comparison.md)及[两模型的原伪混合监督控制](../research/pseudomixture-controls.md)；新增Kang/Baron的完整20案例、固定视图与训练内选择见[生物冻结结果](../research/deconvolution-biological-native-frozen-results-v1.md)和[原预算适配结果](../research/deconvolution-biological-native-adapted-results-v1.md)。各来源设置分别保留，没有将未完成管线计作结果。
 - [强近邻与分层配对误差补充协议](../research/deconvolution-baselines-and-uncertainty-v1.md)：记录原生输入、当前同条件参考事实、原单位/权重、重采样依赖和失败规则。其固定预测部分见附录B.2；整供体参考重拟合及固定查询分析已另在第5.5节完成，人口区间尚未建立。
 
-计数程序与原评测源码为 `3a498dbdf2dec866fc698311744e1519ac949004`，参考逐列浮点重放兼容修复为 `b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe`。外部主表使用原统一 34 划分输入；主表中的外部数值来自固定源码 `ea2cbcc` 的完整作者函数补跑。实现与原始结果保留了所有收敛失败、随机控制及旧设置。
+计数程序与原评测源码为 `3a498dbdf2dec866fc698311744e1519ac949004`，参考逐列浮点重放兼容修复为 `b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe`。外部统计主表使用原统一34划分输入；早期作者函数补跑来自 `ea2cbcc`，其后RNA-Sieve及新增强近邻分别按[比较记录](../research/comparison.md)与[强近邻结果](../research/deconvolution-strong-baselines-results-v1.md)中的精确生产者、状态和SHA采用。FM来源另按上列完整报告追溯。实现与原始结果保留了所有收敛失败、随机控制及旧设置。
 
 ## 附录 B：补充实验与执行状态
 
-1. **强近邻比较。** RNA-Sieve原34划分已完成；继续完成BayesPrism、BLADE、BLEND等最相关方法的原协议评估，核对原生输出单位及来源不确定性假设；MEAD 的原生权重管线与已完成均匀点核心分别报告。MuSiC2 先完成多条件批量输入/信息预算审计，适用时进行明示的原生补充比较；跨条件主张需相应实证，否则保持当前窄主张。只将完整且可比的结果加入主表。
+1. **强近邻比较。** RNA-Sieve、BLEND默认设置的原34划分，以及MEAD原生权重、BLADE来源保留RNA读出的全部20个生物划分已采用；后两项的技术输入不适用和运行失败分别保留。继续完成BayesPrism、BLEND EMMAP原完整请求，核对原生输出单位及来源不确定性假设。MEAD权重管线与均匀点核心分别报告。MuSiC2的原单查询输入适用性限制保留；若开展额外批量/跨条件实验，需明示新增信息预算，不伪造条件。只将完整且可比的结果加入主表。
 2. **控制组成的机制实验。** 在现有来源、面板和类型轴上保持响应后的真实 RNA 份额固定，控制协调程序变化强度，并以随机基因扰动作对照；直接检验表达变化是否被误算为组成变化。生成时须重新归一化每类型表达或补偿混合坐标，避免在固定 \(u_c\) 时错误地宣称固定了 \(q_k\)。该实验是同任务下的机制诊断，不替换四组主 benchmark。
 3. **参考深度与程序稳定性。** 在保留来源身份及暴露 offset 的条件下改变可用参考计数，检验归属稳定性和比例误差。read thinning 只用于测量深度敏感性，不增加生物学重复数。
 4. **配对误差、不确定性与机制图。** 按第4.4节及补充协议先导出逐供体/组成配对误差与影响图，再区分固定预测敏感性、全流程重采样和算法随机性。核查技术制备独立性及重叠拟合依赖后，才决定哪些比较可报告具有相应解释的95%区间；完整保留失败和不利效应。机制图与控制实验另列，不能用未生成的图或seed标准差填补区间。
 5. **逐式相关工作核对。** 已完成当前方法与六类统计近邻的目标/参数/读出对应，见[逐式报告](../research/deconvolution-equation-comparison-v1.md)；明确raw_free/BLEND的无先验家族等价、来源MAP-EM和共同bulk幅度之间的额外假设。补跑后继续调整贡献措辞；该核对不证明全领域不存在同构方法或已达到顶会原创性。
-6. **FM 覆盖补齐。** 保留当前两任务的全部强读出与适配结果，补 Kang/Baron 及原316M等预定比较；若采用更强作者微调，另列其参考来源、真实标签与计算预算。本轮四个生物数据适配已完成，主表原10个缺口填齐；其他未完成设置保持缺失，不以较弱控制替代。
+6. **FM 覆盖补齐。** 原两技术任务的全部强读出与适配结果保持，Kang/Baron四模型的冻结及原预算适配已完成，主表原10个缺口填齐。原316M及完整作者分类微调仍未完成；若采用更强微调，另列其参考来源、真实标签与计算预算，不以较弱控制替代。
 
-7. **程序功能与独立表达图。** 已完成原20生物案例的来源/查询热图、8位Kang供体的配对表达、Reactome/KEGG及匹配对照，以及独立响应的一致性/交互比较；继续补GO及技术任务解释。不把技术变化或拟合参数当生物活性，无富集和不稳定程序同样保留。
+7. **程序功能与独立表达图。** 已完成原20生物案例的来源/查询热图、8位Kang供体的配对表达、Reactome/KEGG及匹配对照、独立响应的一致性/交互比较，以及新增GO三库联合分析。普通富集与匹配检验使用各自明示的检验族，六个匹配零命中案例保留；技术任务解释仍有缺口。不把技术变化或拟合参数当生物活性。
 8. **程序数与扰动边界。** 固定 \(M\) 网格、100个新增随机设置、独立固定组成机制、参考分子/供体及查询深度/缺基因曲线均已采用，记录误差、来源预测、信息、失败和成本。测量扰动72点中71完整，Kang marker保留75%的M4失败保留；缺基因后在评分侧重算实际保留面板RNA份额。当前 \(M=4\) 与主表保持，所有新设置独立保存。
 
 初稿到投稿稿之间，优先补齐强近邻、供体/组成层级的结果稳定性，以及能直接检验中心假设的控制实验。主表继续采用同一个最终方法与外部基线，必要内部实验只服务于贡献解释。
