@@ -72,6 +72,7 @@ def plot(output):
             fig.suptitle(case['dataset']+' / '+case['case_id']+'\nTop 12 ORA terms for display only; full adjusted families retained',fontsize=10)
             fig.colorbar(artist,ax=axes,label='-log10 joint-family q; zero color does not establish absence of function')
             for ext in ('pdf','svg'):
-                path=output/('case'+str(index)+'-enrichment.'+ext);fig.savefig(path);files.append(path.name)
+                path=output/('case'+str(index)+'-enrichment.'+ext)
+                fig.savefig(path,bbox_inches='tight',pad_inches=.15);files.append(path.name)
             plt.close(fig)
     return files

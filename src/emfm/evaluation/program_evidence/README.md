@@ -57,3 +57,9 @@ This runs the same original 20 cases, exact source-supported backgrounds and
 1,000 expression/detection-matched permutations, with a new joint two-database
 BH family per case. It does not complete GO preprocessing or replace the
 original Reactome-only analysis. Never copy adjusted values between families.
+
+Enrichment PDF/SVG exports include tight bounds and explicit padding so the
+multi-line case title stays inside the page. The synthetic two-library layout
+check uses PyMuPDF in the test environment to inspect every text span, including
+short and wrapped labels; it also requires unchanged input TSV bytes. PyMuPDF
+is a development check dependency and is not needed by the Slurm plot runtime.
