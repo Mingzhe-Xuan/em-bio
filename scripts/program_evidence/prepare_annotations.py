@@ -9,6 +9,7 @@ def main():
     p.add_argument('--raw-manifest',type=Path,default=Path('configs/program-human-annotation-resources-v1.json'))
     for flag in ['resource-root','storage-root']:p.add_argument('--'+flag,type=Path,required=True)
     for flag in ['expected-source','run-id']:p.add_argument('--'+flag,required=True)
+    p.add_argument('--acquire-missing',action='store_true')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual annotation graph construction requires Slurm and exact submitted source')
@@ -22,16 +23,28 @@ def main():
         raise ValueError('Complete frozen human raw annotation resources required')
     resource=a.resource_root.resolve()
     if a.resource_root.is_symlink() or not resource.is_relative_to(root/'cache'):raise ValueError('Owned annotation resource cache required')
+    if a.acquire_missing:
+        from emfm.data.download import download_file,curl_chunk
+        from emfm.infrastructure.external_baselines.resources import network_health
+        reactome=resource/spec['resources']['reactome']['file']
+        if not reactome.is_file():raise ValueError('Supply the original exact extracted Reactome GMT before acquisition')
+    health=None
     paths={}
     for key,item in spec['resources'].items():
         q=resource/item['file']
-        if (Path(item['file']).name!=item['file'] or q.is_symlink() or not q.resolve().is_relative_to(resource)
-                or q.stat().st_size!=item['size'] or sha256_file(q)!=item['sha256']):
+        if Path(item['file']).name!=item['file'] or q.is_symlink() or not q.resolve().is_relative_to(resource):
+            raise ValueError('Safe immutable raw resource members required')
+        if not q.exists() and a.acquire_missing:
+            if health is None:health=network_health(attempts=3,direct_socks=True)
+            download_file(item['url'],q,item['size'],item['sha256'],chunk_bytes=2**20,
+                fetch=lambda url,start,end,total:curl_chunk(url,start,end,total,proxy_url='socks5h://127.0.0.1:1080',max_time=60,retries=1))
+        if q.stat().st_size!=item['size'] or sha256_file(q)!=item['sha256']:
             raise ValueError('Every exact full-size raw annotation SHA required')
         paths[key]=q
     output,storage=persistent_task_output(Path.cwd(),a.storage_root,'program-annotation-resources',a.run_id,
         estimated_output_bytes=64*2**20,scratch_bytes=512*2**20)
-    record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'raw_manifest_sha256':sha256_file(plan),'storage':storage}
+    record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'raw_manifest_sha256':sha256_file(plan),'storage':storage,
+            'acquire_missing':a.acquire_missing,'network_health':health,'snapshot_hashes_are_not_independently_advertised_publisher_hashes':True}
     (output/'config.json').write_text(json.dumps(record,indent=2))
     prepared=output/'prepared';manifest,audit=prepare_annotations(paths,spec['resources'],prepared)
     cache=root/'cache'/'annotations'/'prepared'/a.run_id

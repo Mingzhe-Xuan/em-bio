@@ -60,3 +60,12 @@ This follows [GO's version guidance](https://geneontology.org/docs/download-go-a
 and uses the [human UniProt resource](https://geneontology.org/docs/download-go-annotations/downloads/).
 The [Enrichr library metadata](https://maayanlab.cloud/Enrichr/datasetStatistics)
 identifies `KEGG_2021_Human`; it does not establish a newer KEGG release.
+
+`--acquire-missing` optionally fetches missing raw GO/KEGG files in the same
+Slurm job; it is off by default. Supply the already frozen extracted Reactome
+GMT first. The job verifies its direct-SOCKS network path, downloads bounded
+exact ranges into retained temporary files, and requires the descriptor's
+complete size/SHA before any annotation parsing. Existing mismatched files
+fail without overwrite. These pins identify retrieved snapshots; they are
+not advertised publisher hashes. Preparation cannot silently replace an
+upstream resource if its current URL has changed content.

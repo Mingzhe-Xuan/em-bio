@@ -131,5 +131,58 @@ class GOResourceTests(unittest.TestCase):
             self.assertNotEqual(result.returncode,0);self.assertIn('requires Slurm',result.stderr)
             self.assertFalse(list(Path(directory).iterdir()))
 
+    def test_optional_missing_acquisition_keeps_default_off_and_rejects_corrupt_snapshot(self):
+        import importlib.util
+        import io
+        import shutil
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+        entry=Path('scripts/program_evidence/prepare_annotations.py').absolute()
+        spec=importlib.util.spec_from_file_location('tiny_go_prepare',entry)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        for acquire,corrupt in [(False,False),(True,False),(True,True)]:
+            with self.subTest(acquire=acquire,corrupt=corrupt),tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);obo,gaf=write_inputs(root,[gaf_row()])
+                sources={'ontology':obo,'human_gaf':gaf}
+                for key in ['reactome','kegg']:
+                    sources[key]=root/(key+'.gmt');sources[key].write_bytes(b'pathway\tstable-id\tGENE1\n')
+                payload={key:path.read_bytes() for key,path in sources.items()}
+                cache=root/'cache/input';cache.mkdir(parents=True)
+                for key in ['reactome','kegg']:shutil.copyfile(sources[key],cache/sources[key].name)
+                resources={key:{'file':path.name,'url':'https://example.test/'+key,'size':len(payload[key]),
+                    'sha256':hashlib.sha256(payload[key]).hexdigest(),'version':'tiny','downloaded_at':'2026-12-08T00:00:00Z',
+                    'source_provenance':'Synthetic only'} for key,path in sources.items()}
+                plan=root/'raw.json';plan.write_text(json.dumps({'schema_version':1,'species':'Homo sapiens','resources':resources}))
+                output=root/'output';output.mkdir()
+                args=['prepare','--raw-manifest',str(plan),'--resource-root',str(cache),'--storage-root',str(root),
+                      '--expected-source','a'*40,'--run-id','unit']+(['--acquire-missing'] if acquire else [])
+                def fetch(url,start,end,total,**kwargs):
+                    self.assertEqual(kwargs,{'proxy_url':'socks5h://127.0.0.1:1080','max_time':60,'retries':1})
+                    data=payload[url.rsplit('/',1)[1]];self.assertEqual(total,len(data))
+                    return b'x'*(end-start+1) if corrupt else data[start:end+1]
+                with patch.dict(os.environ,{'SLURM_JOB_ID':'tiny','EMFM_JOB_SOURCE_COMMIT':'a'*40}), \
+                     patch('sys.argv',args), \
+                     patch('emfm.infrastructure.persistent_workspace.validated_persistent_root',return_value=root), \
+                     patch('emfm.infrastructure.persistent_workspace.persistent_task_output',return_value=(output,{})), \
+                     patch('emfm.infrastructure.external_baselines.resources.network_health',return_value={'http_status':'200'}) as health, \
+                     patch('emfm.data.download.curl_chunk',side_effect=fetch) as request,redirect_stdout(io.StringIO()):
+                    if not acquire:
+                        with self.assertRaises(FileNotFoundError):module.main()
+                        health.assert_not_called();request.assert_not_called()
+                    elif corrupt:
+                        with self.assertRaisesRegex(ValueError,'whole-file'):module.main()
+                        self.assertFalse((cache/obo.name).exists())
+                        self.assertTrue((cache/(obo.name+'.partial')).exists())
+                        self.assertFalse((output/'completed.json').exists())
+                    else:
+                        module.main();self.assertEqual(request.call_count,2)
+                        done=json.loads((output/'completed.json').read_text())
+                        self.assertTrue(done['complete']);self.assertTrue(done['acquire_missing'])
+                        self.assertEqual(done['ontology_version'],'2026-07-26')
+                        manifest=Path(done['cache'])/'annotation-manifest.json'
+                        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(),done['annotation_manifest_sha256'])
+                        self.assertTrue((output/'GO_BP-human-propagated.gmt').exists())
+                    if acquire:health.assert_called_once_with(attempts=3,direct_socks=True)
+
 
 if __name__=='__main__':unittest.main()
