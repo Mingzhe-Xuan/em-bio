@@ -7,6 +7,13 @@ same-first-query accuracy diagnostic after all fits; native readouts use the
 training-selected view. It neither selects a query-best view nor extrapolates
 the two fixed workloads to full-benchmark costs.
 
+`finish.py` can be queued after one precisely predeclared formal job. The frozen
+request pins its job, source, paths and original input producer. Only an exact
+successful formal terminal record can be resolved into new manifest/status
+checksums; the subsequent collector still verifies every artifact in Slurm.
+This continuation never discovers a convenient successful job or accepts a
+diagnostic as a formal run. It does not itself imply that measurements finished.
+
 `statistical_worker.py` replays one complete original external-baseline fold.
 It preserves every source row, all permitted calibration labels, all queries,
 the original fold seed and author Provider. It never reads `evaluation.npz`.

@@ -63,3 +63,8 @@ RMSE. Technical timing ranges are not population confidence intervals. Fixed
 native views share one pipeline cost and BLADE's explicit stochastic contract
 is labeled separately. The read-only Slurm collector audits all producer files
 and never runs new estimator fits.
+
+`terminal.py` resolves checksums for a predeclared terminal formal job. The
+dependent Slurm entry point can therefore be scheduled while measurements are
+still running, without weakening the collector's full artifact audit or
+mistaking a queued job for an observed result.
