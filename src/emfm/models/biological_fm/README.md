@@ -18,3 +18,25 @@ replayed against unmodified native inference before adoption, with the original
 1e-4 tolerance. Captured IDs, weights, masks and protein table identity are saved
 for the original optional LoRA control; this encoding stage does not train it.
 All actual model loading/encoding runs through one allocated Slurm GPU.
+
+`readouts.py` applies the original kernel/ridge grid to whole-donor inner
+validation and all permitted final source pools. `evaluation.py` only scores
+already saved predictions, checks exact original query IDs and all20 cases,
+and reports per-case MSE and the same original dataset macro RMSE. Actual
+evaluation is a separate Slurm job after full producer/status/SHA acceptance;
+it cannot fit a head, change a selection or calculate a successful-subset mean.
+
+The publisher-default State sampler remains the default. Failed original
+biological runs3905/3906 are retained: fully positive narrow measured panels
+cannot fill its requested zero-gene slots, and negative auxiliary decoder
+sampling also requires nonexistent zero genes. `state_panel.py` is an explicit
+`measured-panel-v1` input compatibility adapter. It uses the same measured
+gene/protein axis, native raw/log branch, expression ranking, CLS convention
+and 100*log-expression weights; sentence length is min(publisher limit,G+1).
+It adds no unmeasured zero genes. Unused decoder-loss task sampling is omitted;
+the pinned encoder forward uses sentence IDs/masks/weights, then independently
+looks up auxiliary X only after returning cell/dataset representations.
+Native model weights/inference and all head grids remain unchanged. Whole-case
+native inference/captured-token replay is still required. This input adapter
+must be disclosed alongside biological State results; it is not a change to
+the original completed technical-task baselines.

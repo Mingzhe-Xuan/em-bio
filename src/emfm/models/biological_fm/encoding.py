@@ -34,11 +34,13 @@ def validated_views(views,model,rows):
 
 
 class BiologicalNativeEncoder:
-    def __init__(self,model,temporary_directory,code):
+    def __init__(self,model,temporary_directory,code,*,state_panel_policy='publisher-default'):
         import torch
         if model not in MODELS or not torch.cuda.is_available() or torch.cuda.device_count()!=1:
             raise ValueError('Original family and exactly one allocated native GPU required')
-        self.name=model;self.code=Path(code);directory,manifest=MODELS[model]
+        if state_panel_policy not in ['publisher-default','measured-panel-v1']:
+            raise ValueError('Explicit supported optional State panel policy required')
+        self.name=model;self.code=Path(code);self.state_panel_policy=state_panel_policy;directory,manifest=MODELS[model]
         self.manifest=self.code/manifest;self.native_loader_gate=None
         if model.startswith('geneformer'):
             from emfm.models.pseudo_geneformer import NativePseudoGeneformer
@@ -94,6 +96,9 @@ class BiologicalNativeEncoder:
             loader=create_dataloader(self.encoder._vci_conf,workers=1,adata=data,adata_name='biological-original',
                 shape_dict={'biological-original':data.shape},shuffle=False,protein_embeds=self.encoder.protein_embeds,
                 precision=torch.bfloat16,gene_column='gene_symbol')
+            if self.state_panel_policy=='measured-panel-v1':
+                from .state_panel import MeasuredPanelInferenceCollator
+                loader.collate_fn=MeasuredPanelInferenceCollator(loader.collate_fn)
             values=[];token_ids=[];weights=[];masks=[];position=0
             for batch in loader:
                 index=batch[3].numpy();np.testing.assert_array_equal(index,np.arange(position,position+len(index)))
@@ -112,6 +117,8 @@ class BiologicalNativeEncoder:
             replay=np.concatenate(replay);np.testing.assert_allclose(full,replay,atol=1e-4,rtol=1e-4)
             width=full.shape[1]-10;views={'cell':full[:,:width],'dataset':full[:,width:],'full':full}
             record={'coverage':coverage,'native_count_formats':formats,'sample_ids':ids,
+                    'state_panel_policy':self.state_panel_policy,'actual_sentence_length':tokens['token_ids'].shape[1],
+                    'publisher_sentence_length':int(self.encoder._vci_conf.dataset.pad_length),
                     'captured_token_maximum_replay_difference':float(np.max(np.abs(full-replay)))}
             self.native_loader_gate={'native_inference_and_captured_token_replay':True}
         torch.cuda.synchronize()

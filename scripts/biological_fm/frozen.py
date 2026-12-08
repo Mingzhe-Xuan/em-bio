@@ -9,9 +9,12 @@ def main():
     p.add_argument('--plan',type=Path,default=Path('configs/deconvolution-biological-native-frozen-v1.json'))
     for name in ['input','input-status','storage-root']:p.add_argument('--'+name,type=Path,required=True)
     for name in ['model','expected-source','run-id']:p.add_argument('--'+name,required=True)
+    p.add_argument('--state-panel-policy',choices=['publisher-default','measured-panel-v1'],default='publisher-default')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual biological native encoding and fitting require Slurm and exact submitted source')
+    if a.model.startswith('geneformer') and a.state_panel_policy!='publisher-default':
+        p.error('State panel compatibility policy is restricted to State controls')
     import numpy as np,torch
     from scipy import sparse
     from emfm.data.download import sha256_file
@@ -38,9 +41,10 @@ def main():
         estimated_output_bytes=512*2**20,scratch_bytes=512*2**20)
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'protocol_sha256':sha256_file(plan),
         'input_source':spec['source'],'input_manifest_sha256':spec['manifest_sha256'],'input_directory':str(a.input),
-        'model':a.model,'storage':storage,'real_mixture_training_labels':0,'evaluation_truth_loaded':False}
+        'model':a.model,'storage':storage,'real_mixture_training_labels':0,'evaluation_truth_loaded':False,
+        'state_panel_policy':a.state_panel_policy}
     (output/'config.json').write_text(json.dumps(record,indent=2));torch.cuda.reset_peak_memory_stats()
-    encoder=BiologicalNativeEncoder(a.model,output,code);saved=[]
+    encoder=BiologicalNativeEncoder(a.model,output,code,state_panel_policy=a.state_panel_policy);saved=[]
     for item in index:
         name=item['directory'];folder=output/name;folder.mkdir()
         with np.load(a.input/name/'task.npz',allow_pickle=False) as z:task=validate_task({k:z[k] for k in z.files})

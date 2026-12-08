@@ -28,3 +28,15 @@ checkpoints, query predictions and State tokens are persisted, with full SHA
 and native/checkpoint replay. It never opens an original evaluation file.
 The output category is `biological-fm-native-frozen`. Frozen results do not
 complete the separate original LoRA/pseudomixture MLP baselines.
+
+State's optional `--state-panel-policy measured-panel-v1` repairs the native
+narrow-panel inference boundary without adding unmeasured genes. The default
+publisher sampler remains available; failed default runs and their partial
+outputs are retained. Use new run IDs and rerun all20 cases, disclose the input
+policy and retain the same native/captured-token and checkpoint replay gates.
+
+`score_frozen.py` is a separate read-only Slurm evaluator. Supply the committed
+four-model producer plan, exact runs root and original3688 input/status, plus
+storage/run/source arguments. It requires all four successful complete20-case
+producers, native/checkpoint replay and all artifact hashes before original
+evaluation truth can be loaded. Every original native readout remains visible.
