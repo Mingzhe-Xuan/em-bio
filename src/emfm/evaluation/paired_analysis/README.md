@@ -22,4 +22,6 @@ deconvolution model or select a method/hyperparameter using evaluation truth.
 Real prediction loading, statistics and figures require the Slurm entry point.
 Raw arrays remain ignored artifacts. The underlying successful source/status/
 protocol and full artifact manifests must be checked before any array reads.
+The input producer and its downstream method producers can have distinct
+protocol revisions; each hash must come from that producer's own manifest.
 Full-procedure donor bootstrap/refitting is a separate outstanding analysis.

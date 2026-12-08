@@ -71,9 +71,9 @@
       "job_id": "3688",
       "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
       "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
-      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
-      "category": "external-baseline-inputs",
-      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e"
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
     }
   },
   "replay_RMSE": {

@@ -42,7 +42,7 @@ def main():
         else:
             record = validated_method_run(directory, status, spec['source'], spec['manifest_sha256'])
         if record['job_id'] != spec['job_id'] or record['protocol_sha256'] != spec['protocol_sha256']:
-            raise ValueError('Frozen original job and protocol required')
+            raise ValueError('Frozen original job and protocol required for parent: ' + name)
         if 'method' in spec and record.get('method') != spec['method']:
             raise ValueError('Exact comparator method identity required')
         if name in settings['comparators'] and (
