@@ -30,3 +30,7 @@ stages. Preparing these inputs alone is not a completed FM comparison.
 Output is a sparse count matrix, read-only typed role/identity arrays and a
 source-row pooling audit. All actual aggregation and cache preparation run in
 Slurm; local tests use small artificial matrices only.
+
+`cache.py` checks the complete successful producer, all file digests, original
+16/4 case scope, whole-donor role separation, pure one-hot source targets and
+NaN query targets before the optional original native controls can fit.
