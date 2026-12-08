@@ -12,6 +12,10 @@ passed explicitly. Run through `scripts/external_baselines/slurm_snapshot.sh`
 with the published source and a verified CPU environment that contains the
 dependencies of all three external methods. No new GPU is needed.
 
+Tracked configuration pins refer to exact bytes from the published Git blob,
+not a Windows checkout with CRLF conversion. Producer input pins still refer
+to their own immutable completed manifests and status files.
+
 `summarize.py` requires all eight complete original donor identities, a shared
 donor-source version, full artifact/status SHAs and the same protocol. The
 result is donor-balanced, preserves failed denominators and keeps these

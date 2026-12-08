@@ -84,10 +84,10 @@
   "KL_match_tolerance": 1e-10,
   "KL_maximum_scale": 64.0,
   "model_plan": "configs/deconvolution-count-supported-programs-v1.json",
-  "model_plan_sha256": "79e7b9ef4bd7a87cccee3c04dd13a515ee8b197c7ad89900956bfbc85cb40e5f",
+  "model_plan_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
   "baseline_manifest_sha256": {
-    "configs/emixed-source-v1.json": "0747aa0b67219f03cdb4f5ff18ccb79bff702a8a512caf85e672d41130980def",
-    "configs/deconversation-dwls-source-v1.json": "9b3e850ee4a15375b13d853881753ef7e2bc2fd75663d8eab1e7b3cac5a42f24"
+    "configs/emixed-source-v1.json": "e6e94462bdf84a5c0874b826252ab42b7e69d284a9cb5a37aa36800943bac9af",
+    "configs/deconversation-dwls-source-v1.json": "8e76b7dfdebf6e491cd3b3c74bbd5174d6c0c7c1c6e769c3bb0966063d39181e"
   },
   "scope": "Optional original-eight-donor fixed realized RNA contribution mechanism, not replacement benchmark/main method. Five noise draws are not independent donors; partial successful-only accuracy forbidden."
 }

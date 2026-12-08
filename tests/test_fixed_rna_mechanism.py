@@ -226,7 +226,11 @@ class InferenceAndStudyTests(unittest.TestCase):
         self.assertEqual(len(plan['donors']),8)
         self.assertEqual(len(plan['donors'])*len(plan['scenarios'])*len(plan['strengths'])*len(plan['noise_seeds']),800)
         self.assertEqual(len(plan['methods']),6)
-        self.assertEqual(hashlib.sha256(Path(plan['model_plan']).read_bytes()).hexdigest(),plan['model_plan_sha256'])
+        published=subprocess.check_output(['git','show','HEAD:'+plan['model_plan']])
+        self.assertEqual(hashlib.sha256(published).hexdigest(),plan['model_plan_sha256'])
+        self.assertEqual(plan['model_plan_sha256'],plan['parents']['main-biology']['protocol_sha256'])
+        for name,expected in plan['baseline_manifest_sha256'].items():
+            self.assertEqual(hashlib.sha256(subprocess.check_output(['git','show','HEAD:'+name])).hexdigest(),expected)
         self.assertEqual(plan['parents']['input-bundle']['protocol_sha256'],
                          'ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6')
 
