@@ -72,3 +72,12 @@ raw pooled source retained-RNA mass and removed query mass are saved in the auth
 details. Extrapolation uses a declared source-to-query retained-mass assumption;
 the author's reference update does not guarantee it. This option changes no
 native fitting settings or calibration label budget.
+
+`download_316m.py --transport direct-socks` is an optional resource-only recovery
+for the exact already pinned original316M publisher assets. The default remains
+`http-relay`. The direct option first verifies the actual compute-node SOCKS1080
+path, then requests exact bounded HTTPS ranges through that proxy with HTTP/1.1;
+it does not call the HTTP7897 relay. Complete publisher sizes and SHA are required
+before the independent persistent model files become formal assets. Old home
+partials are preserved. Asset acquisition and hashing run in Slurm, and neither
+download success nor a health check counts as model integration or accuracy.
