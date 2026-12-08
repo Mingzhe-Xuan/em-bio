@@ -47,3 +47,8 @@ NLL是每来源RNA的留出硬分组负对数得分差，负值有利于计数�
 - 已采用证据位于忽略的 `results/native-task-records/20261208_appendix_capacity`。各adoption记录包含本地文件SHA、成功job/source、controller清单及服务器child全部产物校验证据；原数组/轨迹保留服务器，生成物不提交普通Git。
 - 只读诊断[入口](../../scripts/capacity_evidence/README.md)与[配置](../../configs/deconvolution-capacity-evidence-v1.json)固定全部15个父作业及controller/child/status SHA。3771源码为 `6d202a770b29e9cb1ca30431b94dfa31162ab003`，完成清单SHA `4cb941211402c4a55e52d2f9eb8140b071fc1d5cea7c5cf287ee7536f1c85000`；17份完整产物核验后SFTP采用至忽略目录 `results/native-task-records/20261208_capacity_evidence/3771`，包含4套PDF/SVG及完整40点/来源/方向/逐拟合表。图表和这里的标量均来自真实Slurm分析，本地只校验、渲染和转录。
 - [执行清单](appendix-b-execution-v1.md)与[机制协议](deconvolution-biology-capacity-robustness-v1.md)保留全部未完成项。
+
+
+## 五个额外同大小随机分组对照
+
+以上原容量分数、来源诊断和图保留。[完整额外seed分析](deconvolution-random-program-results-v1.md)现已覆盖四个原任务、全部五档M及五个新增随机seed，共75控制器、100设置。每个设置的原learned指标均重放，包括CellBench M8/M16的缺失。固定M4在Kang、Baron、GSE低于全部五个随机误差，在CellBench高于全部五个；完整20行报告保留其他容量、失败及描述性范围，不重新选择主M或生成生物置信区间。
