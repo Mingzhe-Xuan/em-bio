@@ -1,0 +1,32 @@
+{
+  "version": "deconvolution-reference-robustness-v1",
+  "original_input_protocol": "configs/deconvolution-donor-bootstrap-v1.json",
+  "original_input_protocol_sha256": "1fa4a8370005fbf496125c7c4d09a02decd3f78ea9a08a3cabae0af4d3fbddf8",
+  "seeds": [
+    20261210,
+    20261211,
+    20261212,
+    20261213,
+    20261214
+  ],
+  "reference_depth_retention": [
+    1,
+    0.5,
+    0.25,
+    0.1
+  ],
+  "reference_unit_retention": [
+    1,
+    0.75,
+    0.5
+  ],
+  "primary_M": 4,
+  "methods": [
+    "shared_count4",
+    "raw_free",
+    "emixed-rna"
+  ],
+  "minimum_actual_training_donors": 2,
+  "scope": "Kang/Baron original-panel integer references only; technical seeds do not add donors; empty sources never redrawn; no main selection",
+  "query_or_scoring_truth_modified": false
+}
