@@ -33,3 +33,13 @@ does not replace the old comparisons or the separate whole-reference refits.
 The input producer and its downstream method producers can have distinct
 protocol revisions; each hash must come from that producer's own manifest.
 Full-procedure donor bootstrap/refitting is a separate outstanding analysis.
+
+`deferred.py::settings_for_completed(base, plan, completed, index)` prepares an
+independent optional analysis for the two predeclared later-ready BayesPrism
+full-RNA and BLEND EMMAP producers. It reuses the complete-producer checker from
+`evaluation.efficiency.additional` for original34-fold identities and failed-fold
+null rules. It keeps the original main/input parents, unit weights, seed and
+2000 draws; neither previous paired plan is modified. Exact new artifact/status
+hashes are frozen in output settings after full producer validation and before
+statistics. Complete scores are replayed from exact original predictions using
+the existing study functions. No subset adoption or new estimator fitting occurs.

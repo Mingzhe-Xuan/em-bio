@@ -34,3 +34,17 @@ matrix is28 dataset/comparator records, including incomplete EPIC datasets;
 missing qualification keeps the entire paired effect null. MEAD's uniform
 point core is not relabelled as its full native weighted pipeline. No seed,
 weight, reference, calibration or inference budget changes in this extension.
+
+For the previously declared BayesPrism full-RNA3810 and BLEND EMMAP3964 producers,
+submit the separate `deferred.py --request REQUEST.json --request-sha256 SHA
+--storage-root ROOT --run-id UNIQUE --expected-source COMMIT [--plots]` after
+both original full jobs finish. The request must be an immutable owned file in
+`ROOT/cache/paired-analysis-v1`, mapping the original three main producers,
+`input-bundle`, `bayesprism-full-rna` and `blend-emmap-full-rna` to `directory`
+and `status` paths. The public `deconvolution-paired-deferred-strong-v1.json`
+pins the original jobs/sources/run names and unchanged base paired plan. Every
+original artifact and all34 fold identities are verified before statistics;
+runtime hashes and original four-dataset scores are frozen in `settings.json`.
+The result has eight comparisons with complete original denominators, including
+any null failed datasets. Old results are preserved. These 2000 fixed-prediction
+reweightings remain sensitivity quantiles, with no population CI or new refit.

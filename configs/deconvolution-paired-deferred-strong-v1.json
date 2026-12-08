@@ -1,0 +1,18 @@
+{
+  "version": "deconvolution-paired-deferred-strong-v1",
+  "base_plan": "configs/deconvolution-paired-strong-neighbors-v1.json",
+  "base_plan_sha256": "74ab47b070f486b4333df43f2a727cd2c139ce494c9aa3a9782423a155e402f7",
+  "baselines": {
+    "bayesprism-full-rna": {
+      "job_id": "3810",
+      "source": "c67d3abd2fb39e4aeca60ae896039c2df9d2644b",
+      "run_id": "bayesprism-full-rna-all-v1"
+    },
+    "blend-emmap-full-rna": {
+      "job_id": "3964",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "run_id": "blend-emmap-full-rna-all-v2-private-linker-v3"
+    }
+  },
+  "scope": "Both original full34-fold producer terminal statuses and every artifact are required before reading all paired prediction units. Exact original paired statistics, seed and weight budget; no successful subset, refit or population CI. Dynamic completed artifact hashes are frozen in output settings before any paired statistics."
+}
