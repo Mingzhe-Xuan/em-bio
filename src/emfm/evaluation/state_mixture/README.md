@@ -1,0 +1,24 @@
+# Independent-cell state mixture
+
+`generation.split_profiles` hash-orders original `cell_position` identities
+within each query donor/type/condition. The first half estimates an independent
+measured response; the disjoint second half supplies generation profiles. No
+training donor is split or removed, and both query halves remain wholly outside
+the reference. Sparse counts are only summed on the original panel.
+
+`generation.make_builder` returns an explicit optional query generator for the
+original fixed-RNA evaluator. Type RNA budgets remain the original integer
+control budgets at all strengths; integer control/stimulated state budgets are
+also fixed before gene-count sampling. The nominal mixture coordinate denotes
+state RNA share, not cell fraction. Actual shares are recorded after rounding.
+
+The generator accepts no learned labels or amplitudes for constructing response
+directions. The inference context contains neither half's labeled counts nor
+truth. Source counts, program fits and all method budgets are unchanged. Every
+strength, seed, donor, method, and failure must survive aggregation; the old
+log-interpolated mechanism experiment is not replaced.
+
+See the [protocol](../../../../docs/research/deconvolution-completion-evidence-v1.md)
+and [entry point](../../../../scripts/state_mixture/README.md). This is conditional
+semisynthetic evidence from the same development cohort, not a physical bulk or
+new independent donor cohort.

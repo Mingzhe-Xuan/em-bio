@@ -11,9 +11,9 @@ from .generation import make_queries,seed_for
 from .inference import infer_query
 
 
-def run_case(case,context,control,stimulated,truth,strata,settings,model_plan,providers,output,*,input_audit):
+def run_case(case,context,control,stimulated,truth,strata,settings,model_plan,providers,output,*,input_audit,query_builder=make_queries):
     output=Path(output);began=perf_counter()
-    queries,arrays=make_queries(context.reference,context.partitions['count'],control,stimulated,truth,
+    queries,arrays=query_builder(context.reference,context.partitions['count'],control,stimulated,truth,
                                int(control.sum()),strata,settings,case['case_id'])
     expected=len(settings['scenarios'])*len(settings['strengths'])*len(settings['noise_seeds'])
     if len(queries)!=expected:raise ValueError('Complete predeclared per-donor generator grid required')
