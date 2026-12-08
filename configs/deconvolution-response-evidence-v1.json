@@ -1,0 +1,37 @@
+{
+  "version": "deconvolution-response-evidence-v1",
+  "parent": {
+    "source": "9d89cfd3e6ad5c6444cd0f8b048c7aac75fc99c9",
+    "job_id": "3764",
+    "manifest_sha256": "8c8ee780e0e0dc6348a98e3fab4f1840cefad743a28fbe68c63c7df492993a2a",
+    "status_sha256": "d7f6962a427ec2dfad5daf3f48a9d95534e73f4111e1e3645225b49c5440bbe2",
+    "protocol_sha256": "df9e9768271148ed305027a1026678562103f05c9c985d127fd259c25614552f",
+    "category": "deconvolution-program-evidence"
+  },
+  "donors": [
+    "101",
+    "1015",
+    "1016",
+    "1039",
+    "107",
+    "1244",
+    "1256",
+    "1488"
+  ],
+  "types": [
+    "B cells",
+    "CD14+ Monocytes",
+    "CD4 T cells",
+    "CD8 T cells",
+    "FCGR3A+ Monocytes",
+    "NK cells"
+  ],
+  "condition": "ctrl",
+  "M": 4,
+  "pseudocount": 0.5,
+  "seed": 20261208,
+  "repeats": 1000,
+  "expected_coherence_tests": 192,
+  "expected_interaction_tests": 8,
+  "scope": "Posthoc independent paired IFN responses of eight original heldout donors; source-stratified random-partition comparisons only, one joint BH family of 200, no new donors or pathway activation/nominal randomization inference."
+}
