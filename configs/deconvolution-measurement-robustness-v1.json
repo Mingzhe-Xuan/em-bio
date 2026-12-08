@@ -1,0 +1,51 @@
+{
+  "version": "deconvolution-measurement-robustness-v1",
+  "protocols": {
+    "bootstrap": {
+      "file": "configs/deconvolution-donor-bootstrap-v1.json",
+      "sha256": "1fa4a8370005fbf496125c7c4d09a02decd3f78ea9a08a3cabae0af4d3fbddf8"
+    },
+    "evidence": {
+      "file": "configs/deconvolution-program-evidence-v1.json",
+      "sha256": "df9e9768271148ed305027a1026678562103f05c9c985d127fd259c25614552f"
+    },
+    "model": {
+      "file": "configs/deconvolution-count-supported-programs-v1.json",
+      "sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1"
+    }
+  },
+  "seeds": [
+    20261210,
+    20261211,
+    20261212,
+    20261213,
+    20261214
+  ],
+  "levels": {
+    "query_depth": [
+      1.0,
+      0.5,
+      0.25,
+      0.1
+    ],
+    "random_gene_loss": [
+      1.0,
+      0.9,
+      0.75,
+      0.5
+    ],
+    "marker_gene_loss": [
+      1.0,
+      0.9,
+      0.75,
+      0.5
+    ]
+  },
+  "methods": [
+    "shared_count4",
+    "raw_free",
+    "emixed-rna"
+  ],
+  "primary_M": 4,
+  "scope": "Optional original Kang/Baron query-depth and random/reference-marker gene loss; actual retained-query panel RNA target recomputed outside inference; all original types/failures retained; no main benchmark, default, budget or table replacement."
+}
