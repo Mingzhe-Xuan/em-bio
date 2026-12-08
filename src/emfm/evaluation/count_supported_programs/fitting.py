@@ -10,6 +10,13 @@ def identity_seed(plan, identity):
     return int.from_bytes(hashlib.sha256((str(plan['seed'])+'|'+identity).encode()).digest()[:8], 'big')
 
 
+def matched_count_random_seed(plan,identity):
+    override=plan.get('count_random_seed_override')
+    if override is not None and (type(override) is not int or not 0<=override<2**63):
+        raise ValueError('Optional random-partition seed must be an explicit nonnegative integer')
+    return identity_seed(plan if override is None else {'seed':override},identity+'|count-random')
+
+
 def prepare_count_programs(reference, source_counts, plan, identity, *, common_reference=None,
                            allow_fractional_counts=False, evidence_weights=None):
     widths = [x.shape[1] for x in source_counts]
@@ -27,7 +34,7 @@ def prepare_count_programs(reference, source_counts, plan, identity, *, common_r
         fit = {'converged':False,'status':'source_program_exception','labels':None,'error':type(exc).__name__+': '+str(exc)}
     if fit['converged']:
         parts['count'] = np.asarray(fit['labels'])
-        parts['count_random'] = matched_random_partition(parts['count'], seed=identity_seed(plan, identity+'|count-random'))
+        parts['count_random'] = matched_random_partition(parts['count'], seed=matched_count_random_seed(plan,identity))
     audit['count'] = {k:v for k,v in fit.items() if k not in ['profiles','responsibilities','labels']}
     audit['count']['profile_prior'] = plan['count_program_prior']
     audit['count']['evidence_weights_supplied'] = evidence_weights is not None

@@ -1,0 +1,37 @@
+{
+  "version": "deconvolution-random-program-controls-v1",
+  "capacity_protocol": "configs/deconvolution-program-capacity-v1.json",
+  "capacity_protocol_sha256": "bcec2b101a704597322b2faa6c451fb1c49e60a52d008d505f5f474f55439d96",
+  "program_counts": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "additional_random_seeds": [
+    20261221,
+    20261222,
+    20261223,
+    20261224,
+    20261225
+  ],
+  "expected_units": {
+    "kang": 16,
+    "baron": 4,
+    "cellbench": 8,
+    "gse220605": 6
+  },
+  "replay_tolerance": 1e-07,
+  "reference_parent": {
+    "job_id": "3771",
+    "source": "6d202a770b29e9cb1ca30431b94dfa31162ab003",
+    "manifest_sha256": "4cb941211402c4a55e52d2f9eb8140b071fc1d5cea7c5cf287ee7536f1c85000",
+    "status_sha256": "4699b6fcdd673b903bcd0151baf822996cf1cfca1e263d16b403aacfe2eae16b",
+    "protocol_sha256": "70003dbd2e2652f380e3d4547fd5e3058743472139911cd16ec7c08ce491a15e"
+  },
+  "scope": "Five additional size-matched random partitions at every original M and all four original benchmarks; learned/main estimator and all roles/budgets unchanged",
+  "original_M4_anchor_required": true,
+  "successful_subset_scores_allowed": false,
+  "seeds_add_biological_replication": false
+}
