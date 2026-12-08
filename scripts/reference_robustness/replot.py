@@ -19,7 +19,7 @@ def main():
     layout=json.loads(a.layout.read_text());expected={(d,s) for d in ['kang','baron'] for s in ['reference_depth','reference_units']}
     if len(layout)!=4 or {(r['dataset'],r['scenario']) for r in layout}!=expected:raise ValueError('All four original diagnostics required')
     output,storage=persistent_task_output(Path.cwd(),a.storage_root,'deconvolution-reference-robustness-figures',a.run_id,
-        estimated_output_bytes=16*2**20,scratch_bytes=32*2**20)
+        estimated_output_bytes=16*2**20,scratch_bytes=128*2**20)
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'layout_sha256':a.layout_sha256,
             'storage':storage,'refitted':False,'curve_values_modified':False,'original_producers':layout}
     (output/'config.json').write_text(json.dumps(record,indent=2))

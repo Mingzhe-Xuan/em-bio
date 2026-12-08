@@ -115,5 +115,27 @@ class ReferenceRobustnessTests(unittest.TestCase):
         for key in ['layout','layout-sha256','storage-root','run-id','expected-source']:cmd+=['--'+key,'x']
         p=subprocess.run(cmd,capture_output=True,text=True,env=env);self.assertNotEqual(p.returncode,0);self.assertIn('require Slurm',p.stderr)
 
+    def test_replot_storage_budget_integration(self):
+        import hashlib,runpy
+        from unittest.mock import patch
+        import emfm.infrastructure.persistent_workspace as storage
+        class AcceptedBudget(Exception):pass
+        original=storage.persistent_task_output
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'workspace.json').write_text('{}')
+            layout=root/'layout.json';layout.write_text(json.dumps([{'dataset':d,'scenario':s} for d in ['kang','baron'] for s in ['reference_depth','reference_units']]))
+            argv=['replot.py','--layout',str(layout),'--layout-sha256',hashlib.sha256(layout.read_bytes()).hexdigest(),
+                '--storage-root',str(root),'--run-id','toy-readonly','--expected-source','toy']
+            def guarded(*args,**kwargs):
+                folder,budget=original(*args,**kwargs)
+                self.assertTrue(folder.is_dir());self.assertGreaterEqual(budget['scratch_bytes'],64*2**20)
+                raise AcceptedBudget()
+            entry=runpy.run_path('scripts/reference_robustness/replot.py')['main']
+            with patch.object(sys,'argv',argv),patch.dict(os.environ,SLURM_JOB_ID='toy',EMFM_JOB_SOURCE_COMMIT='toy'), \
+                    patch.object(storage,'validated_persistent_root',return_value=root),patch.object(storage,'_uid',return_value=0), \
+                    patch.object(storage,'_private_directory'),patch.object(storage.shutil,'disk_usage',return_value=type('Space',(),{'free':100*2**30})()), \
+                    patch.object(storage,'persistent_task_output',side_effect=guarded):
+                with self.assertRaises(AcceptedBudget):entry()
+
 
 if __name__=='__main__':unittest.main()
