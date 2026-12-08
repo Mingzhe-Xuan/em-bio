@@ -16,6 +16,12 @@ port is insufficient. A temporary HTTP relay binds only computing-node loopback
 and connects through the existing SOCKS holder to the existing Windows proxy.
 It creates no SSH forwarding and shuts down when its context exits.
 
+`network_health(attempts=1)` retains the original single exact HTTPS/HTTP200
+check by default. An explicit budget of at most three attempts records each
+failed status and error before a later success; exhaustion raises before any
+payload request. This accommodates transient CONNECT timeouts without treating
+a listening port or an earlier successful range as current network health.
+
 Package extraction, R relocation, author package installation, sourceCpp and
 namespace checks run in Slurm. Package versions, checksums, installation output
 and Python freeze/check records belong to the private environment and generated

@@ -38,6 +38,9 @@ of the Python HTTP relay. The default remains the relay. Every job still checks
 its compute-node network path, exact byte ranges, retained prefixes and complete
 publisher SHA before adopting a resource. The chosen transport is recorded in
 the producer config; a successful HEAD alone does not prove the payload transfer.
+`--network-health-attempts {1,2,3}` optionally budgets up to three fresh compute
+health checks, recording every attempt. Its default remains one; no timeout,
+TLS requirement, byte-range check or publisher checksum is relaxed.
 
 `run.py --method bayesprism-full-rna` is a separate optional full original-panel
 RNA readout of the unchanged default BayesPrism pipeline. Preserve the legacy

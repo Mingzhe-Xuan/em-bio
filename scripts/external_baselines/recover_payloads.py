@@ -12,6 +12,7 @@ def main():
     p.add_argument('--chunk-bytes',type=int,default=2**20)
     p.add_argument('--range-seconds',type=int,default=30)
     p.add_argument('--range-retries',type=int,default=0)
+    p.add_argument('--network-health-attempts',type=int,default=1,choices=(1,2,3))
     p.add_argument('--native-proxy-chain',action='store_true')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:p.error('Resource recovery requires Slurm and exact source')
@@ -29,8 +30,8 @@ def main():
     output,storage=persistent_task_output(Path.cwd(),a.storage_root,'external-baseline-resources',a.run_id,estimated_output_bytes=16*2**20,scratch_bytes=512*2**20)
     record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'inventory_sha256':a.inventory_sha256,
             'max_bytes':a.max_bytes,'chunk_bytes':a.chunk_bytes,'range_seconds':a.range_seconds,'range_retries':a.range_retries,
-            'native_proxy_chain':a.native_proxy_chain,'storage':storage}
-    (output/'config.json').write_text(json.dumps(record,indent=2));health=network_health();(output/'network-health.json').write_text(json.dumps(health,indent=2))
+            'native_proxy_chain':a.native_proxy_chain,'network_health_attempts':a.network_health_attempts,'storage':storage}
+    (output/'config.json').write_text(json.dumps(record,indent=2));health=network_health(attempts=a.network_health_attempts);(output/'network-health.json').write_text(json.dumps(health,indent=2))
     used=0;ready=[];work=allowed/'http-recovery-parts';work.mkdir(parents=True,exist_ok=True)
     with (nullcontext() if a.native_proxy_chain else http_relay()) as proxy:
         if not a.native_proxy_chain:
