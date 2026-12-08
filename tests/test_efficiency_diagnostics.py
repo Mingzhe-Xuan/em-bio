@@ -1,5 +1,5 @@
 import copy,unittest
-from emfm.evaluation.efficiency.diagnostics import check_coverage
+from emfm.evaluation.efficiency.diagnostics import check_coverage,check_runtime_modes
 
 
 class DiagnosticGateTests(unittest.TestCase):
@@ -44,6 +44,17 @@ class DiagnosticGateTests(unittest.TestCase):
         r['replay']['prediction_replay_passed']=False;r['replay']['stochastic_contract_and_RNA_readout_verified']=True
         batches[0][1]['explicit_blade_stochastic_profile']=True
         with self.assertRaises(ValueError):check_coverage(batches,methods,workloads)
+
+    def test_state_query_adapter_must_match_prior_diagnostic_for_that_family(self):
+        with self.assertRaisesRegex(ValueError,'exact State'):
+            check_runtime_modes(['state100m|lora'],{}, {'state_query_mode':'original-tokenizer-context'},False)
+        check_runtime_modes(['state100m|lora'],{'state_query_mode':'original-tokenizer-context'}, {'state_query_mode':'original-tokenizer-context'},False)
+        check_runtime_modes(['emixed-rna'],{}, {'state_query_mode':'original-tokenizer-context'},True)
+
+    def test_blade_profile_contract_cannot_change_after_its_diagnostic(self):
+        with self.assertRaisesRegex(ValueError,'exact BLADE'):
+            check_runtime_modes(['blade-source-panel-rna'],{}, {},True)
+        check_runtime_modes(['blade-source-panel-rna'],{'explicit_blade_stochastic_profile':True},{},True)
 
 
 if __name__=='__main__':unittest.main()

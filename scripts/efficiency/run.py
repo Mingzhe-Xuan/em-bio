@@ -91,7 +91,7 @@ def main():
     if a.blade_stochastic_profile and 'blade-source-panel-rna' not in methods:raise ValueError('Explicit BLADE stochastic profile needs its actual original workload')
     diagnostic_proof=None
     if not a.diagnostic_only:
-        from emfm.evaluation.efficiency.diagnostics import check_coverage
+        from emfm.evaluation.efficiency.diagnostics import check_coverage,check_runtime_modes
         if (a.diagnostics_plan is None or a.diagnostics_plan_sha256 is None
                 or a.diagnostics_plan.is_symlink() or not a.diagnostics_plan.resolve().is_relative_to(root/'cache/efficiency-v1')
                 or sha256_file(a.diagnostics_plan)!=a.diagnostics_plan_sha256):
@@ -106,6 +106,7 @@ def main():
             manifest=sha256_file(directory/'completed.json')
             done=validated_method_run(directory,status,spec['source'],manifest)
             cfg=json.loads((directory/'config.json').read_text())
+            check_runtime_modes(spec['methods'],cfg,layout,a.blade_stochastic_profile)
             if (done['job_id']!=spec['job_id'] or cfg['protocol_sha256']!=sha256_file(code/'configs/deconvolution-efficiency-v1.json')
                     or not {json.dumps(s,sort_keys=True) for s in cfg['validated_parents']}<=current):
                 raise ValueError('Same original source/input parents and resource protocol required')

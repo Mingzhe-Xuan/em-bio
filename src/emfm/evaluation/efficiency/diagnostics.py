@@ -1,6 +1,15 @@
 """Complete predeclared diagnostic coverage before repeated profiling."""
 
 
+def check_runtime_modes(scope,config,layout,blade_stochastic):
+    if any(m.startswith('state') for m in scope):
+        if config.get('state_query_mode','independent-query')!=layout.get('state_query_mode','independent-query'):
+            raise ValueError('The exact State query implementation must pass its prior diagnostic')
+    if 'blade-source-panel-rna' in scope:
+        if config.get('explicit_blade_stochastic_profile',False)!=blade_stochastic:
+            raise ValueError('The exact BLADE validation contract must pass its prior diagnostic')
+
+
 def check_coverage(batches,methods,workloads):
     if not methods or len(set(methods))!=len(methods):raise ValueError('Unique full requested timing method coverage required')
     expected={(m,w['dataset'],w['fold']) for m in methods for w in workloads};seen=set();censored=[]
