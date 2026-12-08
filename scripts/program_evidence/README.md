@@ -75,3 +75,10 @@ HTTP/1.1; default protocol negotiation is preserved. `--chunk-bytes` and
 `--range-seconds` bound optional acquisition ranges (defaults 1 MiB/60 seconds,
 maximum 1 MiB/120 seconds). Retained prefixes and full resource SHA checks
 remain mandatory. Resource acquisition and GO construction still run in Slurm.
+
+The actual version-matched three-database preparation is frozen in
+[the joint snapshot descriptor](../../configs/program-human-go-reactome-kegg-snapshot-v1.json).
+It contains 13,799 nonempty GO BP terms, alongside the original Reactome and
+Enrichr KEGG libraries. This is a completed resource preparation, not an
+enrichment result. A separate original-case analysis must recompute the full
+joint multiple-testing family; keep the earlier one/two-database analyses.
