@@ -18,3 +18,26 @@ own original-budget adapters; this worker does not substitute weaker readouts.
 The complete [measurement protocol](../../docs/research/deconvolution-completion-evidence-v1.md)
 requires the same predeclared workload, CPU/GPU resources and cache semantics
 across methods. Worker implementation does not constitute measured results.
+
+`pipeline_worker.py` adds the complete biological main estimator and original
+native frozen/LoRA/pseudomixture pipelines. It reads the unchanged full original
+fold (prepared donor/type pools for FM), never evaluation truth, and separates
+source input, model loading, source/query encoding, full head selection and
+resident warm query stages. Every warm answer uses fresh query count encoding;
+all source fitting, original HPO and adaptation are charged in cold cost.
+The worker requires Slurm, the exact submitted source and a new controller-owned
+output directory. It does not change the original baseline APIs or defaults.
+
+`run.py` validates immutable full producers before timing, selects the first
+ordered original Kang/Baron folds, and randomizes all five fresh cold processes
+plus one five-query resident warm block per pipeline using a fixed seed. All
+blocks run serially in one allocation with the same 12 CPUs and one GPU. It
+records actual affinity, thread limits, hardware and other jobs on the shared
+node; it does not claim an exclusive physical host. Exact prediction axes,
+original eligibility, all fixed readouts and discrete training selections must
+replay. Failed repetitions remain in the denominator and suppress the summary
+median. Missing original producers remain explicit unavailable rows. Diagnostic
+mode performs one cold replay per method/workload and cannot produce five-run
+efficiency summaries. Models/inputs are downloaded; OS page caches are not
+flushed. Fixed-view readouts share one complete pipeline/HPO cost. The two
+workloads do not represent total costs of the four accuracy benchmarks.

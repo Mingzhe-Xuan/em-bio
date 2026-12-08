@@ -18,3 +18,16 @@ answers, and verify prediction/eligibility replay before timing acceptance.
 Cold startup, source fitting, calibration and query costs must remain separate.
 The [protocol](../../../../docs/research/deconvolution-completion-evidence-v1.md)
 defines the full comparison. Instrumentation alone is not a completed benchmark.
+
+`primary.py` fits the original full biological reference/count programs, and
+charges the mandatory raw initialization and M4 solver for every query. Warm
+queries retain the fitted source programs, but always rerun both query solvers.
+`native.py` retains all fixed native feature views and the original source-only
+head grid, 37-checkpoint State LoRA or 1024-pseudomixture-per-phase Geneformer
+budgets. Fresh warm count-to-native-feature extraction is included; no encoded
+query answers are cached. Source fitting and the first query are integrated in
+the original head APIs and are named together instead of claiming an isolated
+first-query latency. Native loader/encoding integrity replays are explicitly
+charged and marked in their own stages. Full-producer validation belongs in the
+outer controller, outside measured workers. Measurements require original
+prediction, eligibility and selection replay before acceptance.

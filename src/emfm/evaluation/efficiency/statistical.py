@@ -41,6 +41,16 @@ def run_provider(directory,item,method,provider_factory,*,mode,output,recorder=N
             if getattr(provider,'batch_dependent',False):
                 raw,eligible,detail,_=provider.infer(data['queries'].copy(),data['pooled_profile'],source,data['source_types'],seed,metadata)
             else:raw,eligible,detail,_=provider.infer(data['queries'].copy(),data['pooled_profile'],source,data['source_types'],seed)
+            if method=='blade-source-panel-rna':
+                from emfm.evaluation.external_baselines.providers import source_cpm
+                from emfm.evaluation.external_baselines.advanced import reference_moments
+                from emfm.evaluation.external_baselines.readouts import conditional_to_full_rna
+                _,variance,_=reference_moments(source,data['source_types'],len(item['components']),log_cpm=True)
+                visible=np.all(variance>0,axis=1);mean,_=source_cpm(source,data['source_types'],len(item['components']))
+                retained=mean[visible].sum(0)/mean.sum(0)
+                raw=conditional_to_full_rna(raw,retained)
+                detail['efficiency_original_panel_readout_applied']=True
+                detail['source_mean_CPM_retained_fraction']=retained.tolist()
         raw=np.asarray(raw);eligible=np.asarray(eligible)
         if (raw.shape!=(len(item['query_ids']),len(item['components'])) or eligible.shape!=(len(raw),)
                 or not np.isfinite(raw).all() or np.any(raw<0) or not np.allclose(raw.sum(axis=1),1,atol=1e-6,rtol=0)):

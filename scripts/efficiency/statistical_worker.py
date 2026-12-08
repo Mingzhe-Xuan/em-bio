@@ -15,7 +15,7 @@ def main():
     if not a.output.is_dir() or a.output.is_symlink():raise ValueError('New owned controller-created output directory required')
     item=json.loads(a.item.read_text())
     if Path(item['directory']).name!=item['directory'] or item['directory'] in ['.','..']:raise ValueError('Literal original fold directory required')
-    run_provider(a.input,item,a.method,lambda name:Provider(name,a.source_cache,a.archive_cache,a.rscript),
+    run_provider(a.input,item,a.method,lambda name:Provider('blade' if name=='blade-source-panel-rna' else name,a.source_cache,a.archive_cache,a.rscript),
         mode=a.mode,output=a.output)
 
 

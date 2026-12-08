@@ -1,0 +1,139 @@
+"""Serial same-allocation timings on two frozen complete biological folds."""
+import argparse,json,os
+from pathlib import Path
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ['layout','storage-root']:p.add_argument('--'+name,type=Path,required=True)
+    for name in ['layout-sha256','expected-source','run-id']:p.add_argument('--'+name,required=True)
+    p.add_argument('--diagnostic-only',action='store_true');a=p.parse_args()
+    if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
+        p.error('Actual native efficiency comparison requires Slurm and exact source')
+    import csv,hashlib,platform,subprocess,sys,time
+    import numpy as np
+    from emfm.data.download import sha256_file
+    from emfm.data.biological_fm.cache import load_prepared
+    from emfm.evaluation.external_baselines.io import validated_bundle,validated_method_run
+    from emfm.evaluation.efficiency.telemetry import measure_process
+    from emfm.evaluation.efficiency.comparison import first_original_folds,replay_outputs,selection_signature,summarize_timings
+    from emfm.infrastructure.persistent_workspace import validated_persistent_root,persistent_task_output
+    code=Path(__file__).resolve().parents[2];repo=Path.cwd();root=validated_persistent_root(repo,a.storage_root)
+    settings=json.loads((code/'configs/deconvolution-efficiency-v1.json').read_text())
+    if sha256_file(a.layout)!=a.layout_sha256:raise ValueError('Exact immutable workload/parent layout required')
+    layout=json.loads(a.layout.read_text());started=time.perf_counter();validation=[]
+    def parent(spec,category):
+        folder,status=Path(spec['directory']),Path(spec['status'])
+        if (folder.is_symlink() or status.is_symlink() or not folder.resolve().is_relative_to(root/'runs'/category)
+                or not status.resolve().is_relative_to(repo/'logs') or sha256_file(status)!=spec['status_sha256']):
+            raise ValueError('Owned original producer and exact immutable status required')
+        d=validated_method_run(folder,status,spec['source'],spec['manifest_sha256']);validation.append(spec);return folder,d
+    spec=layout['input'];folder,d=parent(spec,'external-baseline-inputs')
+    index,_=validated_bundle(folder,Path(spec['status']),spec['source'],spec['manifest_sha256'])
+    folds=first_original_folds(index,settings['datasets']);prepared,prep=parent(layout['prepared'],'deconvolution-biological-fm-inputs')
+    prepared_spec=json.loads((code/'configs/deconvolution-biological-native-frozen-v1.json').read_text())['input_parent']
+    if (prep['job_id']!=prepared_spec['job_id'] or prep['source_commit']!=prepared_spec['source']
+            or layout['prepared']['manifest_sha256']!=prepared_spec['manifest_sha256']
+            or layout['prepared']['status_sha256']!=prepared_spec['status_sha256']):raise ValueError('Exact original complete20 native input producer required')
+    native_index,_=load_prepared(prepared,Path(layout['prepared']['status']),prepared_spec['source'],prepared_spec['manifest_sha256'])
+    anchors={};methods=['shared_count4'];unavailable=[]
+    for dataset in settings['datasets']:
+        folder,d=parent(layout['primary'][dataset],'deconvolution-reference-uncertainty')
+        with (folder/'anchor-query-scores.tsv').open(newline='') as stream:rows=list(csv.DictReader(stream,delimiter='\t'))
+        item=next(r for r in folds if r['dataset']==dataset)
+        r=next(r for r in rows if r['case_id']==item['fold'] and r['method']=='shared_count4')
+        anchors[('shared_count4',dataset)]={'sample_ids':item['query_ids'],'qualified':r['qualified']=='True','predictions':{'':json.loads(r['prediction'])}}
+        anchors[('shared_count4',dataset)]['predictions']['']=[anchors[('shared_count4',dataset)]['predictions']['']]
+    for method in settings['statistical_methods']:
+        if method not in layout['statistical']:
+            unavailable.append({'method':method,'reason':'Original complete producer not ready in frozen layout; no substituted subset or timing'});continue
+        folder,d=parent(layout['statistical'][method],'external-baseline-runs')
+        if d['method']!=method or d['input_manifest_sha256']!=layout['input']['manifest_sha256']:
+            raise ValueError('Same method/target/original source/calibration/query parent required')
+        records=json.loads((folder/'folds.json').read_text());methods.append(method)
+        for item in folds:
+            r=next(r for r in records if r['dataset']==item['dataset'] and r['fold']==item['fold'])
+            path=folder/(item['directory']+'-predictions.npz')
+            if path.exists():
+                with np.load(path,allow_pickle=False) as z:predictions={'':z['prediction'].copy()};ids=z['ids'].copy()
+            else:predictions={};ids=np.asarray(item['query_ids'])
+            anchors[(method,item['dataset'])]={'sample_ids':ids,'qualified':r['qualified'],'predictions':predictions}
+    for model in settings['native_models']:
+        for adaptation in ['frozen','lora' if model.startswith('state') else 'pseudo']:
+            method=model+'|'+adaptation;category='biological-fm-native-'+adaptation
+            folder,d=parent(layout['native'][method],category);methods.append(method)
+            pins=json.loads((code/('configs/deconvolution-biological-native-frozen-producers-v1.json' if adaptation=='frozen'
+                else 'configs/deconvolution-biological-native-adapted-producers-v1.json')).read_text())[model]
+            if (d['model']!=model or d['original_cases']!=20 or d['evaluation_truth_loaded'] is not False
+                    or layout['native'][method]['manifest_sha256']!=pins['manifest_sha256']
+                    or layout['native'][method]['status_sha256']!=pins['status_sha256']):raise ValueError('Exact full original native/adapter producer required')
+            for item in folds:
+                with np.load(folder/item['directory']/'predictions.npz',allow_pickle=False) as z:
+                    expected={'sample_ids':z['sample_ids'].copy(),'qualified':True,
+                        'predictions':{k:z[k].copy() for k in z.files if k!='sample_ids'}}
+                expected['selection']=json.loads((folder/item['directory']/'selection.json').read_text())
+                anchors[(method,item['dataset'])]=expected
+    if int(os.environ.get('SLURM_CPUS_PER_TASK','0'))!=settings['cpus_per_task']:raise ValueError('Identical original12-worker CPU allocation required')
+    preflight_seconds=time.perf_counter()-started
+    output,storage=persistent_task_output(repo,a.storage_root,'deconvolution-efficiency',a.run_id,estimated_output_bytes=16*2**30,scratch_bytes=2**30)
+    hardware={'hostname':platform.node(),'platform':platform.platform(),'cpu_affinity':sorted(os.sched_getaffinity(0)),
+        'Slurm_CPUS_PER_TASK':os.environ['SLURM_CPUS_PER_TASK'],'controller_python':sys.version,
+        'thread_limits':{n:os.environ.get(n) for n in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']},
+        'concurrent_jobs_at_start':subprocess.check_output(['squeue','-h','-w',platform.node(),'-o','%A %T %C %j'],text=True),
+        'lscpu':subprocess.check_output(['lscpu'],text=True),
+        'gpu':subprocess.check_output(['nvidia-smi','--query-gpu=name,memory.total,driver_version','--format=csv,noheader'],text=True),
+        'shared_node_not_a_claim_of_exclusive_physical_host':True}
+    (output/'hardware.json').write_text(json.dumps(hardware,indent=2))
+    record={'source_commit':a.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'storage':storage,
+        'protocol_sha256':sha256_file(code/'configs/deconvolution-efficiency-v1.json'),'layout_sha256':a.layout_sha256,
+        'diagnostic_only':a.diagnostic_only,'preflight_integrity_seconds_excluded':preflight_seconds,
+        'validated_parents':validation,'unavailable_methods':unavailable,'methods':methods,'workloads':folds,
+        'serialized_within_same_allocation':True,'evaluation_truth_loaded_by_workers':False}
+    (output/'config.json').write_text(json.dumps(record,indent=2));blocks=[]
+    for method in methods:
+        for item in folds:
+            for repeat in range(1 if a.diagnostic_only else settings['cold_repeats']):blocks.append((method,item,'cold',repeat))
+            if not a.diagnostic_only:blocks.append((method,item,'warm',0))
+    np.random.default_rng(settings['random_order_seed']).shuffle(blocks)
+    (output/'schedule.json').write_text(json.dumps([dict(method=m,dataset=i['dataset'],fold=i['fold'],mode=mode,repeat=r) for m,i,mode,r in blocks],indent=2))
+    rows=[]
+    for position,(method,item,mode,repeat) in enumerate(blocks):
+        trial=output/('trial-'+str(position).zfill(4));trial.mkdir();destination=trial/'worker';destination.mkdir()
+        native='|' in method;dataset=item['dataset'];worker_item=(next(r for r in native_index if r['directory']==item['directory']) if native else item)
+        item_path=trial/'item.json';item_path.write_text(json.dumps(worker_item,indent=2))
+        executable=layout['native_python'] if native else layout['statistical_python']
+        script='pipeline_worker.py' if native or method=='shared_count4' else 'statistical_worker.py'
+        args=[executable,str(code/'scripts/efficiency'/script),'--input',str(prepared if native else Path(layout['input']['directory'])),
+            '--item',str(item_path),'--output',str(destination),'--method',method,'--mode',mode,'--expected-source',a.expected_source]
+        if native:args+=['--case-index',str(next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))]
+        elif method!='shared_count4':
+            for key in ['source-cache','archive-cache','rscript']:args+=['--'+key,layout[key.replace('-','_')]]
+        env=os.environ.copy();temporary=trial/'temporary';temporary.mkdir();env['TMPDIR']=str(temporary)
+        env['R_MAKEVARS_USER']=layout['r_makevars']
+        run=measure_process(args,stdout=trial/'stdout.txt',stderr=trial/'stderr.txt',timeout=settings['per_process_timeout_seconds'],env=env,cwd=repo)
+        row=dict(method=method,dataset=dataset,fold=item['fold'],mode=mode,repeat=repeat,trial=trial.name,process=run,accepted=False)
+        if run['complete']:
+            try:
+                report=json.loads((destination/'timings.json').read_text());row['report']=report
+                with np.load(destination/'outputs.npz',allow_pickle=False) as z:arrays={k:z[k] for k in z.files}
+                expected=anchors[(method,dataset)]
+                row['replay']=replay_outputs(report,arrays,expected,
+                    atol=settings['primary_replay_atol'] if method=='shared_count4' else settings['replay_atol'],rtol=settings['replay_rtol'])
+                if native:
+                    selection=json.loads((destination/'selection.json').read_text())
+                    if selection_signature(selection)!=selection_signature(expected['selection']):raise ValueError('Original training-selected views and hyperparameters must replay')
+                row['accepted']=row['replay']['valid_efficiency_observation'] and all(s['complete'] for s in report['stages'])
+            except (ValueError,AssertionError,KeyError,OSError) as exc:row['replay_error']=type(exc).__name__+': '+str(exc)
+        rows.append(row);(output/'measurements.json').write_text(json.dumps(rows,indent=2))
+        (output/'progress.json').write_text(json.dumps({'completed_blocks':len(rows),'planned_blocks':len(blocks),'accepted_blocks':sum(r['accepted'] for r in rows)}))
+        print('ACTUAL_EFFICIENCY_BLOCK',position,method,dataset,mode,run['complete'],row['accepted'],flush=True)
+    summary={'diagnostic_only':a.diagnostic_only,'results':summarize_timings(rows),'unavailable_methods':unavailable,
+        'all_scheduled_blocks_complete_and_replayed':all(r['accepted'] for r in rows),'scheduled_blocks':len(blocks),
+        'accepted_blocks':sum(r['accepted'] for r in rows),'finite_workload_not_full_benchmark_cost':True}
+    (output/'summary.json').write_text(json.dumps(summary,indent=2))
+    (output/'completed.json').write_text(json.dumps({**record,'complete':True,'artifacts':{
+        q.relative_to(output).as_posix():{'size':q.stat().st_size,'sha256':sha256_file(q)} for q in output.rglob('*') if q.is_file()}},indent=2))
+    print(json.dumps({'output':str(output),'summary':summary}),flush=True)
+
+
+if __name__=='__main__':main()
