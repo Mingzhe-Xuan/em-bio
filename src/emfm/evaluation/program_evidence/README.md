@@ -48,3 +48,12 @@ an Enrichr-curated 2021 human snapshot, not a current official KEGG export.
 Preparing resources is not an enrichment result. Running all three libraries
 creates a new per-case joint BH family; retain the original Reactome-only
 analysis separately and do not pool the two families' adjusted values.
+
+The optional `configs/program-human-reactome-kegg-snapshot-v1.json` supplies
+the same frozen Reactome database and the smaller curated KEGG2021 snapshot
+independently of the GO graph download. Pass a full-SHA cache copy to the
+existing evidence CLI with both unchanged GMT files in its annotation root.
+This runs the same original 20 cases, exact source-supported backgrounds and
+1,000 expression/detection-matched permutations, with a new joint two-database
+BH family per case. It does not complete GO preprocessing or replace the
+original Reactome-only analysis. Never copy adjusted values between families.

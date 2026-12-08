@@ -1,0 +1,33 @@
+{
+  "species": "Homo sapiens",
+  "databases": [
+    {
+      "name": "Reactome",
+      "format": "gmt_symbol",
+      "version": "publisher-current-snapshot-sha256:a9feaa3ae9bbb746422cba77a669813de627fb15b7d7478b67c8d57020ec26ae",
+      "downloaded_at": "2026-12-08T05:39:53.062387+00:00",
+      "url": "https://reactome.org/download/current/ReactomePathways.gmt.zip",
+      "file": "ReactomePathways.gmt",
+      "size": 1039264,
+      "sha256": "a9feaa3ae9bbb746422cba77a669813de627fb15b7d7478b67c8d57020ec26ae",
+      "archive_sha256": "6056fcd95dc8f09740c8bb64c2765bea1386ce91b9b19cd10bcd45d30451805c",
+      "upstream_numeric_release": "not independently confirmed; exact content frozen by full SHA",
+      "source": "Official Reactome human-pathway MSigDB-format export; all second-column stable IDs audited R-HSA"
+    },
+    {
+      "name": "KEGG_2021_Human",
+      "format": "gmt_symbol",
+      "version": "Enrichr KEGG_2021_Human snapshot sha256:566763b3402ee1f06612cc48b57e2a0f3f92a9a9e7d1871cc2da9f940e2d609a",
+      "downloaded_at": "2026-12-08T09:08:27.961995+00:00",
+      "url": "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=KEGG_2021_Human",
+      "file": "KEGG_2021_Human.gmt",
+      "size": 209631,
+      "sha256": "566763b3402ee1f06612cc48b57e2a0f3f92a9a9e7d1871cc2da9f940e2d609a",
+      "source_provenance": "Enrichr-curated KEGG_2021_Human snapshot; not official latest KEGG release",
+      "hash_scope": "Frozen exact downloaded snapshot, not independently advertised publisher SHA"
+    }
+  ],
+  "joint_BH_family": "All supplied databases x programs x tested terms within each original case",
+  "original_Reactome_only_analysis_preserved": true,
+  "scope": "Optional additional Reactome + Enrichr-curated KEGG2021 analysis of exactly the original20 biological cases; source-supported per-database universe and expression/detection-matched controls. Separate new joint BH family; no GO preparation, current official KEGG release or pathway activation claimed."
+}
