@@ -26,3 +26,11 @@ It preserves all twelve original comparisons, seeds, repeat counts and weights;
 the complete design is then sixteen comparisons. Add its named parent to LAYOUT.
 The original default plan is unchanged. `--plots` exports the paired descriptive
 unit errors; it does not turn fixed-prediction quantiles into confidence intervals.
+
+`--plan configs/deconvolution-paired-analysis-statistical-complete-v1.json`
+also includes the existing MEAD uniform-weight point core and both original
+EPIC settings, retaining the earlier sixteen comparisons exactly. Its full
+matrix is28 dataset/comparator records, including incomplete EPIC datasets;
+missing qualification keeps the entire paired effect null. MEAD's uniform
+point core is not relabelled as its full native weighted pipeline. No seed,
+weight, reference, calibration or inference budget changes in this extension.
