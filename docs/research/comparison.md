@@ -102,3 +102,5 @@ CellBench 与 GSE220605 继续使用原来的参考／校准／评估角色和�
 2026-12-09实际新增：BLEND默认3965全部34/34合格；MEAD原生权重3738、BLADE完整父3709及零重训原面板读出3966生物20/20合格，DCQ正部任务适配3734全部34/34合格。新增12个有效标量与技术输入/运行失败分母已全SHA/SFTP采用并入表；[完整结果、单位和失败](deconvolution-strong-baselines-results-v1.md)区分相对丰度、原面板RNA外推假设与方法不适用。以上日期之前的排队/环境说明是执行历史，当前状态以此及完整专报为准。BayesPrism/BLEND EMMAP未完成部分仍不报成功子集。新增[8供体状态混合机制](deconvolution-state-mixture-results-v1.md)保留全响应范围及内部反例，不扩张为未知队列显著性结论。
 
 新增强近邻的[原单位配对与权重敏感性](deconvolution-paired-strong-results-v1.md)已采用3969全部18份SHA/SFTP及4图：16项中12完整、4技术缺口为空。BLEND在Baron/GSE的原单位和有限权重范围支持较低误差，Kang/CellBench范围跨零；不从点估计写成全面稳健胜出。原EMixed参考删除重拟合与本批固定预测范围分别解释，均不伪称人口95%CI。
+
+效率比较当前已固定原Kang/Baron首折和统一12CPU/48GiB/单5090预算，原生来源拟合、全部训练选择/适配及重新计算的查询输出均计费。正式5冷进程/5常驻查询在完整诊断后运行；[只读全设计汇总入口](../../scripts/efficiency/README.md)将保留失败/缺项，区分CPU树RSS和GPU allocator峰值，不把共享固定视图成本或单折准确率冒充独立训练或四任务总体结果。工具和排队状态不构成已完成效率数字，最终数值待完整正式产物验收。
