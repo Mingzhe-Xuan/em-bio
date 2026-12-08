@@ -83,3 +83,15 @@ inference. One unknown query is internally repeated only for the native sampler;
 it remains one evaluation unit. This is not the full perturbation pipeline.
 The `buddi-core` resource option creates a separate TF2.13 CPU environment and
 keeps the original heavier `buddi` package set untouched.
+
+BayesPrism panel audit: native `new.prism` filters bulk outliers and source-zero
+genes, then normalizes its reference on the intersection. The legacy `bayesprism`
+name preserves native final theta. The optional `bayesprism-full-rna` runs the
+same unedited author defaults and exports the actual selected gene IDs and native
+theta before applying a separately labelled full-panel extrapolation. The source
+retained RNA ratio uses raw counts pooled within type, matching native `collapse`,
+not mean per-cell relative expression. Metadata retain the exact gene positions,
+removed query RNA mass and native output. The extrapolation assumes type-specific
+source retained-RNA shares transfer to updated query expression; native reference
+adaptation and smoothing do not guarantee this. No evaluation fractions enter it.
+Preserve both method names and original runs; use distinct output directories.

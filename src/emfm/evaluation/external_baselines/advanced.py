@@ -14,7 +14,7 @@ import numpy as np
 from scipy import sparse
 from scipy.io import mmwrite
 
-METHODS = ('rna-sieve', 'blade', 'bayesprism', 'blend-emmap-core', 'blend-emmap-full-rna',
+METHODS = ('rna-sieve', 'blade', 'bayesprism', 'bayesprism-full-rna', 'blend-emmap-core', 'blend-emmap-full-rna',
            'blend-default-full-rna', 'dcq-relative', 'dcq-positive-adaptation', 'mead-core','mead-native-weighted','buddi-author-core')
 
 
@@ -129,7 +129,7 @@ def infer(method,root,rscript,x,profile,source,types,seed,metadata):
             groups=np.asarray(metadata['source_groups']);paired=[g for g in sorted(set(groups.tolist())) if all(np.any((groups==g)&(types==j)) for j in range(k))]
             if len(paired)<2:raise ValueError('Native MEAD requires at least two actual complete biological reference donors')
             np.savetxt(folder/'groups.tsv',groups,fmt='%s')
-        if method in ['bayesprism','mead-native-weighted']:reference,ref_types=source,types
+        if method in ['bayesprism','bayesprism-full-rna','mead-native-weighted']:reference,ref_types=source,types
         else:reference,ref_types=grouped_reference(source,types,metadata['source_groups'],k)
         if method!='mead-core':
             mmwrite(folder/'reference.mtx',sparse.coo_matrix(reference.T))
@@ -141,6 +141,18 @@ def infer(method,root,rscript,x,profile,source,types,seed,metadata):
         flags=np.loadtxt(folder/'codes.tsv',ndmin=1)==0
         detail.update(command=command,R_stderr=r.stderr[-3000:],source_reference_rows=reference.shape[0])
         if (folder/'native.tsv').exists():detail['native_coefficients']=np.loadtxt(folder/'native.tsv',ndmin=2).tolist()
+        if method in ['bayesprism','bayesprism-full-rna']:
+            from .readouts import bayesprism_panel_audit,conditional_to_full_rna
+            retained,audit=bayesprism_panel_audit(source,types,k,
+                (folder/'selected-genes.txt').read_text().splitlines(),x)
+            detail.update(audit)
+            detail['native_model_panel']='Native outlier/source-support gene selection, final theta'
+            detail['full_original_panel_readout_applied']=method=='bayesprism-full-rna'
+            if method=='bayesprism-full-rna':
+                q=conditional_to_full_rna(q,retained)
+                detail['readout']='Full original-panel RNA extrapolation assuming raw pooled source type retained-RNA shares transfer to the updated query expression; native final theta retained'
+            else:
+                detail['readout']='Legacy native selected-panel final theta; not silently a full original-panel RNA estimate'
         if method in ['blend-emmap-full-rna','blend-default-full-rna']:
             from .readouts import reference_mixture_to_full_rna
             retained=np.loadtxt(folder/'retained.tsv',ndmin=1)

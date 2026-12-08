@@ -6,7 +6,7 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--method',choices=['count-pooled-squarem','emixed-rna','dwls-author-python','dwls-mean-cpm','epic','epic-variance',
-                                    'rna-sieve','blade','bayesprism','blend-emmap-core','dcq-relative','dcq-positive-adaptation','mead-core',
+                                    'rna-sieve','blade','bayesprism','bayesprism-full-rna','blend-emmap-core','dcq-relative','dcq-positive-adaptation','mead-core',
                                     'blend-emmap-full-rna','blend-default-full-rna','mead-native-weighted',
                                     'buddi-author-core',
                                     'geneformer-v1-nnls','geneformer-cancer104m-nnls','state600m-nnls','state100m-nnls'],required=True)

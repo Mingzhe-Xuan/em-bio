@@ -38,3 +38,11 @@ of the Python HTTP relay. The default remains the relay. Every job still checks
 its compute-node network path, exact byte ranges, retained prefixes and complete
 publisher SHA before adopting a resource. The chosen transport is recorded in
 the producer config; a successful HEAD alone does not prove the payload transfer.
+
+`run.py --method bayesprism-full-rna` is a separate optional full original-panel
+RNA readout of the unchanged default BayesPrism pipeline. Preserve the legacy
+`bayesprism` run and use a new run ID. The native selected gene IDs/final theta,
+raw pooled source retained-RNA mass and removed query mass are saved in the author
+details. Extrapolation uses a declared source-to-query retained-mass assumption;
+the author's reference update does not guarantee it. This option changes no
+native fitting settings or calibration label budget.

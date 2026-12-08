@@ -82,7 +82,7 @@ if(method=="mead-core"){
     write.table(do.call(cbind,reference_weights),file.path(folder,"reference-weights.tsv"),sep="\t",quote=FALSE,row.names=FALSE,col.names=FALSE)
     write.table(output,file.path(folder,"native.tsv"),sep="\t",quote=FALSE,row.names=FALSE,col.names=FALSE)
   }
-}else if(method=="bayesprism"){
+}else if(method %in% c("bayesprism","bayesprism-full-rna")){
   library(BayesPrism)
   package <- normalizePath(find.package("BayesPrism"));manifest <- file.path(package,"external-author-source.txt")
   stopifnot(file.exists(manifest),identical(trimws(readLines(manifest)),normalizePath(file.path(author,"BayesPrism"))))
@@ -91,6 +91,8 @@ if(method=="mead-core"){
   result <- run.prism(prism,n.cores=cpu)
   output <- get.fraction(result,which.theta="final",state.or.type="type")
   output <- output[colnames(bulk),cts,drop=FALSE]
+  write.table(output,file.path(folder,"native.tsv"),sep="\t",quote=FALSE,row.names=FALSE,col.names=FALSE)
+  writeLines(colnames(prism@mixture),file.path(folder,"selected-genes.txt"))
   details <- "Unmodified installed BayesPrism package; full native Gibbs defaults and final theta; no rounding fractional observed counts."
 }else stop("Unknown author method")
 write.table(output,file.path(folder,"output.tsv"),sep="\t",quote=FALSE,row.names=FALSE,col.names=FALSE)

@@ -114,7 +114,7 @@ BLADE建模 \(y_{gs}=\sum_k\theta_{ks}x_{gks}+\epsilon_{gs}\)，类型表达 \(x
 
 **新增的BayesPrism单位风险。** 固定 `new.prism` 默认过滤高表达bulk outlier及来源零支持基因，再在交集面板归一化参考。因此最终theta对应其模型面板；现有原适配器直接返回它，尚未显式恢复原完整面板RNA。原3735设置保留，但不能将其未来原生系数无说明写入主表原目标。应另外报告完整面板读出，保留原生输出、被删除观测RNA量和明确的来源保留RNA份额迁移假设；更新后的参考并不保证该迁移假设。[固定构造函数](https://github.com/Danko-Lab/BayesPrism/blob/19052052a6f30833b27e2148294459b0ba2f923e/BayesPrism/R/new_prism.R)
 
-BLADE的筛选面板问题已在[原读出审计](comparison.md)单独记录。跨面板读出与细胞/RNA产率转换是可比性要求，不是新估计模型。
+BLADE的筛选面板问题已在[原读出审计](comparison.md)单独记录。现已另实现可选 `bayesprism-full-rna`：保留作者最终theta与实际选中基因，按作者原始计数先按类型汇总的约定计算保留RNA份额；源份额转移不由参考更新或平滑保证。该设置尚待真实Slurm验收。跨面板读出与细胞/RNA产率转换是可比性要求，不是新估计模型。
 
 ## 7. RNA-Sieve与MEAD：参考不确定性也不是空白
 

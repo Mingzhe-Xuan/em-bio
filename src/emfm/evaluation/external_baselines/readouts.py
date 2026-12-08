@@ -18,6 +18,38 @@ def source_retained_rna(source,types,k,mask):
     return mass
 
 
+def bayesprism_panel_audit(source,types,k,selected_genes,queries):
+    """Audit the native selected panel against the actual raw pooled reference.
+
+    The R caller assigns g1..gG to the immutable original gene axis. Native
+    BayesPrism collapses raw counts by type before normalizing, so library-wise
+    mean relative expression is the wrong retained-mass convention here.
+    """
+    source=sparse.csr_matrix(source,dtype=float);types=np.asarray(types);x=np.asarray(queries,float)
+    if (source.ndim!=2 or types.shape!=(source.shape[0],) or type(k) is not int or k<1
+            or not np.issubdtype(types.dtype,np.integer) or set(types.tolist())!=set(range(k))
+            or not np.isfinite(source.data).all() or np.any(source.data<0)
+            or x.ndim!=2 or x.shape[1]!=source.shape[1] or not np.isfinite(x).all()
+            or np.any(x<0) or np.any(x.sum(1)<=0)):
+        raise ValueError('Actual raw source, complete ordered types and original query gene axis required')
+    names=list(selected_genes);axis={'g'+str(i+1):i for i in range(source.shape[1])}
+    if not names or len(set(names))!=len(names) or any(n not in axis for n in names):
+        raise ValueError('Exact nonempty unique native selected gene IDs from the original axis required')
+    positions=np.asarray([axis[n] for n in names],int);mask=np.zeros(source.shape[1],bool);mask[positions]=True
+    retained=[]
+    for j in range(k):
+        rows=source[types==j];total=float(rows.sum());visible=float(rows[:,mask].sum())
+        if total<=0 or visible<=0:raise ValueError('Every raw pooled type must retain positive source RNA')
+        retained.append(visible/total)
+    removed=1-x[:,mask].sum(1)/x.sum(1)
+    return np.asarray(retained),{
+        'selected_gene_positions':positions.tolist(),'selected_genes':len(names),'original_genes':source.shape[1],
+        'source_retained_type_rna':retained,'source_retained_mass_convention':'Raw counts pooled within type, then panel mass ratio; same convention as native collapse',
+        'query_removed_RNA_fractions':removed.tolist(),
+        'reference_update_guarantees_retained_mass_transfer':False,
+        'native_reference_smoothing_changes_not_corrected_by_this_extrapolation':True}
+
+
 def conditional_to_full_rna(conditional,retained):
     """Assume the type-specific source retained-RNA share transfers to queries."""
     conditional=np.asarray(conditional,float);retained=np.asarray(retained,float)
