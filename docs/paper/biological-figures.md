@@ -58,3 +58,7 @@ Kang/Baron/GSE的较低点误差分别位于M2/M4/M8；CellBench M8/M16只有5/8
 可以陈述：**计数支持的程序给表达偏移提供了一种受限的统计表示；部分程序具有功能结构，在部分任务和压力条件下有助于定量，但程序稳定性、实际响应共享程度与参考供体支持决定其适用边界。**
 
 还不能陈述：程序对应稳定真实通路、富集证明活性、共同响应已被普遍验证、所有扰动均更鲁棒，或生物图已经证明顶会级原创性。GO BP三库联合分析和测量曲线均已完成采用；技术程序解释及更强外部近邻仍待补，原负面结果保留。
+
+## 参考供体不确定性图
+
+[固定全部原查询的参考删除图](../../results/native-task-records/20261209_reference_uncertainty/3956/fixed-query-reference-effects.pdf)显示Kang的8/8和Baron的4/4种删除后，M4平均误差仍低于EMixed。[同时改变查询队列的完整删一图](../../results/native-task-records/20261209_reference_uncertainty/3956/whole-cohort-deletion-effects.pdf)保留Baron的3/4排名反转。两张图均全SHA/SFTP及Poppler/边界/逐张视觉验收，不作人口CI或独立重复解释；协议、全表和局限见[参考不确定性报告](../research/deconvolution-reference-uncertainty-results-v1.md)。
