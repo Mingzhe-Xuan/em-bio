@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "version": "deconvolution-biological-fm-inputs-v1",
+  "input_parent": {
+    "job_id": "3688",
+    "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+    "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+    "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+    "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+    "category": "external-baseline-inputs"
+  },
+  "expected_cases": {
+    "kang": 16,
+    "baron": 4
+  },
+  "seed": 0,
+  "real_mixture_label_budget": 0,
+  "pooling": "Sum original observed source cells per actual training donor/type; preserve original selected gene IDs and unlabeled query counts",
+  "inner_split": "One whole actual source donor selected by SHA(seed,dataset,outer query donor,source donor); independent of condition/counts/outcomes, at least two actual inner-training donors remain",
+  "labels": "One-hot known pure reference types only; all original query targets are NaN in fitting cache; no evaluation truth deserialized",
+  "target": "Original selected-panel observed RNA/UMI source shares; no nominal cell/RNA-mass yield calibration",
+  "scope": "Optional biological input adapter for original stronger native FM baseline classes, not weak frozen NNLS replacement; preparation is not a fitted FM score. Technical task/default pipelines unchanged."
+}
