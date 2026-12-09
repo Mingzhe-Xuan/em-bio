@@ -71,6 +71,9 @@ def summarize_timings(rows,expected_cold=5):
             if value is None:complete=False
             else:rss.append(value)
         complete=complete and len(queries)==5
+        query_seconds=float(sum(queries)) if complete else None
+        query_rate=(len(queries)/query_seconds if complete and np.isfinite(query_seconds)
+                    and query_seconds>0 else None)
         results.append(dict(method=key[0],dataset=key[1],fold=key[2],complete=bool(complete),cold_records=len(cold),warm_records=len(warm),
             cold_full_pipeline_seconds_median=float(np.median(wall)) if complete else None,
             cold_full_pipeline_seconds_range=[min(wall),max(wall)] if complete else None,
@@ -79,5 +82,8 @@ def summarize_timings(rows,expected_cold=5):
             sampled_process_tree_peak_RSS_bytes=max(rss) if complete else None,
             peak_cuda_allocated_bytes=max(gpu_alloc) if complete and gpu_alloc else None,
             peak_cuda_reserved_bytes=max(gpu_reserved) if complete and gpu_reserved else None,
+            warm_timed_queries=len(queries) if complete else None,
+            warm_query_stage_seconds_total=query_seconds,
+            warm_serial_queries_per_second=query_rate,
             successful_subset_median_produced=False,independent_biological_replicates=False))
     return results

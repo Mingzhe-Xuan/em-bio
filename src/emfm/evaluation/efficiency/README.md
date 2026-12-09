@@ -94,3 +94,12 @@ resource allocation and replay tolerance are unchanged. The extension fits the
 same original two first biological folds, then measures five fresh cold fits
 and five fresh resident queries; neither code tests nor an encoding loop is a
 timing result.
+The read-only complete-design summary also reports
+`warm_serial_queries_per_second`: five accepted warm queries divided by the
+sum of their charged inference, raw-initialization and calibration stages.
+This is a serial rate for the declared workload, excluding warmup and logging;
+it is neither the inverse of the median latency nor a saturated batched server
+throughput. An incomplete group has no rate, and a zero total time cannot
+produce an infinite rate. Original measurements and latency definitions stay
+unchanged. Cost/accuracy point identifiers use fixed-order text placement and
+leader lines; measured coordinates are never jittered or relocated.

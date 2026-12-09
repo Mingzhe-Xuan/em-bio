@@ -170,19 +170,22 @@ def plot_results(output,results):
             name='efficiency-'+dataset+'.'+ext;figure.savefig(output/name,bbox_inches='tight');paths.append(name)
         plt.close(figure)
         figure,axes=plt.subplots(1,3,figsize=(14,6),gridspec_kw={'width_ratios':[1,1,1.1]})
+        point_labels=[]
         for ax,field,title in zip(axes[:2],['cold_full_pipeline_seconds_median','warm_query_seconds_median'],
                                  ['Cold full pipeline (s)','Resident fresh query (s)']):
             for i,r in enumerate(records):
                 if not r['complete']:continue
                 color='#227744' if r['method']=='shared_count4' else '#cc7722' if '|' in r['method'] else '#2277aa'
                 ax.scatter(r[field],r['cold_same_query_RMSE_median'],color=color,s=25)
-                ax.annotate(str(i+1),(r[field],r['cold_same_query_RMSE_median']),xytext=(3,3),textcoords='offset points',fontsize=7)
+            point_labels.append([(str(i+1),r[field],r['cold_same_query_RMSE_median']) for i,r in enumerate(records) if r['complete']])
             ax.set_xscale('log');ax.set_xlabel(title);ax.set_ylabel('Same first-query RNA RMSE');ax.grid(alpha=.2)
         axes[2].axis('off')
         axes[2].text(0,1,'\n'.join(str(i+1)+'. '+r['method']+(' [censored]' if not r['complete'] else '')
                                   for i,r in enumerate(records)),va='top',fontsize=8)
         figure.suptitle(dataset+': one fixed query; native training-selected view; not full-benchmark accuracy',fontsize=10)
         figure.tight_layout()
+        from .plot_labels import annotate_points
+        for ax,points in zip(axes[:2],point_labels):annotate_points(ax,points)
         for ext in ['pdf','svg']:
             name='same-query-accuracy-cost-'+dataset+'.'+ext;figure.savefig(output/name,bbox_inches='tight');paths.append(name)
         plt.close(figure)
