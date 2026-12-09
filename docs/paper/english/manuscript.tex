@@ -159,7 +159,7 @@ For each original evaluation unit $i$, we calculate its mean squared type-fracti
 \subsection{Comparators, Ablations, and Reference Prediction}
 The main statistical comparison evaluates EMixed-RNA, pooled and mean-CPM DWLS, RNA-Sieve, BLEND's recorded mixSQP and EM-MAP configurations, and BayesPrism using frozen implementation manifests \citep{emixed,dwls,rnasieve,blend,bayesprism}. Expression-recovery methods are evaluated using their documented transfer to the common original-panel RNA target. BayesPrism and BLEND retain their full pipelines in both accuracy and timing comparisons. Source commits and settings are recorded in the supplementary material and the versioned external-method manifest. The BLEND default label denotes the fixed author API's mixSQP point-estimation configuration.
 
-We also evaluate fixed-budget readouts of pretrained State and Geneformer representations \citep{state,geneformer}. These comprise frozen embeddings, the recorded limited LoRA search for State, and pseudomixture-trained readouts for Geneformer. The complete checkpoint/readout matrix is provided in Supplementary Table~S2. These experiments connect the task to recent transcriptomic representation models, including scGPT and scFoundation \citep{scgpt,scfoundation}, while preserving each recorded adaptation budget. Additional evaluated statistical methods and their input requirements are documented in the supplementary material, including MEAD \citep{mead}.
+We also evaluate fixed-budget readouts of pretrained State and Geneformer representations \citep{state,geneformer}. These comprise frozen embeddings, the recorded limited LoRA search for State, and pseudomixture-trained readouts for Geneformer. The complete checkpoint/readout matrix is provided in Supplementary Table~S3. These experiments connect the task to recent transcriptomic representation models, including scGPT and scFoundation \citep{scgpt,scfoundation}, while preserving each recorded adaptation budget. Additional evaluated statistical methods and their input requirements are documented in the supplementary material, including MEAD \citep{mead}.
 
 To isolate program learning, we replace the count-derived partition by common-log groups, type-specific-log groups, and five random partitions preserving the learned group sizes. Bulk inference is held fixed. A capacity experiment uses $M\in\{1,2,4,8,16\}$. Source prediction fits groups on one disjoint cell half and evaluates source-allocation negative log-likelihood per held-out RNA unit on the other, in both directions, using the original donor exclusions.
 
@@ -192,7 +192,7 @@ The fixed four-program method achieved macro RMSEs of 0.037293, 0.021210, 0.0794
 BLEND provides a close multi-reference comparison. \method\ had lower point error than its API-default mixSQP configuration on all four tasks and its EM-MAP solver on three. The two approaches share the use of multiple reference components; \method\ additionally learns which program totals to condition on during expression adaptation. The largest quantitative differences appear in the donor-transfer and six-line mixture tasks, linking the modeling choice to practical reference variation.
 
 \begin{table}[!htbp]
-\caption{Macro RMSE on the original four tasks. The same \method\ setting ($M=4$) is used throughout. Bold indicates the lowest value in each column among these methods. State and Geneformer rows use the specified frozen readouts; the full adaptation matrix appears in Supplementary Table~S2.}\label{tab:main}
+\caption{Macro RMSE on the original four tasks. The same \method\ setting ($M=4$) is used throughout. Bold indicates the lowest value in each column among these methods. State and Geneformer rows use the specified frozen readouts; the full adaptation matrix appears in Supplementary Table~S3.}\label{tab:main}
 \centering\small
 \begin{tabular}{lrrrr}
 \toprule
@@ -254,14 +254,14 @@ The close multi-reference comparison was also stable within Kang. Relative to BL
 \begin{figure}[!htbp]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering\includegraphics[width=\linewidth]{figure4-state-sensitivity.pdf}
-\caption{Measured-state challenge and finite-reference sensitivity. (\textbf{a}) Composition RMSE as stimulated-state RNA share increases within each type; actual type-level RNA contributions are held fixed. (\textbf{b}) False $\ell_1$ composition drift from each method's zero-state estimate. The three named external comparators are shown alongside \method; Supplementary Table~S4 reports the full eight-method experiment. (\textbf{c}) Complete fixed-query reference-deletion RMSE ranges against EMixed-RNA for Kang and Baron. (\textbf{d}) Complete Kang deletion ranges against both BLEND solvers, under fixed-query and changing-cohort estimands. Points show every actual reference identity; horizontal bars show their enumerated minimum and maximum; the dotted line marks zero paired difference.}\label{fig:mechanism}
+\caption{Measured-state challenge and finite-reference sensitivity. (\textbf{a}) Composition RMSE as stimulated-state RNA share increases within each type; actual type-level RNA contributions are held fixed. (\textbf{b}) False $\ell_1$ composition drift from each method's zero-state estimate. The three named external comparators are shown alongside \method; Supplementary Table~S5 reports the full eight-method experiment. (\textbf{c}) Complete fixed-query reference-deletion RMSE ranges against EMixed-RNA for Kang and Baron. (\textbf{d}) Complete Kang deletion ranges against both BLEND solvers, under fixed-query and changing-cohort estimands. Points show every actual reference identity; horizontal bars show their enumerated minimum and maximum; the dotted line marks zero paired difference.}\label{fig:mechanism}
 \end{adjustwidth}
 \end{figure}
 
 \subsection{Subsecond Cold Starts and Efficient Resident Queries}
 On the representative Kang and Baron workloads, \method\ required cold-start medians of 0.666 and 0.466~s and resident-query medians of 0.145 and 0.033~s (Figure~\ref{fig:efficiency}). Peak CPU resident memory was 120.16 and 95.14~MiB, and resident throughput was 6.90 and 29.99 queries/s. The method used CPU computation for both stages.
 
-Full-pipeline BayesPrism cold starts took 76.296 and 69.810~s on the same workloads; BLEND-EMMAP took 28.551 and 9.397~s. Relative to these measured cold starts, \method\ was 115--150 times faster than BayesPrism and 20--43 times faster than BLEND-EMMAP. The small reference-stage fit and analytic program-amplitude profile support repeated analysis with a resident reference. The full 22-pipeline timing and memory results, batch assignments, and same-query errors are provided in Supplementary Tables~S7 and S8. This cost profile complements the four-dataset accuracy evaluation and the repeated-reference analyses.
+Full-pipeline BayesPrism cold starts took 76.296 and 69.810~s on the same workloads; BLEND-EMMAP took 28.551 and 9.397~s. Relative to these measured cold starts, \method\ was 115--150 times faster than BayesPrism and 20--43 times faster than BLEND-EMMAP. The small reference-stage fit and analytic program-amplitude profile support repeated analysis with a resident reference. The full 22-pipeline timing and memory results, batch assignments, and same-query errors are provided in Supplementary Tables~S8 and S9. This cost profile complements the four-dataset accuracy evaluation and the repeated-reference analyses.
 
 \begin{figure}[!htbp]
 \begin{adjustwidth}{-\extralength}{0cm}
@@ -305,6 +305,8 @@ RMSE & Root mean squared error\\
 RNA & Ribonucleic acid\\
 UMI & Unique molecular identifier
 \end{tabular}}
+\begin{adjustwidth}{-\extralength}{0cm}
 \reftitle{References}
 \bibliography{references}
+\end{adjustwidth}
 \end{document}

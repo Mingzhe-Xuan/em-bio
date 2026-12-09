@@ -32,7 +32,22 @@ Q=\sum_{gm}R_{gm}(\log\omega_m+s_{gm})
 \end{equation}
 Lagrange multipliers for each probability simplex yield the stated closed-form M-step. Log-sum-exp evaluates the E-step stably. Convergence checks apply to the source objective and its parameters. Hard memberships, eligibility, starting partitions, and the selected converged objective are retained in the fit audit.
 
-The implementation is in \texttt{src/emfm/models/count\_supported\_programs/mixture.py}. The fitting interface in \texttt{src/emfm/evaluation/count\_supported\_programs/fitting.py} connects reference-only grouping to the original bulk estimator. Optional evidence weights and uninformative-gene collapsing retain their original disabled main settings. The shared scientific setting is \texttt{shared\_count4}.
+The implementation is in \path{src/emfm/models/count_supported_programs/mixture.py}. The fitting interface in \path{src/emfm/evaluation/count_supported_programs/fitting.py} connects reference-only grouping to the original bulk estimator. Optional evidence weights and uninformative-gene collapsing retain their original disabled main settings. The shared scientific setting is \texttt{shared\_count4}.
+
+\begin{table}[!htbp]
+\caption{Objects connecting source learning, conditional inference, and RNA accounting. $C=\sum_kD_k$ is the number of actual type--source components.}\label{tab:notation}
+\centering\small
+\begin{tabularx}{\textwidth}{llX}\toprule
+Object & Shape & Role\\\midrule
+$X_{gkd}$ & $G\times D_k$, per type & Observed reference counts; actual source identities retained.\\
+$R_{gm}$ & $G\times M$ & Source-model posterior gene memberships.\\
+$\pi_{mkd}$ & $M\times D_k$, per type & Conditional source allocations within a program.\\
+$\phi_{gc}$ & $G\times C$ & Positive normalized reference profiles.\\
+$u_c$ & $C$ & Internal reference-mixture coordinates.\\
+$a_m$ & $M$ & Profiled bulk program amplitudes.\\
+$q_k$ & $K$ & Adapted type-level RNA contributions.\\
+\bottomrule\end{tabularx}
+\end{table}
 
 \subsection{Profiling Bulk Amplitudes}
 For gene-normalized component profiles $\phi_{gc}$ and mixture coordinates $u_c$, write $\mu_g=\sum_c\phi_{gc}u_c$ and $b_m=\sum_{g:z_g=m}\mu_g$. The normalized bulk probabilities are $p_g=a_{z_g}\mu_g$. Apart from data-only constants, the normalized negative log-likelihood is
@@ -59,25 +74,12 @@ v_c=\sum_g a_{z_g}\phi_{gc}u_c
 \end{equation}
 It follows directly that $\sum_cv_c=\sum_ma_mb_m=1$, and summing $v_c$ over components of a type gives the reported $q_k$. These identities connect the output to the model's post-adaptation RNA scale. The numerical implementation checks normalization and uses the derivative of this transformed output in its local type-identification diagnostic.
 
-The bulk implementation is \texttt{src/emfm/models/program\_profile/model.py}. SLSQP uses analytic gradients and three fixed starts. The stationarity criterion is the simplex gap $\max(0,\nabla J^\top u-\min_c\nabla J_c)$ with the recorded $10^{-6}$ acceptance threshold. The local derivative/SVD diagnostic checks whether a conditional-likelihood null direction changes type-level RNA shares. Original feasibility, convergence, and identification status are retained for every fit. The main configuration exposes each adaptation component as a separate option for ablation.
+The bulk implementation is \path{src/emfm/models/program_profile/model.py}. SLSQP uses analytic gradients and three fixed starts. The stationarity criterion is the simplex gap $\max(0,\nabla J^\top u-\min_c\nabla J_c)$ with the recorded $10^{-6}$ acceptance threshold. The local derivative/SVD diagnostic checks whether a conditional-likelihood null direction changes type-level RNA shares. Original feasibility, convergence, and identification status are retained for every fit. The main configuration exposes each adaptation component as a separate option for ablation.
 
-\begin{table}[!htbp]
-\caption{Objects connecting source learning, conditional inference, and RNA accounting. $C=\sum_kD_k$ is the number of actual type--source components.}\label{tab:notation}
-\centering\small
-\begin{tabularx}{\textwidth}{llX}\toprule
-Object & Shape & Role\\\midrule
-$X_{gkd}$ & $G\times D_k$, per type & Observed reference counts; actual source identities retained.\\
-$R_{gm}$ & $G\times M$ & Source-model posterior gene memberships.\\
-$\pi_{mkd}$ & $M\times D_k$, per type & Conditional source allocations within a program.\\
-$\phi_{gc}$ & $G\times C$ & Positive normalized reference profiles.\\
-$u_c$ & $C$ & Internal reference-mixture coordinates.\\
-$a_m$ & $M$ & Profiled bulk program amplitudes.\\
-$q_k$ & $K$ & Adapted type-level RNA contributions.\\
-\bottomrule\end{tabularx}
-\end{table}
+
 
 \subsection{Reference and Target Alignment for External Methods}
-The frozen author-source manifest is \texttt{configs/external-baseline-author-sources-v1.json}; EMixed has its separate \texttt{configs/emixed-source-v1.json}. The evaluated source revisions include EMixed \texttt{739456c}, BayesPrism \texttt{1905205}, BLADE \texttt{56acec2}, RNA-Sieve \texttt{1b9def7}, MEAD \texttt{d66fa10}, and BLEND \texttt{4ffb1f3}. Full hashes, package versions, and wrapper contracts are stored in the manifests.
+The frozen author-source manifest is \path{configs/external-baseline-author-sources-v1.json}; EMixed has its separate \texttt{configs/emixed-source-v1.json}. The evaluated source revisions include EMixed \texttt{739456c}, BayesPrism \texttt{1905205}, BLADE \texttt{56acec2}, RNA-Sieve \texttt{1b9def7}, MEAD \texttt{d66fa10}, and BLEND \texttt{4ffb1f3}. Full hashes, package versions, and wrapper contracts are stored in the manifests.
 
 EMixed uses its RNA branch. DWLS has pooled and mean-CPM reference configurations. BLEND has separate API-default mixSQP and EM-MAP point-estimation rows; the fixed API call determines each recorded setting. The common-panel BayesPrism readout uses the recorded source-preserving expression transfer; its native filtered-panel output is retained separately in the evidence reports. Full pipelines include their required R or Python initialization and preprocessing. CIBERSORT's licensed author script was unavailable; MuSiC and MuSiC2 are methodological context in this article. MEAD's donor-weighted configuration is evaluated on the biological tasks, which provide the required actual donor structure \citep{mead}. The archived BLADE biological readout and additional method statuses remain in the comparison report. The accuracy table in the main article contains methods with complete common-target results on all four tasks.
 
@@ -85,6 +87,20 @@ EMixed uses its RNA branch. DWLS has pooled and mean-CPM reference configuration
 Kang uses the original donor, condition, and cell-type labels. Exactly nine cells with missing type annotation are excluded by the frozen labeled-view rule. Retained types have at least 20 cells in every donor--condition set: B cells, CD14-positive monocytes, CD4 T cells, CD8 T cells, FCGR3A-positive monocytes, and NK cells. The identity score is the gene contribution to divergence among type profiles averaged over training donors and conditions. The response score is the gene contribution to divergence between the two training-condition endpoints. Their 500-gene lists are united after the 100-count training-support filter. The query donor is excluded in both conditions before this calculation. Baron uses the four original human samples and types activated stellate, alpha, beta, delta, ductal, and gamma, each supported by at least 20 cells per donor; its 500-gene identity selection uses the three training donors.
 
 CellBench uses H1975, H2228, and HCC827 on CEL-seq2 and SORT-seq. Its four held-out RNA amounts are 3.75, 7.5, 15, and 30 pg, giving eight platform--amount folds. Pure mixtures 3--5 at the other amounts provide reference libraries. Balanced mixtures 1 and 2 at the other amounts supply the original calibration roles. Evaluation uses skewed mixtures 6--8 at the held amount, retaining the nominal 0.68/0.16/0.16 permutations as RNA-mass targets. GSE220605 uses Jurkat, THP1, BT474, MCF7, T47D, and hMSC. Every outer fold reserves all three libraries of one physical composition; the 18 pure libraries provide references and the other 15 mixture libraries provide the original training/calibration data. Its target is the published nominal cell-number composition, with group-balanced log-ratio yield calibration fitted on the training compositions.
+
+\begin{table}[!htbp]
+\caption{Fixed preprocessing controls applied before quantitative evaluation. These settings retain the original task definitions and are summarized here as a reproduction checklist.}\label{tab:preprocessing}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{lX}\toprule
+Control & Original setting\\\midrule
+Biological type support & At least 20 cells per donor--type unit; Kang requires support in both conditions.\\
+Kang panel & Union of the top 500 identity and top 500 paired-response contributions; training count at least 100.\\
+Baron panel & Top 500 identity contributions; training count at least 100.\\
+Technical panels & CellBench human genes after ERCC exclusion; GSE220605 original quantified genes.\\
+Reference smoothing & Biological: 0.5 per gene and source. Technical: total 0.5 per gene and type, divided across its source groups.\\
+Program input & Actual unsmoothed source counts; the bulk reference retains its original smoothing and source partition.\\
+\bottomrule\end{tabularx}
+\end{table}
 
 Technical references retain the original source-library partition. A total per-gene pseudocount of 0.5 per type is divided across that type's actual source groups, preserving the original pooled reference exactly. Source-program learning uses the actual unsmoothed counts. Unequal source widths in the bulk array are stored with exact duplicate-column padding; equivalent coordinates parameterize the same convex mixture and are aggregated in the type-RNA readout. The fixed reference audits retain the actual source groups, smoothing allocations, and ordered gene lists.
 
@@ -200,5 +216,7 @@ Cold-process measurements include reference fitting and startup without an expli
 \section{Evidence and Reproduction Index}
 The source repository contains the fixed main configuration, all optional model settings, original evaluation roles, source-code manifests, and scientific result reports. The English manuscript folder provides \texttt{claim-evidence.md}, a compact \texttt{evidence.json} for displayed aggregate values, and \texttt{reference-verification.json}. The plotting/build interface is \texttt{scripts/manuscript/}. Figure generation reads the adopted evidence and frozen annotation tables; it leaves fitted estimators unchanged. The original scientific outputs retain their producer manifests and SHA-256 identities. Generated PDFs, SVGs, build logs, and result archives are kept outside ordinary source commits.
 
+\begin{adjustwidth}{-\extralength}{0cm}
 \reftitle{References}\bibliography{references}
+\end{adjustwidth}
 \end{document}
