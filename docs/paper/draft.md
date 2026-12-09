@@ -279,7 +279,7 @@ $$
 
 在这一明确的已测比较范围内，同一个方法的 RMSE 点估计在三个数据集上低于 EMixed RNA 核心，在四个数据集上均低于两种 DWLS 设置。CellBench 上本文的点误差高于 EMixed。相较新增RNA-Sieve，本文在Baron、CellBench、GSE220605点误差较低，在Kang较高；[完整运行及单位说明](../research/rnasieve-comparison.md)保留全部结果。上述排序尚不等于差异具有统计显著性或稳定性。我们没有按数据集替换主方法或从内部候选中逐列拼接最优值，也未对尚缺的强近邻声称优势。
 
-MEAD 此行调用作者支持的 `MEAD_est(w=NULL, calc_var=FALSE)`：生物数据保留实际供体的参考均值与协方差，技术库使用明确的独立参考均值方差对角项；它不代表完整 SCE 预处理及 vashr 权重管线。EPIC 使用原生自定义参考、关闭 other-cells、约束和为一的 RNA 输出，分别采用等权重与来源 CPM MAD 权重，只有原生收敛标记合格的完整划分入分数。新增七个完整比较的配对效应与五个不完整比较见B.2；不完整项不计作本文胜出。
+表中“MEAD，作者均匀权重点核心”行调用作者支持的 `MEAD_est(w=NULL, calc_var=FALSE)`：生物数据保留实际供体的参考均值与协方差，技术库使用明确的独立参考均值方差对角项；它不代表完整 SCE 预处理及 vashr 权重管线。新增的“MEAD原生预处理/vashr权重”行另行保留作者完整来源过滤和权重，仅在满足真实供体输入要求的Kang/Baron上比较；两行的处理与RNA读出边界见[强统计近邻报告](../research/deconvolution-strong-baselines-results-v1.md)。EPIC 使用原生自定义参考、关闭 other-cells、约束和为一的 RNA 输出，分别采用等权重与来源 CPM MAD 权重，只有原生收敛标记合格的完整划分入分数。新增七个完整比较的配对效应与五个不完整比较见B.2；不完整项不计作本文胜出。
 
 新增生物数据完整适配后，主方法点误差在四任务上均低于主表已测冻结、有限预算LoRA及伪混合MLP读出。Kang/Baron完整四生产者、全部固定视图和训练内选择见[原预算适配结果](../research/deconvolution-biological-native-adapted-results-v1.md)；不按查询分数选择视图。癌症领域 Geneformer 的部分设置数值低于 V1，伪混合监督在 CellBench 与 GSE 的收益方向也不相同，因此主表保留较强冻结及固定视图结果。生物数据没有真实混合验证标签，纯来源供体的选择效果不能代表充分混合监督。State 的有限预算 LoRA不能代表所有预算或全参数微调；Geneformer原316M及完整作者分类微调管线仍未完成。
 
