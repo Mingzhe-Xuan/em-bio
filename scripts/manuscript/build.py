@@ -44,7 +44,7 @@ def timing_table(e,dataset):
     rows=sorted([x for x in e['efficiency'] if x['dataset']==dataset],key=lambda r:(r['method']!='shared_count4',LABELS[r['method']]))
     if len(rows)!=22:raise ValueError('All 22 original timing methods required')
     title=dataset.title()
-    text=[r'\begin{table}[!htbp]',r'\begin{adjustwidth}{-\extralength}{0cm}',
+    text=[r'\begin{table}[H]',r'\begin{adjustwidth}{-\extralength}{0cm}',
           r'\caption{Full '+title+r' timing ledger. Cold and warm times are seconds; CPU and GPU memory are MiB. QPS is serial resident throughput. Error is the timed query RMSE. NA retains an incomplete measured group.}\label{tab:cost-'+dataset+'}',
           r'\centering\scriptsize',r'\begin{tabularx}{\linewidth}{Xrrrrrrr}\toprule',
           r'Pipeline & Cold & Warm & CPU & GPU & QPS & Error & Batch\\\midrule']
