@@ -45,3 +45,12 @@ the actual original 200 queries and six-method outputs. Only then does it call
 the unchanged complete-grid area/drift/plot functions. The numerical replay
 proof is saved in the same output manifest. `summarize.py` remains unchanged
 for the original experiment; all actual replay and aggregation require Slurm.
+
+For already queued producers, `summarize_blend_after_complete.py` accepts a
+SHA-pinned `--roster` mapping every original donor to its exact `job_id`,
+`source`, `directory` and durable `status`, with `--roster-sha256`. Submit it
+after successful completion of all eight jobs. It also takes the original
+layout and SHA, storage root, expected source, run ID and optional `--plots`.
+It validates all eight terminal identities and every producer artifact before
+freezing an independent layout and calling the same replay-gated summary.
+There are no new fits, altered query axes or successful-subset summaries.

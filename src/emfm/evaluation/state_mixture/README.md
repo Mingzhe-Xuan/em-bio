@@ -44,3 +44,10 @@ old-method scientific row, including failures/nulls, must replay; prediction/MSE
 numeric tolerance is fixed at 1e-10 with zero relative tolerance and differences
 are recorded. Timing is excluded. Rows align by their full query/method identity,
 so harmless result-file ordering does not become a different experiment.
+
+`completion.completed_donor_layout` resolves a SHA-pinned queued producer
+roster only after all original donors have successful matching job/source/
+protocol identities and every artifact passes the existing validator. It rejects
+missing donors, reused jobs or directories, and paths outside the task's output
+and log roots. The optional deferred entry point freezes this actual layout
+before invoking the same original-query replay and complete-grid summary.
