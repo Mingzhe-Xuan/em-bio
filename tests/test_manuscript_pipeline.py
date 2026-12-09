@@ -61,4 +61,20 @@ class ManuscriptPipelineTests(unittest.TestCase):
         out=self.build.timing_table(e,'kang');self.assertIn('NA & NA',out);self.assertIn('1.0 & --',out)
         self.assertEqual(out.count(' & A\\\\')+out.count(' & B\\\\'),22)
 
+    def test_build_rejects_changed_figure_or_evidence_bytes(self):
+        import hashlib
+        with tempfile.TemporaryDirectory(dir=ROOT/'tmp') as folder:
+            d=Path(folder);files={}
+            names=[s+'/'+n+'.'+x for s in ['nature','icml'] for n in ['figure1-overview','figure2-accuracy','figure3-biology','figure4-state-sensitivity','figure5-efficiency'] for x in ['pdf','svg']]
+            names+=['nature-figure-gallery.pdf','icml-figure-gallery.pdf']
+            for name in names:
+                p=d/name;p.parent.mkdir(exist_ok=True);p.write_bytes(b'synthetic-vector-fixture')
+                files[name]={'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+            m={'artifacts':files,'styles':['nature','icml'],'scientific_models_refitted':False,'source_commit':'a'*40,'job_id':'123','evidence_sha256':hashlib.sha256(b'evidence').hexdigest()}
+            (d/'completed.json').write_text(json.dumps(m))
+            self.build.verify_figures(d,b'evidence')
+            with self.assertRaisesRegex(ValueError,'matching'):self.build.verify_figures(d,b'changed')
+            (d/names[0]).write_bytes(b'tampered-vector-fixture')
+            with self.assertRaisesRegex(ValueError,'SHA'):self.build.verify_figures(d,b'evidence')
+
 if __name__=='__main__':unittest.main()

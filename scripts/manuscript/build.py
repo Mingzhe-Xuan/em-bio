@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -18,6 +19,24 @@ LABELS={'shared_count4':'CSPA','emixed-rna':'EMixed-RNA','dwls-author-python':'D
  'state100m|lora':'State 100M LoRA','state600m|lora':'State 600M LoRA',
  'geneformer-v1|frozen':'Geneformer V1 frozen','geneformer-v1|pseudo':'Geneformer V1 pseudo',
  'geneformer-cancer104m|frozen':'Geneformer 104M frozen','geneformer-cancer104m|pseudo':'Geneformer 104M pseudo'}
+
+
+def verify_figures(directory,evidence):
+    manifest=json.loads((directory/'completed.json').read_text(encoding='utf-8'))
+    expected={style+'/'+name+'.'+ext for style in ['nature','icml']
+              for name in ['figure1-overview','figure2-accuracy','figure3-biology','figure4-state-sensitivity','figure5-efficiency'] for ext in ['pdf','svg']}
+    expected|={'nature-figure-gallery.pdf','icml-figure-gallery.pdf'}
+    if (set(manifest['artifacts'])!=expected or manifest['styles']!=['nature','icml']
+            or manifest['scientific_models_refitted'] is not False
+            or not re.fullmatch('[0-9a-f]{40}',manifest.get('source_commit',''))
+            or not str(manifest.get('job_id','')).isdigit()
+            or manifest['evidence_sha256']!=hashlib.sha256(evidence).hexdigest()):
+        raise ValueError('Exact two-style figure set and matching manuscript evidence required')
+    for name,record in manifest['artifacts'].items():
+        raw=(directory/name).read_bytes()
+        if len(raw)!=record['size'] or hashlib.sha256(raw).hexdigest()!=record['sha256']:
+            raise ValueError('Figure size/SHA mismatch: '+name)
+    return manifest
 
 
 def timing_table(e,dataset):
@@ -47,6 +66,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--figures',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--tex-bin',type=Path,required=True);a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Compilation requires Slurm')
     if not a.source.is_absolute():a.source=Path(__file__).resolve().parents[2]/a.source
+    figure_proof=verify_figures(a.figures,(a.source/'evidence.json').read_bytes())
     if a.output.exists():raise ValueError('Fresh build directory required')
     a.output.mkdir(parents=True);work=a.output/'work';shutil.copytree(a.source,work,ignore=shutil.ignore_patterns('*.pdf','*.aux','*.log','*.out','*.blg','*.bbl','figures','build'))
     # The supplied class uses an ORCID PDF even though source/build PDFs are excluded.
@@ -55,6 +75,8 @@ def main():
     e=json.loads((work/'evidence.json').read_text(encoding='utf-8'))
     for d in ['kang','baron']:(work/'tables'/('efficiency-'+d+'.tex')).write_text(timing_table(e,d),encoding='utf-8')
     env=os.environ.copy();env['PATH']=str(a.tex_bin.resolve())+os.pathsep+env['PATH'];env['max_print_line']='160'
+    for name in ['TEXMFVAR','TEXMFCONFIG','TEXMFHOME']:
+        cache=work/name.lower();cache.mkdir();env[name]=str(cache.resolve())
     env.pop('ALL_PROXY',None);env.pop('HTTP_PROXY',None);env.pop('HTTPS_PROXY',None)
     commands=[]
     def run(args,log):
@@ -74,7 +96,7 @@ def main():
             forbidden=['There were undefined references','There were undefined citations','Citation `','Reference `','Missing character:','Rerun to get cross-references right']
             if any(s in log for s in forbidden):raise RuntimeError('Unresolved final TeX diagnostics: '+job)
             shutil.copy2(work/(job+'.pdf'),a.output/(job+'.pdf'))
-        status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'commands':commands}
+        status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'figure_source_commit':figure_proof['source_commit'],'figure_job_id':figure_proof['job_id'],'figure_evidence_sha256':figure_proof['evidence_sha256'],'commands':commands}
     except BaseException as exc:
         (a.output/'build-status.json').write_text(json.dumps({'complete':False,'error':str(exc),'commands':commands},indent=2)+'\n');raise
     status['artifacts']={p.name:{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in a.output.glob('*.pdf')}
