@@ -1,0 +1,3 @@
+
+# Preserve the supplied publisher template bytes, including original whitespace.
+docs/paper/english/Definitions/* -text -diff
