@@ -291,6 +291,8 @@ $$
 
 新增BLEND默认mixSQP完整34/34结果中，本文四项RMSE点估计均较低；MEAD原生权重及BLADE源保留RNA转移读出在Kang/Baron20/20合格，本文两项点误差均较低。BLADE技术任务是运行环境失败，MEAD技术任务是生物供体输入不适用，两者不计作本文胜出。DCQ的正部simplex适配与原生相对变化估计对象分开，不能把适配版误差当作原生DCQ的绝对比例准确率。BLADE/MEAD/BLEND的过滤面板到原面板RNA映射依赖明示的来源保留质量转移假设；作者原系数与另一读出均保留。完整默认预算、环境恢复、单位及所有失败见[强近邻结果](../research/deconvolution-strong-baselines-results-v1.md)。
 
+原预算BLADE诊断重放的首个技术折已取得完整异常链，内层为SVR初始化并行任务读取临时memmap数组时的文件长度错误；这不能作为方法准确率劣势，也尚未证明完整恢复。[诊断报告](../research/deconvolution-blade-runtime-diagnostic-v1.md)保留快照身份、可选传递设置和组件验证范围。主表继续使用原完整运行与失败分母。
+
 新增BLEND-EMMAP的原34/34划分也已全量采用；M4在Kang、Baron、GSE220605的点误差较低，在CellBench略高（0.079434对0.079280）。EMMAP与原默认mixSQP行均保留，不按任务选求解器；全部分数与原单位配对见[完整EMMAP报告](../research/deconvolution-blend-emmap-results-v1.md)。
 
 ### 5.2 程序学习的消融
