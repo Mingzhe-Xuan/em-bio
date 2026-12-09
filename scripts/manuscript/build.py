@@ -46,6 +46,7 @@ def timing_table(e,dataset):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--figures',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--tex-bin',type=Path,required=True);a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Compilation requires Slurm')
+    if not a.source.is_absolute():a.source=Path(__file__).resolve().parents[2]/a.source
     if a.output.exists():raise ValueError('Fresh build directory required')
     a.output.mkdir(parents=True);work=a.output/'work';shutil.copytree(a.source,work,ignore=shutil.ignore_patterns('*.pdf','*.aux','*.log','*.out','*.blg','*.bbl','figures','build'))
     # The supplied class uses an ORCID PDF even though source/build PDFs are excluded.
@@ -73,7 +74,7 @@ def main():
             forbidden=['There were undefined references','There were undefined citations','Citation `','Reference `','Missing character:','Rerun to get cross-references right']
             if any(s in log for s in forbidden):raise RuntimeError('Unresolved final TeX diagnostics: '+job)
             shutil.copy2(work/(job+'.pdf'),a.output/(job+'.pdf'))
-        status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'commands':commands}
+        status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'commands':commands}
     except BaseException as exc:
         (a.output/'build-status.json').write_text(json.dumps({'complete':False,'error':str(exc),'commands':commands},indent=2)+'\n');raise
     status['artifacts']={p.name:{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in a.output.glob('*.pdf')}
