@@ -29,7 +29,8 @@ def summarize(rows,expected,method):
     return answer
 
 
-def run(directory,index,provider,output,selected_datasets):
+def run(directory,index,provider,output,selected_datasets,*,save_error_tracebacks=False):
+    if type(save_error_tracebacks) is not bool:raise ValueError('Explicit Boolean exception-trace option required')
     started=perf_counter();cache={};rows=[];unique_calls=0;fit_seconds=0.
     for item in index:
         dataset=item['dataset']
@@ -70,6 +71,10 @@ def run(directory,index,provider,output,selected_datasets):
             (output/(item['directory']+'-calibration.json')).write_text(json.dumps(gain,default=lambda a:a.tolist() if hasattr(a,'tolist') else a,indent=2))
         except (ValueError,RuntimeError,FloatingPointError,TimeoutExpired,np.linalg.LinAlgError,OSError) as exc:
             record.update(qualified=False,MSE=None,error=type(exc).__name__+': '+str(exc))
+            if save_error_tracebacks:
+                import traceback
+                name=item['directory']+'-error.txt';(output/name).write_text(traceback.format_exc(),encoding='utf-8')
+                record['error_traceback_file']=name
             if hasattr(exc,'author_detail'):
                 (output/(item['directory']+'-author.json')).write_text(json.dumps(exc.author_detail,default=str,indent=2))
         rows.append(record)

@@ -90,3 +90,10 @@ saves full exception chains. It does not reduce the original baseline worker
 count or fitting grid. The original `blade` and `cuda` diagnostics remain
 unchanged; neither a successful diagnostic job nor passing these transport
 checks establishes that real technical folds have been recovered.
+
+`run.py --save-error-tracebacks` optionally writes each failed fold's full
+exception chain to a separate ignored run artifact and records its filename.
+Use a new run ID when diagnosing an existing failure. The original concise
+error remains; neither failed folds nor author search/worker budgets are
+removed or changed. This flag is off by default and does not alter successful
+predictions, source roles or the comparison protocol.

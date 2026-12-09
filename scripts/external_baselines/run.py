@@ -11,6 +11,7 @@ def main():
                                     'buddi-author-core',
                                     'geneformer-v1-nnls','geneformer-cancer104m-nnls','state600m-nnls','state100m-nnls'],required=True)
     p.add_argument('--dataset',choices=['all','kang','baron','cellbench','gse220605'],default='all')
+    p.add_argument('--save-error-tracebacks',action='store_true')
     for name in ['input','input-status','source-cache','archive-cache','rscript','storage-root']:p.add_argument('--'+name,type=Path,required=True)
     for name in ['input-source','input-manifest-sha256','run-id','expected-source']:p.add_argument('--'+name,required=True)
     args=p.parse_args()
@@ -28,9 +29,10 @@ def main():
     record={'source_commit':args.expected_source,'job_id':os.environ['SLURM_JOB_ID'],'storage':storage,'method':args.method,
             'input_source':args.input_source,'input_job':parent['job_id'],'input_manifest_sha256':args.input_manifest_sha256,
             'protocol_sha256':sha256_file(Path(__file__).resolve().parents[2]/'configs/external-baselines-v1.json')}
+    if args.save_error_tracebacks:record['exception_tracebacks_requested']=True
     (output/'config.json').write_text(json.dumps(record,indent=2))
     datasets=['kang','baron','cellbench','gse220605'] if args.dataset=='all' else [args.dataset]
-    summary=run(args.input,index,provider,output,datasets)
+    summary=run(args.input,index,provider,output,datasets,save_error_tracebacks=args.save_error_tracebacks)
     if args.method=='count-pooled-squarem':
         expected={'cellbench':.0761697204,'gse220605':.0191257779}
         for r in summary['metrics']:

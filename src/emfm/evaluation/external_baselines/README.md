@@ -95,3 +95,9 @@ removed query RNA mass and native output. The extrapolation assumes type-specifi
 source retained-RNA shares transfer to updated query expression; native reference
 adaptation and smoothing do not guarantee this. No evaluation fractions enter it.
 Preserve both method names and original runs; use distinct output directories.
+
+`study.run(..., save_error_tracebacks=True)` additionally preserves the complete
+exception chain for each failed fold. The default remains false. This changes
+only failure records, retaining every original fold, null failed score, input,
+seed, native fitting budget and calibration role. A recorded traceback is a
+diagnostic artifact, not an accuracy result or a recovered failed comparison.
