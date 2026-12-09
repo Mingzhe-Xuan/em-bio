@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import zipfile
 
 
 LABELS={'shared_count4':'CSPA','emixed-rna':'EMixed-RNA','dwls-author-python':'DWLS pooled',
@@ -62,6 +63,30 @@ def timing_table(e,dataset):
     return '\n'.join(text)+'\n'
 
 
+def package_source(work,target):
+    """Package standalone TeX inputs and editable vectors, without build records."""
+    names=['manuscript.tex','supporting-information.tex','references.bib']
+    for folder in ['Definitions','tables']:
+        names.extend(p.relative_to(work).as_posix() for p in (work/folder).rglob('*') if p.is_file())
+    names.extend(p.relative_to(work).as_posix() for style in ['nature','icml']
+                 for p in (work/'figures'/style).glob('*') if p.suffix in ['.pdf','.svg'])
+    instructions=(
+        '# Standalone MDPI manuscript source\n\n'
+        'The supplied publisher Definitions files are preserved byte for byte.\n'
+        'Author, affiliation, correspondence, funding, CRediT and conflict fields\n'
+        'are marked for completion. Select the target journal in documentclass.\n\n'
+        'With a complete TeX Live installation, run from this directory:\n\n'
+        '    pdflatex manuscript\n    bibtex manuscript\n'
+        '    pdflatex manuscript\n    pdflatex manuscript\n\n'
+        'Repeat for supporting-information. The main source defaults to Nature\n'
+        'figures. To use ICML figures, change the figurestyle default from nature\n'
+        'to icml. Both figure sets include vector PDF and editable SVG files.\n'
+        'Scientific code and evidence: https://github.com/Mingzhe-Xuan/em-bio\n')
+    with zipfile.ZipFile(target,'x',compression=zipfile.ZIP_DEFLATED) as archive:
+        for name in sorted(names):archive.write(work/name,name)
+        archive.writestr('BUILD.md',instructions)
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--figures',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--tex-bin',type=Path,required=True);a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Compilation requires Slurm')
@@ -96,10 +121,11 @@ def main():
             forbidden=['There were undefined references','There were undefined citations','Citation `','Reference `','Missing character:','Rerun to get cross-references right']
             if any(s in log for s in forbidden):raise RuntimeError('Unresolved final TeX diagnostics: '+job)
             shutil.copy2(work/(job+'.pdf'),a.output/(job+'.pdf'))
+        package_source(work,a.output/'cspa-manuscript-source.zip')
         status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'figure_source_commit':figure_proof['source_commit'],'figure_job_id':figure_proof['job_id'],'figure_evidence_sha256':figure_proof['evidence_sha256'],'commands':commands}
     except BaseException as exc:
         (a.output/'build-status.json').write_text(json.dumps({'complete':False,'error':str(exc),'commands':commands},indent=2)+'\n');raise
-    status['artifacts']={p.name:{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in a.output.glob('*.pdf')}
+    status['artifacts']={p.name:{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in a.output.iterdir() if p.suffix in ['.pdf','.zip']}
     (a.output/'build-status.json').write_text(json.dumps(status,indent=2)+'\n',encoding='utf-8')
     print('BOTH_MDPI_FIGURE_STYLES_AND_SUPPORTING_PDF_COMPLETE')
 

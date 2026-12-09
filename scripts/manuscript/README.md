@@ -43,3 +43,9 @@ It exports every page and checks text bounds, unresolved glyph/reference tokens,
 actual bibliography labels, and the main-paper limit of two figure captions and
 two table captions per page. Human inspection of every exported page remains
 the acceptance step for whitespace, proximity, overlap, and visual quality.
+
+Successful builds also create `cspa-manuscript-source.zip`, a standalone TeX
+source package with the original publisher assets, bibliography, generated
+tables, both vector figure sets, and compilation instructions. Runtime logs
+and producer manifests are excluded. The final build receipt hashes this
+archive alongside the three compiled PDFs.

@@ -13,6 +13,25 @@ def module(name):
 @unittest.skipUnless(importlib.util.find_spec('matplotlib') is not None,
                      'Install the declared manuscript extra for figure tests')
 class ManuscriptPipelineTests(unittest.TestCase):
+    def test_standalone_source_archive_keeps_inputs_and_excludes_runtime_records(self):
+        import zipfile
+        build=module('build')
+        with tempfile.TemporaryDirectory(dir=ROOT/'tmp') as folder:
+            root=Path(folder);work=root/'work';work.mkdir()
+            expected={'manuscript.tex':b'main','supporting-information.tex':b'supp',
+                      'references.bib':b'bib','Definitions/mdpi.cls':b'original\r\n',
+                      'tables/cost.tex':b'table','figures/nature/f.pdf':b'pdf',
+                      'figures/icml/f.svg':b'svg'}
+            for name,raw in expected.items():
+                p=work/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+            (work/'build-status.json').write_text('private runtime record')
+            (work/'manuscript.log').write_text('operational paths')
+            (work/'figures/completed.json').write_text('producer record')
+            target=root/'source.zip';build.package_source(work,target)
+            with zipfile.ZipFile(target) as archive:
+                self.assertEqual(set(archive.namelist()),set(expected)|{'BUILD.md'})
+                for name,raw in expected.items():self.assertEqual(archive.read(name),raw)
+
     def setUp(self):
         self.render=module('render');self.build=module('build')
         # Only tiny synthetic validation structures are processed locally.
