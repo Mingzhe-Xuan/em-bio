@@ -86,7 +86,7 @@ def main():
     if not interpreter.is_file() or not controller.is_file() or not cuda.is_dir():raise ValueError('Original literal environments required')
     layout.setdefault('native_python_by_model',{})[MODEL]=str(interpreter)
     output,storage=persistent_task_output(repo,a.storage_root,'deconvolution-efficiency-plans',a.run_id,
-        estimated_output_bytes=4*2**20,scratch_bytes=8*2**20)
+        estimated_output_bytes=4*2**20)
     cache=root/'cache/efficiency-v1/original316-plans'/a.run_id;cache.mkdir(parents=True,exist_ok=True)
     layout_path=cache/'layout.json';immutable(layout_path,layout)
     settings=json.loads((code/'configs/deconvolution-efficiency-v1.json').read_text())

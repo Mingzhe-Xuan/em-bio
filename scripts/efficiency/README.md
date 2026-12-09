@@ -156,3 +156,11 @@ model directory and original literal interpreters/private CUDA runtime. Unique
 submission receipts prevent a second submission after an observation failure.
 The preparer's successful exit means the measurement chain was prepared, not
 that accuracy or efficiency results were obtained.
+
+Both deferred preparers use the persistent workspace API's default scratch
+reservation (currently 64 MiB), including when their output is only a small
+submission plan. The shared ownership, free-space reserve and exclusive-run
+checks still apply before any child submission. A failed planner keeps its
+receipt and output; recovery uses a new run identity after checking that no
+child chain was submitted. This reservation is outside measured method cost
+and does not change the diagnostic, fitting or timing budgets.

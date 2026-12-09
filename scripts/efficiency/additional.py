@@ -45,7 +45,7 @@ def main():
         layout.setdefault('statistical_python_by_method',{})[method]=str(python)
         layout.setdefault('rscript_by_method',{})[method]=str(rscript)
     output,storage=persistent_task_output(repo,a.storage_root,'deconvolution-efficiency-plans',a.run_id,
-        estimated_output_bytes=4*2**20,scratch_bytes=8*2**20)
+        estimated_output_bytes=4*2**20)
     cache=root/'cache/efficiency-v1/additional-plans'/a.run_id;cache.mkdir(parents=True,exist_ok=True)
     def immutable(path,value):
         payload=json.dumps(value,indent=2)
