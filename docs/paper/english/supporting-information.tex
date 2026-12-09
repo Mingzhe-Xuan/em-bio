@@ -14,6 +14,11 @@
 \renewcommand{\thesection}{S\arabic{section}}
 
 \section{Likelihood Derivations and Implementation}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\textwidth]{nature/figure1-overview.pdf}
+\caption{The source-learning, conditional-inference, and RNA-accounting stages. This schematic also provides a visual index for the derivations in Section~S1.}\label{fig:supp-overview}
+\end{figure}
+
 \subsection{Conditional Reference Counts}
 Write independent Poisson working means as $\lambda_{gkd}=E_{kd}\alpha_{gk}\exp(\beta_{z_g,k,d})$. The joint probability for the source vector of a gene and type, conditional on $T_{gk}=\sum_dX_{gkd}$, is multinomial with probabilities
 \begin{equation}

@@ -43,6 +43,12 @@ class ManuscriptPipelineTests(unittest.TestCase):
             (p/'tiny.tsv').write_bytes(b'a\tb\n1\t3\n')
             with self.assertRaisesRegex(ValueError,'SHA'):self.render.load_biology({'raw_biology':pin},p)
 
+    def test_equal_error_has_neutral_heatmap_color(self):
+        norm=self.render.error_ratio_norm()
+        self.assertEqual(float(norm(0.)),.5)
+        self.assertLess(float(norm(-.1)),.5)
+        self.assertGreater(float(norm(1.)),.5)
+
     def test_timing_table_retains_censoring_and_units(self):
         e={'efficiency':[]}
         for i,key in enumerate(self.build.LABELS):

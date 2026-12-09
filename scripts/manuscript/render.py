@@ -13,6 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.colors import TwoSlopeNorm, ListedColormap
 
 COLORS = {'CSPA':'#007F86', 'EMixed-RNA':'#D58C35', 'DWLS pooled':'#6D65A8',
           'RNA-Sieve':'#CC6677', 'Kang':'#007F86', 'Baron':'#C55E35'}
@@ -76,6 +77,10 @@ def letter(ax,label,title):
     ax.set_title(title,loc='left',pad=9)
 
 
+def error_ratio_norm():
+    return TwoSlopeNorm(vmin=-.2,vcenter=0,vmax=3.)
+
+
 def save(fig,out,name,gallery):
     fig.canvas.draw()
     for ext in ['pdf','svg']:
@@ -88,7 +93,7 @@ def overview():
     fig=plt.figure(figsize=(7.1,4.45))
     ax=fig.add_axes([.015,.02,.97,.96]);ax.set(xlim=(0,100),ylim=(0,62));ax.axis('off')
     boxes=[(1,35,45,25,'a','Multi-source reference'),(53,35,46,25,'b','Learn count-supported groups'),
-           (1,1,61,27,'c','Condition bulk inference on group totals'),(70,1,29,27,'d','Recover RNA contributions')]
+           (1,1,61,27,'c','Condition bulk inference on group totals'),(70,1,29,27,'d','RNA contributions')]
     for x,y,w,h,l,t in boxes:
         ax.add_patch(Rectangle((x,y),w,h,facecolor='#F8F9FA',edgecolor='#BAC4CA',lw=.6))
         ax.text(x+1.4,y+h-2,l,fontweight='bold',fontsize=11)
@@ -100,6 +105,7 @@ def overview():
                 ax.add_patch(Rectangle((x+3*d,39+1.7*g),2.8,1.5,facecolor=plt.cm.Blues(.15+.75*val),lw=0))
         ax.text(x+4.5,55,'Type '+str(typ+1),ha='center',fontsize=7)
         ax.text(x+4.5,37,'Actual sources',ha='center',fontsize=6.7)
+    ax.text(2.8,47,'Genes',rotation=90,fontsize=6.5,va='center')
     ax.text(32,48,'Counts $X_{gkd}$\n\nExposure $E_{kd}$',fontsize=8,va='center')
     ax.text(56,51,r'$X_{gk\cdot}\mid T_{gk},z_g=m\sim\mathrm{Mult}(T_{gk},\pi_{mk})$',fontsize=8.7)
     ax.text(56,46,r'E: posterior membership $R_{gm}$',fontsize=8)
@@ -129,18 +135,18 @@ def overview():
 def accuracy(e):
     fig=plt.figure(figsize=(7.1,5.55));gs=fig.add_gridspec(2,2,width_ratios=[1.18,1],hspace=.7,wspace=.65)
     ax=fig.add_subplot(gs[0,0]);a=np.array([x[2] for x in e['main']]);ratio=a/a[0]
-    im=ax.imshow(np.log2(ratio),cmap='RdBu_r',vmin=-.4,vmax=2,aspect='auto')
+    im=ax.imshow(np.log2(ratio),cmap='RdBu_r',norm=error_ratio_norm(),aspect='auto')
     ax.set_yticks(range(len(a)),[x[0].replace('Geneformer cancer frozen','Geneformer 104M') for x in e['main']],fontsize=6.5)
     ax.set_xticks(range(4),['Kang','Baron','CellBench','GSE220605'],rotation=25,ha='right')
     for y in range(len(a)):
-        for x in range(4):ax.text(x,y,f'{ratio[y,x]:.2f}',ha='center',va='center',fontsize=6.1,color='white' if np.log2(ratio[y,x])>1.25 else '#17212B')
+        for x in range(4):ax.text(x,y,f'{ratio[y,x]:.2f}',ha='center',va='center',fontsize=6.1,color='white' if np.log2(ratio[y,x])>2.1 else '#17212B')
     cb=fig.colorbar(im,ax=ax,shrink=.8,pad=.025);cb.set_label(r'$\log_2$(RMSE / CSPA)',fontsize=7)
     letter(ax,'a','Four fixed benchmarks')
     ax=fig.add_subplot(gs[0,1]);labels=e['source_prediction']['labels'];x=np.arange(5)
     # Centered differences preserve the actual NLL scale without obscuring small gaps.
     for d,key in [('Kang','kang'),('Baron','baron')]:
         v=np.array(e['source_prediction'][key]);ax.plot(x,v-v[0],marker='o' if d=='Kang' else 's',color=COLORS[d],label=d)
-    ax.set_xticks(x,labels,rotation=35,ha='right');ax.set_ylabel('Held-out NLL/read above count groups')
+    ax.set_xticks(x,labels,rotation=35,ha='right');ax.set_ylabel('NLL/read above count groups')
     ax.legend(frameon=False);ax.grid(axis='y',alpha=.15);letter(ax,'b','Disjoint source prediction')
     ax=fig.add_subplot(gs[1,0]);learned=a[0];random=np.array(e['random_range']);x=np.arange(4)
     ax.errorbar(x,random[:,1]/learned,yerr=np.array([(random[:,1]-random[:,0])/learned,(random[:,2]-random[:,1])/learned]),fmt='o',color='#84939B',capsize=3,label='Random median and range')
@@ -151,8 +157,9 @@ def accuracy(e):
     for k,d in enumerate(DATASETS):
         vals=np.array([np.nan if r[1][k] is None else r[1][k]/base[k] for r in grid]);ax.plot(range(5),vals,marker=marks[k],color=cs[k],label=d)
     ax.text(3,1.01,'5/8',color=cs[2],ha='center',fontsize=6.5);ax.text(4,1.01,'4/8',color=cs[2],ha='center',fontsize=6.5)
-    ax.set_xticks(range(5),['1','2','4','8','16']);ax.set_xlabel('Programs M');ax.set_ylabel('RMSE / M = 1');ax.legend(frameon=False,fontsize=6.5,ncol=2,loc='lower left');letter(ax,'d','Adaptation capacity')
-    fig.subplots_adjust(left=.19,right=.97,bottom=.11,top=.94)
+    ax.set_xticks(range(5),['1','2','4','8','16']);ax.set_xlabel('Programs M');ax.set_ylabel('RMSE / M = 1');letter(ax,'d','Adaptation capacity')
+    handles,labels=ax.get_legend_handles_labels();fig.legend(handles,labels,frameon=False,fontsize=6.3,ncol=4,loc='lower right',bbox_to_anchor=(.99,0))
+    fig.subplots_adjust(left=.19,right=.97,bottom=.13,top=.94)
     return fig
 
 
@@ -164,15 +171,16 @@ def biology(e,tables):
     if not np.isfinite(mat).all():raise ValueError('Complete original 4x42 source grid required')
     terms=[r for r in tables['enrichment_all.tsv'] if r['dataset']=='kang' and r['case_id']=='101|ctrl']
     ranked=sorted(set(r['term'] for r in terms),key=lambda t:(min(float(r['q_ORA']) for r in terms if r['term']==t),t))[:8]
-    fig=plt.figure(figsize=(7.1,5.65));gs=fig.add_gridspec(3,2,height_ratios=[1.05,1.25,.8],width_ratios=[1.6,1],hspace=.95,wspace=1.1)
-    ax=fig.add_subplot(gs[0,:]);im=ax.imshow(mat,cmap='RdBu_r',vmin=-2,vmax=2,aspect='auto')
+    fig=plt.figure(figsize=(7.1,5.9))
+    ax=fig.add_axes([.085,.735,.845,.175]);im=ax.imshow(mat,cmap='RdBu_r',vmin=-2,vmax=2,aspect='auto')
     ax.set_yticks(range(4),['P1 (245)','P2 (78)','P3 (406)','P4 (5)']);ax.set_xticks(range(len(cols)),[d for t,d in cols],rotation=90,fontsize=5.5)
     for i,t in enumerate(types):
         if i:ax.axvline(i*len(donors)-.5,color='white',lw=1.5)
-        ax.text((i+.5)*len(donors)-.5,-.95,t,ha='center',fontsize=6.3)
-    cb=fig.colorbar(im,ax=ax,pad=.015,fraction=.025,extend='both');cb.set_label(r'$\log_2(\pi/b)$',fontsize=7)
-    letter(ax,'a','Count-supported source patterns: donor 101 control')
-    ax=fig.add_subplot(gs[1:,0])
+        ax.text((i+.5)*len(donors)-.5,-.82,t,ha='center',fontsize=6.2)
+    cb=fig.colorbar(im,cax=fig.add_axes([.946,.735,.012,.175]),extend='both');cb.set_label(r'$\log_2(\pi/b)$',fontsize=7)
+    ax.text(-.07,1.28,'a',transform=ax.transAxes,fontweight='bold',fontsize=11)
+    ax.set_title('Count-supported source patterns: donor 101 control',loc='left',pad=27)
+    ax=fig.add_axes([.34,.11,.25,.49])
     for r in terms:
         if r['term'] in ranked:
             x=int(r['program']);y=ranked.index(r['term']);q=float(r['q_ORA']);matched=float(r['q_expression_matched'])
@@ -182,40 +190,45 @@ def biology(e,tables):
     ax.set_yticks(range(8),['\n'.join(textwrap.wrap(t,34)) for t in ranked],fontsize=6.4)
     ax.set_xticks(range(4),['P1','P2','P3','P4']);ax.set_xlim(-.6,3.6);ax.set_ylim(7.7,-.7);ax.set_xlabel('Program; + matched q <= 0.05',fontsize=7)
     letter(ax,'b','Functional enrichment')
-    ax=fig.add_subplot(gs[1,1]);case=list(dict.fromkeys((r['dataset'],r['case_id']) for r in e['functional_coverage']));ordinary=[];both=[]
+    cb=fig.colorbar(plt.cm.ScalarMappable(norm=plt.Normalize(0,15),cmap='YlGnBu'),cax=fig.add_axes([.618,.19,.012,.32]));cb.set_label(r'$-\log_{10}q_{\mathrm{ORA}}$ (capped at 15)',fontsize=6.5)
+    ax=fig.add_axes([.80,.325,.14,.275]);case=list(dict.fromkeys((r['dataset'],r['case_id']) for r in e['functional_coverage']));ordinary=[];both=[]
     for d,c in case:
         rows=[r for r in e['functional_coverage'] if r['dataset']==d and r['case_id']==c]
         ordinary.append(sum(int(r['ORA_q_le_005']) for r in rows));both.append(sum(int(r['both_q_le_005']) for r in rows))
-    ax.bar(np.arange(20),ordinary,color='#D3DFE2',width=.82,label='Ordinary')
-    ax.bar(np.arange(20),both,color='#007F86',width=.56,label='Also matched')
-    ax.set_xticks([0,7,15,16,19],['101 C','1039 S','1488 S','H1','H4'],rotation=45,ha='right',fontsize=6)
-    ax.axvline(15.5,color='#7C8A91',lw=.6);ax.set_ylabel('Supported term pairs',fontsize=7);ax.legend(frameon=False,fontsize=6)
-    letter(ax,'c','All 20 original cases')
-    ax=fig.add_subplot(gs[2,1]);y=np.array([0,1]);ax.barh(y-.15,[8,3],height=.28,color='#007F86',label='Control');ax.barh(y+.15,[7,2],height=.28,color='#C55E35',label='Stimulated')
-    ax.set_yticks(y,['Ribosome','Chemokine\nsignaling'],fontsize=7);ax.set_xticks([0,4,8]);ax.set_xlabel('Donors with both q <= 0.05',fontsize=7);ax.invert_yaxis();ax.legend(frameon=False,fontsize=6,loc='lower right')
-    letter(ax,'d','KEGG recurrence')
-    fig.subplots_adjust(left=.32,right=.96,top=.92,bottom=.10)
+    support=np.column_stack([np.array(ordinary)>0,np.array(both)>0])
+    ax.imshow(support,aspect='auto',cmap=ListedColormap(['#DFE5E7','#007F86']),vmin=0,vmax=1)
+    labels=[]
+    for d,c in case:
+        donor,condition=c.split('|');labels.append(donor.replace('human','H')+(' C' if condition=='ctrl' else ' S' if condition=='stim' else ''))
+    ax.set_yticks(range(20),labels,fontsize=5.2);ax.set_xticks([0,1],['ORA','Matched'],fontsize=6);ax.tick_params(length=0)
+    ax.axhline(15.5,color='white',lw=1.5);letter(ax,'c','Functional support')
+    ax=fig.add_axes([.72,.065,.25,.15]);ax.axis('off');letter(ax,'d','KEGG recurrence')
+    table=ax.table(cellText=[['Ribosome','8/8','7/8'],['Chemokine','3/8','2/8']],colLabels=['Pathway','Ctrl','Stim.'],colWidths=[.56,.22,.22],bbox=[0,0,1,.95],cellLoc='center')
+    table.auto_set_font_size(False);table.set_fontsize(6.6)
+    for (r,c),cell in table.get_celld().items():cell.set_edgecolor('#C5CFD4');cell.set_linewidth(.4);cell.set_facecolor('#E5EEF0' if r==0 else 'white')
     return fig
 
 
 def mechanism(e):
     fig,axs=plt.subplots(2,2,figsize=(7.1,4.9));aliases={'shared_count4':'CSPA','emixed-rna':'EMixed-RNA','dwls-author-python':'DWLS pooled','rna-sieve':'RNA-Sieve'}
-    for method,label in aliases.items():
+    for (method,label),mark in zip(aliases.items(),['D','o','s','^']):
         r=sorted([r for r in e['state_curves'] if r['method']==method],key=lambda r:r['strength'])
         d=sorted([r for r in e['state_drift'] if r['method']==method],key=lambda r:r['strength'])
-        axs[0,0].plot([x['strength'] for x in r],[x['RMSE'] for x in r],marker='o',color=COLORS[label],label=label)
-        axs[0,1].plot([x['strength'] for x in d],[x['donor_macro_L1_drift'] for x in d],marker='o',color=COLORS[label],label=label)
+        axs[0,0].plot([x['strength'] for x in r],[x['RMSE'] for x in r],marker=mark,color=COLORS[label],label=label)
+        axs[0,1].plot([x['strength'] for x in d],[x['donor_macro_L1_drift'] for x in d],marker=mark,color=COLORS[label],label=label)
     for ax in axs[0]:ax.set_xlabel('Stimulated-state RNA share');ax.set_xticks([0,.25,.5,.75,1]);ax.grid(alpha=.15)
     axs[0,0].set_ylabel('Composition RMSE');axs[0,0].legend(frameon=False,fontsize=6.6);axs[0,1].set_ylabel('False composition drift (L1)')
     letter(axs[0,0],'a','Measured state, fixed RNA truth');letter(axs[0,1],'b','State-induced composition drift')
     ax=axs[1,0]
     for y,d in enumerate(['Kang','Baron']):
         lo,hi=e['reference_ranges']['EMixed-RNA'][d];ax.plot([lo,hi],[y,y],lw=3,color=COLORS[d]);ax.scatter([lo,hi],[y,y],color=COLORS[d],s=17)
+        pts=e['reference_points']['EMixed-RNA'][d];ax.scatter([r['delta'] for r in pts],y+np.linspace(-.14,.14,len(pts)),s=18,color=COLORS[d],edgecolors='white',linewidths=.3,zorder=4)
     ax.set_yticks([0,1],['Kang (8 deletions)','Baron (4 deletions)']);ax.set_ylim(-.6,1.6);ax.axvline(0,color='#8A969B',ls=':',lw=1);ax.set_xlabel('CSPA minus EMixed-RNA RMSE');letter(ax,'c','Refit every reference deletion')
     ax=axs[1,1]
     rows=[('BLEND default','Fixed queries'),('BLEND default','Reduced cohort'),('BLEND EM-MAP','Fixed queries'),('BLEND EM-MAP','Reduced cohort')]
     for y,(m,s) in enumerate(rows):
         lo,hi=e['reference_ranges'][m][s];c='#007F86' if s=='Fixed queries' else '#C55E35';ax.plot([lo,hi],[y,y],lw=2,color=c);ax.scatter([lo,hi],[y,y],s=16,color=c)
+        pts=e['reference_points'][m][s];ax.scatter([r['delta'] for r in pts],y+np.linspace(-.15,.15,len(pts)),s=17,color=c,edgecolors='white',linewidths=.3,zorder=4)
     ax.set_yticks(range(4),['Default, fixed','Default, cohort','EM-MAP, fixed','EM-MAP, cohort'],fontsize=6.5);ax.set_ylim(3.7,-.7);ax.axvline(0,color='#8A969B',ls=':',lw=1);ax.set_xlabel('CSPA minus BLEND RMSE');letter(ax,'d','Kang: all eight identities')
     fig.subplots_adjust(left=.16,right=.98,bottom=.11,top=.92,wspace=.65,hspace=.65)
     return fig
@@ -233,7 +246,7 @@ def efficiency(e):
                 vals.append(r[field]/(1024**2 if 'RSS' in field else 1))
             ax.scatter(vals,np.arange(len(vals))+shift,s=22,marker=mark,color=COLORS[d.title()],label=d.title(),zorder=3)
         ax.set_xscale('log');ax.set_yticks(range(len(chosen)),[r[1] for r in chosen],fontsize=7);ax.invert_yaxis();ax.grid(axis='x',alpha=.18);ax.set_xlabel(title);letter(ax,l,title)
-    axs[0,0].legend(frameon=False,fontsize=7,loc='lower right');fig.subplots_adjust(left=.19,right=.98,top=.92,bottom=.10,wspace=.65,hspace=.5)
+    axs[0,0].legend(frameon=False,fontsize=7,loc='upper right');fig.subplots_adjust(left=.19,right=.98,top=.92,bottom=.10,wspace=.65,hspace=.5)
     return fig
 
 

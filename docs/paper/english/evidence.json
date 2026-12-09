@@ -4904,5 +4904,213 @@
     "reference": "docs/research/deconvolution-reference-uncertainty-results-v1.md",
     "strong_reference": "docs/research/deconvolution-paired-strong-results-v1.md",
     "efficiency": "docs/research/deconvolution-efficiency-results-v1.md"
-  }
+  },
+  "reference_points": {
+    "EMixed-RNA": {
+      "Kang": [
+        {
+          "donor": "101",
+          "delta": -0.017514156121079323
+        },
+        {
+          "donor": "1015",
+          "delta": -0.038071878998585315
+        },
+        {
+          "donor": "1016",
+          "delta": -0.05058629721163778
+        },
+        {
+          "donor": "1039",
+          "delta": -0.019966095066277632
+        },
+        {
+          "donor": "107",
+          "delta": -0.026657249528983323
+        },
+        {
+          "donor": "1244",
+          "delta": -0.03354405127449484
+        },
+        {
+          "donor": "1256",
+          "delta": -0.03829481660024846
+        },
+        {
+          "donor": "1488",
+          "delta": -0.013483487395704957
+        }
+      ],
+      "Baron": [
+        {
+          "donor": "human1",
+          "delta": -0.005095344231079258
+        },
+        {
+          "donor": "human2",
+          "delta": -0.0004805871512789939
+        },
+        {
+          "donor": "human3",
+          "delta": -0.0015297671567596899
+        },
+        {
+          "donor": "human4",
+          "delta": -0.0014524177144681766
+        }
+      ]
+    },
+    "BLEND default": {
+      "Fixed queries": [
+        {
+          "donor": "101",
+          "delta": -0.03472372546925641
+        },
+        {
+          "donor": "1015",
+          "delta": -0.0353978431100114
+        },
+        {
+          "donor": "1016",
+          "delta": -0.03683279489688307
+        },
+        {
+          "donor": "1039",
+          "delta": -0.03838036705506428
+        },
+        {
+          "donor": "107",
+          "delta": -0.0484271902396175
+        },
+        {
+          "donor": "1244",
+          "delta": -0.038217052576317655
+        },
+        {
+          "donor": "1256",
+          "delta": -0.0391237727750198
+        },
+        {
+          "donor": "1488",
+          "delta": -0.023226060243124257
+        }
+      ],
+      "Reduced cohort": [
+        {
+          "donor": "101",
+          "delta": -0.036742088763660266
+        },
+        {
+          "donor": "1015",
+          "delta": -0.039286057375193195
+        },
+        {
+          "donor": "1016",
+          "delta": -0.044926036343757886
+        },
+        {
+          "donor": "1039",
+          "delta": -0.005688581772457915
+        },
+        {
+          "donor": "107",
+          "delta": -0.05260726827925685
+        },
+        {
+          "donor": "1244",
+          "delta": -0.04111811970942594
+        },
+        {
+          "donor": "1256",
+          "delta": -0.042025251574900405
+        },
+        {
+          "donor": "1488",
+          "delta": -0.02504206384090013
+        }
+      ]
+    },
+    "BLEND EM-MAP": {
+      "Fixed queries": [
+        {
+          "donor": "101",
+          "delta": -0.03471788474486778
+        },
+        {
+          "donor": "1015",
+          "delta": -0.03545025350530126
+        },
+        {
+          "donor": "1016",
+          "delta": -0.03680907049731312
+        },
+        {
+          "donor": "1039",
+          "delta": -0.03823110577950219
+        },
+        {
+          "donor": "107",
+          "delta": -0.04868868843607667
+        },
+        {
+          "donor": "1244",
+          "delta": -0.038281366154557385
+        },
+        {
+          "donor": "1256",
+          "delta": -0.03919886155404119
+        },
+        {
+          "donor": "1488",
+          "delta": -0.02320956054648903
+        }
+      ],
+      "Reduced cohort": [
+        {
+          "donor": "101",
+          "delta": -0.03668590724063586
+        },
+        {
+          "donor": "1015",
+          "delta": -0.03933425139500618
+        },
+        {
+          "donor": "1016",
+          "delta": -0.04478350087485884
+        },
+        {
+          "donor": "1039",
+          "delta": -0.0054785678025687096
+        },
+        {
+          "donor": "107",
+          "delta": -0.05298557660090286
+        },
+        {
+          "donor": "1244",
+          "delta": -0.041171617430862825
+        },
+        {
+          "donor": "1256",
+          "delta": -0.04212763960326167
+        },
+        {
+          "donor": "1488",
+          "delta": -0.02506977042829661
+        }
+      ]
+    }
+  },
+  "reference_point_sources": [
+    {
+      "producer": 3956,
+      "artifact": "fixed-query-reference-effects.tsv",
+      "sha256": "c1757d9cb989fb9b57f6397ac2d530779d8a7ca68dbf790de1c8a4ef290265d9"
+    },
+    {
+      "producer": 4015,
+      "artifact": "summary.json",
+      "sha256": "41e7f43060ca6f514e41aff9051e4c8ec9b059aaeb30f205163f5275cabac36e"
+    }
+  ]
 }
