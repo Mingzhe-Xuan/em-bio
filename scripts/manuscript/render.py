@@ -98,29 +98,34 @@ def overview():
         ax.add_patch(Rectangle((x,y),w,h,facecolor='#F8F9FA',edgecolor='#BAC4CA',lw=.6))
         ax.text(x+1.4,y+h-2,l,fontweight='bold',fontsize=11)
         ax.text(x+5,y+h-2.1,t,fontsize=8.8,fontweight='bold')
-    for typ,x in enumerate([5,19]):
+    for typ,x in enumerate([5,14,23]):
         for g in range(8):
             for d in range(3):
                 val=((g+2*d+3*typ)%7)/7
-                ax.add_patch(Rectangle((x+3*d,39+1.7*g),2.8,1.5,facecolor=plt.cm.Blues(.15+.75*val),lw=0))
-        ax.text(x+4.5,55,'Type '+str(typ+1),ha='center',fontsize=7)
-        ax.text(x+4.5,37,'Actual sources',ha='center',fontsize=6.7)
+                ax.add_patch(Rectangle((x+2.2*d,39+1.7*g),2.,1.5,facecolor=plt.cm.Blues(.15+.75*val),lw=0))
+        ax.text(x+3.2,55,'Type '+str(typ+1),ha='center',fontsize=7)
+        ax.text(x+3.2,37,'Actual sources',ha='center',fontsize=6.3)
     ax.text(2.8,47,'Genes',rotation=90,fontsize=6.5,va='center')
     ax.text(32,48,'Counts $X_{gkd}$\n\nExposure $E_{kd}$',fontsize=8,va='center')
     ax.text(56,51,r'$X_{gk\cdot}\mid T_{gk},z_g=m\sim\mathrm{Mult}(T_{gk},\pi_{mk})$',fontsize=8.7)
     ax.text(56,46,r'E: posterior membership $R_{gm}$',fontsize=8)
     ax.text(56,41,r'M: update $\pi_{mkd}$ and $\omega_m$',fontsize=8)
     program_colors=['#83B8BD','#E1AB6A','#A69FCB','#DA98A4']
-    for g in range(12):
-        ax.add_patch(Rectangle((92,37+1.35*g),3,1.22,facecolor=program_colors[g//3],lw=0))
+    for g in range(8):
+        ax.add_patch(Rectangle((92,38+1.9*g),3,1.72,facecolor=program_colors[g//2],lw=0))
     ax.text(56,36.7,r'Output: reference-only partition $\hat z_g$',fontsize=7.5)
-    ax.text(5,21,r'Query $y_g$  +  reference mixture $\mu_g(u)$',fontsize=8.7)
-    for m,color in enumerate(program_colors):
-        x=5+12*m
-        ax.add_patch(Rectangle((x,11),10,6,facecolor=color,edgecolor='none'))
-        ax.text(x+5,14,r'$a_'+str(m+1)+'$',ha='center',va='center',fontsize=9)
-        ax.text(x+5,8.5,'Group '+str(m+1),ha='center',fontsize=6.8)
-    ax.text(5,4.1,r'Profile $\hat a_m=F_m/b_m(u)$; fit within-group contrasts',fontsize=8)
+    ax.text(5,22,r'Reference $\mu_g(u)$',fontsize=7.6)
+    ax.text(27,22,r'Query $f_g$',fontsize=7.6)
+    ax.text(47,22,'Amplitude',fontsize=7.6)
+    mu=np.array([.05,.10,.12,.08,.16,.14,.20,.15])
+    response=mu*np.repeat([.6,1.5,.8,1.3],2);response/=response.sum()
+    for g in range(8):
+        y=20-1.55*g;color=program_colors[g//2]
+        ax.add_patch(Rectangle((5,y),70*mu[g],1.1,facecolor=color,edgecolor='none'))
+        ax.add_patch(Rectangle((27,y),70*response[g],1.1,facecolor=color,edgecolor='none'))
+        if g%2==0:ax.text(50,y-.4,r'$a_'+str(g//2+1)+'$',ha='center',va='center',fontsize=8)
+    ax.text(5,6.4,r'Profile $\hat a_m=F_m/b_m(u)$',fontsize=7.8)
+    ax.text(5,3.5,'Estimate composition from within-group contrasts',fontsize=7.5)
     x0=74
     for i,(h,c) in enumerate(zip([8,12,6],['#007F86','#D58C35','#6D65A8'])):
         ax.add_patch(Rectangle((x0+7*i,11),4.2,h,facecolor=c,lw=0))
@@ -221,13 +226,13 @@ def mechanism(e):
     letter(axs[0,0],'a','Measured state, fixed RNA truth');letter(axs[0,1],'b','State-induced composition drift')
     ax=axs[1,0]
     for y,d in enumerate(['Kang','Baron']):
-        lo,hi=e['reference_ranges']['EMixed-RNA'][d];ax.plot([lo,hi],[y,y],lw=3,color=COLORS[d]);ax.scatter([lo,hi],[y,y],color=COLORS[d],s=17)
+        lo,hi=e['reference_ranges']['EMixed-RNA'][d];ax.plot([lo,hi],[y,y],lw=2,color=COLORS[d])
         pts=e['reference_points']['EMixed-RNA'][d];ax.scatter([r['delta'] for r in pts],y+np.linspace(-.14,.14,len(pts)),s=18,color=COLORS[d],edgecolors='white',linewidths=.3,zorder=4)
     ax.set_yticks([0,1],['Kang (8 deletions)','Baron (4 deletions)']);ax.set_ylim(-.6,1.6);ax.axvline(0,color='#8A969B',ls=':',lw=1);ax.set_xlabel('CSPA minus EMixed-RNA RMSE');letter(ax,'c','Refit every reference deletion')
     ax=axs[1,1]
     rows=[('BLEND default','Fixed queries'),('BLEND default','Reduced cohort'),('BLEND EM-MAP','Fixed queries'),('BLEND EM-MAP','Reduced cohort')]
     for y,(m,s) in enumerate(rows):
-        lo,hi=e['reference_ranges'][m][s];c='#007F86' if s=='Fixed queries' else '#C55E35';ax.plot([lo,hi],[y,y],lw=2,color=c);ax.scatter([lo,hi],[y,y],s=16,color=c)
+        lo,hi=e['reference_ranges'][m][s];c='#007F86' if s=='Fixed queries' else '#C55E35';ax.plot([lo,hi],[y,y],lw=1.5,color=c)
         pts=e['reference_points'][m][s];ax.scatter([r['delta'] for r in pts],y+np.linspace(-.15,.15,len(pts)),s=17,color=c,edgecolors='white',linewidths=.3,zorder=4)
     ax.set_yticks(range(4),['Default, fixed','Default, cohort','EM-MAP, fixed','EM-MAP, cohort'],fontsize=6.5);ax.set_ylim(3.7,-.7);ax.axvline(0,color='#8A969B',ls=':',lw=1);ax.set_xlabel('CSPA minus BLEND RMSE');letter(ax,'d','Kang: all eight identities')
     fig.subplots_adjust(left=.16,right=.98,bottom=.11,top=.92,wspace=.65,hspace=.65)

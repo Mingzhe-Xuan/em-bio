@@ -1,0 +1,45 @@
+{
+  "archive_sha256": "f6d5ae546a3d246bd73ee1dbaefc60a8b7398496ef7cfc8e10b7cc83d26067b7",
+  "files": {
+    "Definitions/journalnames.tex": {
+      "size": 152623,
+      "sha256": "1a37b5a9c14bf3fcec0eb7464a94f714ef08c9fe66e8de2eb056888dee3949fa"
+    },
+    "Definitions/logo-mdpi.eps": {
+      "size": 563678,
+      "sha256": "f02d31469c6b2666c9de2da8d8731773bce3751d2fa99a27ff4bcf61a106cdcf"
+    },
+    "Definitions/logo-orcid.pdf": {
+      "size": 12671,
+      "sha256": "0558a0097dc4d1ffe3f4a1b3c9b4b98c6e568eac7d7439d447ca56ed1a8ec759"
+    },
+    "Definitions/logo-updates.eps": {
+      "size": 287998,
+      "sha256": "71ad8b00bcca718b62f3286af02ea56678e8199b5843d7ed4fdc86bd969c2809"
+    },
+    "Definitions/mdpi.bst": {
+      "size": 25029,
+      "sha256": "80620f2bf33ceb4e19187f1ba34896bd0a1f41efec792f7e53ca994694d2e562"
+    },
+    "Definitions/mdpi.cls": {
+      "size": 76081,
+      "sha256": "169648c5224876bb2357369c1546c7697f863c99c98535b0240640062d75033a"
+    },
+    "Definitions/mdpi_apacite.bst": {
+      "size": 143427,
+      "sha256": "ed0673fa74dd08882f004e9690b1371138d4c87445f4983e386d1d9d239a9c21"
+    },
+    "Definitions/mdpi_apacite.sty": {
+      "size": 73593,
+      "sha256": "d17559301e6d232bed2f301f0316164df86ba38ac8c637840ba3f8a52cf05700"
+    },
+    "Definitions/mdpi_chicago.bst": {
+      "size": 39595,
+      "sha256": "f49fab045df47412e898b622917263c6850942bef3176adbe4c1550c9e499047"
+    },
+    "Definitions/unicode.tex": {
+      "size": 7627,
+      "sha256": "e870acdcc8b88938d6426d54aadb504c4e921185a2c202503f8b697a86c4b902"
+    }
+  }
+}
