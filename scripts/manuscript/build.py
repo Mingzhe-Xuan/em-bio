@@ -1,0 +1,84 @@
+"""Compile reviewable MDPI sources with both figure styles, inside Slurm."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+
+LABELS={'shared_count4':'CSPA','emixed-rna':'EMixed-RNA','dwls-author-python':'DWLS pooled',
+ 'dwls-mean-cpm':'DWLS mean CPM','rna-sieve':'RNA-Sieve','bayesprism-full-rna':'BayesPrism',
+ 'blend-default-full-rna':'BLEND default','blend-emmap-full-rna':'BLEND EM-MAP',
+ 'blade-source-panel-rna':'BLADE source-panel RNA','mead-core':'MEAD core',
+ 'mead-native-weighted':'MEAD native weighted','dcq-positive-adaptation':'DCQ positive adaptation',
+ 'epic':'EPIC','epic-variance':'EPIC variance',
+ 'state100m|frozen':'State 100M frozen','state600m|frozen':'State 600M frozen',
+ 'state100m|lora':'State 100M LoRA','state600m|lora':'State 600M LoRA',
+ 'geneformer-v1|frozen':'Geneformer V1 frozen','geneformer-v1|pseudo':'Geneformer V1 pseudo',
+ 'geneformer-cancer104m|frozen':'Geneformer 104M frozen','geneformer-cancer104m|pseudo':'Geneformer 104M pseudo'}
+
+
+def timing_table(e,dataset):
+    rows=sorted([x for x in e['efficiency'] if x['dataset']==dataset],key=lambda r:(r['method']!='shared_count4',LABELS[r['method']]))
+    if len(rows)!=22:raise ValueError('All 22 original timing methods required')
+    title=dataset.title()
+    text=[r'\begin{table}[!htbp]',r'\begin{adjustwidth}{-\extralength}{0cm}',
+          r'\caption{Full '+title+r' timing ledger. Cold and warm times are seconds; CPU and GPU memory are MiB. QPS is serial resident throughput. Error is the timed query RMSE. NA retains an incomplete measured group.}\label{tab:cost-'+dataset+'}',
+          r'\centering\scriptsize',r'\begin{tabularx}{\linewidth}{Xrrrrrrr}\toprule',
+          r'Pipeline & Cold & Warm & CPU & GPU & QPS & Error & Batch\\\midrule']
+    fields=['cold_full_pipeline_seconds_median','warm_query_seconds_median','sampled_process_tree_peak_RSS_bytes','peak_cuda_allocated_bytes','warm_serial_queries_per_second','cold_same_query_RMSE_median']
+    for r in rows:
+        vals=[]
+        for f in fields:
+            v=r.get(f)
+            if not r['complete'] or v is None:vals.append('NA' if not r['complete'] else '--')
+            elif 'bytes' in f:vals.append(f'{v/1024**2:.1f}')
+            elif 'RMSE' in f:vals.append(f'{v:.6f}')
+            else:vals.append(f'{v:.3f}')
+        batch='B' if r['method'] in ['bayesprism-full-rna','blend-emmap-full-rna'] else 'A'
+        text.append(LABELS[r['method']]+' & '+' & '.join(vals)+' & '+batch+r'\\')
+    text.extend([r'\bottomrule\end{tabularx}',r'\end{adjustwidth}',r'\end{table}'])
+    return '\n'.join(text)+'\n'
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--figures',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--tex-bin',type=Path,required=True);a=p.parse_args()
+    if not os.environ.get('SLURM_JOB_ID'):p.error('Compilation requires Slurm')
+    if a.output.exists():raise ValueError('Fresh build directory required')
+    a.output.mkdir(parents=True);work=a.output/'work';shutil.copytree(a.source,work,ignore=shutil.ignore_patterns('*.pdf','*.aux','*.log','*.out','*.blg','*.bbl','figures','build'))
+    # The supplied class uses an ORCID PDF even though source/build PDFs are excluded.
+    shutil.copy2(a.source/'Definitions/logo-orcid.pdf',work/'Definitions/logo-orcid.pdf')
+    shutil.copytree(a.figures,work/'figures');(work/'tables').mkdir(exist_ok=True)
+    e=json.loads((work/'evidence.json').read_text(encoding='utf-8'))
+    for d in ['kang','baron']:(work/'tables'/('efficiency-'+d+'.tex')).write_text(timing_table(e,d),encoding='utf-8')
+    env=os.environ.copy();env['PATH']=str(a.tex_bin.resolve())+os.pathsep+env['PATH'];env['max_print_line']='160'
+    env.pop('ALL_PROXY',None);env.pop('HTTP_PROXY',None);env.pop('HTTPS_PROXY',None)
+    commands=[]
+    def run(args,log):
+        with (a.output/log).open('w',encoding='utf-8') as f:
+            r=subprocess.run(args,cwd=work,env=env,stdout=f,stderr=subprocess.STDOUT,text=True)
+        commands.append({'argv':args,'returncode':r.returncode,'log':log})
+        if r.returncode:raise RuntimeError('Build failed: '+log)
+    try:
+        for name,args in [('filename-database',['mktexlsr']),('font-maps',['updmap-sys']),('pdflatex-format',['fmtutil-sys','--byfmt','pdflatex'])]:run(args,name+'.log')
+        targets=[('manuscript-nature','manuscript.tex','nature'),('manuscript-icml-figures','manuscript.tex','icml'),('supporting-information','supporting-information.tex','nature')]
+        for job,source,style in targets:
+            tex='\\def\\figurestyle{'+style+'}\\input{'+source+'}'
+            cmd=['pdflatex','-interaction=nonstopmode','-halt-on-error','-file-line-error','-jobname='+job,tex]
+            run(cmd,job+'-pass1.log');run(['bibtex',job],job+'-bibtex.log')
+            for n in [2,3,4]:run(cmd,job+'-pass'+str(n)+'.log')
+            log=(work/(job+'.log')).read_text(encoding='utf-8',errors='replace')
+            forbidden=['There were undefined references','There were undefined citations','Citation `','Reference `','Missing character:','Rerun to get cross-references right']
+            if any(s in log for s in forbidden):raise RuntimeError('Unresolved final TeX diagnostics: '+job)
+            shutil.copy2(work/(job+'.pdf'),a.output/(job+'.pdf'))
+        status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'commands':commands}
+    except BaseException as exc:
+        (a.output/'build-status.json').write_text(json.dumps({'complete':False,'error':str(exc),'commands':commands},indent=2)+'\n');raise
+    status['artifacts']={p.name:{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in a.output.glob('*.pdf')}
+    (a.output/'build-status.json').write_text(json.dumps(status,indent=2)+'\n',encoding='utf-8')
+    print('BOTH_MDPI_FIGURE_STYLES_AND_SUPPORTING_PDF_COMPLETE')
+
+
+if __name__=='__main__':main()

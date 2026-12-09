@@ -1,0 +1,4908 @@
+{
+  "schema": "cspa-manuscript-v1",
+  "datasets": [
+    "Kang",
+    "Baron",
+    "CellBench",
+    "GSE220605"
+  ],
+  "main": [
+    [
+      "CSPA",
+      "shared_count4",
+      [
+        0.037293003941917355,
+        0.021209843123101427,
+        0.07943361381808542,
+        0.016163475774545768
+      ]
+    ],
+    [
+      "EMixed-RNA",
+      "emixed-rna",
+      [
+        0.0616615,
+        0.0292456,
+        0.0766367,
+        0.0199797
+      ]
+    ],
+    [
+      "DWLS pooled",
+      "dwls-author-python",
+      [
+        0.046473,
+        0.036417,
+        0.088251,
+        0.039034
+      ]
+    ],
+    [
+      "DWLS mean CPM",
+      "dwls-mean-cpm",
+      [
+        0.050396,
+        0.038058,
+        0.08998,
+        0.038877
+      ]
+    ],
+    [
+      "RNA-Sieve",
+      "rna-sieve",
+      [
+        0.0357254,
+        0.04212,
+        0.0886768,
+        0.0258105
+      ]
+    ],
+    [
+      "BLEND default",
+      "blend-author-default-full-rna",
+      [
+        0.0731416090955,
+        0.0257715326237,
+        0.082332844045,
+        0.0578582688025
+      ]
+    ],
+    [
+      "BLEND EM-MAP",
+      "blend-author-emmap-full-rna",
+      [
+        0.07309326462698,
+        0.02566436435549,
+        0.07927965859858,
+        0.02731146172877
+      ]
+    ],
+    [
+      "BayesPrism",
+      "bayesprism-full-rna",
+      [
+        0.05499282699510587,
+        0.04762417208486928,
+        0.07137433361516556,
+        0.017332369551641403
+      ]
+    ],
+    [
+      "State 600M frozen",
+      "state-se600m-frozen",
+      [
+        0.149309,
+        0.149039,
+        0.084603,
+        0.027975
+      ]
+    ],
+    [
+      "Geneformer cancer frozen",
+      "geneformer-cancer-frozen",
+      [
+        0.108288,
+        0.115474,
+        0.135686,
+        0.028542
+      ]
+    ]
+  ],
+  "main_source": "docs/research/comparison.md; docs/paper/draft.md section 5.1",
+  "capacity": [
+    [
+      1,
+      [
+        0.0731255,
+        0.02536276,
+        0.07774351,
+        0.0176517
+      ]
+    ],
+    [
+      2,
+      [
+        0.03487507,
+        0.02297249,
+        0.07842136,
+        0.0165921
+      ]
+    ],
+    [
+      4,
+      [
+        0.037293003941917355,
+        0.021209843123101427,
+        0.07943361381808542,
+        0.016163475774545768
+      ]
+    ],
+    [
+      8,
+      [
+        0.0376533,
+        0.02299118,
+        null,
+        0.01428303
+      ]
+    ],
+    [
+      16,
+      [
+        0.03675689,
+        0.02202183,
+        null,
+        0.01461961
+      ]
+    ]
+  ],
+  "random_range": [
+    [
+      0.07308675,
+      0.07348099,
+      0.0774663
+    ],
+    [
+      0.02337823,
+      0.02407278,
+      0.02627969
+    ],
+    [
+      0.07756657,
+      0.07769874,
+      0.07774793
+    ],
+    [
+      0.01760198,
+      0.01765407,
+      0.01767229
+    ]
+  ],
+  "source_prediction": {
+    "labels": [
+      "Count groups",
+      "Common log",
+      "Type log",
+      "Random",
+      "One group"
+    ],
+    "kang": [
+      1.78077966,
+      1.78245155,
+      1.78311965,
+      1.78418084,
+      1.78473041
+    ],
+    "baron": [
+      0.99793191,
+      1.00710615,
+      1.00751133,
+      1.02156406,
+      1.02609404
+    ]
+  },
+  "state_curves": [
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "raw_free",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.07676203573171592,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "shared_count4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.03507851170128159,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "shared_count_random4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.07635858387799818,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "emixed-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.048656143326121726,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "dwls-author-python",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.0406508342596531,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "rna-sieve",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.03252892031046609,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "blend-default-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.07643180711853961,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0,
+      "method": "blend-emmap-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.07667492533500277,
+      "MSE_increment_over_zero": 0.0,
+      "RMSE_increment_over_zero": 0.0,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "raw_free",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.10581538380876489,
+      "MSE_increment_over_zero": 0.005304485320918992,
+      "RMSE_increment_over_zero": 0.02905334807704897,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "shared_count4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.07105791043138017,
+      "MSE_increment_over_zero": 0.003818724651697097,
+      "RMSE_increment_over_zero": 0.03597939873009858,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "shared_count_random4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.10786424248647189,
+      "MSE_increment_over_zero": 0.005804061475327123,
+      "RMSE_increment_over_zero": 0.03150565860847371,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "emixed-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.10202540228179138,
+      "MSE_increment_over_zero": 0.008041762427389264,
+      "RMSE_increment_over_zero": 0.05336925895566966,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "dwls-author-python",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.10122341596244211,
+      "MSE_increment_over_zero": 0.008593689613099793,
+      "RMSE_increment_over_zero": 0.06057258170278901,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "rna-sieve",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.09758655735344374,
+      "MSE_increment_over_zero": 0.00846500551953231,
+      "RMSE_increment_over_zero": 0.06505763704297765,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "blend-default-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.10054289935474238,
+      "MSE_increment_over_zero": 0.004267053471252214,
+      "RMSE_increment_over_zero": 0.024111092236202766,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.25,
+      "method": "blend-emmap-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.10092930306191207,
+      "MSE_increment_over_zero": 0.004307680041435044,
+      "RMSE_increment_over_zero": 0.024254377726909304,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "raw_free",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.1375310276088825,
+      "MSE_increment_over_zero": 0.013022373425477966,
+      "RMSE_increment_over_zero": 0.060768991877166584,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "shared_count4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.12093064184721465,
+      "MSE_increment_over_zero": 0.013393718154402353,
+      "RMSE_increment_over_zero": 0.08585213014593307,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "shared_count_random4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.1436425384722134,
+      "MSE_increment_over_zero": 0.014802545526888023,
+      "RMSE_increment_over_zero": 0.06728395459421521,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "emixed-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.1487443674115707,
+      "MSE_increment_over_zero": 0.019757466553296237,
+      "RMSE_increment_over_zero": 0.10008822408544898,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "dwls-author-python",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.14155802881856605,
+      "MSE_increment_over_zero": 0.018386185196992193,
+      "RMSE_increment_over_zero": 0.10090719455891295,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "rna-sieve",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.16439489649970884,
+      "MSE_increment_over_zero": 0.025967551338585332,
+      "RMSE_increment_over_zero": 0.13186597618924276,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "blend-default-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.1337741820565986,
+      "MSE_increment_over_zero": 0.012053710645506347,
+      "RMSE_increment_over_zero": 0.05734237493805899,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.5,
+      "method": "blend-emmap-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.13364842551284223,
+      "MSE_increment_over_zero": 0.011982857466933488,
+      "RMSE_increment_over_zero": 0.05697350017783946,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "raw_free",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.1661559278137095,
+      "MSE_increment_over_zero": 0.02171538221795741,
+      "RMSE_increment_over_zero": 0.08939389208199358,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "shared_count4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.16336514686108974,
+      "MSE_increment_over_zero": 0.025457669225768476,
+      "RMSE_increment_over_zero": 0.12828663515980815,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "shared_count_random4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.17732013461258475,
+      "MSE_increment_over_zero": 0.02561179680717189,
+      "RMSE_increment_over_zero": 0.10096155073458657,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "emixed-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.18344029824208297,
+      "MSE_increment_over_zero": 0.031282922735772246,
+      "RMSE_increment_over_zero": 0.13478415491596124,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "dwls-author-python",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.18721437851645006,
+      "MSE_increment_over_zero": 0.03339673319729486,
+      "RMSE_increment_over_zero": 0.14656354425679696,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "rna-sieve",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.213408255984917,
+      "MSE_increment_over_zero": 0.044484953065959204,
+      "RMSE_increment_over_zero": 0.18087933567445091,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "blend-default-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.16377425303432658,
+      "MSE_increment_over_zero": 0.02098018481754598,
+      "RMSE_increment_over_zero": 0.08734244591578696,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 0.75,
+      "method": "blend-emmap-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.16391640139600674,
+      "MSE_increment_over_zero": 0.020989542471488553,
+      "RMSE_increment_over_zero": 0.08724147606100398,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "raw_free",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.18888567256941668,
+      "MSE_increment_over_zero": 0.029785387172323662,
+      "RMSE_increment_over_zero": 0.11212363683770077,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "shared_count4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.19754879096631497,
+      "MSE_increment_over_zero": 0.037795022829075854,
+      "RMSE_increment_over_zero": 0.16247027926503338,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "shared_count_random4",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.20525868953369789,
+      "MSE_increment_over_zero": 0.036300496297237694,
+      "RMSE_increment_over_zero": 0.1289001056556997,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "emixed-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.21078712700092278,
+      "MSE_increment_over_zero": 0.042063792625931046,
+      "RMSE_increment_over_zero": 0.16213098367480105,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "dwls-author-python",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.219959348763827,
+      "MSE_increment_over_zero": 0.04672962478260109,
+      "RMSE_increment_over_zero": 0.1793085145041739,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "rna-sieve",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.2528483549500145,
+      "MSE_increment_over_zero": 0.06287415994436388,
+      "RMSE_increment_over_zero": 0.22031943463954842,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "blend-default-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.19512152737148553,
+      "MSE_increment_over_zero": 0.03223058930437573,
+      "RMSE_increment_over_zero": 0.11868972025294591,
+      "successful_only_score_produced": false
+    },
+    {
+      "scenario": "heldout_state_mixture",
+      "strength": 1,
+      "method": "blend-emmap-full-rna",
+      "donors": 8,
+      "noise_queries": 40,
+      "qualified_queries": 40,
+      "RMSE": 0.19535062010933898,
+      "MSE_increment_over_zero": 0.03228282060197503,
+      "RMSE_increment_over_zero": 0.11867569477433622,
+      "successful_only_score_produced": false
+    }
+  ],
+  "state_drift": [
+    {
+      "method": "raw_free",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "raw_free",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.25007211152949627,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "raw_free",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.4626462088505282,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "raw_free",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.6593498114698046,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "raw_free",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.8194470217198266,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count4",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count4",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.2831970810677233,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count4",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.5325967137267141,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count4",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.7334914736183661,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count4",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.894538739565418,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count_random4",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count_random4",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.26606015703767993,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count_random4",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.501233919730618,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count_random4",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.7082451556508133,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "shared_count_random4",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.8758230937976695,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "emixed-rna",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "emixed-rna",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.3688390983397769,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "emixed-rna",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.6276838042076126,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "emixed-rna",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.8365059460436497,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "emixed-rna",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 1.0077161155244463,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "dwls-author-python",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "dwls-author-python",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.3588640695347716,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "dwls-author-python",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.5659381988372996,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "dwls-author-python",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.7878529141652699,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "dwls-author-python",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.9795723085833847,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "rna-sieve",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "rna-sieve",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.4220988730118297,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "rna-sieve",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.7302467327077689,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "rna-sieve",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.955749601081828,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "rna-sieve",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 1.1456359363713,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-default-full-rna",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-default-full-rna",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.2319817734366159,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-default-full-rna",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.47189883636308605,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-default-full-rna",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.6811696025446072,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-default-full-rna",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.875375784337906,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "strength": 0,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.0,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "strength": 0.25,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.234791656166011,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "strength": 0.5,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.47091390442435566,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "strength": 0.75,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.6796788778366827,
+      "successful_subset_score_produced": false
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "strength": 1,
+      "complete": true,
+      "expected_pairs": 40,
+      "qualified_pairs": 40,
+      "donor_macro_L1_drift": 0.8738469880604196,
+      "successful_subset_score_produced": false
+    }
+  ],
+  "state_areas": [
+    {
+      "method": "raw_free",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.019626143767306283,
+      "integrated_excess_MSE_over_own_zero": 0.01373373363762905,
+      "integrated_L1_prediction_drift": 0.4454479106774356,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    },
+    {
+      "method": "shared_count4",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.016622407844778413,
+      "integrated_excess_MSE_over_own_zero": 0.015391905861601461,
+      "integrated_L1_prediction_drift": 0.49913865954887815,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    },
+    {
+      "method": "shared_count_random4",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.021922796321354753,
+      "integrated_excess_MSE_over_own_zero": 0.01609216298950147,
+      "integrated_L1_prediction_drift": 0.47836269482948646,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    },
+    {
+      "method": "emixed-rna",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.022395932290727914,
+      "integrated_excess_MSE_over_own_zero": 0.020028512007355816,
+      "integrated_L1_prediction_drift": 0.5842217265883156,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    },
+    {
+      "method": "dwls-author-python",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.022587845425677634,
+      "integrated_excess_MSE_over_own_zero": 0.02093535509967185,
+      "integrated_L1_prediction_drift": 0.5506103342072584,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    },
+    {
+      "method": "rna-sieve",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.02864677813062935,
+      "integrated_excess_MSE_over_own_zero": 0.027588647474064698,
+      "integrated_L1_prediction_drift": 0.6702282937467691,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    },
+    {
+      "method": "blend-default-full-rna",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.019195882036028747,
+      "integrated_excess_MSE_over_own_zero": 0.013354060896623101,
+      "integrated_L1_prediction_drift": 0.45568452612831556,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "state_RNA_interval": [
+        0,
+        1
+      ],
+      "integrated_MSE": 0.0192344167453394,
+      "integrated_excess_MSE_over_own_zero": 0.01335537257021115,
+      "integrated_L1_prediction_drift": 0.4555769831143147,
+      "all_five_points_required": true,
+      "successful_subset_integral_produced": false
+    }
+  ],
+  "functional_coverage": [
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "245",
+      "annotated_supported_genes": "147",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "245",
+      "annotated_supported_genes": "180",
+      "tested_terms": "199",
+      "ORA_q_le_005": "57",
+      "both_q_le_005": "52"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "78",
+      "annotated_supported_genes": "47",
+      "tested_terms": "74",
+      "ORA_q_le_005": "6",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "78",
+      "annotated_supported_genes": "56",
+      "tested_terms": "199",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "406",
+      "annotated_supported_genes": "220",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "406",
+      "annotated_supported_genes": "278",
+      "tested_terms": "199",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|ctrl",
+      "donor": "101",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "4",
+      "tested_terms": "199",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "4",
+      "tested_terms": "199",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "79",
+      "annotated_supported_genes": "49",
+      "tested_terms": "74",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "79",
+      "annotated_supported_genes": "54",
+      "tested_terms": "199",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "168",
+      "annotated_supported_genes": "112",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "168",
+      "annotated_supported_genes": "129",
+      "tested_terms": "199",
+      "ORA_q_le_005": "55",
+      "both_q_le_005": "52"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "480",
+      "annotated_supported_genes": "253",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "101|stim",
+      "donor": "101",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "480",
+      "annotated_supported_genes": "331",
+      "tested_terms": "199",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "128",
+      "annotated_supported_genes": "77",
+      "tested_terms": "75",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "128",
+      "annotated_supported_genes": "94",
+      "tested_terms": "203",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "6",
+      "annotated_supported_genes": "3",
+      "tested_terms": "75",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "6",
+      "annotated_supported_genes": "5",
+      "tested_terms": "203",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "167",
+      "annotated_supported_genes": "74",
+      "tested_terms": "75",
+      "ORA_q_le_005": "6",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "167",
+      "annotated_supported_genes": "110",
+      "tested_terms": "203",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "4"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "431",
+      "annotated_supported_genes": "263",
+      "tested_terms": "75",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|ctrl",
+      "donor": "1015",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "431",
+      "annotated_supported_genes": "308",
+      "tested_terms": "203",
+      "ORA_q_le_005": "48",
+      "both_q_le_005": "34"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "304",
+      "annotated_supported_genes": "176",
+      "tested_terms": "75",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "304",
+      "annotated_supported_genes": "215",
+      "tested_terms": "203",
+      "ORA_q_le_005": "56",
+      "both_q_le_005": "47"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "80",
+      "annotated_supported_genes": "42",
+      "tested_terms": "75",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "80",
+      "annotated_supported_genes": "53",
+      "tested_terms": "203",
+      "ORA_q_le_005": "11",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "339",
+      "annotated_supported_genes": "194",
+      "tested_terms": "75",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "339",
+      "annotated_supported_genes": "243",
+      "tested_terms": "203",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "9",
+      "annotated_supported_genes": "5",
+      "tested_terms": "75",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1015|stim",
+      "donor": "1015",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "9",
+      "annotated_supported_genes": "6",
+      "tested_terms": "203",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "156",
+      "annotated_supported_genes": "100",
+      "tested_terms": "73",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "156",
+      "annotated_supported_genes": "118",
+      "tested_terms": "200",
+      "ORA_q_le_005": "57",
+      "both_q_le_005": "54"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "3",
+      "tested_terms": "73",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "4",
+      "tested_terms": "200",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "261",
+      "annotated_supported_genes": "147",
+      "tested_terms": "73",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "261",
+      "annotated_supported_genes": "181",
+      "tested_terms": "200",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "310",
+      "annotated_supported_genes": "170",
+      "tested_terms": "73",
+      "ORA_q_le_005": "9",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|ctrl",
+      "donor": "1016",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "310",
+      "annotated_supported_genes": "215",
+      "tested_terms": "200",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "4"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "3",
+      "tested_terms": "73",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "4",
+      "tested_terms": "200",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "178",
+      "annotated_supported_genes": "123",
+      "tested_terms": "73",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "4"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "178",
+      "annotated_supported_genes": "138",
+      "tested_terms": "200",
+      "ORA_q_le_005": "56",
+      "both_q_le_005": "52"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "413",
+      "annotated_supported_genes": "215",
+      "tested_terms": "73",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "413",
+      "annotated_supported_genes": "277",
+      "tested_terms": "200",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "134",
+      "annotated_supported_genes": "79",
+      "tested_terms": "73",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1016|stim",
+      "donor": "1016",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "134",
+      "annotated_supported_genes": "99",
+      "tested_terms": "200",
+      "ORA_q_le_005": "8",
+      "both_q_le_005": "5"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "3",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "3",
+      "annotated_supported_genes": "2",
+      "tested_terms": "209",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "449",
+      "annotated_supported_genes": "271",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "449",
+      "annotated_supported_genes": "323",
+      "tested_terms": "209",
+      "ORA_q_le_005": "51",
+      "both_q_le_005": "36"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "158",
+      "annotated_supported_genes": "75",
+      "tested_terms": "74",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "158",
+      "annotated_supported_genes": "103",
+      "tested_terms": "209",
+      "ORA_q_le_005": "8",
+      "both_q_le_005": "4"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "126",
+      "annotated_supported_genes": "76",
+      "tested_terms": "74",
+      "ORA_q_le_005": "9",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|ctrl",
+      "donor": "1039",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "126",
+      "annotated_supported_genes": "92",
+      "tested_terms": "209",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "3",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "3",
+      "annotated_supported_genes": "2",
+      "tested_terms": "209",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "1",
+      "annotated_supported_genes": "1",
+      "tested_terms": "74",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "1",
+      "annotated_supported_genes": "1",
+      "tested_terms": "209",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "588",
+      "annotated_supported_genes": "339",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "588",
+      "annotated_supported_genes": "417",
+      "tested_terms": "209",
+      "ORA_q_le_005": "50",
+      "both_q_le_005": "40"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "144",
+      "annotated_supported_genes": "82",
+      "tested_terms": "74",
+      "ORA_q_le_005": "6",
+      "both_q_le_005": "5"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1039|stim",
+      "donor": "1039",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "144",
+      "annotated_supported_genes": "100",
+      "tested_terms": "209",
+      "ORA_q_le_005": "11",
+      "both_q_le_005": "9"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "408",
+      "annotated_supported_genes": "219",
+      "tested_terms": "76",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "408",
+      "annotated_supported_genes": "275",
+      "tested_terms": "205",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "111",
+      "annotated_supported_genes": "67",
+      "tested_terms": "76",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "111",
+      "annotated_supported_genes": "80",
+      "tested_terms": "205",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "3",
+      "tested_terms": "76",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "4",
+      "tested_terms": "205",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "208",
+      "annotated_supported_genes": "128",
+      "tested_terms": "76",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|ctrl",
+      "donor": "107",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "208",
+      "annotated_supported_genes": "155",
+      "tested_terms": "205",
+      "ORA_q_le_005": "56",
+      "both_q_le_005": "53"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "228",
+      "annotated_supported_genes": "144",
+      "tested_terms": "76",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "228",
+      "annotated_supported_genes": "166",
+      "tested_terms": "205",
+      "ORA_q_le_005": "56",
+      "both_q_le_005": "54"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "3",
+      "tested_terms": "76",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "4",
+      "tested_terms": "205",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "416",
+      "annotated_supported_genes": "228",
+      "tested_terms": "76",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "416",
+      "annotated_supported_genes": "291",
+      "tested_terms": "205",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "6"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "81",
+      "annotated_supported_genes": "42",
+      "tested_terms": "76",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "107|stim",
+      "donor": "107",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "81",
+      "annotated_supported_genes": "53",
+      "tested_terms": "205",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "403",
+      "annotated_supported_genes": "212",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "403",
+      "annotated_supported_genes": "272",
+      "tested_terms": "203",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "224",
+      "annotated_supported_genes": "134",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "224",
+      "annotated_supported_genes": "159",
+      "tested_terms": "203",
+      "ORA_q_le_005": "54",
+      "both_q_le_005": "47"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "4",
+      "tested_terms": "203",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "103",
+      "annotated_supported_genes": "67",
+      "tested_terms": "74",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|ctrl",
+      "donor": "1244",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "103",
+      "annotated_supported_genes": "78",
+      "tested_terms": "203",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "4",
+      "tested_terms": "203",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "645",
+      "annotated_supported_genes": "361",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "645",
+      "annotated_supported_genes": "448",
+      "tested_terms": "203",
+      "ORA_q_le_005": "35",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "82",
+      "annotated_supported_genes": "51",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "82",
+      "annotated_supported_genes": "60",
+      "tested_terms": "203",
+      "ORA_q_le_005": "7",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "1",
+      "annotated_supported_genes": "1",
+      "tested_terms": "74",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1244|stim",
+      "donor": "1244",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "1",
+      "annotated_supported_genes": "1",
+      "tested_terms": "203",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "258",
+      "annotated_supported_genes": "155",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "258",
+      "annotated_supported_genes": "192",
+      "tested_terms": "197",
+      "ORA_q_le_005": "58",
+      "both_q_le_005": "58"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "117",
+      "annotated_supported_genes": "68",
+      "tested_terms": "74",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "117",
+      "annotated_supported_genes": "80",
+      "tested_terms": "197",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "4",
+      "tested_terms": "197",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "351",
+      "annotated_supported_genes": "191",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|ctrl",
+      "donor": "1256",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "351",
+      "annotated_supported_genes": "242",
+      "tested_terms": "197",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "320",
+      "annotated_supported_genes": "165",
+      "tested_terms": "74",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "320",
+      "annotated_supported_genes": "217",
+      "tested_terms": "197",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "3",
+      "tested_terms": "74",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "4",
+      "tested_terms": "197",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "47",
+      "annotated_supported_genes": "33",
+      "tested_terms": "74",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "47",
+      "annotated_supported_genes": "35",
+      "tested_terms": "197",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "357",
+      "annotated_supported_genes": "216",
+      "tested_terms": "74",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1256|stim",
+      "donor": "1256",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "357",
+      "annotated_supported_genes": "262",
+      "tested_terms": "197",
+      "ORA_q_le_005": "51",
+      "both_q_le_005": "51"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "3",
+      "tested_terms": "73",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "5",
+      "annotated_supported_genes": "4",
+      "tested_terms": "197",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "368",
+      "annotated_supported_genes": "196",
+      "tested_terms": "73",
+      "ORA_q_le_005": "4",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "368",
+      "annotated_supported_genes": "249",
+      "tested_terms": "197",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "4"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "104",
+      "annotated_supported_genes": "65",
+      "tested_terms": "73",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "104",
+      "annotated_supported_genes": "79",
+      "tested_terms": "197",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "255",
+      "annotated_supported_genes": "155",
+      "tested_terms": "73",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "3"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|ctrl",
+      "donor": "1488",
+      "condition": "ctrl",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "255",
+      "annotated_supported_genes": "186",
+      "tested_terms": "197",
+      "ORA_q_le_005": "59",
+      "both_q_le_005": "59"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "92",
+      "annotated_supported_genes": "57",
+      "tested_terms": "73",
+      "ORA_q_le_005": "6",
+      "both_q_le_005": "5"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "92",
+      "annotated_supported_genes": "67",
+      "tested_terms": "197",
+      "ORA_q_le_005": "9",
+      "both_q_le_005": "7"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "3",
+      "tested_terms": "73",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "7",
+      "annotated_supported_genes": "4",
+      "tested_terms": "197",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "357",
+      "annotated_supported_genes": "185",
+      "tested_terms": "73",
+      "ORA_q_le_005": "3",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "357",
+      "annotated_supported_genes": "239",
+      "tested_terms": "197",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "276",
+      "annotated_supported_genes": "174",
+      "tested_terms": "73",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "2"
+    },
+    {
+      "dataset": "kang",
+      "case_id": "1488|stim",
+      "donor": "1488",
+      "condition": "stim",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "276",
+      "annotated_supported_genes": "208",
+      "tested_terms": "197",
+      "ORA_q_le_005": "55",
+      "both_q_le_005": "51"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "38",
+      "annotated_supported_genes": "27",
+      "tested_terms": "59",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "38",
+      "annotated_supported_genes": "28",
+      "tested_terms": "141",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "127",
+      "annotated_supported_genes": "72",
+      "tested_terms": "59",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "127",
+      "annotated_supported_genes": "100",
+      "tested_terms": "141",
+      "ORA_q_le_005": "6",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "176",
+      "annotated_supported_genes": "89",
+      "tested_terms": "59",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "176",
+      "annotated_supported_genes": "127",
+      "tested_terms": "141",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "159",
+      "annotated_supported_genes": "109",
+      "tested_terms": "59",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human1|unpaired_baseline",
+      "donor": "human1",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "159",
+      "annotated_supported_genes": "129",
+      "tested_terms": "141",
+      "ORA_q_le_005": "5",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "25",
+      "annotated_supported_genes": "16",
+      "tested_terms": "69",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "25",
+      "annotated_supported_genes": "19",
+      "tested_terms": "150",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "149",
+      "annotated_supported_genes": "86",
+      "tested_terms": "69",
+      "ORA_q_le_005": "2",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "149",
+      "annotated_supported_genes": "112",
+      "tested_terms": "150",
+      "ORA_q_le_005": "10",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "124",
+      "annotated_supported_genes": "61",
+      "tested_terms": "69",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "124",
+      "annotated_supported_genes": "88",
+      "tested_terms": "150",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "202",
+      "annotated_supported_genes": "137",
+      "tested_terms": "69",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human2|unpaired_baseline",
+      "donor": "human2",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "202",
+      "annotated_supported_genes": "161",
+      "tested_terms": "150",
+      "ORA_q_le_005": "25",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "112",
+      "annotated_supported_genes": "65",
+      "tested_terms": "57",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "112",
+      "annotated_supported_genes": "82",
+      "tested_terms": "144",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "198",
+      "annotated_supported_genes": "118",
+      "tested_terms": "57",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "198",
+      "annotated_supported_genes": "157",
+      "tested_terms": "144",
+      "ORA_q_le_005": "29",
+      "both_q_le_005": "28"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "78",
+      "annotated_supported_genes": "41",
+      "tested_terms": "57",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "78",
+      "annotated_supported_genes": "58",
+      "tested_terms": "144",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "112",
+      "annotated_supported_genes": "60",
+      "tested_terms": "57",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "1"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human3|unpaired_baseline",
+      "donor": "human3",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "112",
+      "annotated_supported_genes": "80",
+      "tested_terms": "144",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "34",
+      "annotated_supported_genes": "21",
+      "tested_terms": "70",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "0",
+      "database": "Reactome",
+      "program_panel_genes": "34",
+      "annotated_supported_genes": "27",
+      "tested_terms": "150",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "93",
+      "annotated_supported_genes": "52",
+      "tested_terms": "70",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "1",
+      "database": "Reactome",
+      "program_panel_genes": "93",
+      "annotated_supported_genes": "69",
+      "tested_terms": "150",
+      "ORA_q_le_005": "11",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "182",
+      "annotated_supported_genes": "123",
+      "tested_terms": "70",
+      "ORA_q_le_005": "1",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "2",
+      "database": "Reactome",
+      "program_panel_genes": "182",
+      "annotated_supported_genes": "145",
+      "tested_terms": "150",
+      "ORA_q_le_005": "24",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "KEGG_2021_Human",
+      "program_panel_genes": "191",
+      "annotated_supported_genes": "103",
+      "tested_terms": "70",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    },
+    {
+      "dataset": "baron",
+      "case_id": "human4|unpaired_baseline",
+      "donor": "human4",
+      "condition": "unpaired_baseline",
+      "program": "3",
+      "database": "Reactome",
+      "program_panel_genes": "191",
+      "annotated_supported_genes": "141",
+      "tested_terms": "150",
+      "ORA_q_le_005": "0",
+      "both_q_le_005": "0"
+    }
+  ],
+  "efficiency": [
+    {
+      "method": "epic",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 0.9675949094817042,
+      "cold_full_pipeline_seconds_range": [
+        0.9669058006256819,
+        1.0183691065758467
+      ],
+      "warm_query_seconds_median": 0.3909543426707387,
+      "warm_query_seconds_range": [
+        0.3838226832449436,
+        0.3953499235212803
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 235466752,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 1.9525876827538013,
+      "warm_serial_queries_per_second": 2.5607044662641365,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.04099187440626755,
+      "cold_same_query_RMSE_range": [
+        0.04099187440626755,
+        0.04099187440626755
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "dwls-mean-cpm",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 2.1695044189691544,
+      "cold_full_pipeline_seconds_range": [
+        2.1192636657506227,
+        2.21981858368963
+      ],
+      "warm_query_seconds_median": 1.5332281617447734,
+      "warm_query_seconds_range": [
+        1.520799987949431,
+        1.5350649785250425
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 309821440,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 7.650670901872218,
+      "warm_serial_queries_per_second": 0.6535374562741204,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.03101665561268671,
+      "cold_same_query_RMSE_range": [
+        0.03101665561268671,
+        0.03101665561268671
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "emixed-rna",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.2174849333241582,
+      "cold_full_pipeline_seconds_range": [
+        1.2173389503732324,
+        1.2186705926433206
+      ],
+      "warm_query_seconds_median": 0.6309940787032247,
+      "warm_query_seconds_range": [
+        0.626779274083674,
+        0.6397905899211764
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 240455680,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 3.163049246184528,
+      "warm_serial_queries_per_second": 1.5807531311854597,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.019608230787914665,
+      "cold_same_query_RMSE_range": [
+        0.019608230787914665,
+        0.019608230787914665
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "blade-source-panel-rna",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 197.52324567269534,
+      "cold_full_pipeline_seconds_range": [
+        196.40420824382454,
+        199.13280345592648
+      ],
+      "warm_query_seconds_median": 138.89206413645297,
+      "warm_query_seconds_range": [
+        137.93596585001796,
+        139.29569274466485
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 6662606848,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 694.1436870526522,
+      "warm_serial_queries_per_second": 0.007203119603709281,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "BLADE-source-budget-RNA-contract",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.0696801044726139,
+      "cold_same_query_RMSE_range": [
+        0.06124992866931987,
+        0.07231718898847704
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-v1|frozen",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 9.232790982350707,
+      "cold_full_pipeline_seconds_range": [
+        9.13676756247878,
+        9.433756781741977
+      ],
+      "warm_query_seconds_median": 1.9615728594362736,
+      "warm_query_seconds_range": [
+        1.949181456118822,
+        2.167936566285789
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 1776033792,
+      "peak_cuda_allocated_bytes": 142176256,
+      "peak_cuda_reserved_bytes": 180355072,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 10.002824385650456,
+      "warm_serial_queries_per_second": 0.4998588205919866,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.2847078995216387,
+      "cold_same_query_RMSE_range": [
+        0.2847078995216387,
+        0.2847078995216387
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "emixed-rna",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 0.7664602696895599,
+      "cold_full_pipeline_seconds_range": [
+        0.766002269461751,
+        0.7671853024512529
+      ],
+      "warm_query_seconds_median": 0.2273951880633831,
+      "warm_query_seconds_range": [
+        0.21273873839527369,
+        0.2464181985706091
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 198303744,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 1.1358349146321416,
+      "warm_serial_queries_per_second": 4.402048163503875,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.01868951044315789,
+      "cold_same_query_RMSE_range": [
+        0.01868951044315789,
+        0.01868951044315789
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "rna-sieve",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 4.895764232613146,
+      "cold_full_pipeline_seconds_range": [
+        4.650014630518854,
+        5.12864488363266
+      ],
+      "warm_query_seconds_median": 3.9217877862975,
+      "warm_query_seconds_range": [
+        3.8556488808244467,
+        3.990871384739876
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2187427840,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 19.59070313628763,
+      "warm_serial_queries_per_second": 0.2552231007338659,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.024770914326709154,
+      "cold_same_query_RMSE_range": [
+        0.024770914326709154,
+        0.024770914326709154
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state600m|lora",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 135.19824013207108,
+      "cold_full_pipeline_seconds_range": [
+        132.54459725134075,
+        144.11313476692885
+      ],
+      "warm_query_seconds_median": 0.5089203771203756,
+      "warm_query_seconds_range": [
+        0.48552748560905457,
+        0.7162918578833342
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 7045836800,
+      "peak_cuda_allocated_bytes": 7116095488,
+      "peak_cuda_reserved_bytes": 7434403840,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.721676016226411,
+      "warm_serial_queries_per_second": 1.8371033033286868,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "State-original-refit-budget-and-fixed-checkpoint-inference-contract",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.11242427213554193,
+      "cold_same_query_RMSE_range": [
+        0.11218052026653853,
+        0.1420328348514
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "shared_count4",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 0.6660184692591429,
+      "cold_full_pipeline_seconds_range": [
+        0.6658956604078412,
+        0.6663344353437424
+      ],
+      "warm_query_seconds_median": 0.14494194835424423,
+      "warm_query_seconds_range": [
+        0.1445176675915718,
+        0.14557176269590855
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 126001152,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 0.7250500060617924,
+      "warm_serial_queries_per_second": 6.896076075025748,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.009674540581859027,
+      "cold_same_query_RMSE_range": [
+        0.009674540581859027,
+        0.009674540581859027
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "dwls-author-python",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.3672601003199816,
+      "cold_full_pipeline_seconds_range": [
+        1.317176221869886,
+        1.36756500788033
+      ],
+      "warm_query_seconds_median": 0.8028485244140029,
+      "warm_query_seconds_range": [
+        0.7960889497771859,
+        0.8050935762003064
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 127537152,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 4.010051931254566,
+      "warm_serial_queries_per_second": 1.246866645548833,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.031103622801670217,
+      "cold_same_query_RMSE_range": [
+        0.031103622801670217,
+        0.031103622801670217
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "mead-native-weighted",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 7.95410599000752,
+      "cold_full_pipeline_seconds_range": [
+        7.880509782582521,
+        8.034714558161795
+      ],
+      "warm_query_seconds_median": 7.421592858619988,
+      "warm_query_seconds_range": [
+        7.350320402532816,
+        8.427069975063205
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 846749696,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 38.014501872472465,
+      "warm_serial_queries_per_second": 0.13152875228441865,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.06374899275322461,
+      "cold_same_query_RMSE_range": [
+        0.06374899275322461,
+        0.06374899275322461
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "dcq-positive-adaptation",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.718154275789857,
+      "cold_full_pipeline_seconds_range": [
+        1.669213348068297,
+        1.718635811470449
+      ],
+      "warm_query_seconds_median": 1.1060487907379866,
+      "warm_query_seconds_range": [
+        1.0867591379210353,
+        1.1149695692583919
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 365592576,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 5.520713133737445,
+      "warm_serial_queries_per_second": 0.9056800958275966,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.10779737558758555,
+      "cold_same_query_RMSE_range": [
+        0.10779737558758555,
+        0.10779737558758555
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "blend-default-full-rna",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 9.589716861024499,
+      "cold_full_pipeline_seconds_range": [
+        9.290326779708266,
+        9.839077009819448
+      ],
+      "warm_query_seconds_median": 3.7973560728132725,
+      "warm_query_seconds_range": [
+        3.4958819169551134,
+        3.965748648159206
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 931041280,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 18.940041662193835,
+      "warm_serial_queries_per_second": 0.26399097157111784,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.008325248448609648,
+      "cold_same_query_RMSE_range": [
+        0.008325248448609648,
+        0.008325248448609648
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "mead-core",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 0.9165420681238174,
+      "cold_full_pipeline_seconds_range": [
+        0.8666302626952529,
+        0.9169111121445894
+      ],
+      "warm_query_seconds_median": 0.3475334709510207,
+      "warm_query_seconds_range": [
+        0.3355935728177428,
+        0.3825080879032612
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 221028352,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 1.7719473037868738,
+      "warm_serial_queries_per_second": 2.8217543429843386,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.0255051602957051,
+      "cold_same_query_RMSE_range": [
+        0.0255051602957051,
+        0.0255051602957051
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "mead-native-weighted",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 10.191431988961995,
+      "cold_full_pipeline_seconds_range": [
+        10.145056761801243,
+        10.241039716638625
+      ],
+      "warm_query_seconds_median": 9.478665257804096,
+      "warm_query_seconds_range": [
+        9.449106176383793,
+        9.667031524702907
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 1228275712,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 47.61376812495291,
+      "warm_serial_queries_per_second": 0.10501164257528388,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.013443472769714603,
+      "cold_same_query_RMSE_range": [
+        0.013443472769714603,
+        0.013443472769714603
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "blade-source-panel-rna",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 178.0390999224037,
+      "cold_full_pipeline_seconds_range": [
+        177.16364413965493,
+        181.88270521815866
+      ],
+      "warm_query_seconds_median": 120.11799074523151,
+      "warm_query_seconds_range": [
+        117.18231977242976,
+        123.8592732436955
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 6890020864,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 601.2304223319516,
+      "warm_serial_queries_per_second": 0.008316279107445762,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "BLADE-source-budget-RNA-contract",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.18060397821774318,
+      "cold_same_query_RMSE_range": [
+        0.16137360522947736,
+        0.20483565302167106
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-cancer104m|pseudo",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 210.67975328490138,
+      "cold_full_pipeline_seconds_range": [
+        210.54660667199641,
+        210.89496643655002
+      ],
+      "warm_query_seconds_median": 1.9647723222151399,
+      "warm_query_seconds_range": [
+        1.9644243055954576,
+        1.9666474675759673
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2348609536,
+      "peak_cuda_allocated_bytes": 939016704,
+      "peak_cuda_reserved_bytes": 1040187392,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 9.825680530630052,
+      "warm_serial_queries_per_second": 0.5088706053909718,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.07402841376103023,
+      "cold_same_query_RMSE_range": [
+        0.07402841376103023,
+        0.07402841376103023
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state600m|frozen",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 17.105052459053695,
+      "cold_full_pipeline_seconds_range": [
+        17.098240912891924,
+        17.252624232321978
+      ],
+      "warm_query_seconds_median": 0.4654802866280079,
+      "warm_query_seconds_range": [
+        0.46394204441457987,
+        0.6380463391542435
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 7046115328,
+      "peak_cuda_allocated_bytes": 1936561152,
+      "peak_cuda_reserved_bytes": 2260729856,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.5109195997938514,
+      "warm_serial_queries_per_second": 1.9913023102812628,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.1073719502745981,
+      "cold_same_query_RMSE_range": [
+        0.1073719502745981,
+        0.1073719502745981
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state100m|frozen",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 11.089640411548316,
+      "cold_full_pipeline_seconds_range": [
+        11.039309944957495,
+        11.289261092431843
+      ],
+      "warm_query_seconds_median": 0.33271921053528786,
+      "warm_query_seconds_range": [
+        0.3310307264328003,
+        0.5251823142170906
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 3707269120,
+      "peak_cuda_allocated_bytes": 650510848,
+      "peak_cuda_reserved_bytes": 761266176,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 1.8705954002216458,
+      "warm_serial_queries_per_second": 2.6729457366395493,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.21393129340879408,
+      "cold_same_query_RMSE_range": [
+        0.21393129340879408,
+        0.21393129340879408
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "dwls-author-python",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.7182420827448368,
+      "cold_full_pipeline_seconds_range": [
+        1.7180037712678313,
+        1.7195623684674501
+      ],
+      "warm_query_seconds_median": 1.1216265503317118,
+      "warm_query_seconds_range": [
+        1.1177832391113043,
+        1.1281531816348433
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 150048768,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 5.612850450910628,
+      "warm_serial_queries_per_second": 0.8908129735024031,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.023887346842267242,
+      "cold_same_query_RMSE_range": [
+        0.023887346842267242,
+        0.023887346842267242
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "dwls-mean-cpm",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.4678296595811844,
+      "cold_full_pipeline_seconds_range": [
+        1.4675002405419946,
+        1.4694257471710443
+      ],
+      "warm_query_seconds_median": 0.9059762787073851,
+      "warm_query_seconds_range": [
+        0.8976381793618202,
+        0.909708664752543
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 175570944,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 4.527608027681708,
+      "warm_serial_queries_per_second": 1.1043358809839756,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.026752504373896202,
+      "cold_same_query_RMSE_range": [
+        0.026752504373896202,
+        0.026752504373896202
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "epic-variance",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.0170311983674765,
+      "cold_full_pipeline_seconds_range": [
+        1.0168361933901906,
+        1.0180731229484081
+      ],
+      "warm_query_seconds_median": 0.4658437389880419,
+      "warm_query_seconds_range": [
+        0.4433134449645877,
+        0.4715326689183712
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 224374784,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.2976774405688047,
+      "warm_serial_queries_per_second": 2.1761104982439217,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.18759932797565987,
+      "cold_same_query_RMSE_range": [
+        0.18759932797565987,
+        0.18759932797565987
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state100m|frozen",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 11.339268293231726,
+      "cold_full_pipeline_seconds_range": [
+        11.199140180833638,
+        11.402405929751694
+      ],
+      "warm_query_seconds_median": 0.4487055316567421,
+      "warm_query_seconds_range": [
+        0.44142996054142714,
+        0.7321043750271201
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 3722203136,
+      "peak_cuda_allocated_bytes": 751051264,
+      "peak_cuda_reserved_bytes": 910163968,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.6817696914076805,
+      "warm_serial_queries_per_second": 1.8644404909265209,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.07842646990726254,
+      "cold_same_query_RMSE_range": [
+        0.07842646990726254,
+        0.07842646990726254
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-v1|pseudo",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 173.9418775998056,
+      "cold_full_pipeline_seconds_range": [
+        173.06427698675543,
+        174.5093836626038
+      ],
+      "warm_query_seconds_median": 1.9547128695994616,
+      "warm_query_seconds_range": [
+        1.945444212295115,
+        1.961086107417941
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2218180608,
+      "peak_cuda_allocated_bytes": 142176256,
+      "peak_cuda_reserved_bytes": 180355072,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 9.77089746017009,
+      "warm_serial_queries_per_second": 0.5117237204035667,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.18415133840949907,
+      "cold_same_query_RMSE_range": [
+        0.18415133840949907,
+        0.18415133840949907
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "shared_count4",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 0.4657979877665639,
+      "cold_full_pipeline_seconds_range": [
+        0.4655324360355735,
+        0.4664699276909232
+      ],
+      "warm_query_seconds_median": 0.03328581713140011,
+      "warm_query_seconds_range": [
+        0.03321161586791277,
+        0.03356232400983572
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 99766272,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 0.16671118140220642,
+      "warm_serial_queries_per_second": 29.99198948711802,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.009599805448675306,
+      "cold_same_query_RMSE_range": [
+        0.009599805448675306,
+        0.009599805448675306
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state100m|lora",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 67.05077795498073,
+      "cold_full_pipeline_seconds_range": [
+        66.82770891394466,
+        67.49786301981658
+      ],
+      "warm_query_seconds_median": 0.37196974735707045,
+      "warm_query_seconds_range": [
+        0.35532619897276163,
+        0.585130425170064
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 4944973824,
+      "peak_cuda_allocated_bytes": 1599128576,
+      "peak_cuda_reserved_bytes": 1696595968,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.055371379479766,
+      "warm_serial_queries_per_second": 2.4326503958936843,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "State-original-refit-budget-and-fixed-checkpoint-inference-contract",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.22149687987404984,
+      "cold_same_query_RMSE_range": [
+        0.22105068377073733,
+        0.22239115797708986
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-v1|pseudo",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 181.42330137174577,
+      "cold_full_pipeline_seconds_range": [
+        181.0218280404806,
+        181.83294614497572
+      ],
+      "warm_query_seconds_median": 1.9414758523926139,
+      "warm_query_seconds_range": [
+        1.9229687619954348,
+        1.9484710516408086
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2240540672,
+      "peak_cuda_allocated_bytes": 171522560,
+      "peak_cuda_reserved_bytes": 186646528,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 9.691849605180323,
+      "warm_serial_queries_per_second": 0.5158973987098897,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.08966102191584832,
+      "cold_same_query_RMSE_range": [
+        0.08966102191584832,
+        0.08966102191584832
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-v1|frozen",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 9.391427048482,
+      "cold_full_pipeline_seconds_range": [
+        9.236699076369405,
+        9.632640681229532
+      ],
+      "warm_query_seconds_median": 1.9577957354485989,
+      "warm_query_seconds_range": [
+        1.9466561507433653,
+        2.159183164127171
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 1766424576,
+      "peak_cuda_allocated_bytes": 171522560,
+      "peak_cuda_reserved_bytes": 186646528,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 9.974772893823683,
+      "warm_serial_queries_per_second": 0.5012645453908999,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.12178465524713977,
+      "cold_same_query_RMSE_range": [
+        0.12178465524713977,
+        0.12178465524713977
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state600m|lora",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 97.77250143047422,
+      "cold_full_pipeline_seconds_range": [
+        95.10776241403073,
+        106.48018005490303
+      ],
+      "warm_query_seconds_median": 0.40115262661129236,
+      "warm_query_seconds_range": [
+        0.3776080962270498,
+        0.6192915523424745
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 7045607424,
+      "peak_cuda_allocated_bytes": 5309675008,
+      "peak_cuda_reserved_bytes": 5565841408,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.1848162347450852,
+      "warm_serial_queries_per_second": 2.2885219912252155,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "State-original-refit-budget-and-fixed-checkpoint-inference-contract",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.22476114838880804,
+      "cold_same_query_RMSE_range": [
+        0.22468107785385386,
+        0.24833873348729368
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "epic-variance",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": false,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": null,
+      "cold_full_pipeline_seconds_range": null,
+      "warm_query_seconds_median": null,
+      "warm_query_seconds_range": null,
+      "sampled_process_tree_peak_RSS_bytes": null,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": null,
+      "warm_query_stage_seconds_total": null,
+      "warm_serial_queries_per_second": null,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 6,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": null,
+      "cold_same_query_RMSE_range": null,
+      "failure_reasons": [
+        "original unqualified or stage/resource validation incomplete"
+      ],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-cancer104m|frozen",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 11.693952892906964,
+      "cold_full_pipeline_seconds_range": [
+        11.648382109589875,
+        11.888951790519059
+      ],
+      "warm_query_seconds_median": 1.937363000586629,
+      "warm_query_seconds_range": [
+        1.9281948655843735,
+        1.9636685205623507
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2071818240,
+      "peak_cuda_allocated_bytes": 915927552,
+      "peak_cuda_reserved_bytes": 989855744,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 9.721062480472028,
+      "warm_serial_queries_per_second": 0.5143470695764125,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.15051030096798054,
+      "cold_same_query_RMSE_range": [
+        0.15051030096798054,
+        0.15051030096798054
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-cancer104m|pseudo",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 227.44029182288796,
+      "cold_full_pipeline_seconds_range": [
+        222.91828067600727,
+        233.02483869809657
+      ],
+      "warm_query_seconds_median": 1.9284013910219073,
+      "warm_query_seconds_range": [
+        1.9219735721126199,
+        1.9362956788390875
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2318667776,
+      "peak_cuda_allocated_bytes": 915927552,
+      "peak_cuda_reserved_bytes": 989855744,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 9.643267689272761,
+      "warm_serial_queries_per_second": 0.5184964434371178,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.04021139373313987,
+      "cold_same_query_RMSE_range": [
+        0.04021139373313987,
+        0.04021139373313987
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "dcq-positive-adaptation",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.6191869163885713,
+      "cold_full_pipeline_seconds_range": [
+        1.6180790681391954,
+        1.6706128604710102
+      ],
+      "warm_query_seconds_median": 1.0898231770843267,
+      "warm_query_seconds_range": [
+        1.0819381456822157,
+        1.097789142280817
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 338915328,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 5.4508388713002205,
+      "warm_serial_queries_per_second": 0.917290002154718,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.09697477750939361,
+      "cold_same_query_RMSE_range": [
+        0.09697477750939361,
+        0.09697477750939361
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "rna-sieve",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 2.7299794545397162,
+      "cold_full_pipeline_seconds_range": [
+        2.579916214570403,
+        2.9362072432413697
+      ],
+      "warm_query_seconds_median": 1.7216407982632518,
+      "warm_query_seconds_range": [
+        1.69059918820858,
+        1.8242078926414251
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 1592999936,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 8.680953745730221,
+      "warm_serial_queries_per_second": 0.5759735792232828,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.009890939647212578,
+      "cold_same_query_RMSE_range": [
+        0.009890939647212578,
+        0.009890939647212578
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "epic",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 0.9167282609269023,
+      "cold_full_pipeline_seconds_range": [
+        0.9164096992462873,
+        0.9169753231108189
+      ],
+      "warm_query_seconds_median": 0.37443721015006304,
+      "warm_query_seconds_range": [
+        0.3626844370737672,
+        0.38450429774820805
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 201560064,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 1.8762684324756265,
+      "warm_serial_queries_per_second": 2.6648638933837376,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.017296911535943937,
+      "cold_same_query_RMSE_range": [
+        0.017296911535943937,
+        0.017296911535943937
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state100m|lora",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 69.40390231832862,
+      "cold_full_pipeline_seconds_range": [
+        69.20557016972452,
+        70.1336848596111
+      ],
+      "warm_query_seconds_median": 0.5008472120389342,
+      "warm_query_seconds_range": [
+        0.4812588803470135,
+        0.6797000914812088
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 4938862592,
+      "peak_cuda_allocated_bytes": 2134667264,
+      "peak_cuda_reserved_bytes": 2229272576,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.6535339215770364,
+      "warm_serial_queries_per_second": 1.8842796616778965,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "State-original-refit-budget-and-fixed-checkpoint-inference-contract",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.1121577526380769,
+      "cold_same_query_RMSE_range": [
+        0.10530828434063301,
+        0.11404929114154314
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "geneformer-cancer104m|frozen",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 12.251654562540352,
+      "cold_full_pipeline_seconds_range": [
+        11.99149165675044,
+        12.343456621281803
+      ],
+      "warm_query_seconds_median": 1.9505817713215947,
+      "warm_query_seconds_range": [
+        1.9341676011681557,
+        2.164853923022747
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2076778496,
+      "peak_cuda_allocated_bytes": 939016704,
+      "peak_cuda_reserved_bytes": 1040187392,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 9.961567240767181,
+      "warm_serial_queries_per_second": 0.5019290518401329,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.15828219467356155,
+      "cold_same_query_RMSE_range": [
+        0.15828219467356155,
+        0.15828219467356155
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "blend-default-full-rna",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 9.291736427694559,
+      "cold_full_pipeline_seconds_range": [
+        9.140457614324987,
+        9.392814724706113
+      ],
+      "warm_query_seconds_median": 3.377205988392234,
+      "warm_query_seconds_range": [
+        3.286277901381254,
+        3.5371133917942643
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 907476992,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 16.962411710061133,
+      "warm_serial_queries_per_second": 0.29476940457908385,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.013415756879979007,
+      "cold_same_query_RMSE_range": [
+        0.013415756879979007,
+        0.013415756879979007
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "mead-core",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 1.0166904563084245,
+      "cold_full_pipeline_seconds_range": [
+        1.0162571370601654,
+        1.018489534035325
+      ],
+      "warm_query_seconds_median": 0.4230672474950552,
+      "warm_query_seconds_range": [
+        0.41682401951402426,
+        0.45219515170902014
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 293273600,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 2.166944402270019,
+      "warm_serial_queries_per_second": 2.3073965325377825,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.08656599005596048,
+      "cold_same_query_RMSE_range": [
+        0.08656599005596048,
+        0.08656599005596048
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "state600m|frozen",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 16.708003622479737,
+      "cold_full_pipeline_seconds_range": [
+        16.59879875741899,
+        16.92010733205825
+      ],
+      "warm_query_seconds_median": 0.3685500370338559,
+      "warm_query_seconds_range": [
+        0.34294322319328785,
+        0.5464833127334714
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 7045967872,
+      "peak_cuda_allocated_bytes": 1771442688,
+      "peak_cuda_reserved_bytes": 2032140288,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 1.9726111674681306,
+      "warm_serial_queries_per_second": 2.5347113929287737,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "native-inner-selected",
+      "fixed_views_share_full_pipeline_cost": true,
+      "cold_same_query_RMSE_median": 0.218863091817477,
+      "cold_same_query_RMSE_range": [
+        0.218863091817477,
+        0.218863091817477
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_main20_efficiency"
+    },
+    {
+      "method": "bayesprism-full-rna",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 76.29648081026971,
+      "cold_full_pipeline_seconds_range": [
+        69.48943686578423,
+        77.51108553353697
+      ],
+      "warm_query_seconds_median": 72.97562063112855,
+      "warm_query_seconds_range": [
+        70.51076534762979,
+        76.00057067442685
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 2023362560,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 366.51341495569795,
+      "warm_serial_queries_per_second": 0.013642065463291081,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.02885285189292159,
+      "cold_same_query_RMSE_range": [
+        0.02885285189292159,
+        0.02885285189292159
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_strong2_efficiency"
+    },
+    {
+      "method": "bayesprism-full-rna",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 69.80952875968069,
+      "cold_full_pipeline_seconds_range": [
+        68.45331132598221,
+        73.27871175296605
+      ],
+      "warm_query_seconds_median": 68.19644322339445,
+      "warm_query_seconds_range": [
+        65.27150651905686,
+        70.4678845955059
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 1710043136,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 340.2310596043244,
+      "warm_serial_queries_per_second": 0.014695895212549987,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.03489457196584925,
+      "cold_same_query_RMSE_range": [
+        0.03489457196584925,
+        0.03489457196584925
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_strong2_efficiency"
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "dataset": "baron",
+      "fold": "human1|unpaired_baseline",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 9.396899062208831,
+      "cold_full_pipeline_seconds_range": [
+        9.33799886610359,
+        9.94138101581484
+      ],
+      "warm_query_seconds_median": 3.5568998903036118,
+      "warm_query_seconds_range": [
+        3.5444785840809345,
+        3.566034536808729
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 907423744,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 17.769492798484862,
+      "warm_serial_queries_per_second": 0.2813811320729611,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.012825045594693493,
+      "cold_same_query_RMSE_range": [
+        0.012825045594693493,
+        0.012825045594693493
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_strong2_efficiency"
+    },
+    {
+      "method": "blend-emmap-full-rna",
+      "dataset": "kang",
+      "fold": "101|ctrl",
+      "complete": true,
+      "cold_records": 5,
+      "warm_records": 1,
+      "cold_full_pipeline_seconds_median": 28.55072035267949,
+      "cold_full_pipeline_seconds_range": [
+        28.172322437167168,
+        29.148243139497936
+      ],
+      "warm_query_seconds_median": 22.709014191292226,
+      "warm_query_seconds_range": [
+        22.428535223938525,
+        23.27213206049055
+      ],
+      "sampled_process_tree_peak_RSS_bytes": 930881536,
+      "peak_cuda_allocated_bytes": null,
+      "peak_cuda_reserved_bytes": null,
+      "warm_timed_queries": 5,
+      "warm_query_stage_seconds_total": 114.31957369670272,
+      "warm_serial_queries_per_second": 0.043737042033285795,
+      "successful_subset_median_produced": false,
+      "independent_biological_replicates": false,
+      "invalid_blocks": 0,
+      "validation": "strict-original-prediction-and-selection-replay",
+      "accuracy_readout": "original-task-prediction",
+      "fixed_views_share_full_pipeline_cost": false,
+      "cold_same_query_RMSE_median": 0.008623058495564826,
+      "cold_same_query_RMSE_range": [
+        0.008623058495564826,
+        0.008623058495564826
+      ],
+      "failure_reasons": [],
+      "measurement_batch": "20261209_strong2_efficiency"
+    }
+  ],
+  "reference_ranges": {
+    "EMixed-RNA": {
+      "Kang": [
+        -0.050586,
+        -0.013483
+      ],
+      "Baron": [
+        -0.005095,
+        -0.000481
+      ]
+    },
+    "BLEND default": {
+      "Fixed queries": [
+        -0.048427,
+        -0.023226
+      ],
+      "Reduced cohort": [
+        -0.052607,
+        -0.005689
+      ]
+    },
+    "BLEND EM-MAP": {
+      "Fixed queries": [
+        -0.048689,
+        -0.02321
+      ],
+      "Reduced cohort": [
+        -0.052986,
+        -0.005479
+      ]
+    }
+  },
+  "raw_biology": {
+    "directory": "runs/deconvolution-program-evidence/appendix-program-evidence-reactome-kegg-v1",
+    "manifest_sha256": "b3df14d364eec44a5b3625f6f69677075cd9518fcbaeefc5b08b039fb573b87e",
+    "files": {
+      "source_response.tsv": {
+        "size": 287586,
+        "sha256": "8526e7be23beac1bdc1e866ef5c17d068bf991d675403f46da7476af756f645c"
+      },
+      "enrichment_all.tsv": {
+        "size": 3946975,
+        "sha256": "7d32f5471a4d68a49fae9c24a2cddcb74ccd81c1e6e8455693e8425bea5daca9"
+      }
+    }
+  },
+  "provenance": {
+    "accuracy": "docs/research/comparison.md",
+    "capacity": "docs/research/deconvolution-program-capacity-results-v1.md",
+    "groups": "docs/research/deconvolution-random-program-results-v1.md",
+    "source": "docs/research/deconvolution-count-supported-programs-results-v1.md",
+    "functional": "docs/research/deconvolution-reactome-kegg-results-v1.md",
+    "state": "docs/research/deconvolution-state-mixture-results-v1.md",
+    "reference": "docs/research/deconvolution-reference-uncertainty-results-v1.md",
+    "strong_reference": "docs/research/deconvolution-paired-strong-results-v1.md",
+    "efficiency": "docs/research/deconvolution-efficiency-results-v1.md"
+  }
+}

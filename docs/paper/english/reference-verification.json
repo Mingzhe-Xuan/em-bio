@@ -1,0 +1,491 @@
+[
+  {
+    "key": "baron",
+    "title": "A Single-Cell Transcriptomic Map of the Human and Mouse Pancreas Reveals Inter- and Intra-cell Population Structure",
+    "doi": "10.1016/j.cels.2016.08.011",
+    "year": 2016,
+    "verified_source": "https://api.crossref.org/works/10.1016%2Fj.cels.2016.08.011",
+    "primary_url": "https://doi.org/10.1016/j.cels.2016.08.011",
+    "retrieved_utc": "2026-12-09T16:26:12Z",
+    "author_count": 12
+  },
+  {
+    "key": "bayesprism",
+    "title": "Cell type and gene expression deconvolution with BayesPrism enables Bayesian integrative analysis across bulk and single-cell RNA sequencing in oncology",
+    "doi": "10.1038/s43018-022-00356-3",
+    "year": 2022,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs43018-022-00356-3",
+    "primary_url": "https://doi.org/10.1038/s43018-022-00356-3",
+    "retrieved_utc": "2026-12-09T16:26:06Z",
+    "author_count": 4
+  },
+  {
+    "key": "benchmark",
+    "title": "Benchmarking of cell type deconvolution pipelines for transcriptomics data",
+    "doi": "10.1038/s41467-020-19015-1",
+    "year": 2020,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41467-020-19015-1",
+    "primary_url": "https://doi.org/10.1038/s41467-020-19015-1",
+    "retrieved_utc": "2026-12-09T16:24:46Z",
+    "author_count": 5
+  },
+  {
+    "key": "bestde",
+    "title": "Confronting false discoveries in single-cell differential expression",
+    "doi": "10.1038/s41467-021-25960-2",
+    "year": 2021,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41467-021-25960-2",
+    "primary_url": "https://doi.org/10.1038/s41467-021-25960-2",
+    "retrieved_utc": "2026-12-09T16:24:53Z",
+    "author_count": 14
+  },
+  {
+    "key": "bh",
+    "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+    "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+    "year": 1995,
+    "verified_source": "https://api.crossref.org/works/10.1111%2Fj.2517-6161.1995.tb02031.x",
+    "primary_url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+    "retrieved_utc": "2026-12-09T16:24:49Z",
+    "author_count": 2
+  },
+  {
+    "key": "bisque",
+    "title": "Accurate estimation of cell composition in bulk expression through robust integration of single-cell information",
+    "doi": "10.1038/s41467-020-15816-6",
+    "year": 2020,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41467-020-15816-6",
+    "primary_url": "https://doi.org/10.1038/s41467-020-15816-6",
+    "retrieved_utc": "2026-12-09T16:24:43Z",
+    "author_count": 10
+  },
+  {
+    "key": "blade",
+    "title": "Bayesian log-normal deconvolution for enhanced in silico microdissection of bulk gene expression data",
+    "doi": "10.1038/s41467-021-26328-2",
+    "year": 2021,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41467-021-26328-2",
+    "primary_url": "https://doi.org/10.1038/s41467-021-26328-2",
+    "retrieved_utc": "2026-12-09T16:24:43Z",
+    "author_count": 11
+  },
+  {
+    "key": "blend",
+    "title": "BLEND: probabilistic cellular deconvolution with individualized single-cell reference integration",
+    "doi": "10.1186/s13059-025-03765-6",
+    "year": 2025,
+    "verified_source": "https://api.crossref.org/works/10.1186%2Fs13059-025-03765-6",
+    "primary_url": "https://doi.org/10.1186/s13059-025-03765-6",
+    "retrieved_utc": "2026-12-09T16:24:41Z",
+    "author_count": 4
+  },
+  {
+    "key": "cellbench",
+    "title": "Benchmarking single cell RNA-sequencing analysis pipelines using mixture control experiments",
+    "doi": "10.1038/s41592-019-0425-8",
+    "year": 2019,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41592-019-0425-8",
+    "primary_url": "https://doi.org/10.1038/s41592-019-0425-8",
+    "retrieved_utc": "2026-12-09T16:24:47Z",
+    "author_count": 12
+  },
+  {
+    "key": "cibersort",
+    "title": "Robust enumeration of cell subsets from tissue expression profiles",
+    "doi": "10.1038/nmeth.3337",
+    "year": 2015,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fnmeth.3337",
+    "primary_url": "https://doi.org/10.1038/nmeth.3337",
+    "retrieved_utc": "2026-12-09T16:24:44Z",
+    "author_count": 9
+  },
+  {
+    "key": "cibersortx",
+    "title": "Determining cell type abundance and expression from bulk tissues with digital cytometry",
+    "doi": "10.1038/s41587-019-0114-2",
+    "year": 2019,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41587-019-0114-2",
+    "primary_url": "https://doi.org/10.1038/s41587-019-0114-2",
+    "retrieved_utc": "2026-12-09T16:24:45Z",
+    "author_count": 12
+  },
+  {
+    "key": "cnmf",
+    "title": "Identifying gene expression programs of cell-type identity and cellular activity with single-cell RNA-Seq",
+    "doi": "10.7554/elife.43803",
+    "year": 2019,
+    "verified_source": "https://api.crossref.org/works/10.7554%2FeLife.43803",
+    "primary_url": "https://doi.org/10.7554/elife.43803",
+    "retrieved_utc": "2026-12-09T16:26:22Z",
+    "author_count": 7
+  },
+  {
+    "key": "coxreid",
+    "title": "Parameter Orthogonality and Approximate Conditional Inference",
+    "doi": "10.1111/j.2517-6161.1987.tb01422.x",
+    "year": 1987,
+    "verified_source": "https://api.crossref.org/works/10.1111%2Fj.2517-6161.1987.tb01422.x",
+    "primary_url": "https://doi.org/10.1111/j.2517-6161.1987.tb01422.x",
+    "retrieved_utc": "2026-12-09T16:26:25Z",
+    "author_count": 2
+  },
+  {
+    "key": "deseq2",
+    "title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
+    "doi": "10.1186/s13059-014-0550-8",
+    "year": 2014,
+    "verified_source": "https://api.crossref.org/works/10.1186%2Fs13059-014-0550-8",
+    "primary_url": "https://doi.org/10.1186/s13059-014-0550-8",
+    "retrieved_utc": "2026-12-09T16:24:51Z",
+    "author_count": 3
+  },
+  {
+    "key": "dwls",
+    "title": "Accurate estimation of cell-type composition from gene expression data",
+    "doi": "10.1038/s41467-019-10802-z",
+    "year": 2019,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41467-019-10802-z",
+    "primary_url": "https://doi.org/10.1038/s41467-019-10802-z",
+    "retrieved_utc": "2026-12-09T16:29:24Z",
+    "author_count": 6
+  },
+  {
+    "key": "edger",
+    "title": "edgeR : a Bioconductor package for differential expression analysis of digital gene expression data",
+    "doi": "10.1093/bioinformatics/btp616",
+    "year": 2010,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fbioinformatics%2Fbtp616",
+    "primary_url": "https://doi.org/10.1093/bioinformatics/btp616",
+    "retrieved_utc": "2026-12-09T16:24:50Z",
+    "author_count": 3
+  },
+  {
+    "key": "em",
+    "title": "Maximum Likelihood from Incomplete Data Via the EM Algorithm",
+    "doi": "10.1111/j.2517-6161.1977.tb01600.x",
+    "year": 1977,
+    "verified_source": "https://api.crossref.org/works/10.1111%2Fj.2517-6161.1977.tb01600.x",
+    "primary_url": "https://doi.org/10.1111/j.2517-6161.1977.tb01600.x",
+    "retrieved_utc": "2026-12-09T16:24:49Z",
+    "author_count": 3
+  },
+  {
+    "key": "emixed",
+    "title": "EMixed: Probabilistic Multi-Omics Cellular Deconvolution of Bulk Omics Data",
+    "doi": "10.6339/25-jds1170",
+    "year": 2025,
+    "verified_source": "https://api.crossref.org/works?query.title=EMixed+Probabilistic+Multi-Omics+Cellular+Deconvolution+of+Bulk+Omics+Data&rows=1",
+    "primary_url": "https://doi.org/10.6339/25-jds1170",
+    "retrieved_utc": "2026-12-09T16:26:15Z",
+    "author_count": 7
+  },
+  {
+    "key": "enrichr",
+    "title": "Enrichr: a comprehensive gene set enrichment analysis web server 2016 update",
+    "doi": "10.1093/nar/gkw377",
+    "year": 2016,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fnar%2Fgkw377",
+    "primary_url": "https://doi.org/10.1093/nar/gkw377",
+    "retrieved_utc": "2026-12-09T16:24:55Z",
+    "author_count": 14
+  },
+  {
+    "key": "epic",
+    "title": "Simultaneous enumeration of cancer and immune cell types from bulk tumor gene expression data",
+    "doi": "10.7554/elife.26476",
+    "year": 2017,
+    "verified_source": "https://api.crossref.org/works/10.7554%2FeLife.26476",
+    "primary_url": "https://doi.org/10.7554/elife.26476",
+    "retrieved_utc": "2026-12-09T16:26:09Z",
+    "author_count": 5
+  },
+  {
+    "key": "geneformer",
+    "title": "Transfer learning enables predictions in network biology",
+    "doi": "10.1038/s41586-023-06139-9",
+    "year": 2023,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41586-023-06139-9",
+    "primary_url": "https://doi.org/10.1038/s41586-023-06139-9",
+    "retrieved_utc": "2026-12-09T16:24:48Z",
+    "author_count": 11
+  },
+  {
+    "key": "go",
+    "title": "The Gene Ontology knowledgebase in 2023",
+    "doi": "10.1093/genetics/iyad031",
+    "year": 2023,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fgenetics%2Fiyad031",
+    "primary_url": "https://doi.org/10.1093/genetics/iyad031",
+    "retrieved_utc": "2026-12-09T16:24:54Z",
+    "author_count": 313
+  },
+  {
+    "key": "gsea",
+    "title": "Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles",
+    "doi": "10.1073/pnas.0506580102",
+    "year": 2005,
+    "verified_source": "https://api.crossref.org/works/10.1073%2Fpnas.0506580102",
+    "primary_url": "https://doi.org/10.1073/pnas.0506580102",
+    "retrieved_utc": "2026-12-09T16:24:55Z",
+    "author_count": 11
+  },
+  {
+    "key": "hvg",
+    "title": "Accounting for technical noise in single-cell RNA-seq experiments",
+    "doi": "10.1038/nmeth.2645",
+    "year": 2013,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fnmeth.2645",
+    "primary_url": "https://doi.org/10.1038/nmeth.2645",
+    "retrieved_utc": "2026-12-09T16:24:50Z",
+    "author_count": 11
+  },
+  {
+    "key": "kang",
+    "title": "Multiplexed droplet single-cell RNA-sequencing using natural genetic variation",
+    "doi": "10.1038/nbt.4042",
+    "year": 2018,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fnbt.4042",
+    "primary_url": "https://doi.org/10.1038/nbt.4042",
+    "retrieved_utc": "2026-12-09T16:24:46Z",
+    "author_count": 16
+  },
+  {
+    "key": "kegg",
+    "title": "KEGG: Kyoto Encyclopedia of Genes and Genomes",
+    "doi": "10.1093/nar/28.1.27",
+    "year": 2000,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fnar%2F28.1.27",
+    "primary_url": "https://doi.org/10.1093/nar/28.1.27",
+    "retrieved_utc": "2026-12-09T16:24:53Z",
+    "author_count": 1
+  },
+  {
+    "key": "matplotlib",
+    "title": "Matplotlib: A 2D Graphics Environment",
+    "doi": "10.1109/mcse.2007.55",
+    "year": 2007,
+    "verified_source": "https://api.crossref.org/works/10.1109%2FMCSE.2007.55",
+    "primary_url": "https://doi.org/10.1109/mcse.2007.55",
+    "retrieved_utc": "2026-12-09T16:24:56Z",
+    "author_count": 1
+  },
+  {
+    "key": "music",
+    "title": "Bulk tissue cell type deconvolution with multi-subject single-cell expression reference",
+    "doi": "10.1038/s41467-018-08023-x",
+    "year": 2019,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41467-018-08023-x",
+    "primary_url": "https://doi.org/10.1038/s41467-018-08023-x",
+    "retrieved_utc": "2026-12-09T16:24:41Z",
+    "author_count": 5
+  },
+  {
+    "key": "music2",
+    "title": "MuSiC2: cell-type deconvolution for multi-condition bulk RNA-seq data",
+    "doi": "10.1093/bib/bbac430",
+    "year": 2022,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fbib%2Fbbac430",
+    "primary_url": "https://doi.org/10.1093/bib/bbac430",
+    "retrieved_utc": "2026-12-09T16:24:41Z",
+    "author_count": 6
+  },
+  {
+    "key": "nmf",
+    "title": "Metagenes and molecular pattern discovery using matrix factorization",
+    "doi": "10.1073/pnas.0308531101",
+    "year": 2004,
+    "verified_source": "https://api.crossref.org/works/10.1073%2Fpnas.0308531101",
+    "primary_url": "https://doi.org/10.1073/pnas.0308531101",
+    "retrieved_utc": "2026-12-09T16:26:20Z",
+    "author_count": 4
+  },
+  {
+    "key": "numpy",
+    "title": "Array programming with NumPy",
+    "doi": "10.1038/s41586-020-2649-2",
+    "year": 2020,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41586-020-2649-2",
+    "primary_url": "https://doi.org/10.1038/s41586-020-2649-2",
+    "retrieved_utc": "2026-12-09T16:24:55Z",
+    "author_count": 26
+  },
+  {
+    "key": "pseudorep",
+    "title": "A practical solution to pseudoreplication bias in single-cell studies",
+    "doi": "10.1038/s41467-021-21038-1",
+    "year": 2021,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41467-021-21038-1",
+    "primary_url": "https://doi.org/10.1038/s41467-021-21038-1",
+    "retrieved_utc": "2026-12-09T16:24:52Z",
+    "author_count": 3
+  },
+  {
+    "key": "reactome",
+    "title": "The reactome pathway knowledgebase 2022",
+    "doi": "10.1093/nar/gkab1028",
+    "year": 2022,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fnar%2Fgkab1028",
+    "primary_url": "https://doi.org/10.1093/nar/gkab1028",
+    "retrieved_utc": "2026-12-09T16:24:53Z",
+    "author_count": 35
+  },
+  {
+    "key": "review",
+    "title": "Computational deconvolution of transcriptomics data from mixed cell populations",
+    "doi": "10.1093/bioinformatics/bty019",
+    "year": 2018,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fbioinformatics%2Fbty019",
+    "primary_url": "https://doi.org/10.1093/bioinformatics/bty019",
+    "retrieved_utc": "2026-12-09T16:24:46Z",
+    "author_count": 4
+  },
+  {
+    "key": "rnasieve",
+    "title": "Likelihood-based deconvolution of bulk gene expression data using single-cell references",
+    "doi": "10.1101/gr.272344.120",
+    "year": 2021,
+    "verified_source": "https://api.crossref.org/works?query.title=Likelihood-based+deconvolution+of+bulk+gene+expression+data+using+single-cell+references&rows=1",
+    "primary_url": "https://doi.org/10.1101/gr.272344.120",
+    "retrieved_utc": "2026-12-09T16:24:58Z",
+    "author_count": 4
+  },
+  {
+    "key": "rsem",
+    "title": "RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome",
+    "doi": "10.1186/1471-2105-12-323",
+    "year": 2011,
+    "verified_source": "https://api.crossref.org/works/10.1186%2F1471-2105-12-323",
+    "primary_url": "https://doi.org/10.1186/1471-2105-12-323",
+    "retrieved_utc": "2026-12-09T16:24:52Z",
+    "author_count": 2
+  },
+  {
+    "key": "scaden",
+    "title": "Deep learning--based cell composition analysis from tissue expression profiles",
+    "doi": "10.1126/sciadv.aba2619",
+    "year": 2020,
+    "verified_source": "https://api.crossref.org/works/10.1126%2Fsciadv.aba2619",
+    "primary_url": "https://doi.org/10.1126/sciadv.aba2619",
+    "retrieved_utc": "2026-12-09T16:24:44Z",
+    "author_count": 8
+  },
+  {
+    "key": "scdc",
+    "title": "SCDC: bulk gene expression deconvolution by multiple single-cell RNA sequencing references",
+    "doi": "10.1093/bib/bbz166",
+    "year": 2021,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fbib%2Fbbz166",
+    "primary_url": "https://doi.org/10.1093/bib/bbz166",
+    "retrieved_utc": "2026-12-09T16:24:43Z",
+    "author_count": 7
+  },
+  {
+    "key": "scfoundation",
+    "title": "Large-scale foundation model on single-cell transcriptomics",
+    "doi": "10.1038/s41592-024-02305-7",
+    "year": 2024,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41592-024-02305-7",
+    "primary_url": "https://doi.org/10.1038/s41592-024-02305-7",
+    "retrieved_utc": "2026-12-09T16:24:49Z",
+    "author_count": 10
+  },
+  {
+    "key": "scgpt",
+    "title": "scGPT: toward building a foundation model for single-cell multi-omics using generative AI",
+    "doi": "10.1038/s41592-024-02201-0",
+    "year": 2024,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41592-024-02201-0",
+    "primary_url": "https://doi.org/10.1038/s41592-024-02201-0",
+    "retrieved_utc": "2026-12-09T16:24:48Z",
+    "author_count": 7
+  },
+  {
+    "key": "scipy",
+    "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+    "doi": "10.1038/s41592-019-0686-2",
+    "year": 2020,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41592-019-0686-2",
+    "primary_url": "https://doi.org/10.1038/s41592-019-0686-2",
+    "retrieved_utc": "2026-12-09T16:24:55Z",
+    "author_count": 112
+  },
+  {
+    "key": "scvi",
+    "title": "Deep generative modeling for single-cell transcriptomics",
+    "doi": "10.1038/s41592-018-0229-2",
+    "year": 2018,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fs41592-018-0229-2",
+    "primary_url": "https://doi.org/10.1038/s41592-018-0229-2",
+    "retrieved_utc": "2026-12-09T16:24:52Z",
+    "author_count": 5
+  },
+  {
+    "key": "seurat",
+    "title": "Integrating single-cell transcriptomic data across different conditions, technologies, and species",
+    "doi": "10.1038/nbt.4096",
+    "year": 2018,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fnbt.4096",
+    "primary_url": "https://doi.org/10.1038/nbt.4096",
+    "retrieved_utc": "2026-12-09T16:24:52Z",
+    "author_count": 5
+  },
+  {
+    "key": "squarem",
+    "title": "Simple and Globally Convergent Methods for Accelerating the Convergence of Any EM Algorithm",
+    "doi": "10.1111/j.1467-9469.2007.00585.x",
+    "year": 2008,
+    "verified_source": "https://api.crossref.org/works/10.1111%2Fj.1467-9469.2007.00585.x",
+    "primary_url": "https://doi.org/10.1111/j.1467-9469.2007.00585.x",
+    "retrieved_utc": "2026-12-09T16:24:49Z",
+    "author_count": 2
+  },
+  {
+    "key": "squid",
+    "title": "Effective methods for bulk RNA-seq deconvolution using scnRNA-seq transcriptomes",
+    "doi": "10.1186/s13059-023-03016-6",
+    "year": 2023,
+    "verified_source": "https://api.crossref.org/works/10.1186%2Fs13059-023-03016-6",
+    "primary_url": "https://doi.org/10.1186/s13059-023-03016-6",
+    "retrieved_utc": "2026-12-09T16:26:18Z",
+    "author_count": 18
+  },
+  {
+    "key": "state",
+    "title": "Predicting cellular responses to perturbation across diverse contexts with State",
+    "doi": "10.1016/j.cell.2026.07.052",
+    "year": 2026,
+    "verified_source": "https://api.crossref.org/works/10.1016%2Fj.cell.2026.07.052",
+    "primary_url": "https://doi.org/10.1016/j.cell.2026.07.052",
+    "retrieved_utc": "2026-12-09T16:24:58Z",
+    "author_count": 32
+  },
+  {
+    "key": "sturm",
+    "title": "Comprehensive evaluation of transcriptome-based cell-type quantification methods for immuno-oncology",
+    "doi": "10.1093/bioinformatics/btz363",
+    "year": 2019,
+    "verified_source": "https://api.crossref.org/works/10.1093%2Fbioinformatics%2Fbtz363",
+    "primary_url": "https://doi.org/10.1093/bioinformatics/btz363",
+    "retrieved_utc": "2026-12-09T16:24:46Z",
+    "author_count": 8
+  },
+  {
+    "key": "umi",
+    "title": "Counting absolute numbers of molecules using unique molecular identifiers",
+    "doi": "10.1038/nmeth.1778",
+    "year": 2012,
+    "verified_source": "https://api.crossref.org/works/10.1038%2Fnmeth.1778",
+    "primary_url": "https://doi.org/10.1038/nmeth.1778",
+    "retrieved_utc": "2026-12-09T16:24:50Z",
+    "author_count": 7
+  },
+  {
+    "key": "mead",
+    "title": "Statistical Inference for Cell Type Deconvolution",
+    "doi": "10.48550/arXiv.2202.06420",
+    "year": 2025,
+    "verified_source": "https://arxiv.org/abs/2202.06420v5",
+    "primary_url": "https://arxiv.org/abs/2202.06420v5",
+    "version": "v5, revised 28 September 2025"
+  }
+]

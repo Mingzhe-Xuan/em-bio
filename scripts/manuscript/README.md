@@ -1,0 +1,35 @@
+# English manuscript figures and build
+
+This module renders the fixed, adopted CSPA manuscript evidence. It does not
+refit a deconvolution method, change a benchmark, choose a capacity, or rerun an
+enrichment test. `render.py` produces two complete vector figure sets from the
+same numeric data and panel specifications: Nature-style sans-serif figures
+and ICML-style serif figures. `build.py` compiles the original MDPI ACS class
+with either set and the supporting information.
+
+Inputs are the author-curated aggregate `docs/paper/english/evidence.json`, the
+SHA-pinned original source-allocation/enrichment tables under `--storage-root`,
+and the manuscript sources. Output is a new ignored result directory with
+PDF/SVG figures, style review galleries, TeX tables, compiled manuscripts,
+dependency/build logs, and a SHA-256 manifest. Existing artifacts are never
+overwritten: use a fresh output directory for each revision.
+
+Real evidence rendering and compilation require `SLURM_JOB_ID`. Synthetic
+software tests can import the validation and table-formatting functions.
+
+```bash
+python scripts/manuscript/render.py \
+  --evidence docs/paper/english/evidence.json \
+  --storage-root /path/to/task-storage --output /path/to/new-result/figures
+python scripts/manuscript/build.py \
+  --source docs/paper/english --figures /path/to/new-result/figures \
+  --output /path/to/new-result/build --tex-bin /path/to/tex/bin
+```
+
+Both styles retain the same axes, data, displayed terms, method subsets, and
+qualifications. The Nature style uses fine axes and compact sans-serif labels;
+the ICML style uses serif labels, stronger strokes, and shape-redundant marks
+suited to a two-column figure. All graphics are original vector layouts, with
+small lettered panels and readable captions. The method diagram is explicitly
+schematic. The default article uses Nature-style figures; a second MDPI PDF
+uses the ICML-style set for direct visual comparison.

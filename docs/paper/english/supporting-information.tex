@@ -1,0 +1,177 @@
+\documentclass[journal,supfile,submit,moreauthors]{Definitions/mdpi}
+\firstpage{1}\makeatletter\setcounter{page}{\@firstpage}\makeatother
+\pubvolume{1}\issuenum{1}\articlenumber{0}\pubyear{2026}\copyrightyear{2026}
+\datereceived{ }\daterevised{ }\dateaccepted{ }\datepublished{ }
+\Title{Count-Supported Program Adaptation for Multi-Reference RNA Deconvolution}
+\Author{Author Information Pending}\AuthorNames{Author Information Pending}
+\address{Author affiliations to be supplied by the authors.}
+\corres{Corresponding author details to be supplied by the authors.}
+\graphicspath{{figures/}}
+\newcommand{\method}{CSPA}
+\begin{document}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\section{Likelihood Derivations and Implementation}
+\subsection{Conditional Reference Counts}
+Write independent Poisson working means as $\lambda_{gkd}=E_{kd}\alpha_{gk}\exp(\beta_{z_g,k,d})$. The joint probability for the source vector of a gene and type, conditional on $T_{gk}=\sum_dX_{gkd}$, is multinomial with probabilities
+\begin{equation}
+\pi_{mkd}=\frac{E_{kd}\exp(\beta_{mkd})}{\sum_eE_{ke}\exp(\beta_{mke})}.
+\end{equation}
+The factor $\alpha_{gk}$ cancels. Summing the conditional log probability over types gives the gene's program score, $s_{gm}=\sum_{kd}X_{gkd}\log\pi_{mkd}$. Terms involving factorials are common to all programs for the same gene and cancel from posterior memberships. With the priors specified in the main article, the complete-data conditional expectation used in MAP-EM is
+\begin{equation}
+Q=\sum_{gm}R_{gm}(\log\omega_m+s_{gm})
++\tau\sum_{mkd}b_{kd}\log\pi_{mkd}
++\frac{\eta}{M}\sum_m\log\omega_m.
+\end{equation}
+Lagrange multipliers for each probability simplex yield the stated closed-form M-step. Log-sum-exp evaluates the E-step stably. Convergence checks apply to the source objective and its parameters. Hard memberships, eligibility, starting partitions, and the selected converged objective are retained in the fit audit.
+
+The implementation is in \texttt{src/emfm/models/count\_supported\_programs/mixture.py}. The fitting interface in \texttt{src/emfm/evaluation/count\_supported\_programs/fitting.py} connects reference-only grouping to the original bulk estimator. Optional evidence weights and uninformative-gene collapsing retain their original disabled main settings. The shared scientific setting is \texttt{shared\_count4}.
+
+\subsection{Profiling Bulk Amplitudes}
+For gene-normalized component profiles $\phi_{gc}$ and mixture coordinates $u_c$, write $\mu_g=\sum_c\phi_{gc}u_c$ and $b_m=\sum_{g:z_g=m}\mu_g$. The normalized bulk probabilities are $p_g=a_{z_g}\mu_g$. Apart from data-only constants, the normalized negative log-likelihood is
+\begin{equation}
+-\sum_gf_g\log\mu_g-\sum_mF_m\log a_m,
+\qquad \sum_ma_mb_m=1.
+\end{equation}
+The Lagrange derivative with respect to $a_m$ gives $a_m=F_m/(\lambda b_m)$. Summing over groups gives $\lambda=\sum_mF_m=1$. Thus $\hat a_m=F_m/b_m$, and the profiled objective is
+\begin{equation}
+J(\boldsymbol u)=-\sum_gf_g\log\mu_g+\sum_mF_m\log b_m,
+\qquad
+\frac{\partial J}{\partial u_c}=-\sum_g\frac{f_g\phi_{gc}}{\mu_g}
++\sum_m\frac{F_mB_{mc}}{b_m}.
+\end{equation}
+The same expression follows by conditioning the multinomial model on each program's total, because the within-program probabilities are $\mu_g/b_{z_g}$. At $F_m=0$, the profiled amplitude is zero and the convention is $0\log0=0$.
+
+For $M=1$, $F_1=b_1=1$, so $J$ becomes the standard multinomial mixture objective. With a separate group for every gene, $\mu_g/b_{z_g}=1$ for all genes, illustrating how excessive conditioning can remove mixture information. This algebra explains the adaptation-capacity experiment.
+
+\subsection{Adapted Yields and the Reported Target}
+The contribution of component $c$ to the normalized adapted transcriptome is
+\begin{equation}
+v_c=\sum_g a_{z_g}\phi_{gc}u_c
+=u_c\sum_m a_mB_{mc}=u_cZ_c.
+\end{equation}
+It follows directly that $\sum_cv_c=\sum_ma_mb_m=1$, and summing $v_c$ over components of a type gives the reported $q_k$. These identities connect the output to the model's post-adaptation RNA scale. The numerical implementation checks normalization and uses the derivative of this transformed output in its local type-identification diagnostic.
+
+The bulk implementation is \texttt{src/emfm/models/program\_profile/model.py}. SLSQP uses analytic gradients and three fixed starts. The stationarity criterion is the simplex gap $\max(0,\nabla J^\top u-\min_c\nabla J_c)$ with the recorded $10^{-6}$ acceptance threshold. The local derivative/SVD diagnostic checks whether a conditional-likelihood null direction changes type-level RNA shares. Original feasibility, convergence, and identification status are retained for every fit. The main configuration exposes each adaptation component as a separate option for ablation.
+
+\subsection{Reference and Target Alignment for External Methods}
+The frozen author-source manifest is \texttt{configs/external-baseline-author-sources-v1.json}; EMixed has its separate \texttt{configs/emixed-source-v1.json}. The evaluated source revisions include EMixed \texttt{739456c}, BayesPrism \texttt{1905205}, BLADE \texttt{56acec2}, RNA-Sieve \texttt{1b9def7}, MEAD \texttt{d66fa10}, and BLEND \texttt{4ffb1f3}. Full hashes, package versions, and wrapper contracts are stored in the manifests.
+
+EMixed uses its RNA branch. DWLS has pooled and mean-CPM reference configurations. BLEND has separate default and EM-MAP solver rows. The common-panel BayesPrism readout uses the recorded source-preserving expression transfer; its native filtered-panel output is retained separately in the evidence reports. Full pipelines include their required R or Python initialization and preprocessing. CIBERSORT's licensed author script was unavailable; MuSiC and MuSiC2 are methodological context in this article. MEAD's donor-weighted configuration is evaluated on the biological tasks, which provide the required actual donor structure \citep{mead}. The archived BLADE biological readout and additional method statuses remain in the comparison report. The accuracy table in the main article contains methods with complete common-target results on all four tasks.
+
+\section{Pretrained Representation Readouts}
+Frozen State and Geneformer embeddings use the recorded training-only readout selection and calibration. State LoRA rows retain the finite adaptation search, including its 37 candidates, 1024 training pseudomixtures, and inner selection where charged by the original pipeline. Geneformer pseudomixture readouts retain the recorded reference-only generation and training procedure. Concat rows concatenate the recorded representation views. Checkpoint-specific readouts are separate experiments, and the same specified checkpoint/readout is used across each row of Table~\ref{tab:fm}.
+
+\begin{table}[!htbp]
+\caption{Complete evaluated State/Geneformer readout matrix: macro RMSE.}\label{tab:fm}
+\centering\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Checkpoint/readout & Kang & Baron & CellBench & GSE220605\\\midrule
+State 600M, frozen & .149309 & .149039 & .084603 & .027975\\
+State 100M, frozen & .131972 & .124950 & .091688 & .031672\\
+State 600M, LoRA & .171074 & .165925 & .120557 & .027532\\
+State 100M, LoRA & .146158 & .143509 & .097121 & .032815\\
+Geneformer V1, selected frozen & .123210 & .201598 & .160205 & .134907\\
+Geneformer V1, concat frozen & .126008 & .206698 & .155973 & .134907\\
+Geneformer V1, selected pseudomixture & .109676 & .139499 & .151807 & .101543\\
+Geneformer V1, concat pseudomixture & .108460 & .111927 & .142572 & .090912\\
+Geneformer cancer 104M, frozen & .108288 & .115474 & .135686 & .028542\\
+Geneformer cancer 104M, concat frozen & .103743 & .111899 & .134761 & .027582\\
+Geneformer cancer 104M, pseudomixture & .079102 & .079871 & .103347 & .039430\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Program Learning and Capacity}
+Table~\ref{tab:capacity} gives the complete capacity grid and the five-seed random-group summary. The main setting remains $M=4$. A capacity setting receives an aggregate score when all required original folds qualify. CellBench at $M=8$ and $M=16$ is reported by qualified-fold coverage. Five random partitions preserve the learned sizes in every original fold. Their median and range summarize algorithmic controls within the fixed datasets.
+
+\begin{table}[!htbp]
+\caption{Program capacity and group-size-matched random controls. NA entries include their actual qualified-fold count.}\label{tab:capacity}
+\centering\small
+\begin{tabular}{lrrrr}\toprule
+Programs/setting & Kang & Baron & CellBench & GSE220605\\\midrule
+$M=1$ & .073126 & .025363 & .077744 & .017652\\
+$M=2$ & .034875 & .022972 & .078421 & .016592\\
+$M=4$ & .037293 & .021210 & .079434 & .016163\\
+$M=8$ & .037653 & .022991 & NA (5/8) & .014283\\
+$M=16$ & .036757 & .022022 & NA (4/8) & .014620\\\midrule
+Random median & .073481 & .024073 & .077699 & .017654\\
+Random minimum & .073087 & .023378 & .077567 & .017602\\
+Random maximum & .077466 & .026280 & .077748 & .017672\\
+\bottomrule\end{tabular}
+\end{table}
+
+The source-prediction calculation uses 32 validation directions in Kang and eight in Baron. Both directions from a cell split retain the same biological source identity. The main source summary is RNA-weighted NLL/read. Per-type-equal weighting and source-partition agreement are preserved in the diagnostic reports. Programs are refitted on each permitted source half, and the original query donor remains fully excluded.
+
+\section{Functional Evidence and State-Mixture Design}
+Reactome contains 2874 terms in the frozen resource; the KEGG snapshot contains 320. The resource manifests record complete content hashes and acquisition provenance. The dual-database correction family has 21,008 eligible tests across the 20 original cases. Ordinary enrichment and matched-null values are adjusted within each case over all eligible program--term--database combinations. The separate three-bank GO analysis uses its own 86,900-test family and has ordinary support in all 20 cases and matched support in 14. Both analyses retain all tested terms and all cases.
+
+The displayed first case is donor 101 under control, selected by original input order. Its four groups contain 245, 78, 406, and 5 panel genes. Figure~3 displays the measured source-allocation values and a fixed-ranked enrichment subset. Other original program tables and figures remain available in the source evidence reports.
+
+The measured-state experiment has eight independent donors. Each donor contributes five state levels and five noise realizations. Measured control/stimulated type profiles are generated from one fixed disjoint cell half. Type-level total RNA quotas remain fixed at every state level; only the stimulated-state RNA share within a type changes. The generator uses measured profiles, donor/type identities, and the recorded quotas. The original six-method predictions were replayed exactly before adding both BLEND solver configurations. All 40 method--state points are complete.
+
+\begin{table}[!htbp]
+\caption{Complete state-mixture RMSE curves. $\rho$ is the stimulated-state RNA share within each cell type.}\label{tab:state}
+\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Method & $\rho=0$ & .25 & .50 & .75 & 1.00\\\midrule
+Free multi-reference & .076762 & .105815 & .137531 & .166156 & .188886\\
+\method & .035079 & .071058 & .120931 & .163365 & .197549\\
+Random groups, $M=4$ & .076359 & .107864 & .143643 & .177320 & .205259\\
+EMixed-RNA & .048656 & .102025 & .148744 & .183440 & .210787\\
+DWLS pooled & .040651 & .101223 & .141558 & .187214 & .219959\\
+RNA-Sieve & .032529 & .097587 & .164395 & .213408 & .252848\\
+BLEND default & .076432 & .100543 & .133774 & .163774 & .195122\\
+BLEND EM-MAP & .076675 & .100929 & .133648 & .163916 & .195351\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Integrated state-mixture summaries over $0\leq\rho\leq1$, using trapezoidal integration at the five measured levels.}\label{tab:areas}
+\centering\small
+\begin{tabular}{lrrr}\toprule
+Method & MSE area & Excess-MSE area & $\ell_1$ drift area\\\midrule
+\method & .01662241 & .01539191 & .49913866\\
+EMixed-RNA & .02239593 & .02002851 & .58422173\\
+DWLS pooled & .02258785 & .02093536 & .55061033\\
+RNA-Sieve & .02864678 & .02758865 & .67022829\\
+Free multi-reference & .01962614 & .01373373 & .44544791\\
+Random groups, $M=4$ & .02192280 & .01609216 & .47836269\\
+BLEND default & .01919588 & .01335406 & .45568453\\
+BLEND EM-MAP & .01923442 & .01335537 & .45557698\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Whole-Reference Deletion and Paired Sensitivity}
+Let $R_m^{(-d)}$ denote macro RMSE after removing reference identity $d$ and refitting method $m$. The fixed-query estimand keeps the original queries and macro weights; the changing-cohort estimand additionally removes the queries of donor $d$ and renormalizes the original remaining weights. The reported effect is $R_{\mathrm{CSPA}}^{(-d)}-R_b^{(-d)}$ against comparator $b$. Table~\ref{tab:deletion} gives the complete range over available identities. The fixed-query analysis was specified after the first cohort-deletion results; both analyses use full reference/program refits. The ranges describe the enumerated finite cohort.
+
+\begin{table}[!htbp]
+\caption{Complete whole-reference deletion ranges of paired RMSE differences. Negative values favor \method. Each Kang range uses all eight deletions; each Baron range uses all four.}\label{tab:deletion}
+\centering\footnotesize
+\begin{tabular}{llrr}\toprule
+Dataset & Comparator & Fixed queries & Changing cohort\\\midrule
+Kang & EMixed-RNA & [$-.050586,-.013483$] & [$-.056635,-.008856$]\\
+Baron & EMixed-RNA & [$-.005095,-.000481$] & [$-.004773,+.001835$]\\
+Kang & BLEND default & [$-.048427,-.023226$] & [$-.052607,-.005689$]\\
+Baron & BLEND default & [$-.001050,+.000754$] & [$-.000768,+.003109$]\\
+Kang & BLEND EM-MAP & [$-.048689,-.023210$] & [$-.052986,-.005479$]\\
+Baron & BLEND EM-MAP & [$-.000966,+.000748$] & [$-.000751,+.003134$]\\
+\bottomrule\end{tabular}
+\end{table}
+
+For the common-target BayesPrism comparison, original paired macro RMSE differences on Kang, Baron, CellBench, and GSE220605 are $-.017700$, $-.026414$, $+.008059$, and $-.001169$. The corresponding fixed-prediction weight-sensitivity quantile ranges are $[-.025137,-.008036]$, $[-.038946,-.019027]$, $[+.003221,+.014566]$, and $[-.006712,+.004519]$. These retain the original donor or mixture-level grouping and reference reuse. Cohort-deletion, fixed-query deletion, and weight-sensitivity summaries are separate estimands. Technical repetitions and overlapping folds retain their original hierarchy.
+
+\section{Full Computational-Cost Ledger}
+The timing ledger contains 264 scheduled blocks across 22 pipelines and two workloads. Of these, 258 blocks were accepted, giving 43 complete method--workload groups out of 44. EPIC-variance on Kang has a censored incomplete group. The original 20-method batch and the later BayesPrism/BLEND-EMMAP batch retain their recorded batch identities. The compute node had AMD EPYC 7K62 CPUs and driver 580.178.04; the allocation provided 12 CPUs, 48 GiB memory, and one RTX 5090. BLAS thread count was one. The two workloads use 13,238 Kang reference cells from seven other donors and 5505 Baron reference cells from three other donors.
+
+Cold-process measurements include reference fitting and startup without an explicit filesystem-cache flush. Resident throughput uses the sum of all five charged query stages. Peak CPU memory is sampled process-tree RSS; GPU values are measured peak allocated memory where available. The single-query RMSE column records the timed fold's original target. The four-task macro errors are given in the main accuracy table.
+
+\input{tables/efficiency-kang.tex}
+\input{tables/efficiency-baron.tex}
+
+\section{Evidence and Reproduction Index}
+The source repository contains the fixed main configuration, all optional model settings, original evaluation roles, source-code manifests, and scientific result reports. The English manuscript folder provides \texttt{claim-evidence.md}, a compact \texttt{evidence.json} for displayed aggregate values, and \texttt{reference-verification.json}. The plotting/build interface is \texttt{scripts/manuscript/}. Figure generation reads the adopted evidence and frozen annotation tables; it leaves fitted estimators unchanged. The original scientific outputs retain their producer manifests and SHA-256 identities. Generated PDFs, SVGs, build logs, and result archives are kept outside ordinary source commits.
+
+\reftitle{References}\bibliography{references}
+\end{document}

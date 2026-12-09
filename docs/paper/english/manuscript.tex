@@ -1,0 +1,308 @@
+% Prepared with the unmodified MDPI ACS template supplied with this project.
+\documentclass[journal,article,submit,moreauthors]{Definitions/mdpi}
+\firstpage{1}
+\makeatletter\setcounter{page}{\@firstpage}\makeatother
+\pubvolume{1}\issuenum{1}\articlenumber{0}
+\pubyear{2026}\copyrightyear{2026}
+\datereceived{ }\daterevised{ }\dateaccepted{ }\datepublished{ }
+\newcommand{\method}{CSPA}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\simplex}{\Delta}
+\providecommand{\figurestyle}{nature}
+\graphicspath{{figures/\figurestyle/}}
+\setcounter{topnumber}{2}\setcounter{bottomnumber}{1}\setcounter{totalnumber}{2}
+\renewcommand{\topfraction}{0.88}\renewcommand{\bottomfraction}{0.65}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.78}
+\Title{Count-Supported Program Adaptation for Multi-Reference RNA Deconvolution}
+\Author{Author Information Pending}
+\AuthorNames{Author Information Pending}
+\address{Author affiliations to be supplied by the authors.}
+\corres{Corresponding author details to be supplied by the authors.}
+\abstract{Bulk transcriptomes combine variation in cell-type RNA contributions with variation in expression within cell types. Multi-subject single-cell references provide examples of this variability, together with unequal counting support across genes and sources. We introduce count-supported program adaptation (\method), which uses reference counts to learn a compact structure for expression adaptation. A conditional multinomial mixture learns gene programs by maximum a posteriori expectation--maximization; a subsequent conditional bulk likelihood profiles program-level amplitudes while retaining within-program composition information. An explicit yield correction recovers RNA contributions after adaptation. Across four fixed benchmarks, \method\ achieved lower macro root mean squared error than EMixed-RNA, RNA-Sieve, BLEND-EMMAP, and BayesPrism on three benchmarks each, and both DWLS configurations on all four. Source-split prediction, matched random-group controls, and functional enrichment support the learned grouping. In an eight-donor state-mixture experiment with fixed type-level RNA contributions, \method\ reduced integrated error and composition drift relative to EMixed-RNA, DWLS, and RNA-Sieve. Whole-reference deletion preserved its advantage over EMixed-RNA in both biological datasets. Cold-start analysis required less than one second on two representative workloads. These results establish count-supported program adaptation as an efficient statistical approach to quantitative RNA deconvolution.}
+\keyword{RNA deconvolution; reference heterogeneity; conditional likelihood; expectation--maximization; gene expression programs; single-cell RNA sequencing}
+
+\begin{document}
+
+\section{Introduction}
+Bulk RNA sequencing remains a practical way to study tissue-level transcription across large cohorts. Its biological interpretation depends on resolving the cellular sources of the measured RNA: an increase in an immune-associated transcript can arise from a larger immune-cell RNA contribution, altered expression within existing cells, or both. Reference-based deconvolution connects bulk measurements to cell-type profiles obtained from sorted cells or single-cell RNA sequencing, enabling composition analysis in studies with extensive bulk data \citep{review,cibersort,epic,cibersortx}. The quality of that connection depends on how a method represents variation between the reference and the sample being analyzed.
+
+Single-cell references contain several forms of useful information. Cell-type means describe identity; differences across subjects describe reference heterogeneity; and observed counts quantify measurement support. MuSiC established the value of multi-subject information by emphasizing genes with consistent expression across subjects and cells \citep{music}. DWLS adapts regression weights to improve composition estimation \citep{dwls}. SCDC combines multiple single-cell references, while Bisque learns transformations between bulk and single-cell expression \citep{scdc,bisque}. These approaches show that reference construction and weighting are central components of quantitative inference. Benchmarking studies further identify preprocessing, reference selection, and the definition of the target fraction as major determinants of performance \citep{benchmark,sturm,squid}.
+
+Deep learning deconvolution also learns composition predictors from reference-derived mixtures, as illustrated by Scaden \citep{scaden}.
+
+Expression adaptation provides another way to use heterogeneous references. BayesPrism jointly infers cell-type contributions and expression, BLADE places a hierarchical log-normal model on cell-type expression, and BLEND constructs sample-specific references within the convex hulls of available profiles \citep{bayesprism,blade,blend}. MuSiC2 addresses multi-condition reference mismatch by identifying stable genes \citep{music2}. Probabilistic count allocation, as used by EMixed, also supplies a direct connection between observed RNA and latent cellular sources \citep{emixed}. Together, these studies motivate a more specific question: \emph{at what resolution should expression be allowed to adapt, and how can the reference data determine that resolution?}
+
+This question matters because adaptation changes the information used to estimate composition. A fixed profile attributes every unexplained expression shift to mixture coefficients or residual error. At the opposite extreme, freely adjusting every gene can absorb the same contrasts that identify the mixture. A useful intermediate representation should allow expression mass to move across a small number of gene groups while preserving informative contrasts within those groups. Gene-expression programs provide a biological precedent for low-dimensional organization: matrix factorization and single-cell program discovery distinguish coordinated activity from cell identity \citep{nmf,cnmf}. For deconvolution, the relevant groups are those that define a useful resolution of reference adaptation.
+
+Counting support supplies a principled way to learn these groups. Equal fold changes can have very different evidential support: changes from one to two and from one hundred to two hundred observed molecules have the same ratio but different precision. Molecular counting and models of single-cell technical noise make this distinction explicit \citep{umi,hvg}; RNA-seq count models similarly separate expression strength from sampling variability \citep{edger,deseq2}. Conditioning on each gene's total within a cell type isolates its distribution across reference sources. Grouping these conditional distributions retains count support while separating the comparison from overall gene abundance.
+
+Here, we introduce count-supported program adaptation (\method), a two-stage method for multi-reference RNA deconvolution. The first stage learns a small gene partition from source-conditional counts using maximum a posteriori expectation--maximization (MAP-EM). The second stage uses this partition to define program-level expression amplitudes in a bulk mixture model. Profiling the amplitudes yields a conditional likelihood that estimates composition from within-program expression patterns. A final yield transformation converts internal mixture coordinates into the RNA contributions actually produced by the adapted model. The contribution is a count-informed adaptation structure with a matched inference target and a direct empirical evaluation of its components.
+
+We evaluate a single four-program setting across two donor-held-out single-cell aggregation datasets and two experimentally defined mixture benchmarks. We then connect its quantitative performance to source-split prediction, random-group controls, functional annotation, a measured-state mixture experiment, whole-reference deletion, and end-to-end computational cost. This sequence links the motivating statistical problem to the learned structure, the resulting estimates, and their biological use.
+
+\section{Materials and Methods}
+\subsection{Notation, Reference Units, and the Target Quantity}
+Let $g=1,\ldots,G$ index genes, $k=1,\ldots,K$ index cell types, and $d=1,\ldots,D_k$ index actual reference sources for type $k$. Sources are donor-specific cell aggregates in the biological datasets and original purified libraries in the technical mixture datasets. Their observed counts are $X_{gkd}$, with exposure $E_{kd}=\sum_g X_{gkd}$ and type-specific gene total $T_{gk}=\sum_d X_{gkd}$. Every source retains its identity throughout fitting and evaluation.
+
+For one bulk query, $y_g$ denotes observed expression, $N=\sum_g y_g$, and $f_g=y_g/N$. A reference component $c$ corresponds to one type--source pair; $k(c)$ denotes its type. The positive, gene-normalized reference profile is $\phi_{gc}$, with $\sum_g\phi_{gc}=1$. The primary model output is the fraction $q_k$ of query RNA attributable to type $k$ on the evaluated gene panel. If $\theta_k$ denotes a cell-number fraction and $r_k$ the corresponding per-cell RNA yield, then
+\begin{equation}
+q_k=\frac{r_k\theta_k}{\sum_jr_j\theta_j}.
+\label{eq:target}
+\end{equation}
+This relationship follows the molecule-based interpretation used in multi-subject deconvolution \citep{music}. Technical benchmarks retain their original nominal mixture targets and use the original training-only yield calibration to map RNA contributions to those targets. Biological aggregate tasks are evaluated directly on panel-RNA contributions.
+
+\subsection{Learning Programs from Conditional Source Counts}
+We define a program as a statistical group of genes with similar source-allocation patterns. Gene $g$ has latent membership $z_g\in\{1,\ldots,M\}$, with $z_g\sim\mathrm{Categorical}(\boldsymbol\omega)$. Conditional on $T_{gk}$,
+\begin{equation}
+X_{gk\cdot}\mid T_{gk},z_g=m
+\sim\mathrm{Multinomial}(T_{gk},\boldsymbol\pi_{mk}),
+\qquad \sum_d\pi_{mkd}=1.
+\label{eq:source}
+\end{equation}
+The membership $z_g$ is shared across types, while $\boldsymbol\pi_{mk}$ varies with type. Thus, the same gene group can exhibit different source patterns in different cell types. In a Poisson working representation, $X_{gkd}$ has mean $E_{kd}\alpha_{gk}\exp(\beta_{z_g,k,d})$; conditioning on $T_{gk}$ removes $\alpha_{gk}$ and gives Equation~\eqref{eq:source}, with $\pi_{mkd}\propto E_{kd}\exp(\beta_{mkd})$.
+
+Let $b_{kd}=E_{kd}/\sum_e E_{ke}$. We use exposure-centered priors $\boldsymbol\pi_{mk}\sim\mathrm{Dirichlet}(1+\tau\boldsymbol b_k)$ and $\boldsymbol\omega\sim\mathrm{Dirichlet}(1+\eta/M)$. Omitting constants, the source log-posterior is
+\begin{equation}
+\begin{split}
+\ell_{\mathrm{src}}={}&\sum_g\log\left[\sum_m\omega_m
+\exp\!\left\{\sum_{k,d}X_{gkd}\log\pi_{mkd}\right\}\right]\\
+&+\tau\sum_{m,k,d}b_{kd}\log\pi_{mkd}
++\frac{\eta}{M}\sum_m\log\omega_m.
+\end{split}
+\label{eq:map}
+\end{equation}
+The E-step calculates posterior memberships
+\begin{equation}
+R_{gm}=\frac{\omega_m\exp\{\sum_{kd}X_{gkd}\log\pi_{mkd}\}}
+{\sum_l\omega_l\exp\{\sum_{kd}X_{gkd}\log\pi_{lkd}\}},
+\label{eq:estep}
+\end{equation}
+and the M-step updates
+\begin{equation}
+\pi_{mkd}^{\mathrm{new}}=
+\frac{\sum_gR_{gm}X_{gkd}+\tau b_{kd}}{\sum_gR_{gm}T_{gk}+\tau},
+\qquad
+\omega_m^{\mathrm{new}}=\frac{\sum_gR_{gm}+\eta/M}{G+\eta}.
+\label{eq:mstep}
+\end{equation}
+These are standard MAP-EM updates for the specified finite mixture \citep{em}. Count support enters directly through the conditional allocation score, while the prior provides finite support around the actual exposure pattern. Programs are learned exclusively from the training reference.
+
+The main configuration uses $M=4$ and $\tau=\eta=1$. Initializations comprise the existing common-log partition, type-specific-log partition, and an identity-seeded balanced random partition. We retain the eligible converged solution with the largest source log-posterior. The iteration limit is 2000; objective and parameter tolerances are $10^{-11}$ and $10^{-8}$. Hard memberships $\hat z_g=\arg\max_mR_{gm}$ define the downstream partition. Empty hard programs are recorded as ineligible. Fractional transcript estimates in the GSE220605 input are fitted using the same count-weighted working objective; this preserves the quantified-input scale used by transcript estimation methods such as RSEM \citep{rsem}.
+
+\subsection{Conditional Bulk Inference with Program-Level Adaptation}
+Let $\boldsymbol u$ be nonnegative reference-component coordinates summing to one. Define
+\begin{equation}
+\mu_g(\boldsymbol u)=\sum_c\phi_{gc}u_c,\quad
+B_{mc}=\sum_{g:\hat z_g=m}\phi_{gc},\quad
+b_m(\boldsymbol u)=\sum_cB_{mc}u_c,\quad
+F_m=\sum_{g:\hat z_g=m}f_g.
+\label{eq:mass}
+\end{equation}
+We use the low-dimensional working model
+\begin{equation}
+\boldsymbol y\sim\mathrm{Multinomial}(N,\boldsymbol p),\qquad
+p_g=a_{\hat z_g}\mu_g(\boldsymbol u),\qquad
+\sum_ma_mb_m(\boldsymbol u)=1.
+\label{eq:bulk}
+\end{equation}
+Here $a_m$ represents a program-level multiplicative change shared by the reference components. The partition determines which gene totals can adapt together. The type-specific expression patterns within a program continue to identify mixture coordinates.
+
+For fixed $\boldsymbol u$, the likelihood-maximizing amplitude is
+\begin{equation}
+\hat a_m=\frac{F_m}{b_m(\boldsymbol u)}.
+\label{eq:amplitude}
+\end{equation}
+Substitution gives the objective
+\begin{equation}
+\hat{\boldsymbol u}=\arg\min_{\boldsymbol u\in\simplex}
+\left[-\sum_gf_g\log\mu_g(\boldsymbol u)
++\sum_mF_m\log b_m(\boldsymbol u)\right].
+\label{eq:conditional}
+\end{equation}
+Equivalently, Equation~\eqref{eq:conditional} fits within-program expression conditional on the observed program totals. This connects the adaptation structure to classical treatment of nuisance parameters by conditioning and profiling \citep{coxreid}. When $M=1$, the objective reduces to the ordinary multinomial mixture with the same reference components. Increasing $M$ allocates additional expression freedom, making program count an adaptation-capacity parameter.
+
+We optimize Equation~\eqref{eq:conditional} with SLSQP using three fixed starts, a 2000-iteration limit, and objective tolerance $10^{-14}$. Accepted fits pass feasibility, stationarity, and local type-RNA identification checks. The source MAP-EM and the conditional bulk optimization are separate stages. Supplementary Methods derive the likelihood, the analytic gradient, and the relationship between reference coordinates and RNA output.
+
+\subsection{Recovering RNA Contributions after Adaptation}
+Program adaptation changes the total RNA yield of each reference component. Its adapted yield is $Z_c=\sum_m\hat a_mB_{mc}$, and its RNA contribution is $v_c=u_cZ_c$. The reported type-level contribution is therefore
+\begin{equation}
+q_k=\sum_{c:k(c)=k}u_cZ_c,\qquad
+\sum_kq_k=1.
+\label{eq:readout}
+\end{equation}
+This transformation makes the estimated fraction agree with the RNA generated by Equation~\eqref{eq:bulk}. For calibrated technical tasks, the original training-only mapping is $\hat p_k\propto q_k/\gamma_k$, with $\boldsymbol\gamma$ fitted using the designated calibration samples. The test mixture labels remain reserved for evaluation.
+
+\subsection{Datasets and Evaluation Design}
+Four existing benchmarks were retained throughout development (Table~\ref{tab:data}). In Kang \citep{kang}, we evaluated observed cell aggregates from eight donors under control and interferon-stimulated conditions. Each query used other donors from the same condition; the complete query donor was excluded from the reference in both conditions. In Baron \citep{baron}, we used four human pancreatic donors with leave-one-donor-out references. Each biological task retained its six-type panel and its original RNA-contribution truth. These designs evaluate donor transfer within the original condition definitions.
+
+CellBench provides controlled cell and RNA admixtures \citep{cellbench}. GSE220605 contains six known cell-line compositions, with three bulk libraries per recipe and six constituent lines \citep{squid}. We retained the original eight CellBench folds and six GSE220605 folds, including their purified-reference, calibration, and evaluation roles. Technical replicates remain nested within their mixture recipe. The same evaluated gene panel, target definition, and information budget apply to the compared methods within each task.
+
+\begin{table}[!htbp]
+\caption{Evaluation tasks and their original units. Biological aggregates use panel-RNA truth; controlled mixtures retain the original nominal target with training-only calibration.}\label{tab:data}
+\centering\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Dataset & Evaluation units & Reference and query design\\
+\midrule
+Kang & 8 donors; 16 donor--condition pools & Six cell types; whole-query-donor exclusion; condition-matched references.\\
+Baron & 4 donors; 4 pools & Six pancreatic cell types; whole-query-donor exclusion.\\
+CellBench & 8 original folds & Controlled admixtures; original purified-reference and calibration roles.\\
+GSE220605 & 6 mixture recipes & Six cell lines; three libraries per recipe; original training and evaluation roles.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For each original evaluation unit $i$, we calculate $e_i=\sqrt{K^{-1}\sum_k(\hat p_{ik}-p_{ik})^2}$, using $q$ in place of $p$ for panel-RNA tasks. Dataset summaries retain the original macro average of these unit errors and original weights. Independent units for sensitivity analysis are donors in the biological tasks and mixture-level groups in the technical tasks. This preserves the sampling hierarchy emphasized in single-cell statistical studies \citep{pseudorep,bestde}.
+
+\subsection{Comparators, Ablations, and Reference Prediction}
+The main statistical comparison includes author implementations of EMixed-RNA, pooled and mean-CPM DWLS, RNA-Sieve, BLEND's default and EM-MAP solvers, and BayesPrism \citep{emixed,dwls,rnasieve,blend,bayesprism}. Expression-recovery methods are evaluated using their documented transfer to the common original-panel RNA target. BayesPrism and BLEND retain their full pipelines in both accuracy and timing comparisons. Source commits and settings are recorded in the supplementary material and the versioned external-method manifest.
+
+We also evaluate fixed-budget readouts of pretrained State and Geneformer representations \citep{state,geneformer}. These comprise frozen embeddings, the recorded limited LoRA search for State, and pseudomixture-trained readouts for Geneformer. The complete checkpoint/readout matrix is provided in Supplementary Table~S1. These experiments connect the task to recent transcriptomic representation models, including scGPT and scFoundation \citep{scgpt,scfoundation}, while preserving each recorded adaptation budget. Additional evaluated statistical methods and their input requirements are documented in the supplementary material, including MEAD \citep{mead}.
+
+To isolate program learning, we replace the count-derived partition by common-log groups, type-specific-log groups, and five random partitions preserving the learned group sizes. Bulk inference is held fixed. A capacity experiment uses $M\in\{1,2,4,8,16\}$. Source prediction fits groups on one disjoint cell half and evaluates source-allocation negative log-likelihood per held-out RNA unit on the other, in both directions, using the original donor exclusions.
+
+\subsection{Functional Annotation and Measured-State Mixtures}
+We annotate the original 20 biological cases with frozen human Reactome and KEGG gene sets \citep{reactome,kegg}. The KEGG resource is the explicitly identified Enrichr \texttt{KEGG\_2021\_Human} snapshot \citep{enrichr}. Annotation backgrounds are restricted to the original panel, observed reference support, unique symbols, and database-mappable genes. Each case jointly tests all eligible program--term pairs across the two databases. Hypergeometric over-representation and 1000 expression/detection-stratified label permutations are corrected separately by the Benjamini--Hochberg procedure \citep{bh}. Strata preserve each program's gene count while controlling for reference expression and source detection. The analysis follows the gene-set interpretation principle of relating a learned expression structure to functional knowledge \citep{gsea}; it uses reference-derived groups throughout. A separate GO/Reactome/KEGG annotation analysis is available with its own correction family \citep{go}.
+
+For the state-mixture experiment, each original Kang donor--type--condition set is divided by fixed cell-identity hashing into disjoint halves. Measured profiles from one half generate queries; the other half is reserved for response description. Within each cell type, the stimulated-state RNA share is $\rho\in\{0,0.25,0.5,0.75,1\}$. Integer RNA quotas fix each type's total contribution as $\rho$ changes. Eight donors, five state levels, and five noise seeds yield 200 queries. Every query donor remains excluded from all training references, and query generation uses the observed state profiles. We summarize the trapezoidal area of mean squared error, its increment over each method's own $\rho=0$ baseline, and $\ell_1$ drift in estimated composition from that baseline. Seeds remain repeated measurements within donors.
+
+\subsection{Reference Sensitivity and Computational Cost}
+Whole-reference deletion reruns reference construction, program learning, and bulk fitting after removing each original reference identity. The fixed-query analysis keeps all original queries, truth, and weights. A companion cohort-deletion analysis also removes the deleted donor's queries. We enumerate the complete finite set of deletions and report paired differences. Fixed-prediction weight sensitivity for strong comparators is summarized separately. This distinguishes sensitivity to the available reference cohort from uncertainty attached to a new biological population.
+
+Efficiency measurements use the original first Kang control fold and first Baron fold, containing 734 and 500 evaluated genes, respectively. Each method has five fresh cold processes and five queries in a resident warm block. Charged stages include the complete reference fit, required raw input initialization, runtime startup, and the recorded search or adaptation budget. Twenty-two pipelines were measured in two batches on the same 12-CPU, 48-GiB allocation configuration with one RTX 5090 and one BLAS thread. Acquisition, queueing, and model pretraining are outside the inference workload. Warm throughput equals five divided by the sum of the five charged query times. Timing tables provide cold latency, warm latency, peak process-tree memory, and throughput. Statistical computation uses NumPy and SciPy, and figures use Matplotlib \citep{numpy,scipy,matplotlib}. Existing accelerated mixture solvers retain their author dependencies, including SQUAREM where used \citep{squarem}.
+
+\section{Results}
+\subsection{A Count-Informed Structure Connects Reference Variation to Bulk Adaptation}
+\method\ uses reference heterogeneity twice, at complementary levels (Figure~\ref{fig:overview}). First, conditional source counts identify gene groups supported by the available measurements. Second, those groups determine which expression totals may adapt during bulk inference. The within-group contrasts supply the composition signal, and the fitted group totals supply the adapted RNA yields. This design makes the learned partition an explicit part of the inference problem: changing a partition changes the contrasts retained by Equation~\eqref{eq:conditional}.
+
+The distinction between mixture coordinates and reported RNA contributions is particularly useful when a program changes its share of the query transcriptome. Equation~\eqref{eq:readout} accounts for that change component by component. Thus, the adaptation model and the evaluation target use the same RNA accounting.
+
+\begin{figure}[!htbp]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering\includegraphics[width=\linewidth]{figure1-overview.pdf}
+\caption{Count-supported program adaptation. (\textbf{a}) Actual donor- or library-specific counts retain cell-type labels and source exposure. (\textbf{b}) Conditional MAP-EM learns a gene partition and type-specific source allocations from the training reference. (\textbf{c}) In the bulk model, group-level amplitudes adapt expression mass, while within-group profiles identify mixture coordinates. (\textbf{d}) Component-specific adapted yields transform the fitted coordinates into type-level RNA contributions. Reference and query matrices are schematic; the mathematical operations correspond to Equations~\eqref{eq:source}--\eqref{eq:readout}.}\label{fig:overview}
+\end{adjustwidth}
+\end{figure}
+
+\subsection{Accurate Quantification across Biological and Controlled Mixtures}
+The fixed four-program method achieved macro RMSEs of 0.037293, 0.021210, 0.079434, and 0.016163 on Kang, Baron, CellBench, and GSE220605, respectively (Table~\ref{tab:main}; Figure~\ref{fig:accuracy}a). Relative to EMixed-RNA, the reductions were 39.5\% on Kang, 27.5\% on Baron, and 19.1\% on GSE220605. Relative to BayesPrism, the corresponding reductions were 32.2\%, 55.5\%, and 6.7\%. Both DWLS configurations had higher macro RMSE on all four tasks. RNA-Sieve achieved the lowest Kang error, and BayesPrism achieved the lowest CellBench error among the methods in the main table. \method\ achieved the lowest errors on Baron and GSE220605.
+
+BLEND provides a close multi-reference comparison. \method\ had lower point error than its default solver on all four tasks and its EM-MAP solver on three. The two approaches share the use of multiple reference components; \method\ additionally learns which program totals to condition on during expression adaptation. The largest quantitative differences appear in the donor-transfer and six-line mixture tasks, linking the modeling choice to practical reference variation.
+
+\begin{table}[!htbp]
+\caption{Macro RMSE on the original four tasks. The same \method\ setting ($M=4$) is used throughout. Bold indicates the lowest value in each column among these methods. State and Geneformer rows use the specified frozen readouts; the full adaptation matrix appears in Supplementary Table~S1.}\label{tab:main}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & Kang & Baron & CellBench & GSE220605\\
+\midrule
+\method\ ($M=4$) & 0.037293 & \textbf{0.021210} & 0.079434 & \textbf{0.016163}\\
+EMixed-RNA & 0.061662 & 0.029246 & 0.076637 & 0.019980\\
+DWLS, pooled & 0.046473 & 0.036417 & 0.088251 & 0.039034\\
+DWLS, mean CPM & 0.050396 & 0.038058 & 0.089980 & 0.038877\\
+RNA-Sieve & \textbf{0.035725} & 0.042120 & 0.088677 & 0.025811\\
+BLEND, default & 0.073142 & 0.025772 & 0.082333 & 0.057858\\
+BLEND, EM-MAP & 0.073093 & 0.025664 & 0.079280 & 0.027311\\
+BayesPrism & 0.054993 & 0.047624 & \textbf{0.071374} & 0.017332\\
+State 600M, frozen & 0.149309 & 0.149039 & 0.084603 & 0.027975\\
+Geneformer cancer 104M, frozen & 0.108288 & 0.115474 & 0.135686 & 0.028542\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The representation-model experiments add a complementary task-specific comparison. \method\ had lower error than the evaluated State and Geneformer frozen, limited-LoRA, and pseudomixture readouts on all four tasks. These results place a compact count-based estimator alongside the recorded pretrained-model workflows under their stated information and adaptation budgets.
+
+\subsection{Reference Count Evidence Improves the Learned Adaptation Structure}
+The source-split experiment tests the first stage independently of bulk mixture labels. Count-supported groups achieved held-out allocation NLL per RNA unit of 1.780780 on Kang and 0.997932 on Baron (Figure~\ref{fig:accuracy}b). Corresponding common-log values were 1.782452 and 1.007106; type-specific-log values were 1.783120 and 1.007511; random-group values were 1.784181 and 1.021564. The single-group baseline yielded 1.784730 and 1.026094. The count-derived partition therefore retained source-allocation structure that generalized to disjoint cell measurements on the RNA-weighted prediction target.
+
+Holding the bulk estimator fixed further connects that structure to quantification. On Baron, replacing the common-log partition with the count-derived partition reduced macro RMSE from 0.024972 to 0.021210; on GSE220605 it reduced error from 0.017764 to 0.016163. Across five group-size-matched random seeds, the learned partition had lower error than every random partition on Kang, Baron, and GSE220605 (Figure~\ref{fig:accuracy}c). Their random-group median errors were 0.073481, 0.024073, and 0.017654, respectively. CellBench favored the random controls, identifying a task-specific effect of partition learning within the complete comparison.
+
+The capacity analysis shows how the partition controls adaptation freedom (Figure~\ref{fig:accuracy}d). Moving from $M=1$ to $M=4$ reduced errors from 0.073126 to 0.037293 on Kang, 0.025363 to 0.021210 on Baron, and 0.017652 to 0.016163 on GSE220605. Larger partitions yielded complete fits on the biological tasks and GSE220605, while CellBench qualification was 5/8 at $M=8$ and 4/8 at $M=16$. Four programs provided a common fully qualified configuration across the four datasets. All main comparisons retain that single setting.
+
+\begin{figure}[!htbp]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering\includegraphics[width=\linewidth]{figure2-accuracy.pdf}
+\caption{Quantification and the role of count-supported grouping. (\textbf{a}) Main-method RMSE relative to \method\ within each dataset; values below one favor the comparator. (\textbf{b}) Held-out source-allocation NLL per RNA unit for disjoint measurement halves. Differences are relative to the count-group NLL/read; directions retain the original source design. (\textbf{c}) Learned-group RMSE and five group-size-matched random controls. (\textbf{d}) Capacity experiment, with errors relative to each dataset's $M=1$ baseline. Incomplete CellBench settings are labeled by their qualified-fold counts. Points summarize the fixed development benchmarks.}\label{fig:accuracy}
+\end{adjustwidth}
+\end{figure}
+
+\subsection{Learned Programs Recover Interpretable Functional Structure}
+Functional annotation relates the statistical groups to biological expression organization (Figure~\ref{fig:biology}). The combined Reactome/KEGG analysis tested 21,008 program--term combinations across the 20 original biological cases. All 20 cases had a Benjamini--Hochberg-adjusted over-representation hit at $q\leq0.05$, and 16 cases contained a hit that also passed the expression/detection-matched null at the same threshold. The matched comparison accounts for the tendency of strongly expressed or widely detected genes to cluster together.
+
+In the first control case, the source-allocation heatmap shows how learned groups differ across actual donors and cell types. The accompanying enrichment matrix places translation, ribosome, and RNA-processing annotations within specific groups. KEGG ribosome enrichment passed both criteria in all eight control cases and seven stimulated cases. Chemokine signaling passed both criteria in three control and two stimulated cases. A pancreatic secretion annotation passed in the human3 Baron case. These recurring annotations connect the learned adaptation structure to biosynthetic, immune, and tissue-associated gene organization.
+
+Functional categories are learned after fitting from the fixed reference-derived groups. The program partition used for composition inference is therefore supported by an independent layer of biological annotation, with expression-matched controls and a panel-specific background.
+
+\begin{figure}[!htbp]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering\includegraphics[width=\linewidth]{figure3-biology.pdf}
+\caption{Functional organization of the learned reference groups. (\textbf{a}) Source allocation relative to RNA exposure, $\log_2(\pi_{mkd}/b_{kd})$, for the original first Kang control case. Columns retain actual donor identities within cell types; the color scale is clipped at $\pm2$. (\textbf{b}) Program--pathway enrichment for that case; dot color indicates ordinary adjusted enrichment strength and the overlaid mark identifies terms also passing expression/detection-matched adjustment. Terms are selected for display by the documented fixed ranking. (\textbf{c}) Coverage of ordinary and matched functional support across all 20 original cases. (\textbf{d}) Descriptive recurrence of selected KEGG annotations across the eight Kang donors per condition. Program labels are local to each fitted case.}\label{fig:biology}
+\end{adjustwidth}
+\end{figure}
+
+\subsection{Measured State Changes and Whole-Reference Sensitivity}
+We next fixed the true type-level RNA contributions and changed the fraction of RNA drawn from measured stimulated cells. This experiment targets the biological ambiguity motivating expression adaptation: a change in cellular expression state can move the bulk transcriptome even when its type-level RNA contributions remain fixed. All eight donors and all 200 generated queries were retained.
+
+Against EMixed-RNA, DWLS, and RNA-Sieve, \method\ had smaller integrated squared error, a smaller integrated error increment over its own zero-state baseline, and less integrated false composition drift (Figure~\ref{fig:mechanism}a,b). MSE areas were 0.016622 for \method, 0.022396 for EMixed-RNA, 0.022588 for DWLS, and 0.028647 for RNA-Sieve. Integrated $\ell_1$ drift was 0.499139, compared with 0.584222, 0.550610, and 0.670228, respectively. The reductions in drift were 14.6\%, 9.3\%, and 25.5\%. At full stimulated-state RNA share, RMSE was 0.197549 for \method, compared with 0.210787, 0.219959, and 0.252848 for the same comparators. The complete eight-method experiment is tabulated in the supporting information.
+
+Whole-reference deletion addresses a different concern: whether the reported advantage depends on one particular reference identity. With every original query and weight fixed, \method\ retained lower macro RMSE than EMixed-RNA under all eight Kang deletions and all four Baron deletions. Paired RMSE differences ranged from $-0.050586$ to $-0.013483$ in Kang and from $-0.005095$ to $-0.000481$ in Baron (Figure~\ref{fig:mechanism}c). These estimates come from full reference/program refits.
+
+The close multi-reference comparison was also stable within Kang. Relative to default BLEND, all eight fixed-query deletion differences favored \method, spanning $-0.048427$ to $-0.023226$; the EM-MAP range was $-0.048689$ to $-0.023210$. When deletion also changed the evaluated query cohort, the corresponding ranges remained favorable: $-0.052607$ to $-0.005689$ and $-0.052986$ to $-0.005479$ (Figure~\ref{fig:mechanism}d). The two deletion estimands jointly show that the Kang result persists across the complete set of available reference identities and the corresponding reduced cohorts. Supplementary tables enumerate the deletion ranges and strong-comparator weight sensitivities for both biological datasets.
+
+\begin{figure}[!htbp]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering\includegraphics[width=\linewidth]{figure4-state-sensitivity.pdf}
+\caption{Measured-state challenge and finite-reference sensitivity. (\textbf{a}) Composition RMSE as stimulated-state RNA share increases within each type; actual type-level RNA contributions are held fixed. (\textbf{b}) False $\ell_1$ composition drift from each method's zero-state estimate. The three named external comparators are shown alongside \method; Supplementary Table~S3 reports the full eight-method experiment. (\textbf{c}) Complete fixed-query reference-deletion RMSE ranges against EMixed-RNA for Kang and Baron. (\textbf{d}) Complete Kang deletion ranges against both BLEND solvers, under fixed-query and changing-cohort estimands. Horizontal bars show the enumerated minimum and maximum over actual reference identities; the dotted line marks zero paired difference.}\label{fig:mechanism}
+\end{adjustwidth}
+\end{figure}
+
+\subsection{Subsecond Cold Starts and Efficient Resident Queries}
+On the representative Kang and Baron workloads, \method\ required cold-start medians of 0.666 and 0.466~s and resident-query medians of 0.145 and 0.033~s (Figure~\ref{fig:efficiency}). Peak CPU resident memory was 120.16 and 95.14~MiB, and resident throughput was 6.90 and 29.99 queries/s. The method used CPU computation for both stages.
+
+Full-pipeline BayesPrism cold starts took 76.296 and 69.810~s on the same workloads; BLEND-EMMAP took 28.551 and 9.397~s. Relative to these measured cold starts, \method\ was 115--150 times faster than BayesPrism and 20--43 times faster than BLEND-EMMAP. The small reference-stage fit and analytic program-amplitude profile support repeated analysis with a resident reference. The full 22-pipeline timing and memory results, batch assignments, and same-query errors are provided in Supplementary Tables~S6 and S7. This cost profile complements the four-dataset accuracy evaluation and the repeated-reference analyses.
+
+\begin{figure}[!htbp]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering\includegraphics[width=\linewidth]{figure5-efficiency.pdf}
+\caption{Measured end-to-end computational cost on two representative original folds. (\textbf{a}) Cold-start latency including complete required reference fitting and runtime initialization. (\textbf{b}) Warm-query latency with the reference resident. (\textbf{c}) Peak process-tree CPU resident memory. (\textbf{d}) Resident throughput, calculated from all five charged warm-query stages. Symbols identify the Kang and Baron workloads. Values summarize repeated measurements in the recorded 12-CPU/48-GiB allocation with one BLAS thread; GPU methods additionally had one RTX 5090. The full 22-pipeline ledger is supplied in the supporting information.}\label{fig:efficiency}
+\end{adjustwidth}
+\end{figure}
+
+\section{Discussion}
+\method\ addresses a concrete design problem in reference-based RNA deconvolution: choosing the expression contrasts that remain informative when a reference is allowed to adapt. Multi-subject references provide empirical examples of variation, and their counts provide unequal support for those examples. Conditional source modeling combines these two pieces of information into a compact partition. Conditional bulk inference then uses that partition to separate adaptable group totals from the within-group patterns used for composition estimation. The yield-aware readout completes the connection to the RNA quantity being evaluated.
+
+This viewpoint complements several established strategies. MuSiC uses cross-subject consistency to weight genes; SCDC integrates references; Bisque and SQUID address the measurement relationship between platforms \citep{music,scdc,bisque,squid}. BayesPrism and BLADE infer expression together with composition, and BLEND individualizes the reference using multiple profiles \citep{bayesprism,blade,blend}. \method\ focuses on a different modeling resolution: a small, count-learned set of adaptable totals coupled to a within-group likelihood. Its distinctive empirical question is whether this structure improves inference relative to the same bulk estimator with alternative partitions and to external methods with their own adaptation mechanisms.
+
+The results answer that question at several levels. Source-split prediction evaluates reference structure directly, using disjoint molecular measurements. Matched random groups test the role of the learned partition while keeping adaptation capacity fixed. The capacity grid connects the number of programs to both quantitative error and fit qualification. The four fixed benchmarks establish the resulting accuracy under donor transfer and controlled mixtures. Functional annotation identifies repeated biosynthetic and immune gene organization, and the measured-state experiment tests the composition/state ambiguity using actual stimulated-cell profiles. Complete reference deletion then determines how the available identities influence the observed advantages. Each analysis addresses a separate step in the proposed inference chain.
+
+The functional findings are particularly informative for how programs should be used. A program here defines an adaptation unit learned from reference allocation patterns. Translation and ribosome annotations recur across the Kang folds, and expression/detection-matched controls support functional organization in 16 original cases. Such groups offer an interpretable way to regularize expression adaptation without requiring a pathway database during fitting. Their practical value is assessed through held-out allocation and composition prediction. This interpretation links program discovery to quantification while preserving the measured, panel-specific nature of the inferred RNA fractions.
+
+The same distinction clarifies model scope. The bulk likelihood uses a compact shared-amplitude approximation, whereas the source model permits type-specific source patterns. Its role is parsimonious statistical regularization for the evaluated inference task. Future extensions can place structured type-specific deviations around the learned programs, propagate soft membership uncertainty into the bulk stage, or select capacity using source prediction. The present implementation exposes these as separable modeling choices, which makes their effects directly testable through the existing ablation framework.
+
+The pretrained-model comparison also has a practical interpretation. Geneformer, State, scGPT, and scFoundation represent substantial progress in learned transcriptomic representations \citep{geneformer,state,scgpt,scfoundation}. Earlier integration and generative models similarly show the value of modeling cellular heterogeneity \citep{seurat,scvi}. Quantitative deconvolution places an additional demand on a representation: it must preserve calibrated mixture information on the relevant RNA scale. Our fixed-budget experiments show that a task-matched conditional count model can provide strong accuracy and low inference cost alongside the evaluated representation workflows. Further representation-based adaptation can be assessed within the same target and information-budget definitions.
+
+The current study uses four development benchmarks with original donor, condition, and technical-repeat hierarchies. Its uncertainty analyses describe the available cohorts through paired effects and complete reference deletions. The next translational evaluation is a locked external bulk cohort with orthogonal composition measurements, following the connection between quantitative validation and biological application established in prior deconvolution studies \citep{music,bayesprism}. Such an evaluation would extend the present count-informed inference framework to a new measured tissue setting.
+
+\section{Conclusions}
+Count-supported program adaptation uses multi-source reference counts to determine a compact structure for expression adjustment in RNA deconvolution. Source MAP-EM, conditional bulk inference, and adapted-yield RNA accounting form a coherent estimation pipeline. A fixed four-program configuration produced competitive accuracy across four benchmarks, interpretable functional organization, favorable measured-state comparisons against three established methods, stable reference-deletion advantages in the specified cohorts, and subsecond cold starts on two representative workloads. The resulting framework provides an efficient route from heterogeneous single-cell references to quantitative bulk RNA contributions.
+
+\supplementary{The accompanying supporting information contains likelihood derivations, implementation details, the complete pretrained-readout matrix, program-capacity and random-group results, all eight measured-state comparison curves, finite-reference sensitivity summaries, and the full efficiency ledger. Source code, versioned configurations, and evidence provenance are available at \url{https://github.com/Mingzhe-Xuan/em-bio}.}
+\authorcontributions{Author-specific CRediT roles will be completed by the authors before submission.}
+\funding{Funding information will be completed by the authors before submission.}
+\institutionalreview{This computational study reanalyzes publicly available datasets described in the cited original studies.}
+\informedconsent{This study uses previously published, publicly available data.}
+\dataavailability{The analyzed datasets are available from the original Kang, Baron, CellBench, and GSE220605 resources cited in this article. Code, evaluation configurations, source manifests, and result reports are available at \url{https://github.com/Mingzhe-Xuan/em-bio}. The manuscript source includes a claim-to-evidence index and verified bibliographic records.}
+\conflictsofinterest{The authors will complete the conflict-of-interest declaration before submission.}
+\abbreviations{Abbreviations}{%
+\noindent\begin{tabular}{@{}ll}
+\method & Count-supported program adaptation\\
+EM & Expectation--maximization\\
+MAP & Maximum a posteriori\\
+NLL & Negative log-likelihood\\
+RMSE & Root mean squared error\\
+RNA & Ribonucleic acid\\
+UMI & Unique molecular identifier
+\end{tabular}}
+\reftitle{References}
+\bibliography{references}
+\end{document}

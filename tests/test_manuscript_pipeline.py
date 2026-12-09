@@ -1,0 +1,56 @@
+"""Synthetic software checks; production figures are rendered only in Slurm."""
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+def module(name):
+    spec=importlib.util.spec_from_file_location(name,ROOT/'scripts/manuscript'/f'{name}.py')
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+
+class ManuscriptPipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.render=module('render');self.build=module('build')
+        # Only tiny synthetic validation structures are processed locally.
+        self.e={'schema':'cspa-manuscript-v1','datasets':self.render.DATASETS,
+          'main':[['CSPA','shared_count4',[.1,.2,.3,.4]]],
+          'efficiency':[],'state_curves':[]}
+        for k in range(22):
+            for d in ['kang','baron']:
+                self.e['efficiency'].append({'method':str(k),'dataset':d,'complete':not(k==21 and d=='kang'),
+                  'cold_full_pipeline_seconds_median':2.,'warm_query_seconds_median':.5,
+                  'warm_serial_queries_per_second':2.,'sampled_process_tree_peak_RSS_bytes':1024})
+        for s in [0,.25,.5,.75,1]:self.e['state_curves'].append({'method':'synthetic','strength':s,'qualified_queries':40})
+
+    def test_validation_rejects_duplicates_missing_measurements_and_partial_curves(self):
+        self.render.validate(self.e)
+        bad=json.loads(json.dumps(self.e));bad['main'].append(bad['main'][0])
+        with self.assertRaises(ValueError):self.render.validate(bad)
+        bad=json.loads(json.dumps(self.e));bad['efficiency'][0]['warm_query_seconds_median']=None
+        with self.assertRaises((ValueError,TypeError)):self.render.validate(bad)
+        bad=json.loads(json.dumps(self.e));bad['state_curves'].pop()
+        with self.assertRaises(ValueError):self.render.validate(bad)
+
+    def test_pinned_biology_requires_manifest_and_full_file_digest(self):
+        import hashlib
+        with tempfile.TemporaryDirectory(dir=ROOT/'tmp') as d:
+            p=Path(d);(p/'completed.json').write_bytes(b'{}');(p/'tiny.tsv').write_bytes(b'a\tb\n1\t2\n')
+            pin={'directory':'.','manifest_sha256':hashlib.sha256(b'{}').hexdigest(),
+              'files':{'tiny.tsv':{'size':8,'sha256':hashlib.sha256(b'a\tb\n1\t2\n').hexdigest()}}}
+            out=self.render.load_biology({'raw_biology':pin},p);self.assertEqual(out['tiny.tsv'][0]['b'],'2')
+            (p/'tiny.tsv').write_bytes(b'a\tb\n1\t3\n')
+            with self.assertRaisesRegex(ValueError,'SHA'):self.render.load_biology({'raw_biology':pin},p)
+
+    def test_timing_table_retains_censoring_and_units(self):
+        e={'efficiency':[]}
+        for i,key in enumerate(self.build.LABELS):
+            e['efficiency'].append({'method':key,'dataset':'kang','complete':i!=3,
+              'cold_full_pipeline_seconds_median':1.,'warm_query_seconds_median':.1,
+              'sampled_process_tree_peak_RSS_bytes':1048576,'peak_cuda_allocated_bytes':None,
+              'warm_serial_queries_per_second':10.,'cold_same_query_RMSE_median':.02})
+        out=self.build.timing_table(e,'kang');self.assertIn('NA & NA',out);self.assertIn('1.0 & --',out)
+        self.assertEqual(out.count(' & A\\\\')+out.count(' & B\\\\'),22)
+
+if __name__=='__main__':unittest.main()
