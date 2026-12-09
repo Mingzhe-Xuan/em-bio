@@ -146,3 +146,13 @@ against the extension protocol. All five fixed views retain shared pipeline
 cost; all source-only head selection and fresh native queries remain charged.
 This extension does not claim author classification fine-tuning or complete
 four-benchmark runtime, and it does not replace the original twenty-method run.
+
+`prepare_original316.py` can wait for that predeclared native producer through
+a Slurm dependency. It then audits every original20-case artifact, checks the
+original prepared/input identities, freezes the additional layout and queues
+the two-workload warm diagnostic, twelve formal blocks and read-only summary.
+Its immutable request specifies the base-layout SHA, exact native producer,
+model directory and original literal interpreters/private CUDA runtime. Unique
+submission receipts prevent a second submission after an observation failure.
+The preparer's successful exit means the measurement chain was prepared, not
+that accuracy or efficiency results were obtained.
