@@ -104,7 +104,7 @@ def overview():
                 val=((g+2*d+3*typ)%7)/7
                 ax.add_patch(Rectangle((x+2.2*d,39+1.7*g),2.,1.5,facecolor=plt.cm.Blues(.15+.75*val),lw=0))
         ax.text(x+3.2,55,'Type '+str(typ+1),ha='center',fontsize=7)
-        ax.text(x+3.2,37,'Actual sources',ha='center',fontsize=6.3)
+        ax.text(x+3.2,37,'Sources',ha='center',fontsize=6.3)
     ax.text(2.8,47,'Genes',rotation=90,fontsize=6.5,va='center')
     ax.text(32,48,'Counts $X_{gkd}$\n\nExposure $E_{kd}$',fontsize=8,va='center')
     ax.text(56,51,r'$X_{gk\cdot}\mid T_{gk},z_g=m\sim\mathrm{Mult}(T_{gk},\pi_{mk})$',fontsize=8.7)
@@ -130,8 +130,8 @@ def overview():
     for i,(h,c) in enumerate(zip([8,12,6],['#007F86','#D58C35','#6D65A8'])):
         ax.add_patch(Rectangle((x0+7*i,11),4.2,h,facecolor=c,lw=0))
         ax.text(x0+2.1+7*i,9,'T'+str(i+1),ha='center',fontsize=7)
-    ax.text(73,5,r'$q_k=\sum_{c:k(c)=k}u_cZ_c$',fontsize=9)
-    ax.text(73,1.8,r'Adapted yield: $Z_c=\sum_m a_mB_{mc}$',fontsize=7)
+    ax.text(73,6.8,r'$q_k=\sum_{c:k(c)=k}u_cZ_c$',fontsize=9)
+    ax.text(73,2.8,r'Adapted yield: $Z_c=\sum_m a_mB_{mc}$',fontsize=7)
     for a,b in [((46,47),(53,47)),((76,35),(48,28)),((62,14),(70,14))]:
         ax.add_patch(FancyArrowPatch(a,b,arrowstyle='-|>',mutation_scale=10,lw=.9,color='#59666D'))
     return fig
