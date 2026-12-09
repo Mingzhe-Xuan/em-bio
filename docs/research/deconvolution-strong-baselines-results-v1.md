@@ -6,6 +6,7 @@
 |---|---:|---:|---:|---:|
 | BLEND原生默认mixSQP＋原面板RNA读出 | 0.073142 | 0.025772 | 0.082333 | 0.057858 |
 | BLEND原生EMMAP＋原面板RNA读出 | 0.073093 | 0.025664 | 0.079280 | 0.027311 |
+| BayesPrism原生默认管线＋源保留RNA转移读出 | 0.054993 | 0.047624 | 0.071374 | 0.017332 |
 | MEAD原生预处理/vashr权重＋原面板RNA读出 | 0.042280 | 0.086235 | 不适用（真实供体要求） | 不适用（真实供体要求） |
 | BLADE原作者预算＋源保留RNA转移读出 | 0.192259 | 0.077493 | 不完整（0/8；运行环境） | 不完整（0/6；运行环境） |
 | DCQ原生系数正部归一化任务适配＋原校准 | 0.137989 | 0.094673 | 0.237247 | 0.127708 |
@@ -33,8 +34,8 @@ BLADE3709按原作者Framework默认网格和重复完成全部34折遍历，生
 - BLEND原生默认mixSQP＋原面板RNA读出：作业3965，源码b0e87658497951a06b1bcec94777d2cacda01048，manifest SHA 9b3e7b77be1900223f7ff09e7b8e073f9bd519d0a5300f0024d3ec3fb810bff1；[采用记录](../../results/native-task-records/20261209_completion_full/3965)。
 - BLADE原作者预算＋源保留RNA转移读出：作业3966，源码44dc70d749853dc7594a948e28b31ec2d25c39f9，manifest SHA 0e8278a8505d3a53870f5587de266f0a2b9e0bfba01b3559cd30ecc9267b7d13；[采用记录](../../results/native-task-records/20261209_completion_full/3966)。
 
-BayesPrism原生子面板与完整面板外推仍是两个输出设置，现有作业继续，不以未完成子集入表。MuSiC2需要多条件批量bulk输入，原单查询/同条件Kang不满足直接原生比较，未人为复制查询或改benchmark。CIBERSORT因用户未提供授权脚本仍保持许可缺口。
+BayesPrism原生子面板与完整面板外推仍是两个输出设置；3810已完成原34/34划分，并由3987核验全部父产物及四宏分数后采用。M4三项点误差较低、CellBench较高；后者BayesPrism的0.071374低于此前主表其他外部行。Kang/Baron固定预测范围为负、CellBench为正、GSE跨零；[完整报告](deconvolution-bayesprism-results-v1.md)明确来源保留RNA转移假设、原生theta边界及全部24份采用文件。MuSiC2需要多条件批量bulk输入，原单查询/同条件Kang不满足直接原生比较，未人为复制查询或改benchmark。CIBERSORT因用户未提供授权脚本仍保持许可缺口。
 
-本报告的时间字段属于历史实际运行记录，不是公平效率测量。公平计时另冻结原Kang/Baron首折、相同12CPU和单GPU预算、完整来源/HPO/适配成本及预测重放；不从844与754等不同调用量构造速度倍数。新增四设置的[原单位配对及固定预测权重敏感性](deconvolution-paired-strong-results-v1.md)已完成16项中的12项，4技术缺口保持为空；BLEND在Baron/GSE范围为负、Kang/CellBench跨零，完整正反结果同时报告。该分析未重拟合参考；全流程有限参考删除仍只比较EMixed，不能推广到本表所有方法。
+本报告的时间字段属于历史实际运行记录，不是公平效率测量。公平计时另冻结原Kang/Baron首折、相同12CPU和单GPU预算、完整来源/HPO/适配成本及预测重放；不从844与754等不同调用量构造速度倍数。新增四设置的[原单位配对及固定预测权重敏感性](deconvolution-paired-strong-results-v1.md)已完成16项中的12项，4技术缺口保持为空；BLEND在Baron/GSE范围为负、Kang/CellBench跨零，完整正反结果同时报告。该分析未重拟合参考；[全流程有限参考删除](deconvolution-reference-uncertainty-results-v1.md)现已覆盖EMixed及两种BLEND，但不能推广到本表所有方法。
 
-新增EMMAP3964已由3999在Slurm核验每个父产物并完成四组宏分数重放；23份小记录与4PNG均经SFTP-SHA及视觉验收。3964完整manifest SHA8978b73d2ece24ce8e757a904f8d46996833bf4837bed5755811b01852c2274b；代码与原输入预算保持。其4项固定预测分析另计入48项/39完整的当前总数。BLADE诊断4000已定位两类并行故障，成功组件4011完整87/87并经全SHA/SFTP采用后，4000/4001精确停止且文件保留；独立原预算完整34划分4016及RNA读出4017已提交。旧0/8、0/6技术失败和原3709/3966结果保持，组件及软件探针均不作为准确率；详见[诊断报告](deconvolution-blade-runtime-diagnostic-v1.md)。
+新增EMMAP3964已由3999在Slurm核验每个父产物并完成四组宏分数重放；23份小记录与4PNG均经SFTP-SHA及视觉验收。3964完整manifest SHA8978b73d2ece24ce8e757a904f8d46996833bf4837bed5755811b01852c2274b；代码与原输入预算保持。计入BayesPrism后当前为52项/43完整，重复的EMMAP效应仅计一次。BLADE诊断4000已定位两类并行故障，成功组件4011完整87/87并经全SHA/SFTP采用后，4000/4001精确停止且文件保留；独立原预算完整34划分4016及RNA读出4017已提交。旧0/8、0/6技术失败和原3709/3966结果保持，组件及软件探针均不作为准确率；详见[诊断报告](deconvolution-blade-runtime-diagnostic-v1.md)。

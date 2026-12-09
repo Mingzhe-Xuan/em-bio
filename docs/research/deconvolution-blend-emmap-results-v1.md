@@ -24,7 +24,7 @@ M4在Kang、Baron、GSE220605的点误差较低，CellBench则略高。EMMAP的C
 
 Baron和GSE220605的完整范围为负，原4供体与6配方的逐单位误差图也均较低，提供有限队列上的正向描述性证据。Kang和CellBench范围跨零；Kang宏差异明显受供体1039影响，CellBench的总体点差方向也不利于M4。全部单位与两种方向都保留，不能据宏平均宣称全面稳健胜出。
 
-本次4项与原44项/35项完整比较合计为48项设置×数据比较、39项完整。这些不是48个独立实验。原双近邻后续3987仍会包含同一个EMMAP生产者；届时应核对重复结果一致并只计一次，不当作新样本或额外独立支持。全流程参考重拟合的结论仍只针对EMixed，见[参考不确定性报告](deconvolution-reference-uncertainty-results-v1.md)。
+本次4项与原44项/35项完整比较最初合计为48项设置×数据比较、39项完整。3987现已完成，重复的四个EMMAP效应对象与3999逐值一致，只计一次；另新增[BayesPrism四项](deconvolution-bayesprism-results-v1.md)后当前为52项、43项完整。这些不是52个独立实验，也不把重复计算当作额外支持。全流程参考重拟合已补充两种BLEND：Kang在两种估计对象下均保持优势，Baron各有3/4排名反转，见[参考不确定性报告](deconvolution-reference-uncertainty-results-v1.md)。
 
 ## 证据与图
 
