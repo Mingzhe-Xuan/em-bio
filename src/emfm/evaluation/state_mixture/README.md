@@ -36,3 +36,11 @@ through `fixed_rna_mechanism.inference`; no generator truth or held-out response
 cells enter fitting. Original query hashes and six-method predictions must
 replay before comparing the extended full-grid curves. No generator or estimator
 defaults are changed by this configuration.
+
+`replay.replay_original_mechanism` compares complete old/new donor producers
+before the strong-control summary. All original generated arrays, query hashes,
+RNA quotas, donor exclusions and cell-split metadata must match exactly. Every
+old-method scientific row, including failures/nulls, must replay; prediction/MSE
+numeric tolerance is fixed at 1e-10 with zero relative tolerance and differences
+are recorded. Timing is excluded. Rows align by their full query/method identity,
+so harmless result-file ordering does not become a different experiment.

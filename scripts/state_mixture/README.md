@@ -36,3 +36,12 @@ the six old method outputs against the original producers. This is additional
 baseline coverage on the existing mechanism experiment, not another benchmark
 or an independent cohort. Keep the original six-method experiment and every
 failed or adverse extended point.
+
+For this strong-control extension use `summarize_blend.py`, supplying
+`--layout`/`--layout-sha256` for all eight new producers and
+`--original-layout`/`--original-layout-sha256` for the complete original eight.
+It first audits all sixteen producer manifests/statuses/artifacts and verifies
+the actual original 200 queries and six-method outputs. Only then does it call
+the unchanged complete-grid area/drift/plot functions. The numerical replay
+proof is saved in the same output manifest. `summarize.py` remains unchanged
+for the original experiment; all actual replay and aggregation require Slurm.
