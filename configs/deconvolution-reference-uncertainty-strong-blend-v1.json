@@ -1,0 +1,78 @@
+{
+  "version": "deconvolution-reference-uncertainty-strong-blend-v1",
+  "base_plan": "configs/deconvolution-donor-bootstrap-v1.json",
+  "base_plan_sha256": "1fa4a8370005fbf496125c7c4d09a02decd3f78ea9a08a3cabae0af4d3fbddf8",
+  "primary_method": "shared_count4",
+  "comparators": [
+    "blend-default-full-rna",
+    "blend-emmap-full-rna"
+  ],
+  "provider_seed": 20261208,
+  "replay_tolerance": 1e-07,
+  "author_manifest": "configs/external-baseline-author-sources-v1.json",
+  "author_manifest_sha256": "e38eae84351d547ec53ff867d931c3322bde50bfb8973fed2bcd47686d7d0f7e",
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "input-bundle": {
+      "job_id": "3688",
+      "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+      "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
+    },
+    "emixed-rna": {
+      "job_id": "3690",
+      "source": "ea2cbcc3a6aa9d55a87c574dbf4871f2fabc4baa",
+      "manifest_sha256": "1e28fd8458c0f31f9b70880a5c4f06b22b35978adbd4c0eb9b54448d208f4f23",
+      "status_sha256": "c8583c4df989ad5b576b6703eb6de338f5ddba558349f9296302f05af1f6e122",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "emixed-rna"
+    },
+    "reference-kang": {
+      "job_id": "3936",
+      "source": "6ce374444710612e1615faa51e297f8a300d29d2",
+      "run_id": "appendix-reference-uncertainty-kang-delete-one-v1",
+      "manifest_sha256": "e22812056e1d1f904def60c9c3af5bf70a1a896d89c281b6dbad4718d5fa3a6c",
+      "status_sha256": "d5d30a815688df78b298f8c20a564335a4d46517023d5a1f62a8ec7092cf25b0",
+      "category": "deconvolution-reference-uncertainty",
+      "protocol_sha256": "1fa4a8370005fbf496125c7c4d09a02decd3f78ea9a08a3cabae0af4d3fbddf8"
+    },
+    "reference-baron": {
+      "job_id": "3937",
+      "source": "6ce374444710612e1615faa51e297f8a300d29d2",
+      "run_id": "appendix-reference-uncertainty-baron-delete-one-v1",
+      "manifest_sha256": "e5167c3b5b018ec97271eed06d7b2c54344b402aea2c9cd0026870236ade4f19",
+      "status_sha256": "a461290bf4471f39f146a8c5be1371c2cb92cde56b1d6513c073119570b8c19d",
+      "category": "deconvolution-reference-uncertainty",
+      "protocol_sha256": "1fa4a8370005fbf496125c7c4d09a02decd3f78ea9a08a3cabae0af4d3fbddf8"
+    },
+    "blend-default-full-rna": {
+      "job_id": "3965",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "manifest_sha256": "9b3e7b77be1900223f7ff09e7b8e073f9bd519d0a5300f0024d3ec3fb810bff1",
+      "status_sha256": "be364a53bbe8b840b29001ab507b543ae490be10ffd2be8694e5f104a1e7ef27",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72",
+      "category": "external-baseline-runs",
+      "method": "blend-default-full-rna"
+    },
+    "blend-emmap-full-rna": {
+      "method": "blend-emmap-full-rna",
+      "category": "external-baseline-runs",
+      "job_id": "3964",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "manifest_sha256": "8978b73d2ece24ce8e757a904f8d46996833bf4837bed5755811b01852c2274b",
+      "status_sha256": "0abd03f8e56d162d270cff8ea483e8fa5cea1553f0fcf34b29fe9546af1c4e8c",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72"
+    }
+  },
+  "scope": "Optional exact original Kang/Baron finite-reference sensitivity against both native BLEND settings. All20 original query conditions plus all124 deleted-query contexts, same original donor exclusions/panels/labels/budgets. Reuse already completed M4 full refits only with per-context raw reference/signature identity replay; fit both BLEND settings and replay all-source anchors first. Retain both original fixed-query and whole-cohort estimands, all failures and both signs. No primary/default/main-table changes, no successful-subset ranges, no population CI or independent deletion replicate claim."
+}

@@ -27,3 +27,18 @@ additionally takes `--runs-root`, `--storage-root`, `--expected-source` and
 `--run-id`. It rechecks both exact producer statuses and all artifact hashes,
 retains the full 8/4 omission grids, and produces a PDF/SVG comparison figure
 in a separate summary directory. Scientific plotting also requires Slurm.
+
+`strong_blend.py` independently adds both native BLEND settings to this same
+8/4-donor deletion design. Its separate plan pins the original three inputs,
+completed M4 refit producers 3936/3937 and full native BLEND producers 3965/3964.
+Supply `--dataset`, `--layout`, `--layout-sha256`, `--source-cache`,
+`--archive-cache`, `--rscript`, `--storage-root`, `--expected-source` and
+`--run-id`. The complete seven-parent layout and every artifact are audited.
+Use the proven task-private R/Makevars loader and exact native author budgets.
+
+All-source anchors must replay before any deletion fits. M4's actual completed
+full refits are reused with exact per-context reference/signature hashes;
+BLEND gets a fresh single-query native fit per context and setting. Outputs in
+`deconvolution-reference-uncertainty-strong-blend` include both original query
+estimands, all failures, native traces, prediction drift and complete ranges.
+These are finite-reference sensitivity results, not population intervals.

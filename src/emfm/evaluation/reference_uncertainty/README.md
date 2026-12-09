@@ -16,3 +16,12 @@ independent replicated cohorts. There is no successful-subset interval, changed
 panel, relaxed convergence criterion, or duplicated identity to repair support.
 See the [protocol](../../../../docs/research/deconvolution-completion-evidence-v1.md)
 and [Slurm entry](../../../../scripts/reference_uncertainty/README.md).
+
+`strong_blend` is an optional extension on exactly the same original contexts.
+It reuses completed M4 refits only after matching every context's raw reference,
+pooled-signature hashes and whole-donor exclusion audit. Both native BLEND
+settings first reproduce the original full-reference predictions. They then
+refit every reference deletion, using donor/type sums equivalent to the native
+`grouped_reference` input. No truth enters that interface. Both fixed-original-
+query and whole-cohort effects retain all donors, failures and both signs.
+Original estimators, prior analysis scripts and their outputs remain unchanged.
