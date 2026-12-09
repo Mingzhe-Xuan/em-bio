@@ -25,3 +25,14 @@ takes `--storage-root`, `--expected-source`, `--run-id` and optionally `--plots`
 It requires successful exact statuses and all artifact hashes for all eight
 original donors, and produces separate complete accuracy/excess-error and false
 composition-drift figures. Failed methods/points remain in the full denominator.
+
+The optional `--plan configs/deconvolution-state-mixture-strong-blend-v1.json`
+appends both native BLEND full-RNA settings to the same six original methods.
+All eight original donors, 200 generated queries, five strengths/noise seeds,
+whole-donor exclusions, RNA quotas, fitting budgets and original producer pins
+remain unchanged. Use eight new full donor run IDs and the same complete-grid
+collector. Before adopting comparisons, verify all original query hashes and
+the six old method outputs against the original producers. This is additional
+baseline coverage on the existing mechanism experiment, not another benchmark
+or an independent cohort. Keep the original six-method experiment and every
+failed or adverse extended point.

@@ -29,3 +29,10 @@ trapezoidal MSE/excess-MSE areas and prediction L1 drift from each method's own
 paired zero-state prediction. Any missing required point leaves an area null.
 The cell-half log-response Pearson values use all original panel genes and are
 descriptive measurement agreement, not program validation or population tests.
+
+The optional strong-BLEND plan only extends the provider set. The two BLEND
+settings see the same single query and original allowed training-cell metadata
+through `fixed_rna_mechanism.inference`; no generator truth or held-out response
+cells enter fitting. Original query hashes and six-method predictions must
+replay before comparing the extended full-grid curves. No generator or estimator
+defaults are changed by this configuration.

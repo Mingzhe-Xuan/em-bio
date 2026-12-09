@@ -1,0 +1,97 @@
+{
+  "version": "deconvolution-state-mixture-strong-blend-v1",
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "raw": {
+      "source": "5ffc1a648842e9a8612d1264c702a0342bf40aad",
+      "manifest_sha256": "89b40c718ce03ecd9f0a362c6d83700a89ad5338668d53dc986cc96786583cfa",
+      "status_sha256": "48fc707f8f0a69dd70e53bbe167d2ebda3a4c6c51be0aaf594755c9e41e475e0",
+      "category": "deconvolution-program-inputs"
+    },
+    "baseline": {
+      "source": "705606926ac1dfbac14e040387406ac33397aac3",
+      "manifest_sha256": "d3cde83a0a5089d0e2b521adab67d560881f03e3cf3b9993c86fa6deff612d59",
+      "status_sha256": "170dc3514d771b81c170f7f4c2df216ec0800cb909ff9532106286c3c80ddc18",
+      "category": "deconvolution-program-screen"
+    },
+    "input-bundle": {
+      "job_id": "3688",
+      "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+      "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
+    }
+  },
+  "donors": [
+    "101",
+    "1015",
+    "1016",
+    "1039",
+    "107",
+    "1244",
+    "1256",
+    "1488"
+  ],
+  "paired_conditions": [
+    "ctrl",
+    "stim"
+  ],
+  "program_groups": 4,
+  "pseudocount": 0.5,
+  "strata_bins": 4,
+  "seed": 20261210,
+  "noise_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "strengths": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "scenarios": [
+    "heldout_state_mixture"
+  ],
+  "methods": [
+    "raw_free",
+    "shared_count4",
+    "shared_count_random4",
+    "emixed-rna",
+    "dwls-author-python",
+    "rna-sieve",
+    "blend-default-full-rna",
+    "blend-emmap-full-rna"
+  ],
+  "external_methods": [
+    "emixed-rna",
+    "dwls-author-python",
+    "rna-sieve",
+    "blend-default-full-rna",
+    "blend-emmap-full-rna"
+  ],
+  "KL_match_tolerance": 1e-10,
+  "KL_maximum_scale": 64.0,
+  "model_plan": "configs/deconvolution-count-supported-programs-v1.json",
+  "model_plan_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+  "baseline_manifest_sha256": {
+    "configs/emixed-source-v1.json": "e6e94462bdf84a5c0874b826252ab42b7e69d284a9cb5a37aa36800943bac9af",
+    "configs/deconversation-dwls-source-v1.json": "8e76b7dfdebf6e491cd3b3c74bbd5174d6c0c7c1c6e769c3bb0966063d39181e",
+    "configs/external-baseline-author-sources-v1.json": "e38eae84351d547ec53ff867d931c3322bde50bfb8973fed2bcd47686d7d0f7e"
+  },
+  "scope": "Optional two-strong-BLEND extension of the existing full8donor state-mixture experiment. Original6methods, complete200query generation, heldout identities, every strength/noise seed, fixed type RNA quotas, inputs and fitting budgets are unchanged. New independent run IDs only. Require exact original query hashes and old6prediction replay before adopting extended comparisons; all failures and both signs retained. Not a new benchmark or independent cohort.",
+  "split_seed": 20261210,
+  "split_policy": "Original-cell-position SHA256 ordering within donor/type/condition; floor half response, remaining validation; no redraw"
+}
