@@ -7,6 +7,10 @@ same numeric data and panel specifications: Nature-style sans-serif figures
 and ICML-style serif figures. `build.py` compiles the original MDPI ACS class
 with either set and the supporting information.
 
+Install optional local review dependencies in an isolated environment with
+`python -m pip install -e ".[manuscript]"`. The real server figure jobs reuse
+the recorded scientific environment; TeX is a separate task-only installation.
+
 Inputs are the author-curated aggregate `docs/paper/english/evidence.json`, the
 SHA-pinned original source-allocation/enrichment tables under `--storage-root`,
 and the manuscript sources. Output is a new ignored result directory with
@@ -33,3 +37,9 @@ suited to a two-column figure. All graphics are original vector layouts, with
 small lettered panels and readable captions. The method diagram is explicitly
 schematic. The default article uses Nature-style figures; a second MDPI PDF
 uses the ICML-style set for direct visual comparison.
+
+`review.py` is a local PDF-inspection utility (PyMuPDF, with optional Poppler).
+It exports every page and checks text bounds, unresolved glyph/reference tokens,
+actual bibliography labels, and the main-paper limit of two figure captions and
+two table captions per page. Human inspection of every exported page remains
+the acceptance step for whitespace, proximity, overlap, and visual quality.

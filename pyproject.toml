@@ -9,5 +9,8 @@ description = "Auditable statistical versus pretrained-model comparisons in biol
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "h5py>=3.10", "scikit-learn>=1.4"]
 
+[project.optional-dependencies]
+manuscript = ["matplotlib>=3.8", "PyMuPDF>=1.24"]
+
 [tool.setuptools.packages.find]
 where = ["src"]

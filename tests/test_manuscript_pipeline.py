@@ -10,6 +10,8 @@ def module(name):
     spec=importlib.util.spec_from_file_location(name,ROOT/'scripts/manuscript'/f'{name}.py')
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
+@unittest.skipUnless(importlib.util.find_spec('matplotlib') is not None,
+                     'Install the declared manuscript extra for figure tests')
 class ManuscriptPipelineTests(unittest.TestCase):
     def setUp(self):
         self.render=module('render');self.build=module('build')
