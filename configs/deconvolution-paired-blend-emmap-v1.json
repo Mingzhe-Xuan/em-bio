@@ -1,0 +1,74 @@
+{
+  "version": "deconvolution-paired-blend-emmap-v1",
+  "expected_folds": {
+    "kang": 16,
+    "baron": 4,
+    "cellbench": 8,
+    "gse220605": 6
+  },
+  "primary_method": "shared_count4",
+  "comparators": [
+    "blend-emmap-full-rna"
+  ],
+  "seed": 20261208,
+  "sensitivity_repeats": 2000,
+  "replay_tolerance": 1e-07,
+  "parents": {
+    "main-biology": {
+      "job_id": "3661",
+      "source": "3a498dbdf2dec866fc698311744e1519ac949004",
+      "manifest_sha256": "8956e7ad8f51470f17b43a1b8d5cbd0bf3e620ac14697d488ac1300ad363948e",
+      "status_sha256": "2cb59edcdb76b296aeaf9cab9e89271a759e88d6505939e989eb86fc451675da",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs"
+    },
+    "main-cellbench": {
+      "job_id": "3665",
+      "source": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "manifest_sha256": "c16781bdcc61a3c71c708e2f9b477f9b2679eadb63823142d18a818a9d1ecc71",
+      "status_sha256": "cdedcd4e45c699b50d8321e2d6d16a90e9cce62fda077cf1779ffa74013a33ad",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs-native"
+    },
+    "main-gse220605": {
+      "job_id": "3664",
+      "source": "b91d45cb79d64f7a5a0f372e349b1a02a31f8dbe",
+      "manifest_sha256": "a6eda64f92dd508ebab46a28d43eceb0675f06d182530e3eb0fb4bcff4cc8edc",
+      "status_sha256": "ca06c3fef6cab3af186f3cc639c8268c375939ffe2e6665adf40d2cd46891121",
+      "protocol_sha256": "173fc23df4fd5d1cba5bde9dbe9feede8a446c857c05a74ad75aff96ef5320c1",
+      "category": "deconvolution-count-supported-programs-native"
+    },
+    "input-bundle": {
+      "job_id": "3688",
+      "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+      "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+      "protocol_sha256": "ee7cf0578534d4607a1ec3b8fbe6b8ccc626e35c9247145878b11e54ab9154d6",
+      "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e",
+      "category": "external-baseline-inputs"
+    },
+    "blend-emmap-full-rna": {
+      "method": "blend-emmap-full-rna",
+      "category": "external-baseline-runs",
+      "job_id": "3964",
+      "source": "b0e87658497951a06b1bcec94777d2cacda01048",
+      "manifest_sha256": "8978b73d2ece24ce8e757a904f8d46996833bf4837bed5755811b01852c2274b",
+      "status_sha256": "0abd03f8e56d162d270cff8ea483e8fa5cea1553f0fcf34b29fe9546af1c4e8c",
+      "protocol_sha256": "6777caa8bbfe4021d51b621c43df985c26eb8bed444a6154cb1900e58774ad72"
+    }
+  },
+  "replay_RMSE": {
+    "shared_count4": {
+      "kang": 0.037293003941917355,
+      "baron": 0.021209843123101427,
+      "cellbench": 0.07943361381808542,
+      "gse220605": 0.016163475774545768
+    },
+    "blend-emmap-full-rna": {
+      "kang": 0.07309326462697616,
+      "baron": 0.025664364355490594,
+      "cellbench": 0.07927965859857798,
+      "gse220605": 0.027311461728772662
+    }
+  },
+  "scope": "Optional independent audit and original fixed-prediction analysis of predeclared complete3964 before BayesPrism finishes. Same four benchmarks, original primary/input parents, seed and2000weight draws. No refits/populationCI/query-best selection. Existing both-comparator3987 remains; repeated EMMAP effects must be verified equal and counted once, never treated as independent evidence."
+}
