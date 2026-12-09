@@ -46,7 +46,7 @@ def timing_table(e,dataset):
     title=dataset.title()
     text=[r'\begin{table}[H]',r'\begin{adjustwidth}{-\extralength}{0cm}',
           r'\caption{Full '+title+r' timing ledger. Cold and warm times are seconds; CPU and GPU memory are MiB. QPS is serial resident throughput. Error is the timed query RMSE. NA retains an incomplete measured group.}\label{tab:cost-'+dataset+'}',
-          r'\centering\scriptsize',r'\begin{tabularx}{\linewidth}{Xrrrrrrr}\toprule',
+          r'\centering\footnotesize',r'\begin{tabularx}{\linewidth}{Xrrrrrrr}\toprule',
           r'Pipeline & Cold & Warm & CPU & GPU & QPS & Error & Batch\\\midrule']
     fields=['cold_full_pipeline_seconds_median','warm_query_seconds_median','sampled_process_tree_peak_RSS_bytes','peak_cuda_allocated_bytes','warm_serial_queries_per_second','cold_same_query_RMSE_median']
     for r in rows:
