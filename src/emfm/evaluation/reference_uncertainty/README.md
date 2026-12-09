@@ -25,3 +25,10 @@ refit every reference deletion, using donor/type sums equivalent to the native
 `grouped_reference` input. No truth enters that interface. Both fixed-original-
 query and whole-cohort effects retain all donors, failures and both signs.
 Original estimators, prior analysis scripts and their outputs remain unchanged.
+
+`strong_collection.validated_effects` checks all original query/deletion/method
+rows, recomputes simplex MSEs and both estimands, and rejects altered weights,
+missing or duplicate units, success-only ranges and unsupported interval claims.
+`plot_effects` shows both original cohorts, both estimands and every omission,
+including failures, for each native BLEND setting. Real collection and plotting
+use the separate Slurm-only entry point after both pinned producers finish.

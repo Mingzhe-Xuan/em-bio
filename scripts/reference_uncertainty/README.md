@@ -42,3 +42,12 @@ BLEND gets a fresh single-query native fit per context and setting. Outputs in
 `deconvolution-reference-uncertainty-strong-blend` include both original query
 estimands, all failures, native traces, prediction drift and complete ranges.
 These are finite-reference sensitivity results, not population intervals.
+
+After both queued strong-reference producers finish, use
+`collect_strong_blend.py --storage-root "$STORAGE_ROOT" --expected-source "$SOURCE_COMMIT" --run-id <new-summary-run>`
+in Slurm. The frozen producer roster names both original jobs. It audits all
+artifacts, replays every prediction/MSE, original weight and both full deletion
+effect grids from query rows, then draws one complete two-estimand PDF/SVG figure
+for each BLEND setting. Incomplete comparisons retain null full ranges and
+explicitly marked failed units. Original EMixed figures and all fit producers
+remain unchanged.
