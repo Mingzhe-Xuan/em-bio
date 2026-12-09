@@ -70,3 +70,11 @@ small-array and large-array transport with/without memory mapping, and full
 chained exceptions for every failed phase. It loads no biological observations,
 runs no `Framework` search and changes no baseline defaults. Completing this
 diagnostic is distinct from passing every probe or recovering a benchmark.
+`blade_transport.in_memory` is an explicit joblib array-transfer context for
+the unchanged BLADE call. It changes only `max_nbytes=None`; it does not select
+another backend or worker count. `svr_initialization` applies the original
+source-only positive log-variance mask and per-query full-depth CPM transform,
+then calls the native SVR initializer on every original query with twelve
+workers. It validates output axes, finiteness, fractions and the original
+no-feature-selection rule. This is a component diagnostic, not a substitute
+for complete native Framework/search/restarts or a deconvolution score.

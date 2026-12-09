@@ -106,3 +106,18 @@ the replay job and a new output run ID. It verifies the terminal parent, all
 34 ordered folds, every artifact and exception traceback before freezing the
 parent hash and invoking the unchanged zero-refit RNA readout. Failed folds
 remain null; the old producer and old readout are never replaced.
+
+`run.py --blade-in-memory-joblib` optionally disables joblib's automatic array
+memory maps around the unchanged native BLADE run. The default is unchanged;
+the flag is rejected for other methods. Worker count, backend, reference/query
+arrays, native search/restarts and RNA readout are not modified. This targets
+the observed temporary-memmap truncation traceback and can increase RAM use.
+Use a new run ID and retain prior failures. Joblib documents the transport
+setting in [parallel_config](https://joblib.readthedocs.io/en/stable/generated/joblib.parallel_config.html).
+
+`diagnose_blade_svr.py` checks that transport on an entire predeclared original
+technical fold using all original queries, the unchanged source-variable-gene
+rule, the three original SVR nu candidates and twelve workers. It requires
+Slurm, exact original input pins and the diagnosed selected-gene count. It
+does not read evaluation fractions or run Framework/HPO, and passing it is
+not recovered full-baseline accuracy. The old synthetic diagnostics remain.
