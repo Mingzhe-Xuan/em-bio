@@ -81,3 +81,12 @@ it does not call the HTTP7897 relay. Complete publisher sizes and SHA are requir
 before the independent persistent model files become formal assets. Old home
 partials are preserved. Asset acquisition and hashing run in Slurm, and neither
 download success nor a health check counts as model integration or accuracy.
+
+`diagnose_runtime.py --kind blade-parallel` is a separate Slurm-only synthetic
+software check for the pinned BLADE source and original literal interpreter.
+Request two CPUs. It compares native `ExpF` calls on small and larger-than-1MiB
+artificial arrays through loky, with memory mapping enabled and disabled, and
+saves full exception chains. It does not reduce the original baseline worker
+count or fitting grid. The original `blade` and `cuda` diagnostics remain
+unchanged; neither a successful diagnostic job nor passing these transport
+checks establishes that real technical folds have been recovered.

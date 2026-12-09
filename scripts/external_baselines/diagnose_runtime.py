@@ -5,7 +5,7 @@ from pathlib import Path
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--kind',choices=['cuda','blade'],required=True);p.add_argument('--expected-source',required=True);p.add_argument('--run-id',required=True)
+    p.add_argument('--kind',choices=['cuda','blade','blade-parallel'],required=True);p.add_argument('--expected-source',required=True);p.add_argument('--run-id',required=True)
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:p.error('Runtime diagnostic requires Slurm and exact source')
     import subprocess
@@ -22,7 +22,7 @@ def main():
         result['loaded_libcuda_maps']=[line for line in Path('/proc/self/maps').read_text().splitlines() if 'libcuda' in line]
         import torch
         result.update(torch=torch.__version__,torch_cuda=torch.version.cuda,cuda_available=torch.cuda.is_available(),gpu_count=torch.cuda.device_count())
-    else:
+    elif a.kind=='blade':
         import sys,importlib,numpy as np
         from emfm.evaluation.external_baselines.io import author_source
         root,source=author_source('blade',Path('/data/users/xmz/em-bio/cache/external-baselines/author-sources'))
@@ -31,7 +31,22 @@ def main():
         np.testing.assert_allclose(result['ExpF'],[[.25,.75],[.5,.5]])
         x=np.log1p(np.array([[8,1],[1,8],[3,4],[4,3]],float));y=np.array([[6.,3.],[3,6],[4,3],[3,4]])
         initial,_=module.SVR_Initialization(x,y,Njob=1,Nus=[.25,.5,.75]);result['native_SVR_initialization']=np.asarray(initial).tolist()
-    (output/'diagnosis.json').write_text(json.dumps(result,indent=2));(output/'completed.json').write_text(json.dumps({**record,'complete':True},indent=2));print(json.dumps(result),flush=True)
+    else:
+        import sys,importlib
+        from emfm.evaluation.external_baselines.io import author_source
+        from emfm.infrastructure.external_baselines.blade_parallel import probe
+        if int(os.environ.get('SLURM_CPUS_PER_TASK','0'))!=2:raise ValueError('Explicit two-worker software-probe allocation required')
+        root,source=author_source('blade',Path('/data/users/xmz/em-bio/cache/external-baselines/author-sources'))
+        sys.path.insert(0,str(root));module=importlib.import_module('Deconvolution.BLADE')
+        result={'author':source,**probe(module.ExpF,workers=2)}
+    (output/'diagnosis.json').write_text(json.dumps(result,indent=2))
+    completed={**record,'complete':True}
+    if a.kind=='blade-parallel':
+        from emfm.data.download import sha256_file
+        completed['artifacts']={name:{'size':(output/name).stat().st_size,'sha256':sha256_file(output/name)}
+                                for name in ['config.json','diagnosis.json']}
+        completed['diagnostic_completed_not_baseline_recovered']=True
+    (output/'completed.json').write_text(json.dumps(completed,indent=2));print(json.dumps(result),flush=True)
 
 
 if __name__=='__main__':main()

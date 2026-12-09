@@ -63,3 +63,10 @@ launched CUDA initialization and actual matrix test using that private library.
 `snapshot.py --cuda-runtime <validated-task-venv>` selects it only for that job
 and rechecks the unchanged kernel and library hashes. Without that option the
 original process environment remains in use.
+
+`blade_parallel.py` diagnoses native BLADE `ExpF` calls on artificial arrays
+through two actual loky workers. It records worker interpreters/import paths,
+small-array and large-array transport with/without memory mapping, and full
+chained exceptions for every failed phase. It loads no biological observations,
+runs no `Framework` search and changes no baseline defaults. Completing this
+diagnostic is distinct from passing every probe or recovering a benchmark.
