@@ -22,6 +22,9 @@ scoped affirmative claims supported by the recorded experiments.
 
 ## Files and provenance
 
+The compiled article, supporting information, two style galleries, and editable
+source archive are described in the [completed manuscript notes](release-notes.md).
+
 - `Definitions/`: byte-identical files extracted from the user-supplied
   `../MDPI_template_ACS.zip`, SHA-256
   `f6d5ae546a3d246bd73ee1dbaefc60a8b7398496ef7cfc8e10b7cc83d26067b7`.
