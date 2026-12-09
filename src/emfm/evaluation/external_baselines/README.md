@@ -101,3 +101,13 @@ exception chain for each failed fold. The default remains false. This changes
 only failure records, retaining every original fold, null failed score, input,
 seed, native fitting budget and calibration role. A recorded traceback is a
 diagnostic artifact, not an accuracy result or a recovered failed comparison.
+
+`completion.complete_blade_replay` resolves a finished diagnostic producer by
+its exact job/source identity, verifies every recorded artifact and all 34
+original ordered folds, and requires full traceback artifacts for exceptions.
+It preserves unqualified nulls and does not rerun the author algorithm. The
+optional `blade_readouts_after_complete.py` entry freezes that complete parent
+hash inside Slurm before invoking the unchanged original-panel readout, using
+the same source-RNA audit and calibration budget. This allows an already
+running full replay to have a dependent readout without supplying a guessed
+manifest hash. A queued continuation is not a completed accuracy result.

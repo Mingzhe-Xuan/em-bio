@@ -97,3 +97,12 @@ Use a new run ID when diagnosing an existing failure. The original concise
 error remains; neither failed folds nor author search/worker budgets are
 removed or changed. This flag is off by default and does not alter successful
 predictions, source roles or the comparison protocol.
+
+`blade_readouts_after_complete.py` is an optional Slurm continuation for a full
+diagnostic BLADE replay. Supply the exact `--parent-job` and `--parent-source`
+instead of a not-yet-existent parent manifest hash, plus the original input
+and source-mass audit pins accepted by `blade_readouts.py`. Use `afterok` on
+the replay job and a new output run ID. It verifies the terminal parent, all
+34 ordered folds, every artifact and exception traceback before freezing the
+parent hash and invoking the unchanged zero-refit RNA readout. Failed folds
+remain null; the old producer and old readout are never replaced.
