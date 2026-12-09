@@ -10,6 +10,7 @@ def main():
     p.add_argument('--diagnostic-only',action='store_true');p.add_argument('--diagnostic-mode',choices=['cold','warm'],default='cold')
     p.add_argument('--methods',nargs='+');p.add_argument('--blade-stochastic-profile',action='store_true')
     p.add_argument('--state-lora-stochastic-profile',action='store_true')
+    p.add_argument('--native-extension-profile',choices=['original316-v1'])
     p.add_argument('--diagnostics-plan',type=Path);p.add_argument('--diagnostics-plan-sha256');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or os.environ.get('EMFM_JOB_SOURCE_COMMIT')!=a.expected_source:
         p.error('Actual native efficiency comparison requires Slurm and exact source')
@@ -73,13 +74,27 @@ def main():
                 matched=[r for r in mass_audits if r['dataset']==item['dataset'] and r['fold']==item['fold']]
                 if len(matched)!=1 or matched[0]['components']!=item['components']:raise ValueError('Exact original source audit type/fold axes required')
                 anchors[(method,item['dataset'])]['source_mass_audit']=matched[0]
-    for model in settings['native_models']:
-        for adaptation in ['frozen','lora' if model.startswith('state') else 'pseudo']:
+    extension=None;extension_sha=None;extension_directory=None
+    if a.native_extension_profile:
+        from emfm.evaluation.efficiency.original316 import PROFILE,MODEL,METHOD,owned_directory
+        if (a.native_extension_profile!=PROFILE or a.methods not in [None,[METHOD]]
+                or a.blade_stochastic_profile or a.state_lora_stochastic_profile):
+            raise ValueError('Original316 extension is a separate frozen-only measurement batch')
+        extension_path=code/'configs/deconvolution-efficiency-original316-v1.json'
+        extension=json.loads(extension_path.read_text());extension_sha=sha256_file(extension_path)
+        extension_directory=owned_directory(layout['original316_model_directory'],root)
+    for model in ([MODEL] if extension else settings['native_models']):
+        for adaptation in (['frozen'] if extension else ['frozen','lora' if model.startswith('state') else 'pseudo']):
             method=model+'|'+adaptation;category='biological-fm-native-'+adaptation
             folder,d=parent(layout['native'][method],category);methods.append(method)
-            pins=json.loads((code/('configs/deconvolution-biological-native-frozen-producers-v1.json' if adaptation=='frozen'
-                else 'configs/deconvolution-biological-native-adapted-producers-v1.json')).read_text())[model]
-            if (d['model']!=model or d['original_cases']!=20 or d['evaluation_truth_loaded'] is not False
+            if extension:
+                from emfm.evaluation.efficiency.original316 import validate_producer
+                validate_producer(extension,layout['native'][method],d,json.loads((folder/'index.json').read_text()),
+                    native_index,prepared_spec,extension_directory)
+            else:
+                pins=json.loads((code/('configs/deconvolution-biological-native-frozen-producers-v1.json' if adaptation=='frozen'
+                    else 'configs/deconvolution-biological-native-adapted-producers-v1.json')).read_text())[model]
+            if not extension and (d['model']!=model or d['original_cases']!=20 or d['evaluation_truth_loaded'] is not False
                     or layout['native'][method]['manifest_sha256']!=pins['manifest_sha256']
                     or layout['native'][method]['status_sha256']!=pins['status_sha256']):raise ValueError('Exact full original native/adapter producer required')
             for item in folds:
@@ -97,7 +112,7 @@ def main():
                         scientific_files_sha256=d['scientific_files_sha256'],budget_sha256=d['budget_sha256'],
                         original_case_index=next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))
                 anchors[(method,item['dataset'])]=expected
-    methods=method_subset(methods,a.methods)
+    methods=method_subset(methods,[METHOD] if extension else a.methods)
     if a.blade_stochastic_profile and 'blade-source-panel-rna' not in methods:raise ValueError('Explicit BLADE stochastic profile needs its actual original workload')
     if a.state_lora_stochastic_profile:
         from emfm.evaluation.efficiency.state_lora import validate_probe
@@ -128,7 +143,8 @@ def main():
             manifest=sha256_file(directory/'completed.json')
             done=validated_method_run(directory,status,spec['source'],manifest)
             cfg=json.loads((directory/'config.json').read_text())
-            check_runtime_modes(spec['methods'],cfg,layout,a.blade_stochastic_profile,a.state_lora_stochastic_profile)
+            check_runtime_modes(spec['methods'],cfg,layout,a.blade_stochastic_profile,a.state_lora_stochastic_profile,
+                a.native_extension_profile,extension_sha)
             if (done['job_id']!=spec['job_id'] or cfg['protocol_sha256']!=sha256_file(code/'configs/deconvolution-efficiency-v1.json')
                     or not {json.dumps(s,sort_keys=True) for s in cfg['validated_parents']}<=current):
                 raise ValueError('Same original source/input parents and resource protocol required')
@@ -160,6 +176,9 @@ def main():
         'explicit_state_lora_stochastic_profile':a.state_lora_stochastic_profile,
         'complete_prior_diagnostic_proof':diagnostic_proof,
         'serialized_within_same_allocation':True,'evaluation_truth_loaded_by_workers':False}
+    if extension:
+        record.update(native_extension_profile=a.native_extension_profile,native_extension_protocol_sha256=extension_sha,
+                      native_extension_model_directory=extension_directory)
     scratch=tempfile.TemporaryDirectory(prefix='emfm-e-'+os.environ['SLURM_JOB_ID']+'-',dir='/tmp')
     if Path(scratch.name).is_symlink() or Path(scratch.name).stat().st_uid!=os.getuid():raise ValueError('Only task-owned local IPC scratch allowed')
     record['worker_scratch']={'root':scratch.name,'purpose':'Short local TMPDIR for multiprocessing IPC, not result/checkpoint storage',
@@ -187,6 +206,7 @@ def main():
             args+=['--case-index',str(next(i for i,r in enumerate(native_index) if r['directory']==item['directory']))]
             if method.startswith('state'):args+=['--state-query-mode',layout.get('state_query_mode','independent-query')]
             if a.state_lora_stochastic_profile and method in ['state100m|lora','state600m|lora']:args+=['--state-lora-budget-audit']
+            if extension:args+=['--native-extension-profile',a.native_extension_profile,'--native-extension-model-directory',extension_directory]
         elif method!='shared_count4':
             for key in ['source-cache','archive-cache','rscript']:
                 value=layout.get('rscript_by_method',{}).get(method,layout['rscript']) if key=='rscript' else layout[key.replace('-','_')]

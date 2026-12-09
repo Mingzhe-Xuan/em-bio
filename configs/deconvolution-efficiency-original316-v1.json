@@ -1,0 +1,12 @@
+{
+  "profile": "original316-v1",
+  "method": "geneformer-original316|frozen",
+  "native_plan": "configs/deconvolution-biological-native-original316-v1.json",
+  "native_plan_sha256": "7f7a9e94ac8b6dcb199e8b306713e1a75fd77e9f423c5b7b82da957ad9c8327e",
+  "producer": {
+    "job_id": "3989",
+    "source": "5f9a057e8ce43da2fb66b824e9b8c4f2b5b39785",
+    "run_id": "appendix-biological-original316-native-frozen-v1"
+  },
+  "scope": "Separate optional original316 frozen measurement batch using the unchanged original two first biological folds, all native views/source-only head grid and five cold processes/five fresh warm queries. Exact full20-case producer/native-checkpoint replay required before diagnostics; dynamic artifact/status hashes frozen in runtime layout. Same12CPU/48GiB/singleGPU allocation and original strict numeric tolerance. Default20-pipeline measurement/settings remain unchanged; no LoRA, pseudomixture, author classification fine-tuning or full-benchmark timing claim."
+}

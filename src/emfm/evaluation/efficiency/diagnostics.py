@@ -1,7 +1,15 @@
 """Complete predeclared diagnostic coverage before repeated profiling."""
+import re
 
 
-def check_runtime_modes(scope,config,layout,blade_stochastic,state_lora_stochastic=False):
+def check_runtime_modes(scope,config,layout,blade_stochastic,state_lora_stochastic=False,native_extension_profile=None,native_extension_protocol_sha256=None):
+    if 'geneformer-original316|frozen' in scope:
+        if (native_extension_profile!='original316-v1' or not isinstance(native_extension_protocol_sha256,str)
+                or not re.fullmatch(r'[0-9a-f]{64}',native_extension_protocol_sha256) or not layout.get('original316_model_directory')
+                or config.get('native_extension_profile')!=native_extension_profile
+                or config.get('native_extension_protocol_sha256')!=native_extension_protocol_sha256
+                or config.get('native_extension_model_directory')!=layout.get('original316_model_directory')):
+            raise ValueError('The exact original316 extension must pass its prior diagnostic')
     if any(m.startswith('state') for m in scope):
         if config.get('state_query_mode','independent-query')!=layout.get('state_query_mode','independent-query'):
             raise ValueError('The exact State query implementation must pass its prior diagnostic')

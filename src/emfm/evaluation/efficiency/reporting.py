@@ -11,6 +11,8 @@ def trial_key(row):
 
 
 def validate_design(config,rows,schedule,settings):
+    from .original316 import validate_timing_declaration
+    validate_timing_declaration(config['methods'],config)
     if (config.get('diagnostic_only') is not False
             or config.get('evaluation_truth_loaded_by_workers') is not False
             or config.get('serialized_within_same_allocation') is not True
@@ -42,6 +44,13 @@ def validate_design(config,rows,schedule,settings):
         if not row['process']['complete'] or row['process'].get('exit_code')!=0 or row['process'].get('timed_out') is not False:
             raise ValueError('Accepted timing cannot represent a failed process')
         report=row['report'];proof=row['replay']
+        if row['method']=='geneformer-original316|frozen':
+            from .original316 import PROFILE,VIEWS
+            if (report.get('native_extension_profile')!=PROFILE
+                    or report.get('native_extension_model_directory')!=config['native_extension_model_directory']
+                    or report.get('native_model_loading',{}).get('variant')!='Geneformer-V2-316M'
+                    or set(report.get('all_fixed_views_retained',[]))!=VIEWS):
+                raise ValueError('Original316 native model and every fixed view must remain in measured calls')
         if (report.get('query_truth_loaded') is not False or report.get('whole_original_fold') is not True
                 or report['mode']!=row['mode'] or report['method']!=row['method']
                 or report['dataset']!=row['dataset'] or report['fold']!=row['fold']

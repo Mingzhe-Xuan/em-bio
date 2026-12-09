@@ -23,7 +23,8 @@ def ridge_predictions(views,models,selections):
     return values
 
 
-def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,state_query_mode='independent-query',state_lora_budget_audit=False):
+def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,state_query_mode='independent-query',state_lora_budget_audit=False,
+               native_extension_profile=None,native_extension_model_directory=None):
     if (mode not in ['cold','warm'] or adaptation not in ['frozen','lora','pseudo']
             or (adaptation=='lora' and not model.startswith('state'))
             or (adaptation=='pseudo' and not model.startswith('geneformer'))
@@ -31,6 +32,8 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,stat
             or type(case_index) is not int or case_index<0
             or state_query_mode not in ['independent-query','original-tokenizer-context']):
         raise ValueError('Original native model/adaptation and exact case seed required')
+    from .original316 import worker_options
+    extension=worker_options(model,adaptation,native_extension_profile,native_extension_model_directory)
     import torch
     from emfm.models.biological_fm.encoding import BiologicalNativeEncoder
     from emfm.models.biological_fm.readouts import fit_frozen
@@ -43,12 +46,13 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,stat
     output,code=Path(output),Path(code);recorder=StageRecorder(cuda=torch.cuda)
     with recorder.stage('source_input_loading'):
         counts,task=load_task(prepared,item)
-        frozen=json.loads((code/'configs/deconvolution-biological-native-frozen-v1.json').read_text())
+        frozen=json.loads((code/('configs/deconvolution-biological-native-original316-v1.json' if extension
+                                 else 'configs/deconvolution-biological-native-frozen-v1.json')).read_text())
         budget=(lora_budget(json.loads((code/'configs/native-proportion-adaptation-v2.json').read_text())) if adaptation=='lora'
             else pseudo_budget(json.loads((code/'configs/pseudomixture-readout-v1.json').read_text())) if adaptation=='pseudo' else None)
     with recorder.stage('strict_native_model_loading'):
         torch.manual_seed(0)
-        encoder=BiologicalNativeEncoder(model,output,code,state_panel_policy='measured-panel-v1' if model.startswith('state') else 'publisher-default')
+        encoder=BiologicalNativeEncoder(model,output,code,state_panel_policy='measured-panel-v1' if model.startswith('state') else 'publisher-default',**extension)
         # Initial adapters must follow model loading, before encode resets RNGs.
         cpu_rng=torch.get_rng_state();cuda_rng=torch.cuda.get_rng_state_all()
     with recorder.stage('all_source_and_query_native_encoding_with_integrity_replay'):
@@ -122,5 +126,6 @@ def run_native(prepared,item,model,adaptation,case_index,code,*,mode,output,stat
         'warm_query_native_features_and_predictions_recomputed':True,'source_and_head_resident_in_warm_queries':True,
         'GPU':torch.cuda.get_device_name(0),'cuda_capability':list(torch.cuda.get_device_capability(0))}
     from .environment import runtime_versions
+    if extension:report.update(native_extension_profile=native_extension_profile,native_extension_model_directory=str(native_extension_model_directory))
     report['runtime_versions']=runtime_versions()
     (output/'timings.json').write_text(json.dumps(report,indent=2));return report

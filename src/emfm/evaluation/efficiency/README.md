@@ -84,3 +84,13 @@ complete grid; its winner may change between numerically variable refits.
 Every resident query is recomputed and strictly compared with its own fitted
 checkpoint. Original-fit prediction distances and selection changes are saved;
 neither exact independent-training replay nor population uncertainty is claimed.
+
+`original316.py` validates the separate optional original316M frozen pipeline.
+The `original316-v1` profile requires the pinned complete20-case native producer,
+all five native feature spaces and exact native/checkpoint replay. Its owned
+model directory and extension protocol hash must match the prior warm diagnostic.
+The original twenty pipelines, default encoder arguments, fitting grids,
+resource allocation and replay tolerance are unchanged. The extension fits the
+same original two first biological folds, then measures five fresh cold fits
+and five fresh resident queries; neither code tests nor an encoding loop is a
+timing result.

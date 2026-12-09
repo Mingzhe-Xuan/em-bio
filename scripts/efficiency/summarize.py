@@ -29,6 +29,10 @@ def main():
         if done['job_id']!=spec['job_id']:raise ValueError('Exact original producer job required')
         parents[name]=directory
     formal=parents['formal'];config=json.loads((formal/'config.json').read_text())
+    if config.get('native_extension_profile'):
+        if (config['native_extension_profile']!='original316-v1'
+                or config.get('native_extension_protocol_sha256')!=sha256_file(code/'configs/deconvolution-efficiency-original316-v1.json')):
+            raise ValueError('Exact explicit original316 measurement extension protocol required')
     plan=code/'configs/deconvolution-efficiency-v1.json';settings=json.loads(plan.read_text())
     expected_input={k:v for k,v in layout['input'].items() if k!='job_id'}
     if (config['protocol_sha256']!=sha256_file(plan)

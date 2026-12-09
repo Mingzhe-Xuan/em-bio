@@ -133,3 +133,16 @@ as assertions. Frozen heads retain the original native query batch; LoRA calls
 the original native-token fraction readout on fresh query tokens. Whole-fold
 CPU tokenization cost is charged and disclosed. The independent-query default,
 old failure, precision and numeric tolerance remain unchanged.
+
+For original316M, `run.py --native-extension-profile original316-v1` selects a
+separate frozen-only batch declared in
+`configs/deconvolution-efficiency-original316-v1.json`. The immutable layout
+adds `original316_model_directory` and the complete pinned
+`native["geneformer-original316|frozen"]` producer. The directory must be the
+task's existing `models/geneformer-v2-316m-external-v1`. Obtain both original-fold
+warm diagnostics before the formal twelve blocks, using the same explicit
+profile for diagnostic and formal jobs. `summarize.py` checks that declaration
+against the extension protocol. All five fixed views retain shared pipeline
+cost; all source-only head selection and fresh native queries remain charged.
+This extension does not claim author classification fine-tuning or complete
+four-benchmark runtime, and it does not replace the original twenty-method run.
