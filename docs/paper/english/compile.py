@@ -27,6 +27,7 @@ def compile_papers(source=ROOT, output=None, tex_bin=None, run=subprocess.run):
         env['PATH'] = str(Path(tex_bin).resolve()) + os.pathsep + env.get('PATH', '')
     for variable in ['BIBINPUTS', 'BSTINPUTS', 'TEXINPUTS']:
         env[variable] = str(source) + os.pathsep + env.get(variable, '')
+    env['TEXINPUTS'] = str(output) + os.pathsep + env['TEXINPUTS']
     env.setdefault('SOURCE_DATE_EPOCH', '1796862340')
     env['max_print_line'] = '160'
     commands, targets = [], {}
@@ -38,6 +39,13 @@ def compile_papers(source=ROOT, output=None, tex_bin=None, run=subprocess.run):
         commands.append({'argv': argv, 'returncode': result.returncode})
         if result.returncode:
             raise RuntimeError('Compilation failed; inspect ' + str(output / logfile))
+
+    for eps in sorted((source / 'Definitions').glob('*.eps')):
+        converted = output / 'Definitions' / (eps.stem + '-eps-converted-to.pdf')
+        converted.parent.mkdir(parents=True, exist_ok=True)
+        execute(['epstopdf', '--outfile=' + str(converted), str(eps)], output, eps.stem + '-conversion.log')
+        if not converted.is_file():
+            raise RuntimeError('Publisher EPS conversion produced no PDF: ' + eps.name)
 
     for job, name, style in TARGETS:
         tex = r'\def\figurestyle{' + style + r'}\input{' + name + '}'
@@ -78,7 +86,7 @@ def main():
     parser.add_argument('--tex-bin', type=Path)
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'build')
     args = parser.parse_args()
-    for program in ['pdflatex', 'bibtex']:
+    for program in ['pdflatex', 'bibtex', 'epstopdf']:
         candidate = args.tex_bin / program if args.tex_bin else program
         if not shutil.which(str(candidate)):
             parser.error(program + ' not found; set --tex-bin to your TeX Live binary directory')

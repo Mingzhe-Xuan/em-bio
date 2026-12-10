@@ -79,6 +79,9 @@ copy this complete directory and run `python compile.py` within it. The same
 script is used for the delivered PDFs. It never regenerates figures, overwrites
 user edits, or reads experimental data. Actual production compilation in this
 workspace uses Slurm, as required by the project rules.
+Original publisher EPS logos are converted explicitly with TeX Live's
+`epstopdf` into `build/Definitions/`; TeX runs with `-no-shell-escape` and the
+original `Definitions/` assets remain byte-identical.
 
 Generated PDFs/SVGs, LaTeX auxiliary files, review images, and build logs are
 ignored. A verified deliverable set is placed in the local `output/pdf/`
