@@ -19,6 +19,7 @@ class ManuscriptPipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ROOT/'tmp') as folder:
             root=Path(folder);work=root/'work';work.mkdir()
             expected={'manuscript.tex':b'main','supporting-information.tex':b'supp',
+                      'compile.py':b'portable source-preserving compiler',
                       'references.bib':b'bib','Definitions/mdpi.cls':b'original\r\n',
                       'tables/cost.tex':b'table','figures/nature/f.pdf':b'pdf',
                       'figures/icml/f.svg':b'svg'}

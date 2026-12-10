@@ -27,6 +27,7 @@ __pycache__/
 /docs/paper/iclr/figures/*.svg
 /docs/paper/english/figures/
 /docs/paper/english/tables/
+/docs/paper/english/build/
 /docs/paper/english/*.pdf
 /docs/paper/english/*.aux
 /docs/paper/english/*.bbl

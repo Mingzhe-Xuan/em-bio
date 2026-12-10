@@ -66,6 +66,7 @@ def timing_table(e,dataset):
 def package_source(work,target):
     """Package standalone TeX inputs and editable vectors, without build records."""
     names=['manuscript.tex','supporting-information.tex','references.bib']
+    if (work/'compile.py').is_file():names.append('compile.py')
     for folder in ['Definitions','tables']:
         names.extend(p.relative_to(work).as_posix() for p in (work/folder).rglob('*') if p.is_file())
     names.extend(p.relative_to(work).as_posix() for style in ['nature','icml']
@@ -75,7 +76,11 @@ def package_source(work,target):
         'The supplied publisher Definitions files are preserved byte for byte.\n'
         'Author, affiliation, correspondence, funding, CRediT and conflict fields\n'
         'are marked for completion. Select the target journal in documentclass.\n\n'
-        'With a complete TeX Live installation, run from this directory:\n\n'
+        'With Python and a complete TeX Live installation, run here:\n\n'
+        '    python compile.py\n\n'
+        'This builds both article styles and supporting information in build/.\n'
+        'It preserves all user-edited TeX, bibliography, tables and figures.\n'
+        'Alternatively compile the default Nature article with standard tools:\n\n'
         '    pdflatex manuscript\n    bibtex manuscript\n'
         '    pdflatex manuscript\n    pdflatex manuscript\n\n'
         'Repeat for supporting-information. The main source defaults to Nature\n'
@@ -96,7 +101,8 @@ def main():
     a.output.mkdir(parents=True);work=a.output/'work';shutil.copytree(a.source,work,ignore=shutil.ignore_patterns('*.pdf','*.aux','*.log','*.out','*.blg','*.bbl','figures','build'))
     # The supplied class uses an ORCID PDF even though source/build PDFs are excluded.
     shutil.copy2(a.source/'Definitions/logo-orcid.pdf',work/'Definitions/logo-orcid.pdf')
-    shutil.copytree(a.figures,work/'figures');(work/'tables').mkdir(exist_ok=True)
+    shutil.copytree(a.figures,work/'figures',ignore=shutil.ignore_patterns('completed.json','*-figure-gallery.pdf'))
+    (work/'tables').mkdir(exist_ok=True)
     e=json.loads((work/'evidence.json').read_text(encoding='utf-8'))
     for d in ['kang','baron']:(work/'tables'/('efficiency-'+d+'.tex')).write_text(timing_table(e,d),encoding='utf-8')
     env=os.environ.copy();env['PATH']=str(a.tex_bin.resolve())+os.pathsep+env['PATH'];env['max_print_line']='160'
@@ -111,16 +117,11 @@ def main():
         if r.returncode:raise RuntimeError('Build failed: '+log)
     try:
         for name,args in [('filename-database',['mktexlsr']),('font-maps',['updmap-sys']),('pdflatex-format',['fmtutil-sys','--byfmt','pdflatex'])]:run(args,name+'.log')
-        targets=[('manuscript-nature','manuscript.tex','nature'),('manuscript-icml-figures','manuscript.tex','icml'),('supporting-information','supporting-information.tex','nature')]
-        for job,source,style in targets:
-            tex='\\def\\figurestyle{'+style+'}\\input{'+source+'}'
-            cmd=['pdflatex','-interaction=nonstopmode','-halt-on-error','-file-line-error','-jobname='+job,tex]
-            run(cmd,job+'-pass1.log');run(['bibtex',job],job+'-bibtex.log')
-            for n in [2,3,4]:run(cmd,job+'-pass'+str(n)+'.log')
-            log=(work/(job+'.log')).read_text(encoding='utf-8',errors='replace')
-            forbidden=['There were undefined references','There were undefined citations','Citation `','Reference `','Missing character:','Rerun to get cross-references right']
-            if any(s in log for s in forbidden):raise RuntimeError('Unresolved final TeX diagnostics: '+job)
-            shutil.copy2(work/(job+'.pdf'),a.output/(job+'.pdf'))
+        run([os.sys.executable,str((work/'compile.py').resolve()),'--tex-bin',str(a.tex_bin.resolve())], 'editable-compile.log')
+        receipt=json.loads((work/'build/compile-receipt.json').read_text(encoding='utf-8'))
+        for job in receipt['targets']:
+            shutil.copy2(work/'build'/(job+'.pdf'),a.output/(job+'.pdf'))
+        shutil.copy2(work/'build/compile-receipt.json',a.output/'compile-receipt.json')
         package_source(work,a.output/'cspa-manuscript-source.zip')
         status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'figure_source_commit':figure_proof['source_commit'],'figure_job_id':figure_proof['job_id'],'figure_evidence_sha256':figure_proof['evidence_sha256'],'commands':commands}
     except BaseException as exc:

@@ -42,6 +42,12 @@ source archive are described in the [completed manuscript notes](release-notes.m
 
 ## Figures and build
 
+The current Method uses the same actual template index in both stages and
+direct conditional multinomial models. Supplementary Methods give the MAP-EM
+objective, count-weighted KL interpretation and equivalent profiling argument;
+the optional Poisson interpretation is confined to the supplement. This is an
+equivalent description of the existing algorithm and does not refit experiments.
+
 The same five panel compositions are rendered first in Nature style and then
 in ICML style. Data, axes, method subsets, gene groups, term selection, and
 qualification rules are fixed between styles. Nature uses compact sans-serif
@@ -58,6 +64,21 @@ figures use the template's full-width figure mechanism. Float limits are two
 per page; final page review checks whitespace, caption placement, proximity to
 related text, clipping, citations, and typography. The build uses the original
 template without modifying `mdpi.cls`.
+
+The local directory exposes the exact compiled `.tex` sources, bibliography,
+original publisher assets, `tables/`, and both PDF/SVG figure sets in
+`figures/nature/` and `figures/icml/`. With Python and TeX Live installed,
+compile all three PDFs directly from the project root:
+
+```powershell
+F:/Anaconda/python.exe docs/paper/english/compile.py --tex-bin F:/texlive/2025/bin/windows
+```
+
+Outputs are written under `docs/paper/english/build/`. On another computer,
+copy this complete directory and run `python compile.py` within it. The same
+script is used for the delivered PDFs. It never regenerates figures, overwrites
+user edits, or reads experimental data. Actual production compilation in this
+workspace uses Slurm, as required by the project rules.
 
 Generated PDFs/SVGs, LaTeX auxiliary files, review images, and build logs are
 ignored. A verified deliverable set is placed in the local `output/pdf/`

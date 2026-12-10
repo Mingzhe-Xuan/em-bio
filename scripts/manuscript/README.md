@@ -23,6 +23,11 @@ same numeric data and panel specifications: Nature-style sans-serif figures
 and ICML-style serif figures. `build.py` compiles the original MDPI ACS class
 with either set and the supporting information.
 
+`docs/paper/english/compile.py` directly compiles the exposed editable MDPI
+sources into both article styles and the supporting PDF without changing input
+files. `build.py` stages the verified compact vectors and timing tables, then
+calls that exact script inside Slurm and packages it with the standalone source.
+
 Install optional local review dependencies in an isolated environment with
 `python -m pip install -e ".[manuscript]"`. The real server figure jobs reuse
 the recorded scientific environment; TeX is a separate task-only installation.

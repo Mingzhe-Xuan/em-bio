@@ -36,101 +36,69 @@ This question matters because adaptation changes the information used to estimat
 
 Counting support supplies a principled way to learn these groups. Equal fold changes can have very different evidential support: changes from one to two and from one hundred to two hundred observed molecules have the same ratio but different precision. Molecular counting and models of single-cell technical noise make this distinction explicit \citep{umi,hvg}; RNA-seq count models similarly separate expression strength from sampling variability \citep{edger,deseq2}. Conditioning on each gene's total within a cell type isolates its distribution across reference sources. Grouping these conditional distributions retains count support while separating the comparison from overall gene abundance.
 
-Here, we introduce count-supported program adaptation (\method), a two-stage method for multi-reference RNA deconvolution. The first stage learns a small gene partition from source-conditional counts using maximum a posteriori expectation--maximization (MAP-EM). The second stage uses this partition to define program-level expression amplitudes in a bulk mixture model. Profiling the amplitudes yields a conditional likelihood that estimates composition from within-program expression patterns. A final yield transformation converts internal mixture coordinates into the RNA contributions actually produced by the adapted model. The contribution is a count-informed adaptation structure with a matched inference target and a direct empirical evaluation of its components.
+Here, we introduce count-supported program adaptation (\method), a two-stage method for multi-reference RNA deconvolution. The first stage learns a small gene partition from source-conditional counts using maximum a posteriori expectation--maximization (MAP-EM). The learned partition defines which bulk amplitudes are shared; query-side conditioning removes these totals and estimates template-mixture coordinates from within-program expression patterns. A final yield transformation converts internal mixture coordinates into the RNA contributions actually produced by the adapted model. The contribution is a count-informed adaptation structure with a matched inference target and a direct empirical evaluation of its components.
 
 We evaluate a single four-program setting across two donor-held-out single-cell aggregation datasets and two experimentally defined mixture benchmarks. We then connect its quantitative performance to source-split prediction, random-group controls, functional annotation, a measured-state mixture experiment, whole-reference deletion, and end-to-end computational cost. This sequence links the motivating statistical problem to the learned structure, the resulting estimates, and their biological use.
 
 \section{Materials and Methods}
-\subsection{Notation, Reference Units, and the Target Quantity}
-Let $g=1,\ldots,G$ index genes, $k=1,\ldots,K$ index cell types, and $d=1,\ldots,D_k$ index actual reference sources for type $k$. Sources are donor-specific cell aggregates in the biological datasets and frozen groups of original purified libraries in the technical mixture datasets. Their observed counts are $X_{gkd}$, with exposure $E_{kd}=\sum_g X_{gkd}$ and type-specific gene total $T_{gk}=\sum_d X_{gkd}$. Every source retains its identity throughout fitting and evaluation.
+\subsection{Problem Formulation}
+Let $g=1,\ldots,G$ index genes and $c=1,\ldots,C$ reference templates. Each template is an actual type--source pair: a donor-specific cell aggregate or a frozen group of purified libraries. Its cell type is $k(c)\in\{1,\ldots,K\}$, with $\mathcal C_k=\{c:k(c)=k\}$. Both stages use the same observed matrix $X\in\mathbb R_{\geq0}^{G\times C}$; retained templates have positive total counts. From it we construct positive reference profiles
+\[
+\phi_{gc}=\frac{X_{gc}+\epsilon_c}{\sum_{j=1}^{G}(X_{jc}+\epsilon_c)},
+\qquad \sum_g\phi_{gc}=1,
+\]
+using the original source-specific smoothing $\epsilon_c$. For one bulk query, $y_g$ is its observed expression, $N=\sum_gy_g>0$, and $f_g=y_g/N$. The target is its panel-RNA contribution $q_k$ from each type; calibrated technical tasks retain their original training-only conversion to nominal mixture fractions.
 
-For one bulk query, $y_g$ denotes observed expression, $N=\sum_g y_g$, and $f_g=y_g/N$. A reference component $c$ corresponds to one type--source pair; $k(c)$ denotes its type. The positive, gene-normalized reference profile is $\phi_{gc}$, with $\sum_g\phi_{gc}=1$. The primary model output is the fraction $q_k$ of query RNA attributable to type $k$ on the evaluated gene panel. If $\theta_k$ denotes a cell-number fraction and $r_k$ the corresponding per-cell RNA yield, then
+\subsection{Count-Supported Program Learning}
+A latent program $z_g\in\{1,\ldots,M\}$ groups genes with similar allocation across templates within each type. Define $T_{gk}=\sum_{c\in\mathcal C_k}X_{gc}$. We directly model
 \begin{equation}
-q_k=\frac{r_k\theta_k}{\sum_jr_j\theta_j}.
-\label{eq:target}
-\end{equation}
-This relationship follows the molecule-based interpretation used in multi-subject deconvolution \citep{music}. Technical benchmarks retain their original nominal mixture targets and use the original training-only yield calibration to map RNA contributions to those targets. Biological aggregate tasks are evaluated directly on panel-RNA contributions.
-
-\subsection{Learning Programs from Conditional Source Counts}
-We define a program as a statistical group of genes with similar source-allocation patterns. Gene $g$ has latent membership $z_g\in\{1,\ldots,M\}$, with $z_g\sim\mathrm{Categorical}(\boldsymbol\omega)$. Conditional on $T_{gk}$,
-\begin{equation}
-X_{gk\cdot}\mid T_{gk},z_g=m
-\sim\mathrm{Multinomial}(T_{gk},\boldsymbol\pi_{mk}),
-\qquad \sum_d\pi_{mkd}=1.
+\boldsymbol X_{g,\mathcal C_k}\mid T_{gk},z_g=m
+\sim\mathrm{Multinomial}(T_{gk},\boldsymbol\pi_{m,\mathcal C_k}),
+\quad z_g\sim\mathrm{Categorical}(\boldsymbol\omega).
 \label{eq:source}
 \end{equation}
-The membership $z_g$ is shared across types, while $\boldsymbol\pi_{mk}$ varies with type. Thus, the same gene group can exhibit different source patterns in different cell types. In a Poisson working representation, $X_{gkd}$ has mean $E_{kd}\alpha_{gk}\exp(\beta_{z_g,k,d})$; conditioning on $T_{gk}$ removes $\alpha_{gk}$ and gives Equation~\eqref{eq:source}, with $\pi_{mkd}\propto E_{kd}\exp(\beta_{mkd})$.
+Here $\sum_{c\in\mathcal C_k}\pi_{mc}=1$ for every $m,k$. The partition is common across types, but each type has its own allocation probabilities. Conditioning on $T_{gk}$ separates these patterns from gene--type abundance. A type with $T_{gk}=0$ contributes no allocation evidence. Given $z_g$, the type blocks are conditionally independent in this working model.
 
-Let $b_{kd}=E_{kd}/\sum_e E_{ke}$. We use exposure-centered priors $\boldsymbol\pi_{mk}\sim\mathrm{Dirichlet}(1+\tau\boldsymbol b_k)$ and $\boldsymbol\omega\sim\mathrm{Dirichlet}(1+\eta/M)$. Omitting constants, the source log-posterior is
-\begin{equation}
-\begin{split}
-\ell_{\mathrm{src}}={}&\sum_g\log\left[\sum_m\omega_m
-\exp\!\left\{\sum_{k,d}X_{gkd}\log\pi_{mkd}\right\}\right]\\
-&+\tau\sum_{m,k,d}b_{kd}\log\pi_{mkd}
-+\frac{\eta}{M}\sum_m\log\omega_m.
-\end{split}
-\label{eq:map}
-\end{equation}
-The E-step calculates posterior memberships
-\begin{equation}
-R_{gm}=\frac{\omega_m\exp\{\sum_{kd}X_{gkd}\log\pi_{mkd}\}}
-{\sum_l\omega_l\exp\{\sum_{kd}X_{gkd}\log\pi_{lkd}\}},
-\label{eq:estep}
-\end{equation}
-and the M-step updates
-\begin{equation}
-\pi_{mkd}^{\mathrm{new}}=
-\frac{\sum_gR_{gm}X_{gkd}+\tau b_{kd}}{\sum_gR_{gm}T_{gk}+\tau},
-\qquad
-\omega_m^{\mathrm{new}}=\frac{\sum_gR_{gm}+\eta/M}{G+\eta}.
+Let $E_c=\sum_gX_{gc}$ and $b_c=E_c/\sum_{j\in\mathcal C_{k(c)}}E_j$. Exposure-centered Dirichlet priors have parameters $1+\tau b_c$ within each type block, and $1+\eta/M$ for program weights. With $s_{gm}=\sum_cX_{gc}\log\pi_{mc}$, MAP-EM uses
+\begin{align}
+R_{gm}&=\frac{\omega_m\exp(s_{gm})}{\sum_\ell\omega_\ell\exp(s_{g\ell})},\label{eq:estep}\\
+\pi_{mc}^{\mathrm{new}}&=\frac{\sum_gR_{gm}X_{gc}+\tau b_c}{\sum_gR_{gm}T_{g,k(c)}+\tau},
+\quad \omega_m^{\mathrm{new}}=\frac{\sum_gR_{gm}+\eta/M}{G+\eta}.
 \label{eq:mstep}
-\end{equation}
-These are standard MAP-EM updates for the specified finite mixture \citep{em}. Count support enters directly through the conditional allocation score, while the prior provides finite support around the actual exposure pattern. Programs are learned exclusively from the training reference.
+\end{align}
+These are the existing finite-mixture MAP-EM updates \citep{em}. Their allocation score equals a gene-specific constant minus
+$\sum_{k:T_{gk}>0}T_{gk}D_{\mathrm{KL}}(\boldsymbol r_{g,\mathcal C_k}\Vert\boldsymbol\pi_{m,\mathcal C_k})$,
+where $r_{gc}=X_{gc}/T_{g,k(c)}$. Thus the likelihood supplies count-weighted clustering of allocation patterns; mixture weights and priors complete the MAP criterion.
 
-The main configuration uses $M=4$ and $\tau=\eta=1$. Initializations comprise the existing common-log partition, type-specific-log partition, and an identity-seeded balanced random partition. We retain the eligible converged solution with the largest source log-posterior. The iteration limit is 2000; objective and parameter tolerances are $10^{-11}$ and $10^{-8}$. Hard memberships $\hat z_g=\arg\max_mR_{gm}$ define the downstream partition. Empty hard programs are recorded as ineligible. Fractional transcript estimates in the GSE220605 input are fitted using the same count-weighted working objective; the same working-objective interpretation applies to fractional query estimates and preserves the quantified-input scale used by transcript estimation methods such as RSEM \citep{rsem}.
+The fixed setting remains $M=4$, $\tau=\eta=1$. Three reference-only initializations select the best eligible converged objective, followed by $\hat z_g=\arg\max_mR_{gm}$. Only $\hat z$ enters the query fit: $\hat\pi$ and $\hat\omega$ are clustering parameters, not predictors of bulk amplitudes. The learned object is a parameter-sharing structure. Fractional transcript estimates use the same count-weighted working criterion \citep{rsem}. Supplementary Methods give the complete MAP objective, KL identity, and implementation details.
 
-\subsection{Conditional Bulk Inference with Program-Level Adaptation}
-Let $\boldsymbol u$ be nonnegative reference-component coordinates summing to one. Define
-\begin{equation}
-\mu_g(\boldsymbol u)=\sum_c\phi_{gc}u_c,\quad
-B_{mc}=\sum_{g:\hat z_g=m}\phi_{gc},\quad
-b_m(\boldsymbol u)=\sum_cB_{mc}u_c,\quad
-F_m=\sum_{g:\hat z_g=m}f_g.
-\label{eq:mass}
-\end{equation}
-We use the low-dimensional working model
-\begin{equation}
-\boldsymbol y\sim\mathrm{Multinomial}(N,\boldsymbol p),\qquad
-p_g=a_{\hat z_g}\mu_g(\boldsymbol u),\qquad
-\sum_ma_mb_m(\boldsymbol u)=1.
-\label{eq:bulk}
-\end{equation}
-Here $a_m$ represents a program-level multiplicative change shared by the reference components. The partition determines which gene totals can adapt together. The type-specific expression patterns within a program continue to identify mixture coordinates.
+\subsection{Program-Conditioned Deconvolution}
+Let $\boldsymbol u\in\Delta_C=\{\boldsymbol u\geq0:\sum_cu_c=1\}$ be baseline template-mixture coordinates. Define $\mathcal G_m=\{g:\hat z_g=m\}$, $\mu_g(\boldsymbol u)=\sum_c\phi_{gc}u_c$, $h_m(\boldsymbol u)=\sum_{g\in\mathcal G_m}\mu_g(\boldsymbol u)$, and $Y_m=\sum_{g\in\mathcal G_m}y_g$. The query working model is $\boldsymbol y\sim\mathrm{Multinomial}(N,\boldsymbol p)$, with $p_g=a_{\hat z_g}\mu_g(\boldsymbol u)$, with $a_m\geq0$ and $\sum_ma_mh_m(\boldsymbol u)=1$. Sharing $a_m$ across templates is an additional approximation; it does not follow from the type-specific reference allocations.
 
-For fixed $\boldsymbol u$, the likelihood-maximizing amplitude is
+Conditioning on each observed program total removes its amplitude:
+\[
+\boldsymbol y_{\mathcal G_m}\mid Y_m,\boldsymbol u
+\sim\mathrm{Multinomial}\!\left(Y_m,
+\frac{\boldsymbol\mu_{\mathcal G_m}(\boldsymbol u)}{h_m(\boldsymbol u)}\right).
+\]
+The resulting estimator is
 \begin{equation}
-\hat a_m=\frac{F_m}{b_m(\boldsymbol u)}.
-\label{eq:amplitude}
-\end{equation}
-Substitution gives the objective
-\begin{equation}
-\hat{\boldsymbol u}=\arg\min_{\boldsymbol u\in\simplex}
-\left[-\sum_gf_g\log\mu_g(\boldsymbol u)
-+\sum_mF_m\log b_m(\boldsymbol u)\right].
+\hat{\boldsymbol u}=\arg\min_{\boldsymbol u\in\Delta_C}
+\left[-\frac{1}{N}\sum_m\sum_{g\in\mathcal G_m}
+ y_g\log\frac{\mu_g(\boldsymbol u)}{h_m(\boldsymbol u)}\right].
 \label{eq:conditional}
 \end{equation}
-Equivalently, Equation~\eqref{eq:conditional} fits within-program expression conditional on the observed program totals. This connects the adaptation structure to classical treatment of nuisance parameters by conditioning and profiling \citep{coxreid}. When $M=1$, the objective reduces to the ordinary multinomial mixture with the same reference components. Increasing $M$ allocates additional expression freedom, making program count an adaptation-capacity parameter.
+This is exactly the existing objective $-\sum_gf_g\log\mu_g+\sum_m(Y_m/N)\log h_m$; the factor $1/N$ changes no optimizer. Reference-side conditioning learns the partition, and query-side conditioning uses its within-program contrasts \citep{coxreid}. At $M=1$ the query objective becomes the ordinary multinomial mixture. SLSQP, its three starts, and all feasibility, stationarity, and type-identification checks remain unchanged.
 
-We optimize Equation~\eqref{eq:conditional} with SLSQP using three fixed starts, a 2000-iteration limit, and objective tolerance $10^{-14}$. Accepted fits pass feasibility, stationarity, and local type-RNA identification checks. The source MAP-EM and the conditional bulk optimization are separate stages. Supplementary Methods derive the likelihood, the analytic gradient, and the relationship between reference coordinates and RNA output.
-
-\subsection{Recovering RNA Contributions after Adaptation}
-Program adaptation changes the total RNA yield of each reference component. Its adapted yield is $Z_c=\sum_m\hat a_mB_{mc}$, and its RNA contribution is $v_c=u_cZ_c$. The reported type-level contribution is therefore
+\subsection{RNA Contribution Recovery}
+Let $B_{mc}=\sum_{g\in\mathcal G_m}\phi_{gc}$ and $F_m=Y_m/N$. Recover amplitudes and adapted yields as
 \begin{equation}
-q_k=\sum_{c:k(c)=k}u_cZ_c,\qquad
-\sum_kq_k=1.
+\hat a_m=\frac{F_m}{h_m(\hat{\boldsymbol u})},\qquad
+Z_c=\sum_m\hat a_mB_{mc},\qquad
+q_k=\sum_{c\in\mathcal C_k}\hat u_cZ_c.
 \label{eq:readout}
 \end{equation}
-This transformation makes the estimated fraction agree with the RNA generated by Equation~\eqref{eq:bulk}. For calibrated technical tasks, the original training-only mapping is $\hat p_k\propto q_k/\gamma_k$, with $\boldsymbol\gamma$ fitted using the designated calibration samples. The test mixture labels remain reserved for evaluation.
+The contribution of template $c$ is $\hat u_cZ_c$, so $\sum_kq_k=1$. If $\theta_k$ is a cell fraction and $r_k$ its RNA yield, $q_k\propto r_k\theta_k$ \citep{music}. Technical tasks retain $\hat\theta_k\propto q_k/\gamma_k$, with $\gamma_k$ fitted only on their designated calibration samples. Held-out mixture labels remain reserved for evaluation. Supplementary Methods give the normalization and boundary cases.
 
 \subsection{Datasets and Evaluation Design}
 Four existing benchmarks were retained throughout development (Table~\ref{tab:data}). In Kang \citep{kang}, we evaluated observed cell aggregates from eight donors under control and interferon-stimulated conditions. Each query used other donors from the same condition; the complete query donor was excluded from the reference in both conditions. In Baron \citep{baron}, we used four human pancreatic donors with leave-one-donor-out references. Each biological task retained its six-type panel and its original RNA-contribution truth. These designs evaluate donor transfer within the original condition definitions.
@@ -182,7 +150,7 @@ The distinction between mixture coordinates and reported RNA contributions is pa
 \begin{figure}[!htbp]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering\includegraphics[width=\linewidth]{figure1-overview.pdf}
-\caption{Count-supported program adaptation. (\textbf{a}) Actual donor- or library-specific counts retain cell-type labels and source exposure. (\textbf{b}) Conditional MAP-EM learns a gene partition and type-specific source allocations from the training reference. (\textbf{c}) In the bulk model, group-level amplitudes adapt expression mass, while within-group profiles identify mixture coordinates. (\textbf{d}) Component-specific adapted yields transform the fitted coordinates into type-level RNA contributions. Reference counts and gene-profile bars are schematic; the mathematical operations correspond to Equations~\eqref{eq:source}--\eqref{eq:readout}.}\label{fig:overview}
+\caption{Two-stage conditional modeling. (\textbf{a}) A common gene-by-template count matrix retains actual reference sources and their cell types. (\textbf{b}) Reference-side conditional MAP-EM learns a count-supported gene partition. (\textbf{c}) Query-side conditioning removes the amplitudes shared within that partition and estimates template-mixture coordinates. (\textbf{d}) Adapted template yields recover type-level RNA contributions. Only the partition links the two fitted stages; reference allocation probabilities are not transferred as query amplitudes. Counts and gene-profile bars are schematic; Equations~\eqref{eq:source}--\eqref{eq:readout} specify the operations.}\label{fig:overview}
 \end{adjustwidth}
 \end{figure}
 
@@ -238,7 +206,7 @@ Functional categories are learned after fitting from the fixed reference-derived
 \begin{figure}[!htbp]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering\includegraphics[width=\linewidth]{figure3-biology.pdf}
-\caption{Functional organization of the learned reference groups. (\textbf{a}) Source allocation relative to RNA exposure, $\log_2(\pi_{mkd}/b_{kd})$, for the original first Kang control case. Columns retain actual donor identities within cell types; the color scale is clipped at $\pm2$. (\textbf{b}) Program--pathway enrichment for that case; dot color indicates ordinary adjusted enrichment strength and the overlaid mark identifies terms also passing expression/detection-matched adjustment. Terms are selected for display by the documented fixed ranking. (\textbf{c}) Coverage of ordinary and matched functional support across all 20 original cases. (\textbf{d}) Descriptive recurrence of selected KEGG annotations across the eight Kang donors per condition. Program labels are local to each fitted case.}\label{fig:biology}
+\caption{Functional organization of the learned reference groups. (\textbf{a}) Source allocation relative to RNA exposure, $\log_2(\pi_{mc}/b_c)$, for the original first Kang control case. Columns retain actual donor identities within cell types; the color scale is clipped at $\pm2$. (\textbf{b}) Program--pathway enrichment for that case; dot color indicates ordinary adjusted enrichment strength and the overlaid mark identifies terms also passing expression/detection-matched adjustment. Terms are selected for display by the documented fixed ranking. (\textbf{c}) Coverage of ordinary and matched functional support across all 20 original cases. (\textbf{d}) Descriptive recurrence of selected KEGG annotations across the eight Kang donors per condition. Program labels are local to each fitted case. Display labels abbreviate NMD (nonsense-mediated decay) and EJC (exon junction complex); the tested pathway terms and selection are unchanged.}\label{fig:biology}
 \end{adjustwidth}
 \end{figure}
 
