@@ -39,6 +39,8 @@ def main():
             tables = re.findall(r'(?m)^\s*Table\s+(\d+)[:.]', text)
             assert len(figures) <= 2 and len(tables) <= 2
             main_pages.append({'page': i+1, 'figures': figures, 'tables': tables})
+        assert {f for page in main_pages for f in page['figures']} == {'1', '2', '3'}
+        assert {t for page in main_pages for t in page['tables']} == {'1'}
     text = '\n'.join(texts)
     start = re.search(r'(?im)^\s*references\s*$', text)
     assert start, 'Rendered bibliography heading not found'
