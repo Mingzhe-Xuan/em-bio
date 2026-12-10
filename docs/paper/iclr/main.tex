@@ -2,7 +2,7 @@
 \usepackage{iclr2027_conference,times}
 \usepackage{amsmath,amssymb,bm}
 \usepackage{graphicx,booktabs,tabularx,multirow,float}
-\usepackage{hyperref,url}
+\usepackage{hyperref,url,refcount}
 \hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
 \graphicspath{{figures/}}
 \newcommand{\method}{CSPA}
@@ -27,9 +27,9 @@
 \input{sections/04-results}
 \input{sections/05-discussion}
 
-% Flush main-text figures before recording the actual main-text page count.
-\clearpage
-\typeout{CSPA-MAIN-PAGES:\number\numexpr\value{page}-1\relax}
+% Main figures and tables use in-text placement; record the final main-text page.
+\label{page:main-end}
+\typeout{CSPA-MAIN-PAGES:\getpagerefnumber{page:main-end}}
 \input{sections/statements}
 \bibliographystyle{iclr2027_conference}
 \bibliography{references}

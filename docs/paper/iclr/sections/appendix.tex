@@ -15,7 +15,7 @@ Lagrange multipliers for each probability simplex yield the stated closed-form M
 
 The implementation is in \path{src/emfm/models/count_supported_programs/mixture.py}. The fitting interface in \path{src/emfm/evaluation/count_supported_programs/fitting.py} connects reference-only grouping to the original bulk estimator. Optional evidence weights and uninformative-gene collapsing retain their original disabled main settings. The shared scientific setting is \texttt{shared\_count4}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Objects connecting source learning, conditional inference, and RNA accounting. $C=\sum_kD_k$ is the number of actual type--source components.}\label{tab:notation}
 \centering\small
 \begin{tabularx}{\textwidth}{llX}\toprule
@@ -29,6 +29,7 @@ $a_m$ & $M$ & Profiled bulk program amplitudes.\\
 $q_k$ & $K$ & Adapted type-level RNA contributions.\\
 \bottomrule\end{tabularx}
 \end{table}
+
 
 \subsection{Profiling Bulk Amplitudes}
 For gene-normalized component profiles $\phi_{gc}$ and mixture coordinates $u_c$, write $\mu_g=\sum_c\phi_{gc}u_c$ and $b_m=\sum_{g:z_g=m}\mu_g$. The normalized bulk probabilities are $p_g=a_{z_g}\mu_g$. Apart from data-only constants, the normalized negative log-likelihood is
@@ -78,8 +79,9 @@ Program input & Actual unsmoothed source counts; the bulk reference retains its 
 \bottomrule\end{tabularx}
 \end{table}
 
+
 \subsection{Original Data Preparation and Technical Splits}
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Evaluation tasks and their original units. Biological aggregates use panel-RNA truth; controlled mixtures retain the original nominal target with training-only calibration.}\label{tab:data}
 \centering\small
 \begin{tabularx}{\textwidth}{l l X}
@@ -93,6 +95,7 @@ GSE220605 & 6 mixture recipes & Six cell lines; three libraries per recipe; orig
 \bottomrule
 \end{tabularx}
 \end{table}
+
 Kang uses the original donor, condition, and cell-type labels. Exactly nine cells with missing type annotation are excluded by the frozen labeled-view rule. Retained types have at least 20 cells in every donor--condition set: B cells, CD14-positive monocytes, CD4 T cells, CD8 T cells, FCGR3A-positive monocytes, and NK cells. The identity score is the gene contribution to divergence among type profiles averaged over training donors and conditions. The response score is the gene contribution to divergence between the two training-condition endpoints. Their 500-gene lists are united after the 100-count training-support filter. The query donor is excluded in both conditions before this calculation. Baron uses the four original human samples and types activated stellate, alpha, beta, delta, ductal, and gamma, each supported by at least 20 cells per donor; its 500-gene identity selection uses the three training donors.
 
 CellBench uses H1975, H2228, and HCC827 on CEL-seq2 and SORT-seq. Its four held-out RNA amounts are 3.75, 7.5, 15, and 30 pg, giving eight platform--amount folds. Pure mixtures 3--5 at the other amounts provide reference libraries. Balanced mixtures 1 and 2 at the other amounts supply the original calibration roles. Evaluation uses skewed mixtures 6--8 at the held amount, retaining the nominal 0.68/0.16/0.16 permutations as RNA-mass targets. GSE220605 uses Jurkat, THP1, BT474, MCF7, T47D, and hMSC. Every outer fold reserves all three libraries of one physical composition; the 18 pure libraries provide references and the other 15 mixture libraries provide the original training/calibration data. Its target is the published nominal cell-number composition, with group-balanced log-ratio yield calibration fitted on the training compositions.
@@ -104,7 +107,7 @@ Technical references retain the original source-library partition. A total per-g
 \section{Pretrained Representation Readouts}
 Frozen State and Geneformer embeddings use the recorded training-only readout selection and calibration. State LoRA rows retain the finite adaptation search, including its 37 candidates, 1024 training pseudomixtures, and inner selection where charged by the original pipeline. Geneformer pseudomixture readouts retain the recorded reference-only generation and training procedure. Concat rows concatenate the recorded representation views. Checkpoint-specific readouts are separate experiments, and the same specified checkpoint/readout is used across each row of Table~\ref{tab:fm}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Complete evaluated State/Geneformer readout matrix: macro RMSE.}\label{tab:fm}
 \centering\footnotesize
 \begin{tabular}{lrrrr}\toprule
@@ -123,10 +126,11 @@ Geneformer cancer 104M, pseudomixture & .079102 & .079871 & .103347 & .039430\\
 \bottomrule\end{tabular}
 \end{table}
 
+
 \section{Program Learning and Capacity}
 Table~\ref{tab:capacity} gives the complete capacity grid and the five-seed random-group summary. The main setting remains $M=4$. A capacity setting receives an aggregate score when all required original folds qualify. CellBench at $M=8$ and $M=16$ is reported by qualified-fold coverage. Five random partitions preserve the learned sizes in every original fold. Their median and range summarize algorithmic controls within the fixed datasets.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Program capacity and group-size-matched random controls. NA entries include their actual qualified-fold count.}\label{tab:capacity}
 \centering\small
 \begin{tabular}{lrrrr}\toprule
@@ -142,20 +146,22 @@ Random maximum & .077466 & .026280 & .077748 & .017672\\
 \bottomrule\end{tabular}
 \end{table}
 
+
 The source-prediction calculation uses 32 validation directions in Kang and eight in Baron. Both directions from a cell split retain the same biological source identity. The main source summary is RNA-weighted NLL/read. Per-type-equal weighting and source-partition agreement are preserved in the diagnostic reports. Programs are refitted on each permitted source half, and the original query donor remains fully excluded.
 
 \section{Functional Evidence and State-Mixture Design}\label{sec:biology}
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figure3-biology.pdf}
 \caption{Functional organization of the learned reference groups. (\textbf{a}) Source allocation relative to RNA exposure, $\log_2(\pi_{mkd}/b_{kd})$, for the original first Kang control case. Columns retain actual donor identities within cell types; the color scale is clipped at $\pm2$. (\textbf{b}) Program--pathway enrichment for that case; dot color indicates ordinary adjusted enrichment strength and the overlaid mark identifies terms also passing expression/detection-matched adjustment. Terms are selected for display by the documented fixed ranking. (\textbf{c}) Coverage of ordinary and matched functional support across all 20 original cases. (\textbf{d}) Descriptive recurrence of selected KEGG annotations across the eight Kang donors per condition. Program labels are local to each fitted case.}\label{fig:biology}
 \end{figure}
+
 Reactome contains 2874 terms in the frozen resource; the KEGG snapshot contains 320. The resource manifests record complete content hashes and acquisition provenance. The dual-database correction family has 21,008 eligible tests across the 20 original cases. Ordinary enrichment and matched-null values are adjusted within each case over all eligible program--term--database combinations. The separate three-bank GO analysis uses its own 86,900-test family and has ordinary support in all 20 cases and matched support in 14. Both analyses retain all tested terms and all cases.
 
 The displayed first case is donor 101 under control, selected by original input order. Its four groups contain 245, 78, 406, and 5 panel genes. Figure~\ref{fig:biology} displays the measured source-allocation values and a fixed-ranked enrichment subset. Other original program tables and figures remain available in the source evidence reports.
 
 The measured-state experiment has eight independent donors. Each donor contributes five state levels and five noise realizations. Measured control/stimulated type profiles are generated from one fixed disjoint cell half. Type-level total RNA quotas remain fixed at every state level; only the stimulated-state RNA share within a type changes. The generator uses measured profiles, donor/type identities, and the recorded quotas. The original six-method predictions were replayed exactly before adding both BLEND solver configurations. All 40 method--state points are complete.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Complete state-mixture RMSE curves. $\rho$ is the stimulated-state RNA share within each cell type.}\label{tab:state}
 \centering\small
 \begin{tabular}{lrrrrr}\toprule
@@ -171,7 +177,8 @@ BLEND EM-MAP & .076675 & .100929 & .133648 & .163916 & .195351\\
 \bottomrule\end{tabular}
 \end{table}
 
-\begin{table}[!htbp]
+
+\begin{table}[H]
 \caption{Integrated state-mixture summaries over $0\leq\rho\leq1$, using trapezoidal integration at the five measured levels.}\label{tab:areas}
 \centering\small
 \begin{tabular}{lrrr}\toprule
@@ -187,10 +194,11 @@ BLEND EM-MAP & .01923442 & .01335537 & .45557698\\
 \bottomrule\end{tabular}
 \end{table}
 
+
 \section{Whole-Reference Deletion and Paired Sensitivity}
 Let $R_m^{(-d)}$ denote macro RMSE after removing reference identity $d$ and refitting method $m$. The fixed-query estimand keeps the original queries and macro weights; the changing-cohort estimand additionally removes the queries of donor $d$ and renormalizes the original remaining weights. The reported effect is $R_{\mathrm{CSPA}}^{(-d)}-R_b^{(-d)}$ against comparator $b$. Table~\ref{tab:deletion} gives the complete range over available identities. The fixed-query analysis was specified after the first cohort-deletion results; both analyses use full reference/program refits. The ranges describe the enumerated finite cohort.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Complete whole-reference deletion ranges of paired RMSE differences. Negative values favor \method. Each Kang range uses all eight deletions; each Baron range uses all four.}\label{tab:deletion}
 \centering\footnotesize
 \begin{tabular}{llrr}\toprule
@@ -204,13 +212,15 @@ Baron & BLEND EM-MAP & [$-.000966,+.000748$] & [$-.000751,+.003134$]\\
 \bottomrule\end{tabular}
 \end{table}
 
+
 For the common-target BayesPrism comparison, original paired macro RMSE differences on Kang, Baron, CellBench, and GSE220605 are $-.017700$, $-.026414$, $+.008059$, and $-.001169$. The corresponding fixed-prediction weight-sensitivity quantile ranges are $[-.025137,-.008036]$, $[-.038946,-.019027]$, $[+.003221,+.014566]$, and $[-.006712,+.004519]$. These retain the original donor or mixture-level grouping and reference reuse. Cohort-deletion, fixed-query deletion, and weight-sensitivity summaries are separate estimands. Technical repetitions and overlapping folds retain their original hierarchy.
 
 \section{Full Computational-Cost Ledger}\label{sec:efficiency}
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering\includegraphics[width=\linewidth]{figure5-efficiency.pdf}
 \caption{Measured end-to-end computational cost on two representative original folds. (\textbf{a}) Cold-start latency including complete required reference fitting and runtime initialization. (\textbf{b}) Warm-query latency with the reference resident. (\textbf{c}) Peak process-tree CPU resident memory. (\textbf{d}) Resident throughput, calculated from all five charged warm-query stages. Symbols identify the Kang and Baron workloads. Values summarize repeated measurements in the recorded 12-CPU/48-GiB allocation with one BLAS thread; GPU methods additionally had one RTX 5090. The full 22-pipeline ledger is supplied in the appendix.}\label{fig:efficiency}
 \end{figure}
+
 The timing ledger contains 264 scheduled blocks across 22 pipelines and two workloads. Of these, 258 blocks were accepted, giving 43 complete method--workload groups out of 44. EPIC-variance on Kang has a censored incomplete group. The original 20-method batch and the later BayesPrism/BLEND-EMMAP batch retain their recorded batch identities. The compute node had AMD EPYC 7K62 CPUs and driver 580.178.04; the allocation provided 12 CPUs, 48 GiB memory, and one RTX 5090. BLAS thread count was one. The two workloads use 13,238 Kang reference cells from seven other donors and 5505 Baron reference cells from three other donors.
 
 \input{tables/efficiency-kang.tex}

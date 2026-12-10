@@ -1,5 +1,11 @@
 \section{Count-Supported Program Adaptation}
 \label{sec:method}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\linewidth]{figure1-overview.pdf}
+\caption{Count-supported program adaptation. (\textbf{a}) Actual donor- or library-specific counts retain cell-type labels and source exposure. (\textbf{b}) Conditional MAP-EM learns a gene partition and type-specific source allocations from the training reference. (\textbf{c}) In the bulk model, group-level amplitudes adapt expression mass, while within-group profiles identify mixture coordinates. (\textbf{d}) Component-specific adapted yields transform the fitted coordinates into type-level RNA contributions. Reference counts and gene-profile bars are schematic; the mathematical operations correspond to Equations~\eqref{eq:source}--\eqref{eq:readout}.}\label{fig:overview}
+\end{figure}
+
 \subsection{Learning the Adaptation Structure from Counts}
 Let $X_{gkd}$ be counts for gene $g$, type $k$, and actual source $d$. Sources are donor-specific aggregates or frozen groups of purified libraries. Define $T_{gk}=\sum_dX_{gkd}$, exposure $E_{kd}=\sum_gX_{gkd}$, and $b_{kd}=E_{kd}/\sum_eE_{ke}$. A latent gene program $z_g\in\{1,\ldots,M\}$ is shared across types; its source probabilities $\boldsymbol\pi_{mk}$ are type specific:
 \begin{equation}

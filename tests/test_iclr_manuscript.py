@@ -57,7 +57,7 @@ class EditableIclrTests(unittest.TestCase):
             self.assertFalse((source / 'build/compile-receipt.json').exists())
 
     def test_overlength_and_unresolved_references_are_rejected(self):
-        for pages, diagnostic in [(10, ''), (9, 'There were undefined references')]:
+        for pages, diagnostic in [(10, ''), (0, ''), (9, 'There were undefined references')]:
             with self.subTest(pages=pages), tempfile.TemporaryDirectory(dir=ROOT / 'tmp') as folder:
                 source = self.source(folder)
                 with self.assertRaises(RuntimeError):BUILD.compile_paper(source, run=self.fake_run(pages, diagnostics=diagnostic))

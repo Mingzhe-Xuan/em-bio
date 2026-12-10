@@ -50,7 +50,7 @@ def compile_paper(source=ROOT, output=None, tex_bin=None, run=subprocess.run):
     if not page_counts:
         raise RuntimeError('Missing main-text page counter in final TeX log')
     pages = int(page_counts[-1])
-    if pages > 9:
+    if not 1 <= pages <= 9:
         raise RuntimeError(f'Main text has {pages} pages; ICLR submission limit is 9')
     bibliography = (output / 'main.bbl').read_text(encoding='utf-8')
     cited = re.findall(r'\\bibitem(?:\[[\s\S]*?\])?\{([^}]+)\}', bibliography)
