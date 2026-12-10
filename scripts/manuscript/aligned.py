@@ -65,12 +65,12 @@ def overview(base):
         ax.text(x+3.3, 53.3, 'Type '+str(typ+1), ha='center', fontsize=8)
         ax.text(x+3.3, 37, 'Sources', ha='center', fontsize=7.5)
     ax.text(2.3, 45.5, 'Genes', rotation=90, va='center', fontsize=8)
-    ax.text(35.5, 48.2, r'$X_{gkd}$', fontsize=11)
-    ax.text(35.5, 42.5, r'$E_{kd}$', fontsize=11)
-    ax.text(57, 51.3, r'$X_{gk\cdot}\mid T_{gk},z_g=m$', fontsize=10)
-    ax.text(57, 47.4, r'$\sim\mathrm{Mult}(T_{gk},\pi_{mk})$', fontsize=10)
+    ax.text(35.5, 48.2, r'$X_{gc}$', fontsize=11)
+    ax.text(35.5, 42.5, r'$E_c$', fontsize=11)
+    ax.text(57, 51.3, r'$X_{g,\mathcal{C}_k}\mid T_{gk},z_g=m$', fontsize=10)
+    ax.text(57, 47.4, r'$\sim\mathrm{Mult}(T_{gk},\pi_{m,\mathcal{C}_k})$', fontsize=10)
     ax.text(57, 42.8, r'E: $R_{gm}$', fontsize=9)
-    ax.text(57, 38.6, r'M: $\pi_{mkd},\ \omega_m$', fontsize=9)
+    ax.text(57, 38.6, r'M: $\pi_{mc},\ \omega_m$', fontsize=9)
     program_colors = ['#83B8BD', '#E1AB6A', '#A69FCB', '#DA98A4']
     for g in range(8):
         ax.add_patch(Rectangle((92, 38+1.85*g), 3.2, 1.65,
@@ -86,13 +86,13 @@ def overview(base):
         ax.add_patch(Rectangle((4.5, y), 57*mu[g], 1.02, facecolor=color, lw=0))
         ax.add_patch(Rectangle((21, y), 57*response[g], 1.02, facecolor=color, lw=0))
         if g % 2 == 0: ax.text(39.5, y-.4, r'$a_'+str(g//2+1)+'$', ha='center', fontsize=9)
-    ax.text(4.5, 5.3, r'$\hat a_m=F_m/b_m(u)$', fontsize=10)
+    ax.text(4.5, 5.3, r'$\hat a_m=F_m/h_m(\hat u)$', fontsize=10)
     ax.text(4.5, 2.4, 'Within-program contrasts', fontsize=8)
     for i, (height, color) in enumerate(zip([8, 12, 6], ['#007F86', '#D58C35', '#6D65A8'])):
         x = 60 + 10*i
         ax.add_patch(Rectangle((x, 11), 5, height, facecolor=color, lw=0))
         ax.text(x+2.5, 9, 'T'+str(i+1), ha='center', fontsize=8)
-    ax.text(57, 6.2, r'$q_k=\sum_{c:k(c)=k}u_cZ_c$', fontsize=10)
+    ax.text(57, 6.2, r'$q_k=\sum_{c\in\mathcal{C}_k}\hat u_cZ_c$', fontsize=10)
     ax.text(57, 2.5, r'$Z_c=\sum_m\hat a_m B_{mc}$', fontsize=9)
     for start, end in [((46, 47), (54, 47)), ((76, 35), (23, 28)), ((46, 14), (54, 14))]:
         ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>', mutation_scale=10,

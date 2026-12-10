@@ -1,64 +1,86 @@
 \section{Likelihood Derivations and Implementation}\label{sec:derivations}
 
-\subsection{Conditional Reference Counts}
-Write independent Poisson working means as $\lambda_{gkd}=E_{kd}\alpha_{gk}\exp(\beta_{z_g,k,d})$. The joint probability for the source vector of a gene and type, conditional on $T_{gk}=\sum_dX_{gkd}$, is multinomial with probabilities
+\subsection{Direct Conditional Reference Model and MAP-EM}
+We use the same actual-template index $c$ in both fitted stages. Templates are partitioned by type into $\mathcal C_k$; $\Pi=(\pi_{mc})$ has a separate probability simplex on each such block. Equation~\eqref{eq:source} specifies the reference model directly. Conditional independence of the type blocks, given $z_g$, gives the program score $s_{gm}=\sum_cX_{gc}\log\pi_{mc}$. The multinomial coefficients depend on the observed gene--type totals, but not on $m$, $\pi$, or $\omega$. Omitting those constants, the marginal log-likelihood is
 \begin{equation}
-\pi_{mkd}=\frac{E_{kd}\exp(\beta_{mkd})}{\sum_eE_{ke}\exp(\beta_{mke})}.
+\ell_{\mathrm{ref}}(\pi,\omega)=\sum_g\log\left[\sum_m\omega_m\exp(s_{gm})\right].
 \end{equation}
-The factor $\alpha_{gk}$ cancels. Summing the conditional log probability over types gives the gene's program score, $s_{gm}=\sum_{kd}X_{gkd}\log\pi_{mkd}$. Terms involving factorials are common to all programs for the same gene and cancel from posterior memberships. With the priors specified in the main article, the complete-data conditional expectation used in MAP-EM is
+With $E_c=\sum_gX_{gc}$ and $b_c=E_c/\sum_{j\in\mathcal C_{k(c)}}E_j$, the MAP criterion is
+\begin{equation}
+\mathcal L_{\mathrm{ref}}=\ell_{\mathrm{ref}}
++\tau\sum_{m,c}b_c\log\pi_{mc}
++\frac{\eta}{M}\sum_m\log\omega_m,
+\quad \sum_{c\in\mathcal C_k}\pi_{mc}=1,\quad\sum_m\omega_m=1.
+\end{equation}
+Thus, the Dirichlet parameters are $1+\tau\boldsymbol b_{\mathcal C_k}$ and $1+(\eta/M)\boldsymbol 1$. For posterior memberships $R_{gm}$, the expected complete-data log-posterior is
 \begin{equation}
 Q=\sum_{gm}R_{gm}(\log\omega_m+s_{gm})
-+\tau\sum_{mkd}b_{kd}\log\pi_{mkd}
++\tau\sum_{mc}b_c\log\pi_{mc}
 +\frac{\eta}{M}\sum_m\log\omega_m.
 \end{equation}
-Lagrange multipliers for each probability simplex yield the stated closed-form M-step. Log-sum-exp evaluates the E-step stably. Convergence checks apply to the source objective and its parameters. Hard memberships, eligibility, starting partitions, and the selected converged objective are retained in the fit audit.
+Applying a separate Lagrange multiplier for each program--type simplex gives Equation~\eqref{eq:mstep}. Its denominator is $\sum_gR_{gm}T_{g,k(c)}+\tau$, because $\sum_{c\in\mathcal C_k}b_c=1$. Normalizing $\pi$ across all types instead would change the model: each row of $\Pi$ sums to $K$, not to one.
 
-The implementation is in \path{src/emfm/models/count_supported_programs/mixture.py}. The fitting interface in \path{src/emfm/evaluation/count_supported_programs/fitting.py} connects reference-only grouping to the original bulk estimator. Optional evidence weights and uninformative-gene collapsing retain their original disabled main settings. The shared scientific setting is \texttt{shared\_count4}.
+Log-sum-exp evaluates Equation~\eqref{eq:estep} stably. The implementation minimizes $-\mathcal L_{\mathrm{ref}}/\sum_{gc}X_{gc}$, a fixed positive rescaling of the same MAP objective. All-zero gene rows contribute only their prior membership probabilities; zero totals for an individual type contribute no allocation score. The main setting does not enable optional evidence reweighting or uninformative-gene collapsing.
+
+The source implementation is \path{src/emfm/models/count_supported_programs/mixture.py}; its interface is \path{src/emfm/evaluation/count_supported_programs/fitting.py}. The shared scientific setting remains \texttt{shared\_count4}. No learning objective or implementation changes accompany this notation.
 
 \begin{table}[H]
-\caption{Objects connecting source learning, conditional inference, and RNA accounting. $C=\sum_kD_k$ is the number of actual type--source components.}\label{tab:notation}
+\caption{One template index connects reference learning, query conditioning, and RNA recovery. $C$ counts actual type--source templates; their sets $\mathcal C_k$ can have unequal sizes.}\label{tab:notation}
 \centering\small
 \begin{tabularx}{\textwidth}{llX}\toprule
 Object & Shape & Role\\\midrule
-$X_{gkd}$ & $G\times D_k$, per type & Observed reference counts; actual source identities retained.\\
-$R_{gm}$ & $G\times M$ & Source-model posterior gene memberships.\\
-$\pi_{mkd}$ & $M\times D_k$, per type & Conditional source allocations within a program.\\
-$\phi_{gc}$ & $G\times C$ & Positive normalized reference profiles.\\
-$u_c$ & $C$ & Internal reference-mixture coordinates.\\
-$a_m$ & $M$ & Profiled bulk program amplitudes.\\
-$q_k$ & $K$ & Adapted type-level RNA contributions.\\
+$X_{gc},\phi_{gc}$ & $G\times C$ & Observed counts and smoothed normalized profiles on the same templates.\\
+$\pi_{mc}$ & $M\times C$ & Reference allocation probabilities; normalized within each $\mathcal C_k$.\\
+$R_{gm}$ & $G\times M$ & Posterior gene memberships; $\hat z_g$ supplies the hard partition.\\
+$b_c$ & $C$ & Exposure shares within a type; reference prior centers.\\
+$u_c$ & $C$ & Baseline query-mixture coordinates on the template simplex.\\
+$h_m(\boldsymbol u)$ & $M$ & Unadapted program masses in the query mixture.\\
+$a_m,Z_c,q_k$ & $M,C,K$ & Query amplitudes, adapted template yields, and type-level RNA contributions.\\
 \bottomrule\end{tabularx}
 \end{table}
 
-
-\subsection{Profiling Bulk Amplitudes}
-For gene-normalized component profiles $\phi_{gc}$ and mixture coordinates $u_c$, write $\mu_g=\sum_c\phi_{gc}u_c$ and $b_m=\sum_{g:z_g=m}\mu_g$. The normalized bulk probabilities are $p_g=a_{z_g}\mu_g$. Apart from data-only constants, the normalized negative log-likelihood is
+\subsection{Count-Weighted Allocation Clustering}
+For $T_{gk}>0$, define $r_{gc}=X_{gc}/T_{gk}$ on $c\in\mathcal C_k$. Then
 \begin{equation}
--\sum_gf_g\log\mu_g-\sum_mF_m\log a_m,
-\qquad \sum_ma_mb_m=1.
+\begin{split}
+\sum_cX_{gc}\log\pi_{mc}
+={}&\sum_{k:T_{gk}>0}T_{gk}\sum_{c\in\mathcal C_k}r_{gc}\log r_{gc}\\
+&-\sum_{k:T_{gk}>0}T_{gk}
+D_{\mathrm{KL}}(\boldsymbol r_{g,\mathcal C_k}\Vert\boldsymbol\pi_{m,\mathcal C_k}).
+\end{split}
 \end{equation}
-The Lagrange derivative with respect to $a_m$ gives $a_m=F_m/(\lambda b_m)$. Summing over groups gives $\lambda=\sum_mF_m=1$. Thus $\hat a_m=F_m/b_m$, and the profiled objective is
+The first term is constant across programs for that gene. The likelihood therefore supplies count-weighted KL clustering, with no additional hand-chosen count weights. Zero-count cells use the convention $0\log0=0$, and a type block with $T_{gk}=0$ is omitted. Posterior assignments also include $\log\omega_m$, and MAP fitting includes the exposure-centered priors.
+
+Keeping the type blocks is essential. Genes with counts $(100,100;1,1)$ and $(1,1;100,100)$ have the same within-type allocation $(1/2,1/2)$, despite opposite type-specific abundance. A single multinomial over all templates would mix type identity with the source variation that this stage is designed to group. This example is illustrative, not an experimental observation.
+
+\subsection{Optional Poisson Conditioning Interpretation}
+The fitted model above does not require a Poisson construction. For interpretation only, independent working means $\lambda_{gc}=E_c\alpha_{g,k(c)}\exp(\beta_{z_g,c})$ imply, after conditioning on each $T_{gk}$,
 \begin{equation}
-J(\boldsymbol u)=-\sum_gf_g\log\mu_g+\sum_mF_m\log b_m,
+\pi_{mc}=\frac{E_c\exp(\beta_{mc})}{\sum_{j\in\mathcal C_{k(c)}}E_j\exp(\beta_{mj})}.
+\end{equation}
+The gene--type scale $\alpha_{gk}$ cancels. Adding a common constant to all $\beta_{mc}$ within one program--type block leaves $\pi$ unchanged. We fit $\pi$ and $\omega$ directly; neither $\alpha$ nor an absolute $\beta$ is estimated or transferred to the bulk stage.
+
+\subsection{Query Conditioning and Equivalent Profiling}
+For $\mu_g=\sum_c\phi_{gc}u_c$, let $h_m=\sum_{g\in\mathcal G_m}\mu_g$, $F_m=Y_m/N$, and $B_{mc}=\sum_{g\in\mathcal G_m}\phi_{gc}$. In the working multinomial query model, $p_g=a_{\hat z_g}\mu_g$ and $\sum_ma_mh_m=1$. Its conditional probability within program $m$ is $\mu_g/h_m$, since $a_m$ cancels. This directly gives Equation~\eqref{eq:conditional}. The normalized negative conditional log-likelihood is
+\begin{equation}
+J(\boldsymbol u)=-\sum_gf_g\log\mu_g+\sum_mF_m\log h_m,
 \qquad
 \frac{\partial J}{\partial u_c}=-\sum_g\frac{f_g\phi_{gc}}{\mu_g}
-+\sum_m\frac{F_mB_{mc}}{b_m}.
++\sum_m\frac{F_mB_{mc}}{h_m}.
 \end{equation}
-The same expression follows by conditioning the multinomial model on each program's total, because the within-program probabilities are $\mu_g/b_{z_g}$. At $F_m=0$, the profiled amplitude is zero and the convention is $0\log0=0$.
+The same estimator follows by profiling amplitudes. Apart from data-only constants, the normalized full negative log-likelihood is $-\sum_gf_g\log\mu_g-\sum_mF_m\log a_m$. A Lagrange multiplier for $\sum_ma_mh_m=1$ gives $a_m=F_m/(\lambda h_m)$ and $\lambda=\sum_mF_m=1$. The profiled full objective is $J-\sum_{m:F_m>0}F_m\log F_m$; the extra term is independent of $\boldsymbol u$. Using unnormalized counts simply multiplies $J$ by $N$.
 
-For $M=1$, $F_1=b_1=1$, so $J$ becomes the standard multinomial mixture objective. With a separate group for every gene, $\mu_g/b_{z_g}=1$ for all genes, illustrating how excessive conditioning can remove mixture information. This algebra explains the adaptation-capacity experiment.
+For $Y_m=0$, $\hat a_m=0$ and the conditional likelihood contribution is zero. Positive smoothing and nonempty programs ensure $h_m>0$. At $M=1$, $F_1=h_1=1$, yielding the ordinary multinomial mixture. A separate program for every gene gives within-program probabilities equal to one and removes mixture information. These identities explain why program count controls adaptation capacity.
 
 \subsection{Adapted Yields and the Reported Target}
-The contribution of component $c$ to the normalized adapted transcriptome is
+The contribution of template $c$ to the adapted transcriptome is
 \begin{equation}
-v_c=\sum_g a_{z_g}\phi_{gc}u_c
-=u_c\sum_m a_mB_{mc}=u_cZ_c.
+v_c=\sum_g\hat a_{\hat z_g}\phi_{gc}\hat u_c
+=\hat u_c\sum_m\hat a_mB_{mc}=\hat u_cZ_c.
 \end{equation}
-It follows directly that $\sum_cv_c=\sum_ma_mb_m=1$, and summing $v_c$ over components of a type gives the reported $q_k$. These identities connect the output to the model's post-adaptation RNA scale. The numerical implementation checks normalization and uses the derivative of this transformed output in its local type-identification diagnostic.
+Consequently, $\sum_cv_c=\sum_m\hat a_mh_m(\hat{\boldsymbol u})=\sum_mF_m=1$, and $q_k=\sum_{c\in\mathcal C_k}v_c$. The output is therefore a post-adaptation RNA contribution; baseline template coordinates alone are not the reported type fractions.
 
-The bulk implementation is \path{src/emfm/models/program_profile/model.py}. SLSQP uses analytic gradients and three fixed starts. The stationarity criterion is the simplex gap $\max(0,\nabla J^\top u-\min_c\nabla J_c)$ with the recorded $10^{-6}$ acceptance threshold. The local derivative/SVD diagnostic checks whether a conditional-likelihood null direction changes type-level RNA shares. Original feasibility, convergence, and identification status are retained for every fit. The main configuration exposes each adaptation component as a separate option for ablation.
-
-
+The bulk implementation remains \path{src/emfm/models/program_profile/model.py}. SLSQP uses its original analytic gradient and three starts. The stationarity criterion is the simplex gap $\max(0,\nabla J^\top u-\min_c\nabla J_c)$, with the recorded $10^{-6}$ acceptance threshold. Its local derivative/SVD diagnostic checks whether a conditional-likelihood null direction changes type-level RNA shares. Feasibility, convergence, and identification status remain recorded for every fit. The main configuration keeps its separate adaptation options for ablation.
 
 \subsection{Reference and Target Alignment for External Methods}
 The frozen author-source manifest is \path{configs/external-baseline-author-sources-v1.json}; EMixed has its separate \texttt{configs/emixed-source-v1.json}. The evaluated source revisions include EMixed \texttt{739456c}, BayesPrism \texttt{1905205}, BLADE \texttt{56acec2}, RNA-Sieve \texttt{1b9def7}, MEAD \texttt{d66fa10}, and BLEND \texttt{4ffb1f3}. Full hashes, package versions, and wrapper contracts are stored in the manifests.
@@ -152,7 +174,7 @@ The source-prediction calculation uses 32 validation directions in Kang and eigh
 \section{Functional Evidence and State-Mixture Design}\label{sec:biology}
 \begin{figure}[!tb]
 \centering\includegraphics[width=\linewidth]{figure3-biology.pdf}
-\caption{Functional organization of the learned reference groups. (\textbf{a}) Source allocation relative to RNA exposure, $\log_2(\pi_{mkd}/b_{kd})$, for the original first Kang control case. Columns retain actual donor identities within cell types; the color scale is clipped at $\pm2$. (\textbf{b}) Program--pathway enrichment for that case; dot color indicates ordinary adjusted enrichment strength and the overlaid mark identifies terms also passing expression/detection-matched adjustment. Terms are selected for display by the documented fixed ranking. (\textbf{c}) Coverage of ordinary and matched functional support across all 20 original cases. (\textbf{d}) Descriptive recurrence of selected KEGG annotations across the eight Kang donors per condition. Program labels are local to each fitted case.}\label{fig:biology}
+\caption{Functional organization of the learned reference groups. (\textbf{a}) Source allocation relative to RNA exposure, $\log_2(\pi_{mc}/b_c)$, for the original first Kang control case. Columns retain actual donor identities within cell types; the color scale is clipped at $\pm2$. (\textbf{b}) Program--pathway enrichment for that case; dot color indicates ordinary adjusted enrichment strength and the overlaid mark identifies terms also passing expression/detection-matched adjustment. Terms are selected for display by the documented fixed ranking. (\textbf{c}) Coverage of ordinary and matched functional support across all 20 original cases. (\textbf{d}) Descriptive recurrence of selected KEGG annotations across the eight Kang donors per condition. Program labels are local to each fitted case. Display labels abbreviate NMD (nonsense-mediated decay) and EJC (exon junction complex); the tested pathway terms and selection are unchanged.}\label{fig:biology}
 \end{figure}
 
 Reactome contains 2874 terms in the frozen resource; the KEGG snapshot contains 320. The resource manifests record complete content hashes and acquisition provenance. The dual-database correction family has 21,008 eligible tests across the 20 original cases. Ordinary enrichment and matched-null values are adjusted within each case over all eligible program--term--database combinations. The separate three-bank GO analysis uses its own 86,900-test family and has ordinary support in all 20 cases and matched support in 14. Both analyses retain all tested terms and all cases.

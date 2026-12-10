@@ -132,6 +132,7 @@ class AlignedManuscriptTests(unittest.TestCase):
             figures = [maker() for _, maker in self.layout.figures(self.e, self.tables, self.base)]
             for fig in figures:
                 fig.canvas.draw(); renderer = fig.canvas.get_renderer(); boundary = fig.bbox
+                self.layout.audit_layout(fig)
                 tick_labels = set(); drawn_tick_labels = set()
                 for ax in fig.axes:
                     for axis in [ax.xaxis, ax.yaxis]:
