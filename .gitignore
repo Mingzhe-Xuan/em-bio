@@ -14,6 +14,17 @@ __pycache__/
 *.egg-info/
 /build/
 /output/
+/docs/paper/iclr/build/
+/docs/paper/iclr/*.pdf
+/docs/paper/iclr/*.aux
+/docs/paper/iclr/*.bbl
+/docs/paper/iclr/*.blg
+/docs/paper/iclr/*.log
+/docs/paper/iclr/*.out
+/docs/paper/iclr/*.fls
+/docs/paper/iclr/*.fdb_latexmk
+/docs/paper/iclr/figures/*.pdf
+/docs/paper/iclr/figures/*.svg
 /docs/paper/english/figures/
 /docs/paper/english/tables/
 /docs/paper/english/*.pdf

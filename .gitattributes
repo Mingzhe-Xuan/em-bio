@@ -1,3 +1,7 @@
 
 # Preserve the supplied publisher template bytes, including original whitespace.
 docs/paper/english/Definitions/* -text -diff
+docs/paper/iclr/iclr2027_conference.sty -text -diff
+docs/paper/iclr/iclr2027_conference.bst -text -diff
+docs/paper/iclr/fancyhdr.sty -text -diff
+docs/paper/iclr/natbib.sty -text -diff

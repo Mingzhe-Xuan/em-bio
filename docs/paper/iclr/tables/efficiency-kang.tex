@@ -1,0 +1,29 @@
+\begin{table}[H]
+\caption{Full Kang timing ledger. Cold and warm times are seconds; CPU and GPU memory are MiB. QPS is serial resident throughput. Error is the timed query RMSE. NA retains an incomplete measured group.}\label{tab:cost-kang}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{Xrrrrrrr}\toprule
+Pipeline & Cold & Warm & CPU & GPU & QPS & Error & Batch\\\midrule
+CSPA & 0.666 & 0.145 & 120.2 & -- & 6.896 & 0.009675 & A\\
+BLADE source-panel RNA & 178.039 & 120.118 & 6570.8 & -- & 0.008 & 0.180604 & A\\
+BLEND EM-MAP & 28.551 & 22.709 & 887.8 & -- & 0.044 & 0.008623 & B\\
+BLEND default & 9.590 & 3.797 & 887.9 & -- & 0.264 & 0.008325 & A\\
+BayesPrism & 76.296 & 72.976 & 1929.6 & -- & 0.014 & 0.028853 & B\\
+DCQ positive adaptation & 1.718 & 1.106 & 348.7 & -- & 0.906 & 0.107797 & A\\
+DWLS mean CPM & 2.170 & 1.533 & 295.5 & -- & 0.654 & 0.031017 & A\\
+DWLS pooled & 1.718 & 1.122 & 143.1 & -- & 0.891 & 0.023887 & A\\
+EMixed-RNA & 1.217 & 0.631 & 229.3 & -- & 1.581 & 0.019608 & A\\
+EPIC & 0.968 & 0.391 & 224.6 & -- & 2.561 & 0.040992 & A\\
+EPIC variance & NA & NA & NA & NA & NA & NA & A\\
+Geneformer 104M frozen & 12.252 & 1.951 & 1980.6 & 895.5 & 0.502 & 0.158282 & A\\
+Geneformer 104M pseudo & 210.680 & 1.965 & 2239.8 & 895.5 & 0.509 & 0.074028 & A\\
+Geneformer V1 frozen & 9.391 & 1.958 & 1684.6 & 163.6 & 0.501 & 0.121785 & A\\
+Geneformer V1 pseudo & 181.423 & 1.941 & 2136.7 & 163.6 & 0.516 & 0.089661 & A\\
+MEAD core & 1.017 & 0.423 & 279.7 & -- & 2.307 & 0.086566 & A\\
+MEAD native weighted & 10.191 & 9.479 & 1171.4 & -- & 0.105 & 0.013443 & A\\
+RNA-Sieve & 4.896 & 3.922 & 2086.1 & -- & 0.255 & 0.024771 & A\\
+State 100M LoRA & 69.404 & 0.501 & 4710.1 & 2035.8 & 1.884 & 0.112158 & A\\
+State 100M frozen & 11.339 & 0.449 & 3549.8 & 716.3 & 1.864 & 0.078426 & A\\
+State 600M LoRA & 135.198 & 0.509 & 6719.4 & 6786.4 & 1.837 & 0.112424 & A\\
+State 600M frozen & 17.105 & 0.465 & 6719.7 & 1846.8 & 1.991 & 0.107372 & A\\
+\bottomrule\end{tabularx}
+\end{table}

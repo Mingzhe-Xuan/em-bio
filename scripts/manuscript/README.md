@@ -1,5 +1,12 @@
 # English manuscript figures and build
 
+The additional editable ICLR edition is in `docs/paper/iclr/`. Its local
+`compile.py` builds the exact paper inputs without regenerating user-edited
+sources or figures. `build_iclr.py` stages that same self-contained tree and
+the verified ICML vector assets for production compilation through Slurm.
+`audit_iclr.py` checks template preservation, references, cross-references,
+publication values, and the existing journal edition.
+
 This module renders the fixed, adopted CSPA manuscript evidence. It does not
 refit a deconvolution method, change a benchmark, choose a capacity, or rerun an
 enrichment test. `render.py` produces two complete vector figure sets from the

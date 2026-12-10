@@ -1,0 +1,29 @@
+\begin{table}[H]
+\caption{Full Baron timing ledger. Cold and warm times are seconds; CPU and GPU memory are MiB. QPS is serial resident throughput. Error is the timed query RMSE. NA retains an incomplete measured group.}\label{tab:cost-baron}
+\centering\footnotesize
+\begin{tabularx}{\linewidth}{Xrrrrrrr}\toprule
+Pipeline & Cold & Warm & CPU & GPU & QPS & Error & Batch\\\midrule
+CSPA & 0.466 & 0.033 & 95.1 & -- & 29.992 & 0.009600 & A\\
+BLADE source-panel RNA & 197.523 & 138.892 & 6354.0 & -- & 0.007 & 0.069680 & A\\
+BLEND EM-MAP & 9.397 & 3.557 & 865.4 & -- & 0.281 & 0.012825 & B\\
+BLEND default & 9.292 & 3.377 & 865.4 & -- & 0.295 & 0.013416 & A\\
+BayesPrism & 69.810 & 68.196 & 1630.8 & -- & 0.015 & 0.034895 & B\\
+DCQ positive adaptation & 1.619 & 1.090 & 323.2 & -- & 0.917 & 0.096975 & A\\
+DWLS mean CPM & 1.468 & 0.906 & 167.4 & -- & 1.104 & 0.026753 & A\\
+DWLS pooled & 1.367 & 0.803 & 121.6 & -- & 1.247 & 0.031104 & A\\
+EMixed-RNA & 0.766 & 0.227 & 189.1 & -- & 4.402 & 0.018690 & A\\
+EPIC & 0.917 & 0.374 & 192.2 & -- & 2.665 & 0.017297 & A\\
+EPIC variance & 1.017 & 0.466 & 214.0 & -- & 2.176 & 0.187599 & A\\
+Geneformer 104M frozen & 11.694 & 1.937 & 1975.8 & 873.5 & 0.514 & 0.150510 & A\\
+Geneformer 104M pseudo & 227.440 & 1.928 & 2211.3 & 873.5 & 0.518 & 0.040211 & A\\
+Geneformer V1 frozen & 9.233 & 1.962 & 1693.8 & 135.6 & 0.500 & 0.284708 & A\\
+Geneformer V1 pseudo & 173.942 & 1.955 & 2115.4 & 135.6 & 0.512 & 0.184151 & A\\
+MEAD core & 0.917 & 0.348 & 210.8 & -- & 2.822 & 0.025505 & A\\
+MEAD native weighted & 7.954 & 7.422 & 807.5 & -- & 0.132 & 0.063749 & A\\
+RNA-Sieve & 2.730 & 1.722 & 1519.2 & -- & 0.576 & 0.009891 & A\\
+State 100M LoRA & 67.051 & 0.372 & 4715.9 & 1525.0 & 2.433 & 0.221497 & A\\
+State 100M frozen & 11.090 & 0.333 & 3535.5 & 620.4 & 2.673 & 0.213931 & A\\
+State 600M LoRA & 97.773 & 0.401 & 6719.2 & 5063.7 & 2.289 & 0.224761 & A\\
+State 600M frozen & 16.708 & 0.369 & 6719.6 & 1689.4 & 2.535 & 0.218863 & A\\
+\bottomrule\end{tabularx}
+\end{table}

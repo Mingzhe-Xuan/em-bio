@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,booktabs,tabularx,multirow,float}
+\usepackage{hyperref,url}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\graphicspath{{figures/}}
+\newcommand{\method}{CSPA}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\simplex}{\Delta}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{2}
+
+\title{Count-Supported Program Adaptation for Multi-Reference RNA Deconvolution}
+% Edit these fields when author information is available.
+% The official review mode hides the author block.
+\author{Author names\\Affiliations\\\texttt{Correspondence address}}
+% \iclrfinalcopy
+
+\begin{document}
+\maketitle
+\input{sections/00-abstract}
+\input{sections/01-introduction}
+\input{sections/02-method}
+\input{sections/03-evaluation}
+\input{sections/04-results}
+\input{sections/05-discussion}
+
+% Flush main-text figures before recording the actual main-text page count.
+\clearpage
+\typeout{CSPA-MAIN-PAGES:\number\numexpr\value{page}-1\relax}
+\input{sections/statements}
+\bibliographystyle{iclr2027_conference}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+\end{document}

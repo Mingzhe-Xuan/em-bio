@@ -1,0 +1,47 @@
+{
+  "source_archive_sha256": "ec80d73fe3367fcef17d6fcf122f68825d2c14cc6e58983bf4c2e1edae4de9bf",
+  "original_figure_source_commit": "43485ab2ffa44401148e533b1e6a4f3e4d30357b",
+  "style": "icml",
+  "files": {
+    "figures/figure1-overview.pdf": {
+      "size": 29688,
+      "sha256": "0fbe61c56e889311c8919e9a6232c5ab1408377dbd04b23d83cb85a6ef4b2f83"
+    },
+    "figures/figure1-overview.svg": {
+      "size": 35582,
+      "sha256": "9113faf9ea3982e2844c91dbd90184de83f17e24cf253b84859714ac73857ee8"
+    },
+    "figures/figure2-accuracy.pdf": {
+      "size": 24995,
+      "sha256": "b7f267636716ba6d51d6de6601b1b97360bd7759354e4738338ec06b88884e9d"
+    },
+    "figures/figure2-accuracy.svg": {
+      "size": 54729,
+      "sha256": "98783ffcc405eddefe4d1693a01e4760001a636a7ed2c557aa7e9c8b65da05ba"
+    },
+    "figures/figure3-biology.pdf": {
+      "size": 32219,
+      "sha256": "3284ab79931078e3c0d8246425dd68f7577d6db140f67155591243fc01ed40ce"
+    },
+    "figures/figure3-biology.svg": {
+      "size": 62807,
+      "sha256": "e9f17046a68cab8c66c1d87ec347eeb8ca0693df3cf5b9e63ff013501b41af1f"
+    },
+    "figures/figure4-state-sensitivity.pdf": {
+      "size": 23381,
+      "sha256": "f4b7e42d38b5669b239e4c7aa858f437a71912b82a16c2ed966a14d97680f125"
+    },
+    "figures/figure4-state-sensitivity.svg": {
+      "size": 49314,
+      "sha256": "6597debb2fde4b7f92c0302be7276f2f6d2f74cff28d4d5061cdce597d2a6489"
+    },
+    "figures/figure5-efficiency.pdf": {
+      "size": 21747,
+      "sha256": "5de78dccbcc38a2518419cd7d846734a8bd28238ebc221dc42516e618251a1ba"
+    },
+    "figures/figure5-efficiency.svg": {
+      "size": 60399,
+      "sha256": "93dbf32e7efffd2db7065742fbdd84b96127b5ef7f647bb90f1b9293cbc7b09c"
+    }
+  }
+}
