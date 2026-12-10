@@ -1,5 +1,9 @@
 # 紧凑配图与统一条件模型修订记录
 
+本页记录该次配图与 Method 修订的历史交付；下方论文和源码链接指向其保留版本。
+最新标题、引言与创新定位修订及当前 PDF 见
+[程序引导适配修订记录](program-guided-framing.md)。
+
 本次完成五张论文配图的紧凑排版，并重写 ICLR 版 Method 及数学附录。
 最终 PDF 正文 7 页，含声明、49 条参考文献和附录共 25 页。
 实验设置、拟合算法及原稿 40 个主表数值保持一致；本次没有开展随机种子重复实验。
@@ -48,9 +52,9 @@ Poisson 仅作为可选解释置于附录，不引入未拟合的主模型参数
 
 ## 交付和直接编译
 
-- [更新后的完整论文](../../output/pdf/cspa-iclr/cspa-iclr2027.pdf)
-- [完整独立源码包](../../output/pdf/cspa-iclr/cspa-iclr2027-source.zip)
-- [实际编译输入一致性证明](../../output/pdf/cspa-iclr/source-reproduction-proof.json)
+- [该次完整论文](../../output/pdf/cspa-iclr/revisions/before-program-guided-intro-20261211/cspa-iclr2027.pdf)
+- [该次完整独立源码包](../../output/pdf/cspa-iclr/revisions/before-program-guided-intro-20261211/cspa-iclr2027-source.zip)
+- [该次编译输入一致性证明](../../output/pdf/cspa-iclr/revisions/before-program-guided-intro-20261211/source-reproduction-proof.json)
 - [已展开的可编辑 LaTeX 目录与说明](../paper/iclr/README.md)
 - [LaTeX 主入口](../paper/iclr/main.tex)
 - [保留的首版转换记录](iclr-format-conversion.md)

@@ -50,3 +50,21 @@ Both English editions use the same introduction and abstract; the Chinese
 to the existing analyses. Four additional references have primary-paper and
 DOI metadata verification in
 [the reference registry](../paper/english/reference-verification.json).
+
+## Verified delivery
+
+The compiled source is `59d228de968a062a0161074d89b40aeb44ac7de2`.
+Both main English editions cite all 53 verified references. All 66 PDF pages
+were rendered and visually inspected, with the prior compact figures retained.
+
+- [MDPI Nature-figure article](../../output/pdf/cspa/manuscript-nature.pdf): 16 pages.
+- [MDPI ICML-figure article](../../output/pdf/cspa/manuscript-icml-figures.pdf): 16 pages.
+- [Supporting information](../../output/pdf/cspa/supporting-information.pdf): 8 pages.
+- [ICLR paper](../../output/pdf/cspa-iclr/cspa-iclr2027.pdf): 8 main pages, 26 total.
+- [Editable MDPI source and compilation](../paper/english/README.md): all 37 archive files and 35 compiler inputs match.
+- [Editable ICLR source and compilation](../paper/iclr/README.md): all 35 archive files and 28 compiler inputs match.
+
+The output folders retain the standalone archives, source reproduction proofs
+and artifact checksums. The prior deliveries are archived under
+`revisions/before-program-guided-intro-20261211/` in each folder. All experimental
+values, mathematical objectives and scientific code remain unchanged.

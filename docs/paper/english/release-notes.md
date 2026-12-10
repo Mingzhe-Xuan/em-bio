@@ -1,13 +1,13 @@
 # English manuscript and two figure styles
 
-The English article is titled **Count-Supported Program Adaptation for
+The English article is titled **Gene Program-Guided Adaptation for
 Multi-Reference RNA Deconvolution**. Its scientific question is how reference
 count evidence can determine a parsimonious resolution of expression adaptation.
 The argument connects conditional source-count learning, within-program bulk
 inference, adapted-yield RNA accounting, and the corresponding empirical checks.
 
 The completed manuscript source is revision
-`ead8c1319db3da8560a1e67b1e317decd781c619`. The original supplied MDPI ACS class
+`59d228de968a062a0161074d89b40aeb44ac7de2`. The original supplied MDPI ACS class
 and publisher assets are preserved byte for byte. The earlier Chinese draft,
 existing estimators, evaluation tasks, and numerical evidence are retained.
 
@@ -27,7 +27,7 @@ an additional modeling assumption. The Poisson interpretation is optional and
 appears only in the supplement. Algorithms, target definitions and numerical
 results are unchanged, with no new scientific experiments.
 
-The article cites 49 distinct verified references. Its main accuracy table
+The article cites 53 distinct verified references. Its main accuracy table
 contains the original four-task results for ten specified method settings.
 The supplementary material includes the complete evaluated pretrained-readout
 matrix, capacity/random-group results, eight-method state-mixture comparison,
@@ -68,7 +68,21 @@ builds. The earlier 19 manuscript checks also passed.
 The previous MDPI PDFs, galleries, source archive and delivery manifest are
 retained locally under
 `output/pdf/cspa/revisions/before-aligned-template-20261210/`.
-The completed ICLR edition is unchanged by this synchronization.
+The earlier MDPI layout synchronization preserved the then-current ICLR edition.
+
+The subsequent program-guided framing revision synchronizes the title,
+abstract, introduction, discussion, conclusion and contribution map in both
+English editions and the Chinese introduction. Gene-program parameter sharing,
+conditional composition inference and RNA recovery lead the narrative;
+reference counts and standard MAP-EM supply the evaluated structure learner.
+BEDwARS, CountClust, scHPF and linear-signature deconvolution provide four
+additional verified references. Mathematical objectives, algorithms, settings,
+numerical results and negative evidence retain their prior values.
+The current MDPI delivery remains 16 + 16 + 8 pages; the ICLR version is
+26 pages with eight pages of main text. All 66 pages were visually inspected.
+The pre-framing deliveries are retained in each output directory under
+`revisions/before-program-guided-intro-20261211/`. See the
+[framing and delivery record](../../research/program-guided-framing.md).
 
 Author names, affiliations, correspondence, CRediT roles, funding, conflicts,
 and the target journal are explicitly marked for author completion before
