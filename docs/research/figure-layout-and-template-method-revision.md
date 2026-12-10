@@ -71,6 +71,11 @@ F:/Anaconda/python.exe docs/paper/iclr/compile.py --tex-bin F:/texlive/2025/bin/
 原 MDPI 版本和修订前 ICLR PDF、源码包及一致性证明均保留。
 生成的 PDF、SVG 和源码包按仓库规则仅在本地交付，普通 Git 发布研究代码和文本源码。
 
+随后按用户要求，`output/pdf/cspa/` 中的 MDPI 两份正文、补充材料、
+两个图集和独立源码包也已同步为紧凑配图与统一 Method。
+两份正文各 16 页、补充材料 8 页；详见
+[MDPI 交付记录](../paper/english/release-notes.md)。
+
 实际编译源码：`2e93013e4d54153203dd502a960a3a7999356824`。
 
 PDF SHA-256：

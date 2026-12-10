@@ -13,7 +13,7 @@ the fitted coordinates to the resulting RNA contributions.
 | Manuscript element | Scientific role | Evidence or derivation |
 |---|---|---|
 | Multi-source reference motivation | Use actual heterogeneity and preserve its measurement support | MuSiC; SCDC; RNA-Sieve; BayesPrism; BLEND; original donor/library inputs |
-| Count-supported conditional grouping | Compare gene source allocations conditional on type-specific totals | Equations 2--5; exact source implementation; disjoint-half RNA-weighted allocation prediction |
+| Count-supported conditional grouping | Compare gene template allocations conditional on type-specific totals | Equations 1--3 and Supplementary Methods; exact source implementation; disjoint-half RNA-weighted allocation prediction |
 | A compact program partition | Define adaptation capacity from reference data | Count vs log partitions, five size-matched random controls, M=1/2/4/8/16 grid |
 | Program amplitudes in bulk | Low-dimensional working regularization of expression adaptation | Profile/conditional-likelihood derivation; fixed-configuration quantitative benchmarks |
 | Yield-aware RNA output | Match the output to the model-generated RNA mass | Algebraic normalization and component-yield derivation; original task-unit audit |

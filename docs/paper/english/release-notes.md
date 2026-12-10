@@ -7,17 +7,25 @@ The argument connects conditional source-count learning, within-program bulk
 inference, adapted-yield RNA accounting, and the corresponding empirical checks.
 
 The completed manuscript source is revision
-`8becfa3676e8022ab819039b7e12b62dd679bf83`. The original supplied MDPI ACS class
+`ead8c1319db3da8560a1e67b1e317decd781c619`. The original supplied MDPI ACS class
 and publisher assets are preserved byte for byte. The earlier Chinese draft,
 existing estimators, evaluation tasks, and numerical evidence are retained.
 
 | Deliverable | Contents |
 |---|---|
-| Nature figure version | 17-page MDPI article; five vector figures and two tables |
-| ICML figure version | 17-page MDPI article with the alternative figure typography and strokes |
-| Supporting information | Seven pages; derivations, implementation and preprocessing, nine tables, and an overview figure |
+| Nature figure version | 16-page MDPI article; five compact vector figures and two tables |
+| ICML figure version | 16-page MDPI article with the alternative figure typography and strokes |
+| Supporting information | Eight pages; unified conditional-model derivations, implementation and preprocessing, nine tables, and an overview figure |
 | Two style galleries | Five pages per gallery, using identical scientific evidence |
-| Standalone source archive | TeX, bibliography, original publisher assets, generated tables, both PDF/SVG figure sets, and build instructions |
+| Standalone source archive | 37 files: TeX, bibliography, original publisher assets, tables, both PDF/SVG figure sets, portable compiler and build instructions |
+
+This revision applies the approved compact layout to all five figures in both
+styles. The main Method and supplementary mathematics use one actual template
+index and direct two-stage conditional multinomial modeling. Only the learned
+partition is transferred between stages; the query's shared amplitude remains
+an additional modeling assumption. The Poisson interpretation is optional and
+appears only in the supplement. Algorithms, target definitions and numerical
+results are unchanged, with no new scientific experiments.
 
 The article cites 49 distinct verified references. Its main accuracy table
 contains the original four-task results for ten specified method settings.
@@ -33,6 +41,10 @@ remain with their workload and measurement descriptions. The source archive
 was checked against the exact producing Git revision and original publisher
 asset hashes. Both figure styles use the same evidence identity:
 `2e97906bdcba663df47d7ccee07741c98bf64b0666d0612cf476795a0cc2b9b1`.
+All 40 article/supporting pages were rendered and visually checked. Both style
+galleries retain the five previously inspected final figures. The 35 inputs
+recorded by the actual compiler match the exposed local source and archive
+byte for byte; `source-reproduction-proof.json` records the identities.
 
 Generated deliverables are provided locally under `output/pdf/cspa/`, together
 with an artifact checksum manifest. Generated PDFs, graphics, and archives remain
@@ -43,6 +55,20 @@ The [rendering and build module](../../../scripts/manuscript/README.md) document
 the reproduction interface. Eight synthetic manuscript-pipeline and PDF-review
 tests passed, along with the template, reference, numerical-table, and source
 audits.
+
+The full sources are exposed in this directory, including `figures/nature/`,
+`figures/icml/`, `tables/`, and [the direct compiler](compile.py). See the
+[README](README.md) for the one-command build of all three PDFs. The same
+compiler produced the delivered PDFs. It explicitly converts the original EPS
+logos under `build/Definitions/` and runs TeX with shell escape disabled.
+Four synthetic compiler checks cover both logo conversion and all three
+targets, preserving edited input files and rejecting failed or unresolved
+builds. The earlier 19 manuscript checks also passed.
+
+The previous MDPI PDFs, galleries, source archive and delivery manifest are
+retained locally under
+`output/pdf/cspa/revisions/before-aligned-template-20261210/`.
+The completed ICLR edition is unchanged by this synchronization.
 
 Author names, affiliations, correspondence, CRediT roles, funding, conflicts,
 and the target journal are explicitly marked for author completion before
