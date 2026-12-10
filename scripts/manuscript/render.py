@@ -256,18 +256,25 @@ def efficiency(e):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--storage-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--storage-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--layout',choices=['original','aligned'],default='original');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real evidence rendering requires Slurm')
     if not a.evidence.is_absolute():a.evidence=Path(__file__).resolve().parents[2]/a.evidence
     if a.output.exists():raise ValueError('Fresh figure output required')
     e=validate(json.loads(a.evidence.read_text(encoding='utf-8')));tables=load_biology(e,a.storage_root);a.output.mkdir(parents=True)
     for style in ['nature','icml']:
         theme(style);out=a.output/style;out.mkdir()
+        entries=[('figure1-overview',lambda:overview()),('figure2-accuracy',lambda:accuracy(e)),('figure3-biology',lambda:biology(e,tables)),('figure4-state-sensitivity',lambda:mechanism(e)),('figure5-efficiency',lambda:efficiency(e))]
+        if a.layout=='aligned':
+            import sys
+            from aligned import figures
+            entries=figures(e,tables,sys.modules[__name__])
         with PdfPages(a.output/(style+'-figure-gallery.pdf')) as gallery:
-            for name,fn in [('figure1-overview',lambda:overview()),('figure2-accuracy',lambda:accuracy(e)),('figure3-biology',lambda:biology(e,tables)),('figure4-state-sensitivity',lambda:mechanism(e)),('figure5-efficiency',lambda:efficiency(e))]:
+            for name,fn in entries:
                 save(fn(),out,name,gallery)
     paths=[p for p in a.output.rglob('*') if p.is_file()]
     manifest={'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or os.popen('git rev-parse HEAD').read().strip(),'job_id':os.environ['SLURM_JOB_ID'],'evidence_sha256':hashlib.sha256(a.evidence.read_bytes()).hexdigest(),'styles':['nature','icml'],'scientific_models_refitted':False,'artifacts':{str(p.relative_to(a.output)):{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths}}
+    manifest['layout']=a.layout
     (a.output/'completed.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8');print('TWO_STYLES_TEN_VECTOR_FIGURES_COMPLETE')
 
 

@@ -7,6 +7,15 @@ the verified ICML vector assets for production compilation through Slurm.
 `audit_iclr.py` checks template preservation, references, cross-references,
 publication values, and the existing journal edition.
 
+`aligned.py` provides the optional `render.py --layout aligned` layout. It uses
+equal plotting rectangles for comparable panels, panel letters without repeated
+headings, horizontal or wrapped ticks, dedicated colorbar gutters, and compact
+legends. Biology retains its complete heatmap, eight fixed-ranked terms, all
+20 cases and the same recurrence counts; its case-support matrix is transposed
+to use the page width. Both vector styles use identical evidence and panel
+semantics. The default `--layout original` remains available. Real rendering,
+including a layout-only revision, still runs through Slurm.
+
 This module renders the fixed, adopted CSPA manuscript evidence. It does not
 refit a deconvolution method, change a benchmark, choose a capacity, or rerun an
 enrichment test. `render.py` produces two complete vector figure sets from the
