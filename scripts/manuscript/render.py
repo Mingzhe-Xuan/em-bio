@@ -271,7 +271,11 @@ def main():
             entries=figures(e,tables,sys.modules[__name__])
         with PdfPages(a.output/(style+'-figure-gallery.pdf')) as gallery:
             for name,fn in entries:
-                save(fn(),out,name,gallery)
+                fig=fn()
+                if a.layout=='aligned':
+                    from aligned import audit_layout
+                    audit_layout(fig)
+                save(fig,out,name,gallery)
     paths=[p for p in a.output.rglob('*') if p.is_file()]
     manifest={'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or os.popen('git rev-parse HEAD').read().strip(),'job_id':os.environ['SLURM_JOB_ID'],'evidence_sha256':hashlib.sha256(a.evidence.read_bytes()).hexdigest(),'styles':['nature','icml'],'scientific_models_refitted':False,'artifacts':{str(p.relative_to(a.output)):{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths}}
     manifest['layout']=a.layout

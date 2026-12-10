@@ -47,7 +47,7 @@ def matrix_axes(*, height=5.05, left=.185, gap=.13, bottom=.13, row_gap=.20):
 
 
 def overview(base):
-    fig = plt.figure(figsize=(7.3, 4.45))
+    fig = plt.figure(figsize=(7.3, 4.2))
     ax = fig.add_axes([.02, .025, .96, .95])
     ax.set(xlim=(0, 100), ylim=(0, 62)); ax.axis('off')
     boxes = [(1, 35, 45, 25), (54, 35, 45, 25), (1, 1, 45, 27), (54, 1, 45, 27)]
@@ -101,7 +101,7 @@ def overview(base):
 
 
 def accuracy(e, base):
-    fig, axs = matrix_axes(height=5.35, gap=.155, row_gap=.22)
+    fig, axs = matrix_axes(height=5.0, gap=.155, row_gap=.17)
     ax = axs[0, 0]; values = np.array([r[2] for r in e['main']]); ratios = values/values[0]
     image = ax.imshow(np.log2(ratios), cmap='RdBu_r', norm=base.error_ratio_norm(), aspect='auto')
     names = [r[0].replace('Geneformer cancer frozen', 'Geneformer 104M')
@@ -146,6 +146,16 @@ def accuracy(e, base):
     return fig
 
 
+def functional_label(term):
+    lower = term.lower()
+    if 'nonsense mediated decay' in lower:
+        if 'independent' in lower: return 'NMD, EJC-independent'
+        if 'enhanced' in lower: return 'NMD, EJC-enhanced'
+    if 'l13a-mediated' in lower and 'ceruloplasmin' in lower:
+        return 'L13a-mediated\nceruloplasmin silencing'
+    return '\n'.join(textwrap.wrap(term, 34))
+
+
 def biology(e, tables, base):
     source = [r for r in tables['source_response.tsv'] if r['dataset']=='kang' and r['case_id']=='101|ctrl']
     types = list(dict.fromkeys(r['type'] for r in source))
@@ -155,7 +165,7 @@ def biology(e, tables, base):
     if not np.isfinite(values).all(): raise ValueError('Complete source grid required')
     terms = [r for r in tables['enrichment_all.tsv'] if r['dataset']=='kang' and r['case_id']=='101|ctrl']
     ranked = sorted(set(r['term'] for r in terms), key=lambda t:(min(float(r['q_ORA']) for r in terms if r['term']==t), t))[:8]
-    fig = plt.figure(figsize=(7.3, 6.7))
+    fig = plt.figure(figsize=(7.3, 5.9))
     ax = fig.add_axes([.12, .83, .80, .105]); ax.set_gid('data-panel-a')
     image = ax.imshow(values, cmap='RdBu_r', vmin=-2, vmax=2, aspect='auto')
     ax.set_yticks(range(4), ['P1 (245)', 'P2 (78)', 'P3 (406)', 'P4 (5)'], fontsize=8)
@@ -168,7 +178,7 @@ def biology(e, tables, base):
     cb = fig.colorbar(image, cax=fig.add_axes([.93, .83, .013, .105]), extend='both')
     cb.set_ticks([-2, 0, 2]); cb.set_label(r'$\log_2(\pi/b)$', fontsize=8, labelpad=2)
     panel(fig, 'a', .025, .982)
-    ax = fig.add_axes([.40, .285, .39, .435]); ax.set_gid('data-panel-b')
+    ax = fig.add_axes([.40, .26, .39, .46]); ax.set_gid('data-panel-b')
     for row in terms:
         if row['term'] not in ranked: continue
         x = int(row['program']); y = ranked.index(row['term']); q = float(row['q_ORA'])
@@ -176,22 +186,22 @@ def biology(e, tables, base):
         ax.scatter(x, y, s=12+strength*5, c=[strength], cmap='YlGnBu', vmin=0, vmax=15,
                    edgecolors='#87959A', linewidths=.3)
         if q <= .05 and matched <= .05: ax.scatter(x, y, s=12, marker='+', color='#AD3145', linewidths=1)
-    ax.set_yticks(range(8), ['\n'.join(textwrap.wrap(t, 34)) for t in ranked], fontsize=8)
+    ax.set_yticks(range(8), [functional_label(t) for t in ranked], fontsize=8)
     ax.set_xticks(range(4), ['P1', 'P2', 'P3', 'P4']); ax.set_xlim(-.6, 3.6); ax.set_ylim(7.6, -.6)
-    ax.tick_params(axis='y', length=2); ax.set_xlabel('Program', labelpad=3)
+    ax.tick_params(axis='y', length=2)
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=plt.Normalize(0, 15), cmap='YlGnBu'),
                       cax=fig.add_axes([.835, .365, .013, .27]))
     cb.set_ticks([0, 5, 10, 15]); cb.set_label(r'$-\log_{10}q_{\mathrm{ORA}}$ (cap: 15)', fontsize=8, labelpad=4)
     panel(fig, 'b', .025, .76)
-    fig.text(.40, .237, '+', color='#AD3145', fontsize=12, va='center')
-    fig.text(.425, .237, r'Expression-matched $q\leq0.05$', fontsize=8, va='center')
+    fig.text(.40, .205, '+', color='#AD3145', fontsize=12, va='center')
+    fig.text(.425, .205, r'Expression-matched $q\leq0.05$', fontsize=8, va='center')
     cases = list(dict.fromkeys((r['dataset'], r['case_id']) for r in e['functional_coverage']))
     support = []
     for dataset, case in cases:
         rows = [r for r in e['functional_coverage'] if r['dataset']==dataset and r['case_id']==case]
         support.append([sum(int(r['ORA_q_le_005']) for r in rows)>0,
                         sum(int(r['both_q_le_005']) for r in rows)>0])
-    ax = fig.add_axes([.12, .095, .50, .087]); ax.set_gid('data-panel-c')
+    ax = fig.add_axes([.12, .075, .50, .087]); ax.set_gid('data-panel-c')
     ax.imshow(np.asarray(support).T, aspect='auto', cmap=ListedColormap(['#DFE5E7', '#007F86']), vmin=0, vmax=1)
     labels = []
     for dataset, case in cases:
@@ -199,19 +209,19 @@ def biology(e, tables, base):
         labels.append(donor.replace('human', 'H')+(' C' if condition=='ctrl' else ' S' if condition=='stim' else ''))
     ax.set_xticks(range(len(cases)), labels, rotation=90, fontsize=6.8)
     ax.set_yticks([0, 1], ['ORA', 'Matched'], fontsize=8); ax.tick_params(length=0, pad=3)
-    ax.axvline(15.5, color='white', lw=1.5); panel(fig, 'c', .025, .215)
-    ax = fig.add_axes([.71, .06, .26, .125]); ax.set_gid('data-panel-d'); ax.axis('off')
+    ax.axvline(15.5, color='white', lw=1.5); panel(fig, 'c', .025, .19)
+    ax = fig.add_axes([.71, .045, .26, .125]); ax.set_gid('data-panel-d'); ax.axis('off')
     table = ax.table(cellText=[['Ribosome', '8/8', '7/8'], ['Chemokine', '3/8', '2/8']],
                      colLabels=['KEGG', 'Ctrl', 'Stim.'], colWidths=[.56, .22, .22], bbox=[0, 0, 1, 1], cellLoc='center')
     table.auto_set_font_size(False); table.set_fontsize(8)
     for (r, c), cell in table.get_celld().items():
         cell.set_edgecolor('#A9B6BE'); cell.set_linewidth(.5); cell.set_facecolor('#EDF1F4' if r==0 else 'white')
-    panel(fig, 'd', .67, .215)
+    panel(fig, 'd', .67, .19)
     return fig
 
 
 def mechanism(e, base):
-    fig, axs = matrix_axes(height=5.0, left=.19, gap=.16, row_gap=.22)
+    fig, axs = matrix_axes(height=4.6, left=.19, gap=.16, row_gap=.17)
     aliases = [('shared_count4', 'CSPA', 'D'), ('emixed-rna', 'EMixed-RNA', 'o'),
                ('dwls-author-python', 'DWLS pooled', 's'), ('rna-sieve', 'RNA-Sieve', '^')]
     for method, label, mark in aliases:
@@ -256,7 +266,7 @@ def efficiency(e, base):
               ('rna-sieve', 'RNA-Sieve'), ('blend-default-full-rna', 'BLEND mixSQP'),
               ('blend-emmap-full-rna', 'BLEND EM-MAP'), ('bayesprism-full-rna', 'BayesPrism'),
               ('state600m|frozen', 'State 600M'), ('geneformer-cancer104m|frozen', 'Geneformer 104M')]
-    fig, axs = matrix_axes(height=4.95, left=.205, gap=.10, row_gap=.18, bottom=.115)
+    fig, axs = matrix_axes(height=4.6, left=.205, gap=.10, row_gap=.14, bottom=.115)
     fields = ['cold_full_pipeline_seconds_median', 'warm_query_seconds_median',
               'sampled_process_tree_peak_RSS_bytes', 'warm_serial_queries_per_second']
     labels = ['Cold start (s)', 'Resident query (s)', 'Peak CPU RSS (MiB)', 'Resident throughput (queries/s)']
@@ -286,3 +296,21 @@ def figures(e, tables, base):
             ('figure3-biology', lambda: biology(e, tables, base)),
             ('figure4-state-sensitivity', lambda: mechanism(e, base)),
             ('figure5-efficiency', lambda: efficiency(e, base))]
+
+
+def audit_layout(fig):
+    """Check rendered pathway rows and figure-level key against axis labels."""
+    fig.canvas.draw(); renderer = fig.canvas.get_renderer()
+    for ax in fig.axes:
+        if ax.get_gid() == 'data-panel-b' and len(ax.get_yticklabels()) == 8:
+            boxes = sorted([t.get_window_extent(renderer) for t in ax.get_yticklabels()], key=lambda b:b.y0)
+            if any(a.y1 > b.y0 for a, b in zip(boxes, boxes[1:])):
+                raise ValueError('Functional term labels overlap; expand spacing or use defined abbreviations')
+        for label in [ax.xaxis.label, ax.yaxis.label]:
+            if not label.get_visible() or not label.get_text(): continue
+            bounds = label.get_window_extent(renderer)
+            for key in fig.texts:
+                if key.get_gid() or not key.get_visible(): continue
+                if bounds.overlaps(key.get_window_extent(renderer)):
+                    raise ValueError('Figure key overlaps axis label')
+    return {'pathway_rows_and_figure_keys_nonoverlapping': True}

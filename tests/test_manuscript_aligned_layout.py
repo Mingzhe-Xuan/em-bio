@@ -64,8 +64,12 @@ def fixture():
                     'log2_relative_allocation': str((program-1.5)/2)})
     for i in range(8):
         for program in range(4):
+            terms = ['Synthetic multiword biological pathway with a descriptive label '+str(j) for j in range(8)]
+            terms[4] = 'L13a-mediated translational silencing of Ceruloplasmin expression'
+            terms[6] = 'Nonsense Mediated Decay (NMD) enhanced by the Exon Junction Complex (EJC)'
+            terms[7] = 'Nonsense Mediated Decay (NMD) independent of the Exon Junction Complex (EJC)'
             tables['enrichment_all.tsv'].append({'dataset': 'kang', 'case_id': '101|ctrl',
-                'term': 'Synthetic multiword biological pathway with a longer descriptive label '+str(i),
+                'term': terms[i],
                 'program': str(program), 'q_ORA': str(.001*(i+1)*(program+1)),
                 'q_expression_matched': str(.01 if program==0 else .3)})
     return e, tables
@@ -118,6 +122,8 @@ class AlignedManuscriptTests(unittest.TestCase):
         support = c.images[0].get_array(); self.assertEqual(support.shape, (2, 20))
         self.assertTrue(np.all(support[0])); self.assertEqual(int(np.sum(support[1])), 16)
         self.assertEqual(len(c.get_xticklabels()), 20)
+        self.assertEqual(self.layout.functional_label('Nonsense Mediated Decay (NMD) enhanced by the Exon Junction Complex (EJC)'), 'NMD, EJC-enhanced')
+        self.assertEqual(self.layout.functional_label('Nonsense Mediated Decay (NMD) independent of the Exon Junction Complex (EJC)'), 'NMD, EJC-independent')
 
     def test_text_stays_inside_canvas_and_timing_points_remain_complete(self):
         import matplotlib.text
