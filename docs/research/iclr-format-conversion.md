@@ -1,8 +1,12 @@
-# ICLR 版本与可编辑源码
+# ICLR 首版转换记录与可编辑源码
 
-已新增 ICLR 2027 官方单栏匿名审稿版本，原 MDPI 版本保留。
-最终正文为 7 页，包含声明、49 条参考文献和附录共 24 页。
+本页记录首次转换到 ICLR 2027 官方单栏匿名审稿格式的历史版本，原 MDPI 版本保留。
+首版正文为 7 页，包含声明、49 条参考文献和附录共 24 页。
 实验数值、四个任务和方法设置沿用已核验的原稿。
+
+当前配图及 Method 已更新，最新交付见
+[紧凑配图与统一条件模型修订记录](figure-layout-and-template-method-revision.md)。
+下面的三个交付链接指向保留的首版；可编辑目录和编译命令指向当前版本。
 
 ## 直接编辑与编译
 
@@ -23,9 +27,9 @@ pdfLaTeX 与 BibTeX，保留用户对正文、文献、图表的修改，不读�
 
 ## 已交付文件
 
-- [最终 PDF](../../output/pdf/cspa-iclr/cspa-iclr2027.pdf)
-- [完整源码备份包](../../output/pdf/cspa-iclr/cspa-iclr2027-source.zip)
-- [输入一致性证明](../../output/pdf/cspa-iclr/source-reproduction-proof.json)
+- [首版 PDF](../../output/pdf/cspa-iclr/revisions/before-template-rewrite-20261210/cspa-iclr2027.pdf)
+- [首版完整源码备份包](../../output/pdf/cspa-iclr/revisions/before-template-rewrite-20261210/cspa-iclr2027-source.zip)
+- [首版输入一致性证明](../../output/pdf/cspa-iclr/revisions/before-template-rewrite-20261210/source-reproduction-proof.json)
 
 这些生成物和 PDF/SVG 配图保留在本地交付目录，按仓库规则不提交到普通 Git。
 可编辑的 LaTeX、文献、表格、编译脚本和官方模板文件已提交；如需搬到其他
@@ -33,9 +37,9 @@ pdfLaTeX 与 BibTeX，保留用户对正文、文献、图表的修改，不读�
 
 ## 核验结果
 
-实际编译使用与本地相同的 `compile.py`。完整备份包的 35 个文件与展开目录
-逐字节一致，其中 28 个 LaTeX、参考文献、模板及图形输入均与实际编译记录
-的 SHA-256 一致。全部 24 页已渲染检查；正文三张图和一张主表均在计入的
+首版实际编译使用与本地相同的 `compile.py`。首版完整备份包的 35 个文件与当时展开目录
+逐字节一致，其中 28 个 LaTeX、参考文献、模板及图形输入均与首版实际编译记录
+的 SHA-256 一致。首版全部 24 页已渲染检查；正文三张图和一张主表均在计入的
 7 页内，每页至多两张图、两张表。49 条参考文献的标题均在 PDF 中出现，
 没有未解析引用、缺字或越界文本。原稿的 40 个主表数值保持一致。
 
