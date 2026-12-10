@@ -150,7 +150,7 @@ Random maximum & .077466 & .026280 & .077748 & .017672\\
 The source-prediction calculation uses 32 validation directions in Kang and eight in Baron. Both directions from a cell split retain the same biological source identity. The main source summary is RNA-weighted NLL/read. Per-type-equal weighting and source-partition agreement are preserved in the diagnostic reports. Programs are refitted on each permitted source half, and the original query donor remains fully excluded.
 
 \section{Functional Evidence and State-Mixture Design}\label{sec:biology}
-\begin{figure}[H]
+\begin{figure}[!tb]
 \centering\includegraphics[width=\linewidth]{figure3-biology.pdf}
 \caption{Functional organization of the learned reference groups. (\textbf{a}) Source allocation relative to RNA exposure, $\log_2(\pi_{mkd}/b_{kd})$, for the original first Kang control case. Columns retain actual donor identities within cell types; the color scale is clipped at $\pm2$. (\textbf{b}) Program--pathway enrichment for that case; dot color indicates ordinary adjusted enrichment strength and the overlaid mark identifies terms also passing expression/detection-matched adjustment. Terms are selected for display by the documented fixed ranking. (\textbf{c}) Coverage of ordinary and matched functional support across all 20 original cases. (\textbf{d}) Descriptive recurrence of selected KEGG annotations across the eight Kang donors per condition. Program labels are local to each fitted case.}\label{fig:biology}
 \end{figure}
@@ -216,7 +216,7 @@ Baron & BLEND EM-MAP & [$-.000966,+.000748$] & [$-.000751,+.003134$]\\
 For the common-target BayesPrism comparison, original paired macro RMSE differences on Kang, Baron, CellBench, and GSE220605 are $-.017700$, $-.026414$, $+.008059$, and $-.001169$. The corresponding fixed-prediction weight-sensitivity quantile ranges are $[-.025137,-.008036]$, $[-.038946,-.019027]$, $[+.003221,+.014566]$, and $[-.006712,+.004519]$. These retain the original donor or mixture-level grouping and reference reuse. Cohort-deletion, fixed-query deletion, and weight-sensitivity summaries are separate estimands. Technical repetitions and overlapping folds retain their original hierarchy.
 
 \section{Full Computational-Cost Ledger}\label{sec:efficiency}
-\begin{figure}[H]
+\begin{figure}[!tb]
 \centering\includegraphics[width=\linewidth]{figure5-efficiency.pdf}
 \caption{Measured end-to-end computational cost on two representative original folds. (\textbf{a}) Cold-start latency including complete required reference fitting and runtime initialization. (\textbf{b}) Warm-query latency with the reference resident. (\textbf{c}) Peak process-tree CPU resident memory. (\textbf{d}) Resident throughput, calculated from all five charged warm-query stages. Symbols identify the Kang and Baron workloads. Values summarize repeated measurements in the recorded 12-CPU/48-GiB allocation with one BLAS thread; GPU methods additionally had one RTX 5090. The full 22-pipeline ledger is supplied in the appendix.}\label{fig:efficiency}
 \end{figure}
