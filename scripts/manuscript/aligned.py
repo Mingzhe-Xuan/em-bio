@@ -88,12 +88,12 @@ def overview(base):
         if g % 2 == 0: ax.text(39.5, y-.4, r'$a_'+str(g//2+1)+'$', ha='center', fontsize=9)
     ax.text(4.5, 5.3, r'$\hat a_m=F_m/h_m(\hat u)$', fontsize=10)
     ax.text(4.5, 2.4, 'Within-program contrasts', fontsize=8)
-    for i, (height, color) in enumerate(zip([8, 12, 6], ['#007F86', '#D58C35', '#6D65A8'])):
+    for i, (height, color) in enumerate(zip([6, 9, 4.5], ['#007F86', '#D58C35', '#6D65A8'])):
         x = 60 + 10*i
-        ax.add_patch(Rectangle((x, 11), 5, height, facecolor=color, lw=0))
-        ax.text(x+2.5, 9, 'T'+str(i+1), ha='center', fontsize=8)
-    ax.text(57, 6.2, r'$q_k=\sum_{c\in\mathcal{C}_k}\hat u_cZ_c$', fontsize=10)
-    ax.text(57, 2.5, r'$Z_c=\sum_m\hat a_m B_{mc}$', fontsize=9)
+        ax.add_patch(Rectangle((x, 14), 5, height, facecolor=color, lw=0))
+        ax.text(x+2.5, 12, 'T'+str(i+1), ha='center', fontsize=8)
+    ax.text(57, 8.0, r'$q_k=\sum_{c\in\mathcal{C}_k}\hat u_cZ_c$', fontsize=10).set_gid('schematic-rna-share')
+    ax.text(57, 2.8, r'$Z_c=\sum_m\hat a_m B_{mc}$', fontsize=9).set_gid('schematic-yield')
     for start, end in [((46, 47), (54, 47)), ((76, 35), (23, 28)), ((46, 14), (54, 14))]:
         ax.add_patch(FancyArrowPatch(start, end, arrowstyle='-|>', mutation_scale=10,
                                      color='#59666D', lw=.9))
@@ -301,6 +301,11 @@ def figures(e, tables, base):
 def audit_layout(fig):
     """Check rendered pathway rows and figure-level key against axis labels."""
     fig.canvas.draw(); renderer = fig.canvas.get_renderer()
+    from matplotlib.text import Text
+    tagged = {t.get_gid():t for t in fig.findobj(Text) if t.get_gid()}
+    if 'schematic-rna-share' in tagged:
+        if tagged['schematic-rna-share'].get_window_extent(renderer).overlaps(tagged['schematic-yield'].get_window_extent(renderer)):
+            raise ValueError('Schematic RNA-recovery equations overlap')
     for ax in fig.axes:
         if ax.get_gid() == 'data-panel-b' and len(ax.get_yticklabels()) == 8:
             boxes = sorted([t.get_window_extent(renderer) for t in ax.get_yticklabels()], key=lambda b:b.y0)
