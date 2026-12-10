@@ -60,5 +60,6 @@ pdflatex -no-shell-escape main.tex
 
 本版采用官方匿名审稿模式，作者字段暂时隐藏。依据
 [官方作者指南](https://iclr.cc/Conferences/2027/AuthorGuidelines)，
-投稿正文限九页，参考文献及其后的附录另计。配图沿用已核验的 ICML 风格
-矢量图。原始实验数值、四个任务和方法设置保持一致。
+投稿正文限九页，参考文献及其后的附录另计。配图使用已核验的紧凑 ICML
+风格矢量图，Nature 风格另存于本地交付目录。Method 统一使用 template
+下标与两阶段条件多项分布；原始实验数值、四个任务和算法设置保持一致。
