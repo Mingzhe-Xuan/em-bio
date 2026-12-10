@@ -487,5 +487,45 @@
     "verified_source": "https://arxiv.org/abs/2202.06420v5",
     "primary_url": "https://arxiv.org/abs/2202.06420v5",
     "version": "v5, revised 28 September 2025"
+  },
+  {
+    "key": "bedwars",
+    "title": "BEDwARS: a robust Bayesian approach to bulk gene expression deconvolution with noisy reference signatures",
+    "doi": "10.1186/s13059-023-03007-7",
+    "year": 2023,
+    "verified_source": "https://api.crossref.org/works/10.1186/s13059-023-03007-7",
+    "primary_url": "https://doi.org/10.1186/s13059-023-03007-7",
+    "retrieved_utc": "2026-12-10T16:49:30.217504+00:00",
+    "author_count": 6
+  },
+  {
+    "key": "countclust",
+    "title": "Visualizing the structure of RNA-seq expression data using grade of membership models",
+    "doi": "10.1371/journal.pgen.1006599",
+    "year": 2017,
+    "verified_source": "https://api.crossref.org/works/10.1371/journal.pgen.1006599",
+    "primary_url": "https://doi.org/10.1371/journal.pgen.1006599",
+    "retrieved_utc": "2026-12-10T16:49:30.217504+00:00",
+    "author_count": 3
+  },
+  {
+    "key": "schpf",
+    "title": "De novo gene signature identification from single-cell RNA-seq with hierarchical Poisson factorization",
+    "doi": "10.15252/msb.20188557",
+    "year": 2019,
+    "verified_source": "https://api.crossref.org/works/10.15252/msb.20188557",
+    "primary_url": "https://doi.org/10.15252/msb.20188557",
+    "retrieved_utc": "2026-12-10T16:49:30.218505+00:00",
+    "author_count": 11
+  },
+  {
+    "key": "linear",
+    "title": "Complete deconvolution of cellular mixtures based on linearity of transcriptional signatures",
+    "doi": "10.1038/s41467-019-09990-5",
+    "year": 2019,
+    "verified_source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41467-019-09990-5&format=json&resultType=core",
+    "primary_url": "https://doi.org/10.1038/s41467-019-09990-5",
+    "retrieved_utc": "2026-12-10T16:49:30.218505+00:00",
+    "author_count": 4
   }
 ]

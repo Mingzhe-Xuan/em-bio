@@ -1,6 +1,6 @@
 \section{Results}
 \subsection{Quantification across Biological and Controlled Mixtures}
-The partition learned from source counts determines which bulk totals adapt; within-program contrasts identify composition, and component-specific adapted yields determine RNA output (Figure~\ref{fig:overview}).
+The gene-program partition specifies which bulk expression totals share adaptation parameters; within-program contrasts are used to infer composition, and adapted template yields determine RNA output (Figure~\ref{fig:overview}).
 
 The fixed four-program setting achieved macro RMSEs of 0.037293, 0.021210, 0.079434, and 0.016163 on Kang, Baron, CellBench, and GSE220605 (Table~\ref{tab:main}). Relative to EMixed-RNA, error fell by 39.5\%, 27.5\%, and 19.1\% on Kang, Baron, and GSE220605; the corresponding BayesPrism reductions were 32.2\%, 55.5\%, and 6.7\%. Both DWLS configurations had higher error on all four tasks. RNA-Sieve achieved the lowest Kang error and BayesPrism the lowest CellBench error; \method\ achieved the lowest errors on Baron and GSE220605 among these methods.
 \begin{table}[!tb]

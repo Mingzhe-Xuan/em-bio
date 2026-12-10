@@ -1,21 +1,24 @@
 # Scientific question and claim-to-evidence map
 
-The question is: **How can reference count evidence determine a parsimonious
-resolution of expression adaptation for quantitative RNA deconvolution?**
+The question is: **How can gene-program structure guide expression adaptation
+while retaining the contrasts needed for quantitative RNA deconvolution?**
 
 The biological ambiguity is that bulk RNA responds to both cell-type RNA
 contributions and expression changes within types. Multi-subject references
 provide observed variation with unequal count support. Allowing adaptation
 changes the composition-identifying contrasts. The method therefore learns
 which gene totals can adapt together, fits within-group contrasts, and converts
-the fitted coordinates to the resulting RNA contributions.
+the fitted coordinates to the resulting RNA contributions. The framework
+specifies a program-level parameter-sharing structure, a conditional estimator,
+and a matched RNA readout. The evaluated CSPA implementation learns its partition
+from conditional reference counts.
 
 | Manuscript element | Scientific role | Evidence or derivation |
 |---|---|---|
 | Multi-source reference motivation | Use actual heterogeneity and preserve its measurement support | MuSiC; SCDC; RNA-Sieve; BayesPrism; BLEND; original donor/library inputs |
-| Count-supported conditional grouping | Compare gene template allocations conditional on type-specific totals | Equations 1--3 and Supplementary Methods; exact source implementation; disjoint-half RNA-weighted allocation prediction |
-| A compact program partition | Define adaptation capacity from reference data | Count vs log partitions, five size-matched random controls, M=1/2/4/8/16 grid |
-| Program amplitudes in bulk | Low-dimensional working regularization of expression adaptation | Profile/conditional-likelihood derivation; fixed-configuration quantitative benchmarks |
+| Program-guided adaptation | Define shared expression amplitudes and within-program contrasts for composition inference | Conditional-likelihood derivation; fixed-configuration quantitative benchmarks |
+| A compact program partition | Specify the parameter-sharing structure and adaptation capacity | Count vs log partitions, five size-matched random controls, M=1/2/4/8/16 grid |
+| Count-supported structure learning | Estimate the partition from within-type reference allocations | Equations 1--3; established mixture/MAP-EM tools; disjoint-half RNA-weighted allocation prediction |
 | Yield-aware RNA output | Match the output to the model-generated RNA mass | Algebraic normalization and component-yield derivation; original task-unit audit |
 | Quantitative performance | Measure the same fixed M4 across original tasks | [Comparison](../../research/comparison.md), [BayesPrism](../../research/deconvolution-bayesprism-results-v1.md), original main tables |
 | Functional organization | Describe biologically annotated gene content | [Frozen Reactome/KEGG analysis](../../research/deconvolution-reactome-kegg-results-v1.md); panel background and expression/detection-matched null |
@@ -27,8 +30,12 @@ The manuscript names the implementation CSPA and retains the original method
 identifier `shared_count4`. MAP-EM is the source-learning algorithm; SLSQP solves
 the separate bulk objective. Standard EM, profiling, and multiple references
 are credited to the appropriate statistical and deconvolution literature. The
-scientific contribution is their task-specific count-informed adaptation
-structure, matched RNA accounting, and the linked empirical evidence.
+scientific contribution is the program-guided adaptation framework connecting
+parameter sharing, conditional composition inference, and matched RNA
+accounting, supported by the linked empirical evidence. CountClust, scHPF,
+and count-based deconvolution supply prior statistical context. The paper's
+title foregrounds the framework; CSPA and `shared_count4` continue to identify
+the same evaluated implementation.
 
 The program-amplitude assumption is stated as a working approximation. It is
 evaluated through prediction and quantification. Functional enrichment supplies

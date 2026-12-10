@@ -25,7 +25,10 @@ def main():
     bib = (PAPER / 'references.bib').read_text(encoding='utf-8')
     keys = re.findall(r'@\w+\{([^,]+),', bib)
     cited = {k.strip() for group in re.findall(r'\\cite\w*\{([^}]+)\}', alltext) for k in group.split(',')}
-    assert len(keys) == len(set(keys)) == 49 and cited == set(keys)
+    verified = json.loads((ROOT / 'docs/paper/english/reference-verification.json').read_text(encoding='utf-8'))
+    expected_keys = {record['key'] for record in verified}
+    assert len(keys) == len(set(keys)) == len(verified) and cited == set(keys) == expected_keys
+    assert bib == (ROOT / 'docs/paper/english/references.bib').read_text(encoding='utf-8')
     for md in PAPER.rglob('*.md'):
         for target in re.findall(r'\]\(([^)]+)\)', md.read_text(encoding='utf-8')):
             if '://' not in target:assert (md.parent / target).resolve().exists(), target
@@ -43,7 +46,7 @@ def main():
     guard = ROOT / 'tmp/iclr-conversion/journal-source-guard.json'
     if guard.exists():
         for name, digest in json.loads(guard.read_text()).items():assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest
-    print('PASS official ICLR bytes; complete editable inputs; 49 citations; 40 accuracy cells; labels; preserved journal edition')
+    print(f'PASS official ICLR bytes; complete editable inputs; {len(keys)} verified citations; 40 accuracy cells; labels; journal snapshot')
 
 
 if __name__ == '__main__':main()

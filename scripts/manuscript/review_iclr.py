@@ -25,7 +25,11 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     receipt = json.loads(args.receipt.read_text())
-    assert receipt['main_pages'] <= 9 and receipt['reference_count'] == 49
+    bib = (args.source / 'references.bib').read_text(encoding='utf-8')
+    keys = re.findall(r'@\w+\{([^,]+),', bib)
+    assert 1 <= receipt['main_pages'] <= 9
+    assert len(keys) == len(set(keys)) == receipt['reference_count']
+    assert set(keys) == set(receipt['reference_keys'])
     assert hashlib.sha256(args.pdf.read_bytes()).hexdigest() == receipt['pdf_sha256']
     spec = importlib.util.spec_from_file_location('base_review', Path(__file__).with_name('review.py'))
     module = importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -58,7 +62,7 @@ def main():
     else:
         with fitz.open(args.pdf) as pdf:
             for i, page in enumerate(pdf):page.get_pixmap(matrix=fitz.Matrix(1.875, 1.875)).save(args.output / ('page-'+str(i+1)+'.png'))
-    assert len(titles) == 49 and not missing, missing
+    assert len(titles) == len(keys) and not missing, missing
     print('ICLR_PDF_BOUNDS_CITATIONS_PAGE_LIMIT_AND_RENDER_PASS',result['page_count'],'pages',receipt['main_pages'],'main')
 
 

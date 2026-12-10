@@ -8,8 +8,9 @@ MDPI journal is chosen. Authorship, affiliations, corresponding address,
 funding, CRediT roles, and conflict declarations are explicit author fields to
 complete before actual submission; no personal details have been invented.
 
-The title is **Count-Supported Program Adaptation for Multi-Reference RNA
-Deconvolution**. CSPA is the manuscript name for the existing, unchanged
+The title is **Gene Program-Guided Adaptation for Multi-Reference RNA
+Deconvolution**. CSPA identifies the count-supported implementation of this
+framework and retains the existing, unchanged
 `shared_count4` pipeline. The Chinese research draft and all earlier methods,
 optional settings, result reports, and negative evidence remain intact.
 
@@ -17,7 +18,8 @@ The argument follows the problem-to-method-to-validation progression used by
 MuSiC: a biological measurement ambiguity motivates a specific statistical
 design, the design is stated mathematically, and each empirical section tests
 a distinct part of it. Prose and vector figures are newly authored. The article
-centers count-informed adaptation as a working statistical model and uses
+centers program-guided adaptation and conditional composition inference, with
+count modeling supplying the learned sharing structure. It uses
 scoped affirmative claims supported by the recorded experiments.
 
 ## Files and provenance
@@ -41,6 +43,13 @@ source archive are described in the [completed manuscript notes](release-notes.m
   timing-table formatting, and Slurm-only PDF compilation.
 
 ## Figures and build
+
+The introduction develops the composition/state ambiguity, prior reference
+strategies, biological program motivation, structured adaptation, and the
+reference-count learner in that order. CountClust and scHPF provide statistical
+context; BEDwARS and linear-signature deconvolution broaden the related work.
+The modeling and empirical contribution is stated through affirmative,
+task-specific claims. See the [framing notes](../../research/program-guided-framing.md).
 
 The current Method uses the same actual template index in both stages and
 direct conditional multinomial models. Supplementary Methods give the MAP-EM
