@@ -23,7 +23,8 @@
 1,097 个参考细胞。只有 77 份 bulk 有 HbA1c；其余 12 份不填补为正常值。
 六个主要类型的主参考及 14 个原标签的复杂度检验，在任何结局拟合之前固定。
 GPGA 不使用 HbA1c、年龄、BMI、性别选择基因或程序。主分析预设为 1,000
-基因和全部 77 名合格受试者。
+基因和全部 77 名合格受试者。贡献比例针对所选基因面板的 RNA，不自动外推为
+全转录组 RNA 比例或细胞数量比例。
 
 | 方法 | β RNA–HbA1c Spearman ρ | p | 调整后 ρ | 调整后 p |
 |---|---:|---:|---:|---:|
@@ -161,6 +162,14 @@ GPGA 在 104/156 人的六种设置均有更低误差，52 人的三种设置均
 [实现与统计接口](../../src/emfm/evaluation/downstream_applications/README.md)。
 配图同时保留 Nature/ICML 两种风格及 PDF/SVG；图中的阴性复杂度检验和
 跨零区间不得删除后改称普遍鲁棒。
+
+最终图由 Slurm 4069、源码 `e34c03ab7d6442c52aa25176522b2ca5f2608366`
+产生，四个 PDF 页面已完成边界、字体、文本及逐页视觉检查。初版的 ICML
+指数缺字已改为数学字体并重新生成；原图归档保留。交付文件：
+
+- Nature：[胰岛](../../output/pdf/gpga-downstream/nature/islet-application.pdf)、[血液](../../output/pdf/gpga-downstream/nature/blood-application.pdf)。
+- ICML：[胰岛](../../output/pdf/gpga-downstream/icml/islet-application.pdf)、[血液](../../output/pdf/gpga-downstream/icml/blood-application.pdf)。
+- [可编辑绘图源码](../../scripts/downstream_applications/figures.py)；每个 PDF 旁保留同名 SVG，可直接编辑文字及矢量对象。
 
 胰岛图依次展示：主方案五方法的关联及供体区间、三面板×三人数的 GPGA
 关联、六类与 14 标签参考的比较。血液图展示：测得及留出预测的年龄关联、
