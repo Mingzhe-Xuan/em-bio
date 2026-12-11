@@ -42,11 +42,11 @@ class DownstreamBlendTests(unittest.TestCase):
         for name in ['fit-directory','source-cache','archive-cache','rscript','storage-root','run-id','parent-manifest-sha256']:
             args+=['--'+name,'missing']
         args+=['--methods','blend-default-full-rna']
-        r=subprocess.run(args,capture_output=True,text=True,env=env)
+        r=subprocess.run(args,capture_output=True,text=True,encoding='utf-8',env=env)
         self.assertNotEqual(r.returncode,0);self.assertIn('BLEND fitting requires Slurm',r.stderr)
         self.assertNotIn('FileNotFoundError',r.stderr)
         env.update(SLURM_JOB_ID='unit-test-sentinel',EMFM_JOB_SOURCE_COMMIT='unit-test-sentinel')
-        r=subprocess.run(args+['blend-default-full-rna'],capture_output=True,text=True,env=env)
+        r=subprocess.run(args+['blend-default-full-rna'],capture_output=True,text=True,encoding='utf-8',env=env)
         self.assertNotEqual(r.returncode,0);self.assertIn('setting must appear once',r.stderr)
         self.assertNotIn('FileNotFoundError',r.stderr)
 
