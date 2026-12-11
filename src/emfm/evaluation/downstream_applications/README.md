@@ -5,6 +5,16 @@ audits and assigns deterministic nested sample-size subsets independently of
 outcomes. It accepts metadata/IDs and returns identities and audit records.
 These utilities do not modify GPGA, define a new benchmark or tune a model.
 
-Application fitting and biological evaluation will consume verified audits,
+`fitting.py` pools purified reference libraries explicitly (or retains actual
+donor sources), chooses type-discriminating panels using reference counts only,
+and calls the existing four-program MAP-EM/conditional GPGA implementations.
+It retains ordinary count-mixture and nonnegative-regression controls.
+
+`statistics.py` supplies paired donor correlations and bootstrap intervals,
+covariate-adjusted correlations with residual degrees of freedom, fixed-ridge
+out-of-fold flow calibration, paired prediction-error intervals and BH adjustment.
+Phenotypes enter these evaluation/readout functions after composition fitting.
+
+Application fitting and biological evaluation consume verified audits,
 reference-only feature panels and independent clinical/flow measurements.
 All donor-level observations and failed settings must be retained.

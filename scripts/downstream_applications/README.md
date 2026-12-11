@@ -9,6 +9,16 @@ axes, count units, missingness and reference coverage. It does not fit models or
 select settings using phenotypes. `export_eset.R` reads original S4 attributes
 without changing or reconstructing the downloaded assay.
 
+`run.py --case blood|pancreas --reference-scope core|full --audit-directory <verified-discovery-run>` takes
+the same storage/run/Rscript arguments and fits all three panels with fixed
+GPGA settings. It saves full sample predictions, qualification flags, source
+programs and query optimizer/identification diagnostics. Native EMixed's RNA
+core is called through the existing checksum-verified wrapper; its scope is
+explicitly the RNA core on the same panel, not the multimodal paper pipeline.
+Blood requires `full` (all six types). Pancreas uses `core` (the prespecified six
+major pancreatic types) as primary and `full` (all 14 original labels) as a
+reference-complexity sensitivity analysis; these are separate retained runs.
+
 Inputs: the immutable original blood cache/metadata and downloaded islet bulk
 and independently collected healthy-reference RDS files. Output: a new task-run
 directory with source checksums, exported count matrices/metadata and audit JSON.

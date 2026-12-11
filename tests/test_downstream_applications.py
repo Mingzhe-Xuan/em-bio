@@ -1,5 +1,8 @@
 import unittest
 from emfm.evaluation.downstream_applications.design import literal_join, numeric_audit, nested_subject_subsets
+import numpy as np
+from emfm.evaluation.downstream_applications.fitting import source_pools, reference_panel
+from emfm.evaluation.downstream_applications.statistics import correlation, partial_correlation, oof_flow, paired_error, bh_adjust
 
 
 class ApplicationDesignTests(unittest.TestCase):
@@ -22,6 +25,51 @@ class ApplicationDesignTests(unittest.TestCase):
         self.assertEqual(a,nested_subject_subsets(subjects[::-1],[2,4,6],seed=41))
         self.assertEqual(a['2'],a['4'][:2]);self.assertEqual(a['4'],a['6'][:4])
         with self.assertRaises(ValueError):nested_subject_subsets(subjects,[7],seed=41)
+
+    def test_reference_pool_counts_and_identity(self):
+        x=np.arange(1,49).reshape(8,6)
+        ids=np.asarray(['s'+str(i) for i in range(8)])
+        labels=np.asarray(['B']*4+['A']*4)
+        blocks,names,audit=source_pools(x,ids,labels,pools=3)
+        self.assertEqual(names,['A','B'])
+        np.testing.assert_array_equal(blocks[0].sum(axis=1),x[4:].sum(axis=0))
+        np.testing.assert_array_equal(blocks[1].sum(axis=1),x[:4].sum(axis=0))
+        reordered=source_pools(x[::-1],ids[::-1],labels[::-1],pools=3)
+        for a,b in zip(blocks,reordered[0]):np.testing.assert_array_equal(a,b)
+        self.assertEqual(audit,reordered[2])
+
+    def test_reference_panel_only_and_gene_alignment(self):
+        blocks=[np.asarray([[100,120],[5,4],[2,2],[2,1],[1,2]],float),
+                np.asarray([[2,1],[5,4],[100,120],[2,1],[1,2]],float)]
+        genes=np.asarray(['A','B','C','D','E'])
+        ix,_=reference_panel(blocks,genes,4)
+        self.assertEqual(set(ix[:2]),{0,2})
+        rev,_=reference_panel([x[::-1] for x in blocks],genes[::-1],4)
+        self.assertEqual(genes[ix].tolist(),genes[::-1][rev].tolist())
+        with self.assertRaises(ValueError):reference_panel(blocks,genes,6)
+
+    def test_flow_calibration_never_sees_query_targets(self):
+        rng=np.random.default_rng(4);x=rng.normal(size=(30,3));y=rng.uniform(size=(30,2));folds=np.arange(30)%3
+        before,_=oof_flow(x,y,folds)
+        changed=y.copy();changed[folds==0]=.99
+        after,_=oof_flow(x,changed,folds)
+        np.testing.assert_array_equal(before[folds==0],after[folds==0])
+
+    def test_partial_df_and_paired_error_sign(self):
+        rng=np.random.default_rng(6);x=rng.normal(size=40);c=rng.normal(size=(40,2));y=x+2*c[:,0]+rng.normal(size=40)*.2
+        a=partial_correlation(x,y,c)
+        self.assertEqual(a['df'],36);self.assertGreater(a['r'],.9)
+        truth=np.zeros((20,2));better=truth+.1;worse=truth+.5
+        d=paired_error(better,worse,truth,resamples=40)
+        self.assertLess(d['interval'][1],0)
+        np.testing.assert_allclose(bh_adjust([.04,.001,.2]),[.06,.003,.2])
+
+    def test_rank_correlation_bootstrap_and_constant_status(self):
+        x=np.arange(1.,16.)
+        a=correlation(x,-x*x,rank=True,resamples=40)
+        self.assertAlmostEqual(a['r'],-1.)
+        np.testing.assert_allclose(a['interval'],[-1.,-1.])
+        self.assertEqual(correlation(x,np.ones(15),resamples=40)['status'],'constant_variable')
 
 
 if __name__=='__main__':unittest.main()
