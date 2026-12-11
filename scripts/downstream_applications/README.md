@@ -19,6 +19,13 @@ Blood requires `full` (all six types). Pancreas uses `core` (the prespecified si
 major pancreatic types) as primary and `full` (all 14 original labels) as a
 reference-complexity sensitivity analysis; these are separate retained runs.
 
+`analyze.py --fit-directory <completed-run> --storage-root <root> --run-id <id>`
+verifies every fit artifact, then evaluates independent phenotypes. It keeps
+the complete prespecified nested sample sizes, failed/ineligible settings,
+raw and adjusted islet associations, and subject-held-out blood-flow calibration.
+Only the 1000-gene, complete eligible cohort is primary. It reports estimates
+and paired uncertainty without automatically declaring an application successful.
+
 Inputs: the immutable original blood cache/metadata and downloaded islet bulk
 and independently collected healthy-reference RDS files. Output: a new task-run
 directory with source checksums, exported count matrices/metadata and audit JSON.

@@ -1,6 +1,10 @@
 import unittest
 from emfm.evaluation.downstream_applications.design import literal_join, numeric_audit, nested_subject_subsets
 import numpy as np
+from pathlib import Path
+import os
+import subprocess
+import sys
 from emfm.evaluation.downstream_applications.fitting import source_pools, reference_panel
 from emfm.evaluation.downstream_applications.statistics import correlation, partial_correlation, oof_flow, paired_error, bh_adjust
 
@@ -70,6 +74,14 @@ class ApplicationDesignTests(unittest.TestCase):
         self.assertAlmostEqual(a['r'],-1.)
         np.testing.assert_allclose(a['interval'],[-1.,-1.])
         self.assertEqual(correlation(x,np.ones(15),resamples=40)['status'],'constant_variable')
+
+    def test_actual_statistics_cli_rejects_local_execution_before_reading_data(self):
+        env=dict(os.environ);env.pop('SLURM_JOB_ID',None);env.pop('EMFM_JOB_SOURCE_COMMIT',None)
+        script=Path(__file__).resolve().parents[1]/'scripts/downstream_applications/analyze.py'
+        r=subprocess.run([sys.executable,str(script),'--fit-directory','missing-input',
+            '--storage-root','missing-root','--run-id','test'],capture_output=True,text=True,env=env)
+        self.assertNotEqual(r.returncode,0);self.assertIn('statistics require Slurm',r.stderr)
+        self.assertNotIn('FileNotFoundError',r.stderr)
 
 
 if __name__=='__main__':unittest.main()
