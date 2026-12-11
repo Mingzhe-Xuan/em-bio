@@ -103,3 +103,23 @@ Author names, affiliations, correspondence, CRediT roles, funding, conflicts,
 and the target journal are explicitly marked for author completion before
 submission. Both article versions retain the MDPI journal layout; the ICML
 version changes the figures rather than the article template.
+
+## Current biological-application presentation (2026-12-11)
+
+The current main text presents the prespecified islet metabolic association and
+subject-held-out blood immunophenotype prediction as biological applications.
+Complete method comparisons, scale grids, readout-refit uncertainty and
+reference-design sensitivities remain in the supplement and original research
+reports. The new main figure uses the same frozen predictions in Nature and
+ICML styles. See the [application presentation notes](../../research/application-presentation-v1.md).
+
+Current PDFs are 18 pages per MDPI article style and 13 pages of supporting
+information. The ICLR edition has nine main pages and 31 total pages. Actual
+builds 4087/4088 use source `95fdb261afdb15b900589bf2139ee2020c637dce`; the
+application figure producer is 4084/source `2ce0372b42a5a2214dd3bd67b51ab3a0d0c6c112`.
+QA 4090 passed all 86 rendered manuscript/gallery pages, followed by complete
+visual page review. Main bibliographies contain 55 verified entries; the
+standalone supplement resolves its own five cited entries. Exact editable
+sources and all figures have been adopted from the verified source archives.
+Prior deliveries remain in each output directory's
+`revisions/before-application-presentation-20261211/`.
