@@ -19,6 +19,7 @@ def main():
     import numpy as np
     from scipy import sparse
     from emfm.data.download import sha256_file
+    from emfm.data.geneformer_embeddings import successful_record
     from emfm.evaluation.external_baselines.providers import Provider
     from emfm.evaluation.downstream_applications.blend import METHODS,native_reference,extend_arrays
     from emfm.infrastructure.persistent_workspace import persistent_task_output
@@ -48,12 +49,19 @@ def main():
     assert [r['type'] for r in sources['sources']]==types
     if done['case']=='blood':
         cache=Path(done['plan']['blood']['input_directory'])
+        _,cached=successful_record(cache)
+        if cached['config_sha256']!=done['plan']['blood']['input_config_sha256']:
+            raise ValueError('Exact original blood count cache required')
         with np.load(cache/'axes.npz',allow_pickle=False) as z:genes=z['gene_ids'];ids=z['sample_ids']
         counts=sparse.load_npz(cache/'rna-counts.npz')
     else:
         cache=a.storage_root/'runs/downstream-applications/discovery-v1'
         if sha256_file(cache/'completed.json')!=done['audit_sha256']:
             raise ValueError('Exact original pancreas count audit required')
+        for name,item in json.loads((cache/'completed.json').read_text())['artifacts'].items():
+            q=cache/name
+            if q.stat().st_size!=item['size'] or sha256_file(q)!=item['sha256']:
+                raise ValueError('Original pancreas count-cache artifact changed: '+name)
         with np.load(cache/'bulk-axes.npz',allow_pickle=False) as z:genes=z['gene_ids'];ids=z['sample_ids']
         counts=sparse.load_npz(cache/'bulk-counts.npz')
     index={g:i for i,g in enumerate(genes)};assert len(index)==len(genes)

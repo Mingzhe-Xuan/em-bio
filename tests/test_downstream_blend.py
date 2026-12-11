@@ -1,5 +1,9 @@
 import unittest
 import numpy as np
+import os
+import subprocess
+import sys
+from pathlib import Path
 from emfm.evaluation.downstream_applications.blend import native_reference,extend_arrays
 
 
@@ -30,6 +34,16 @@ class DownstreamBlendTests(unittest.TestCase):
         result=extend_arrays(original,{'blend-emmap-full-rna':(np.full((1,2),np.nan),np.zeros(1,dtype=bool))})
         self.assertFalse(result['blend-emmap-full-rna__qualified'][0])
         self.assertTrue(np.isnan(result['blend-emmap-full-rna']).all())
+
+    def test_real_author_entry_rejects_local_fitting_before_data_reads(self):
+        script=Path(__file__).resolve().parents[1]/'scripts/downstream_applications/blend.py'
+        env=dict(os.environ);env.pop('SLURM_JOB_ID',None);env.pop('EMFM_JOB_SOURCE_COMMIT',None)
+        args=[sys.executable,str(script)]
+        for name in ['fit-directory','source-cache','archive-cache','rscript','storage-root','run-id','parent-manifest-sha256']:
+            args+=['--'+name,'missing']
+        r=subprocess.run(args,capture_output=True,text=True,env=env)
+        self.assertNotEqual(r.returncode,0);self.assertIn('BLEND fitting requires Slurm',r.stderr)
+        self.assertNotIn('FileNotFoundError',r.stderr)
 
 
 if __name__=='__main__':unittest.main()
