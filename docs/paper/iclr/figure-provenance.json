@@ -1,49 +1,50 @@
 {
-  "original_figure_source_commit": "c69f6ec60920a49c31933d32b97d37b2c46902c5",
-  "figure_manifest_sha256": "a5b0bad629bd2614f89330ffa6632215c62db309335a7b80f108bba3d114091e",
+  "original_figure_source_commit": "582e89af42c970a937f1e2ca195bc08c45cac930",
+  "figure_manifest_sha256": "f5e1f4efcfbcd46673a14a0994b912271f3ed55826d966e3688b55393a2f8317",
   "style": "icml",
   "layout": "aligned",
+  "method_display_name": "GPGA",
   "evidence_sha256": "2e97906bdcba663df47d7ccee07741c98bf64b0666d0612cf476795a0cc2b9b1",
   "files": {
     "figures/figure5-efficiency.pdf": {
       "size": 20216,
-      "sha256": "01a1a4485e28c79b956ab75c038ed7d0e9c6fed366f10dbf881992a7c2f56e11"
+      "sha256": "447738c57ff013cbb4ce012f159faf373d16d0096c1917736f9391694a54d1e9"
     },
     "figures/figure3-biology.pdf": {
       "size": 31320,
-      "sha256": "760925fceb2fbae003130374b81c90893644e913baca818929db97bb52af51ee"
+      "sha256": "8d9257654db5b27e3e8bd2a470e6af7c294b5412fc1349af65ed862b80a6d920"
     },
     "figures/figure2-accuracy.pdf": {
-      "size": 27955,
-      "sha256": "056627ec04a6fae919ef17d1eeb7287912b118e33b07e555b274af491e7430d4"
+      "size": 27953,
+      "sha256": "bee9c3940c7280fb3b7cc35e36ef9f3f54336c61cacfe99705949e93e6a51a2b"
     },
     "figures/figure3-biology.svg": {
       "size": 58117,
-      "sha256": "5e94d76cfa680450baa994214586ee73a8cabe9d831f9599bc5f94214493cfa5"
+      "sha256": "93478cc24c2d150d15c8f392b45e9467013d22e044bbf36a35a78ab3f245f386"
     },
     "figures/figure4-state-sensitivity.svg": {
       "size": 46570,
-      "sha256": "a153760f0696d64f472f5e7aa4732fc11ce2811cbe1aa6c8cc7d849052747f18"
+      "sha256": "529b57ba507327ec8aa8dc88a0c5994eb958190eb1fa34e4eb6fa48c0bfdb372"
     },
     "figures/figure4-state-sensitivity.pdf": {
-      "size": 26697,
-      "sha256": "5f081e24a08b0fb6374bc9d47c998c678aa25b01b401604a9b4dd5d05b3f8406"
+      "size": 26836,
+      "sha256": "3f23c5e4fa76d789e6c0c3bda438c0094c583c50ba2ef3d049ce387f0915a268"
     },
     "figures/figure1-overview.svg": {
       "size": 34611,
-      "sha256": "bc330c04111cc2da187e7f549b93d633a054e47d68df5f8a096500898a7860c8"
+      "sha256": "403392266c3bf30b6a63f24224c52f720d80db2c309a02f8dc2f3310e786e9b7"
     },
     "figures/figure5-efficiency.svg": {
       "size": 37039,
-      "sha256": "89ffce3d60ccb6f3778fb718594e1576728d2d8bc41af097166b3c355b0132c2"
+      "sha256": "8491c9e885635cb492cb8059caa8ef145f18a8044f1a53755053ba656aba0114"
     },
     "figures/figure2-accuracy.svg": {
       "size": 53409,
-      "sha256": "313b32f38b5f52d6d2f96cfdbced996c77d82aef332c5bfaba3e0bc20d7869e9"
+      "sha256": "538d02b58e41bca63d9c5f81b9103bb7f079dafd4cceb9a90965bdfbee15cdf9"
     },
     "figures/figure1-overview.pdf": {
       "size": 29995,
-      "sha256": "7b84c225ead8613b79790e329d6c6666cda6ed651b82a6fdcfc50102a3c65824"
+      "sha256": "51d58c38f1adc8c6a6aa5a6c8d29ce77311f26e77133d6aaa771b1120bdeb8b9"
     }
   }
 }
