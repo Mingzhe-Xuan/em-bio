@@ -8,6 +8,7 @@ import sys
 from emfm.evaluation.downstream_applications.fitting import source_pools, reference_panel, fit_query
 from unittest.mock import patch
 from emfm.evaluation.downstream_applications.statistics import correlation, partial_correlation, oof_flow, paired_error, bh_adjust
+from emfm.evaluation.downstream_applications.refit_uncertainty import weighted_oof_flow, paired_spearman_difference
 
 
 class ApplicationDesignTests(unittest.TestCase):
@@ -95,6 +96,21 @@ class ApplicationDesignTests(unittest.TestCase):
         for name in ['count-multi','count-pooled','NNLS-multi']:
             self.assertTrue(np.isfinite(fits[name]['weights']).all())
             self.assertAlmostEqual(fits[name]['weights'].sum(),1.)
+
+    def test_weighted_readout_matches_replicated_subjects_and_fixed_roles(self):
+        rng=np.random.default_rng(83);x=rng.normal(size=(15,3));y=rng.uniform(size=(15,2));folds=np.arange(15)%3
+        ordinary,baseline=oof_flow(x,y,folds)
+        weighted,mean=weighted_oof_flow(x,y,folds,np.ones(15))
+        np.testing.assert_allclose(weighted,ordinary,atol=1e-13);np.testing.assert_allclose(mean,baseline,atol=1e-13)
+        w=np.asarray([0,1,2,1,3]*3)
+        weighted,_=weighted_oof_flow(x,y,folds,w)
+        duplicated,_=oof_flow(np.repeat(x,w,axis=0),np.repeat(y,w,axis=0),np.repeat(folds,w))
+        np.testing.assert_allclose(np.repeat(weighted,w,axis=0),duplicated,atol=1e-12)
+
+    def test_same_correlations_have_zero_paired_uncertainty(self):
+        x=np.arange(20.,dtype=float);a=paired_spearman_difference(x,x,x[::-1],resamples=40)
+        self.assertEqual(a['rho_difference_GPGA_minus_control'],0.)
+        np.testing.assert_array_equal(a['interval'],[0.,0.])
 
 
 if __name__=='__main__':unittest.main()

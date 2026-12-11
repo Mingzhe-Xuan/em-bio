@@ -15,6 +15,12 @@ covariate-adjusted correlations with residual degrees of freedom, fixed-ridge
 out-of-fold flow calibration, paired prediction-error intervals and BH adjustment.
 Phenotypes enter these evaluation/readout functions after composition fitting.
 
+`refit_uncertainty.py` implements weighted subject resampling that retains the
+original outer-fold role of every donor copy. It refits standardization and
+the flow readout in every draw. Paired correlation differences use the same
+complete-case subjects for both composition methods. Learned external-reference
+features remain fixed; reference-source sensitivity is evaluated separately.
+
 Application fitting and biological evaluation consume verified audits,
 reference-only feature panels and independent clinical/flow measurements.
 All donor-level observations and failed settings must be retained.

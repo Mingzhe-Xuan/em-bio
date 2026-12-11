@@ -26,6 +26,14 @@ raw and adjusted islet associations, and subject-held-out blood-flow calibration
 Only the 1000-gene, complete eligible cohort is primary. It reports estimates
 and paired uncertainty without automatically declaring an application successful.
 
+`robustness.py --blood-fit <completed-blood-fit> --pancreas-fits <core-fit> <full-fit>`
+uses the same storage/run arguments. For the prespecified primary panel it
+resamples original subjects, keeps all copies of a subject in its original fold,
+and refits every supervised flow readout within each of 2000 bootstrap draws.
+It also compares islet correlations using paired, common-subject resamples.
+This supplements intervals conditional on the original fitted readouts; a
+smaller association p value alone does not establish superiority.
+
 Inputs: the immutable original blood cache/metadata and downloaded islet bulk
 and independently collected healthy-reference RDS files. Output: a new task-run
 directory with source checksums, exported count matrices/metadata and audit JSON.
