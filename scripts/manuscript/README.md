@@ -8,6 +8,12 @@ alongside the five original manuscript figures. Source archives include those
 assets and the publication evidence; direct `compile.py` requires no server or
 research data. Omitting this option preserves the historical builder behavior.
 
+`review_applications.py --mdpi <build> --iclr <build> --figures <application-run>
+--output <fresh-review>` verifies both builders and all artifact hashes, checks
+the nine-page ICLR main limit and the 55-reference bibliography, and exports
+all PDF pages plus contact sheets for visual inspection. It requires Slurm;
+its successful structural receipt is not a substitute for visual review.
+
 The additional editable ICLR edition is in `docs/paper/iclr/`. Its local
 `compile.py` builds the exact paper inputs without regenerating user-edited
 sources or figures. `build_iclr.py` stages that same self-contained tree and

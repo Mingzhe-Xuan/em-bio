@@ -18,6 +18,11 @@ class ApplicationPresentationTests(unittest.TestCase):
                           '--presentation','applications'],capture_output=True,text=True,encoding='utf-8',env=env)
         self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr)
         self.assertNotIn('FileNotFoundError',r.stderr)
+        review=script.parents[1]/'manuscript/review_applications.py'
+        r=subprocess.run([sys.executable,str(review),'--mdpi','missing','--iclr','missing',
+                          '--figures','missing','--output','missing'],capture_output=True,text=True,encoding='utf-8',env=env)
+        self.assertNotEqual(r.returncode,0);self.assertIn('requires Slurm',r.stderr)
+        self.assertNotIn('FileNotFoundError',r.stderr)
 
     def test_primary_selection_is_not_outcome_or_comparator_selection(self):
         row = dict(method='GPGA', primary=True, eligible=True, panel=1000,
