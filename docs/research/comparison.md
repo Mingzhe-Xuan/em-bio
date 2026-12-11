@@ -178,3 +178,22 @@ EMixed-RNA difference, and the six-type islet correlation difference is also
 unresolved. The 14-label primary islet association and some small-sample blood
 settings are unfavorable and retained. No original four-task values, baseline
 settings, methods or qualification requirements were changed by this extension.
+
+
+## GPGA 与 BLEND：新增真实生物学应用对照
+
+[完整 BLEND 对比](downstream-blend-results-v1.md)现补齐两种原生设置，沿用
+冻结的 GPGA 预测、逐模板参考、三种基因面板及三种嵌套样本规模。胰岛
+同时保留六型和全部 14 标签参考。默认 mixSQP 包含原生 query-batch
+edgeR 筛选；EMMAP 作者核心使用固定面板及参考支持筛选，二者分别报告。
+
+血液主设置（156 人、1,000 基因）的留出流式 RMSE 为 GPGA 0.053477、默认 BLEND 0.054377、EMMAP 0.054373。GPGA 相对默认的点误差在9/9设置中较低，相对 EMMAP 在8/9设置中较低。两种比较的监督读出重拟合 bootstrap 区间均跨零；不能宣称统计优势。
+
+六型胰岛主设置（77 人、1,000 基因）的 HbA1c Spearman ρ 为 GPGA
+−0.463626、默认 BLEND −0.465734、EMMAP −0.465707；配对差异未获区间
+支持。14 标签主关联三者均不显著，原 GPGA 未通过拟合的设置也保留。
+这些是 RNA 表示的生物学应用端点，不是细胞数量真值精度。
+
+原四任务的 GPGA/BLEND 主表、正式效率和既有不确定性结果均保持。GPGA
+在原四任务上低于默认 BLEND 的四项点误差、低于 EMMAP 的三项点误差，
+CellBench 的 EMMAP 略低；新增真实应用不扩张为全面超越 BLEND 的结论。

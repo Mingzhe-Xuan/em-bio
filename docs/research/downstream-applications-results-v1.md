@@ -200,3 +200,13 @@ control but did not resolve the difference from EMixed-RNA. These applications
 connect reference adaptation to metabolic associations and measurable immune
 phenotypes while distinguishing RNA contribution from cell counts and
 supervised phenotype prediction from unsupervised composition inference.
+
+
+## BLEND 强近邻扩展
+
+现已完成[两种原生 BLEND 的同输入比较](downstream-blend-results-v1.md)。
+血液默认 BLEND 的主 RMSE 为 0.054377，GPGA 为 0.053477；严格监督读出
+重拟合区间仍跨零。胰岛两种 BLEND 的主 HbA1c ρ 均约 −0.4657，与 GPGA
+的 −0.4636 接近，不能宣称 GPGA 优势。完整三面板、三样本规模、14 标签
+阴性敏感性及 EMMAP 结果见扩展报告。本报告原预测、端点及图均保持；
+新增计算不作为独立生物学重复，不改变组成真值主表的既有结论。
