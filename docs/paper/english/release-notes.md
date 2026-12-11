@@ -6,8 +6,9 @@ count evidence can determine a parsimonious resolution of expression adaptation.
 The argument connects conditional source-count learning, within-program bulk
 inference, adapted-yield RNA accounting, and the corresponding empirical checks.
 
-The completed manuscript source is revision
-`59d228de968a062a0161074d89b40aeb44ac7de2`. The original supplied MDPI ACS class
+The method is named **GPGA (Gene Program-Guided Adaptation)** throughout the
+current manuscripts, tables and figures. The completed manuscript source is
+revision `6d159d61f0f2360d65b2a541952b67a0a1448ec9`. The original supplied MDPI ACS class
 and publisher assets are preserved byte for byte. The earlier Chinese draft,
 existing estimators, evaluation tasks, and numerical evidence are retained.
 
@@ -83,6 +84,20 @@ The current MDPI delivery remains 16 + 16 + 8 pages; the ICLR version is
 The pre-framing deliveries are retained in each output directory under
 `revisions/before-program-guided-intro-20261211/`. See the
 [framing and delivery record](../../research/program-guided-framing.md).
+
+The GPGA naming revision synchronizes the visible method name in both English
+editions, the Chinese draft, both figure styles, the supplementary material and
+the computational-cost tables. The figures were rendered from source
+`582e89af42c970a937f1e2ca195bc08c45cac930`; all ten figure pages have the same
+numbers as their predecessors, with method labels updated. Twenty-seven
+targeted manuscript/compiler checks passed. Both articles, the supplement and
+the ICLR paper were recompiled and all 66 pages visually inspected. Their
+standalone archives match every exposed file and all 35/28 recorded compiler
+inputs. The internal experiment identifier `shared_count4`, evidence records
+and original result values remain unchanged. Earlier deliveries are retained
+under `revisions/before-gpga-rename-20261211/` in each output folder. Existing
+`cspa` folder and archive names are retained to preserve links and reproduction
+paths; the scientific method name displayed in the PDFs is GPGA.
 
 Author names, affiliations, correspondence, CRediT roles, funding, conflicts,
 and the target journal are explicitly marked for author completion before

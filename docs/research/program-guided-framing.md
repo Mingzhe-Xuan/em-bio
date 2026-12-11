@@ -53,9 +53,11 @@ DOI metadata verification in
 
 ## Verified delivery
 
-The compiled source is `59d228de968a062a0161074d89b40aeb44ac7de2`.
+The compiled source is `6d159d61f0f2360d65b2a541952b67a0a1448ec9`.
 Both main English editions cite all 53 verified references. All 66 PDF pages
-were rendered and visually inspected, with the prior compact figures retained.
+were rendered and visually inspected. Both compact figure styles were rendered
+from `582e89af42c970a937f1e2ca195bc08c45cac930` with GPGA labels; all ten figure
+pages preserve their original numerical content.
 
 - [MDPI Nature-figure article](../../output/pdf/cspa/manuscript-nature.pdf): 16 pages.
 - [MDPI ICML-figure article](../../output/pdf/cspa/manuscript-icml-figures.pdf): 16 pages.
@@ -65,6 +67,11 @@ were rendered and visually inspected, with the prior compact figures retained.
 - [Editable ICLR source and compilation](../paper/iclr/README.md): all 35 archive files and 28 compiler inputs match.
 
 The output folders retain the standalone archives, source reproduction proofs
-and artifact checksums. The prior deliveries are archived under
-`revisions/before-program-guided-intro-20261211/` in each folder. All experimental
-values, mathematical objectives and scientific code remain unchanged.
+and artifact checksums. The pre-framing and pre-renaming deliveries are archived
+under `revisions/before-program-guided-intro-20261211/` and
+`revisions/before-gpga-rename-20261211/` in each folder. Current prose, figure
+labels and tables consistently use **GPGA (Gene Program-Guided Adaptation)**.
+The internal identifier `shared_count4` and legacy `cspa` file paths preserve
+experiment traceability. All experimental values, mathematical objectives and
+scientific code remain unchanged; no scientific experiment was rerun for this
+naming revision.
