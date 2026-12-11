@@ -34,6 +34,13 @@ It also compares islet correlations using paired, common-subject resamples.
 This supplements intervals conditional on the original fitted readouts; a
 smaller association p value alone does not establish superiority.
 
+`figures.py --storage-root <root> --run-id <id>` verifies the four adopted
+endpoint/uncertainty producers and renders the islet and blood applications
+as separate compact PDF/SVG figures in both Nature and ICML styles. Negative
+full-reference results, small-sample degradation and intervals crossing zero
+remain visible. It reuses the existing manuscript typography settings and
+does not change the original paper figures.
+
 Inputs: the immutable original blood cache/metadata and downloaded islet bulk
 and independently collected healthy-reference RDS files. Output: a new task-run
 directory with source checksums, exported count matrices/metadata and audit JSON.
