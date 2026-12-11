@@ -158,3 +158,23 @@ CellBench 与 GSE220605 继续使用原来的参考／校准／评估角色和�
 2026-12-09机制强近邻扩展已全量采用：同原8供体/200查询、加入两种BLEND后全部1600行和40点完整，原生成数组及旧1200行先重放，旧预测最大差0。M4总MSE面积0.01662241低于BLEND默认/EMMAP的0.01919588/0.01923442，但相对起点退化、虚假组成漂移及完全刺激端点较差；[完整五点曲线与三项积分](deconvolution-state-mixture-results-v1.md)及正文5.7/B.7并列报告，不将总体误差优势解释为比强近邻更抗状态变化。20份采用文件经全SHA/SFTP、两页实际PDF完整渲染和视觉检查；主表与原六方法数值保持，无新benchmark或人口检验。
 
 2026-12-10补充直接结构检验（不作算法横向比较）：4022固定原8供体/4程序及原配对计数，完成3992次条件计数零模型重采样和互斥细胞半集诊断。组内偏离的跨半集乘积在8/8供体为正，三个预设伪计数下均保持；程序×类型交互仅5/8同向，负值保留。24项条件工作模型尾概率均为有限重采样下限0.002，不能当作人口或因果检验。[完整结构结果](deconvolution-shared-amplitude-check-results-v1.md)和论文5.8/B.10明确：control程序对真实IFN响应的普遍共同幅度缺乏支持，该结果不等于整个多参考模型的全场景拒绝。22份产物全SHA/SFTP、4张PNG逐图检查通过，原准确率/效率/不确定性表和原实现不变。
+
+
+## GPGA downstream biological applications
+
+The additional [application report](downstream-applications-results-v1.md) evaluates
+real biological endpoints separately from the original four composition tasks.
+In 77 human islet donors, GPGA beta-cell RNA contribution is associated with
+HbA1c (Spearman rho = -0.4636; age/BMI/sex-adjusted p = 0.000354). In 156 blood
+donors, an explicitly supervised, subject-held-out flow readout recovers the
+three prespecified immune-aging directions; macro RMSE is 0.053477 for GPGA
+and 0.054283 for the matched EMixed-RNA readout. Both applications include
+three reference-selected gene panels and three nested subject counts, with
+additional six-type versus 14-label islet-reference sensitivity.
+
+Positive application utility and superiority are separate claims. Refitting
+each flow readout within subject bootstraps does not resolve the GPGA versus
+EMixed-RNA difference, and the six-type islet correlation difference is also
+unresolved. The 14-label primary islet association and some small-sample blood
+settings are unfavorable and retained. No original four-task values, baseline
+settings, methods or qualification requirements were changed by this extension.

@@ -88,7 +88,7 @@ def main():
         ax=axes[2];rows=robust['blood-refit-bootstrap.json']['comparisons']
         for j,row in enumerate(rows):point(ax,row['MSE_difference_first_minus_second']*1000,j,np.asarray(row['interval'])*1000,'#007F86',markersize=4)
         ax.set_yticks(range(len(rows)),[{'count-pooled':'Count pooled','NNLS-multi':'NNLS multi','EMixed-RNA':'EMixed-RNA','training-mean':'Training mean'}[r['control']] for r in rows]);ax.invert_yaxis()
-        ax.axvline(0,color='.6',ls=':',lw=.7);ax.set_xlabel('Paired MSE difference (×10⁻³)')
+        ax.axvline(0,color='.6',ls=':',lw=.7);ax.set_xlabel(r'Paired MSE difference ($\times10^{-3}$)')
         title(ax,'c','Readout-refit bootstrap')
         for ext in ['pdf','svg']:fig.savefig(folder/('blood-application.'+ext),bbox_inches='tight',pad_inches=.06)
         plt.close(fig)
