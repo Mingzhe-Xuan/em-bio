@@ -1,5 +1,10 @@
 # Independent biological application evaluation
 
+`blend.py` converts the frozen padded reference tensor to the exact original
+unaliased template axis and extends prediction arrays without overwriting any
+GPGA or previous baseline. All author inference remains in the existing native
+BLEND provider; clinical labels are absent from this interface.
+
 `design.py` validates literal subject joins, computes complete-case phenotype
 audits and assigns deterministic nested sample-size subsets independently of
 outcomes. It accepts metadata/IDs and returns identities and audit records.

@@ -1,5 +1,15 @@
 # GPGA downstream biological applications
 
+`blend.py --fit-directory <frozen-fit> --parent-manifest-sha256 <exact-SHA> --source-cache <pinned-author-cache>
+--archive-cache <cache> --rscript <native-Rscript> --storage-root <root> --run-id <id>`
+adds both native BLEND default/mixSQP and EMMAP outputs without refitting or
+changing any existing prediction. Its reference matrices are exactly GPGA's
+positive per-template profiles, omitting numerical padding aliases. The native
+default filter sees the same unlabeled query batch; no flow or clinical label
+is passed to either author solver. Native filtering and original-panel RNA
+readout remain explicit. Run the existing `analyze.py` and `robustness.py` on
+the extended outputs for unchanged downstream roles and readout budgets.
+
 This additive module evaluates real bulk cohorts with independent biological
 phenotypes. It preserves the original estimators and four accuracy benchmarks.
 
