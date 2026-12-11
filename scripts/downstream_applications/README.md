@@ -1,5 +1,15 @@
 # GPGA downstream biological applications
 
+`figures.py --presentation applications` adds the optional application-focused
+main figure: the prespecified islet RNA--HbA1c scatter, measured versus held-out
+immune-aging associations, and independent flow concordance. It verifies the
+frozen endpoint and islet-prediction producers against the publication summary
+`docs/paper/english/applications-evidence.json`. `application_layout.py` owns
+this layout. Both Nature and ICML vectors are produced; the complete original
+comparison/negative-sensitivity figures are copied unchanged as supplement
+assets. The original `--presentation comparisons` remains the default.
+This changes presentation only; it refits no estimator or supervised readout.
+
 `blend.py --fit-directory <frozen-fit> --parent-manifest-sha256 <exact-SHA> --source-cache <pinned-author-cache>
 --archive-cache <cache> --rscript <native-Rscript> --storage-root <root> --run-id <id>`
 adds both native BLEND default/mixSQP and EMMAP outputs without refitting or

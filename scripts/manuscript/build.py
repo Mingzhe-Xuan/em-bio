@@ -69,6 +69,7 @@ def package_source(work,target):
     """Package standalone TeX inputs and editable vectors, without build records."""
     names=['manuscript.tex','supporting-information.tex','references.bib']
     if (work/'compile.py').is_file():names.append('compile.py')
+    if (work/'applications-evidence.json').is_file():names.append('applications-evidence.json')
     for folder in ['Definitions','tables']:
         names.extend(p.relative_to(work).as_posix() for p in (work/folder).rglob('*') if p.is_file())
     names.extend(p.relative_to(work).as_posix() for style in ['nature','icml']
@@ -95,7 +96,7 @@ def package_source(work,target):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--figures',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--tex-bin',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--figures',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--tex-bin',type=Path,required=True);p.add_argument('--applications',type=Path);a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Compilation requires Slurm')
     if not a.source.is_absolute():a.source=Path(__file__).resolve().parents[2]/a.source
     figure_proof=verify_figures(a.figures,(a.source/'evidence.json').read_bytes())
@@ -108,6 +109,10 @@ def main():
     # The supplied class uses an ORCID PDF even though source/build PDFs are excluded.
     shutil.copy2(a.source/'Definitions/logo-orcid.pdf',work/'Definitions/logo-orcid.pdf')
     shutil.copytree(a.figures,work/'figures',ignore=shutil.ignore_patterns('completed.json','*-figure-gallery.pdf'))
+    application_proof=None
+    if a.applications:
+        from emfm.evaluation.downstream_applications.presentation import stage_application_assets
+        application_proof=stage_application_assets(a.applications,work/'figures',(work/'applications-evidence.json').read_bytes())
     (work/'tables').mkdir(exist_ok=True)
     e=json.loads((work/'evidence.json').read_text(encoding='utf-8'))
     for d in ['kang','baron']:(work/'tables'/('efficiency-'+d+'.tex')).write_text(timing_table(e,d,method_name),encoding='utf-8')
@@ -129,7 +134,7 @@ def main():
             shutil.copy2(work/'build'/(job+'.pdf'),a.output/(job+'.pdf'))
         shutil.copy2(work/'build/compile-receipt.json',a.output/'compile-receipt.json')
         package_source(work,a.output/'cspa-manuscript-source.zip')
-        status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'figure_source_commit':figure_proof['source_commit'],'figure_job_id':figure_proof['job_id'],'figure_evidence_sha256':figure_proof['evidence_sha256'],'commands':commands}
+        status={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'figure_source_commit':figure_proof['source_commit'],'figure_job_id':figure_proof['job_id'],'figure_evidence_sha256':figure_proof['evidence_sha256'],'application_figures':application_proof,'commands':commands}
     except BaseException as exc:
         (a.output/'build-status.json').write_text(json.dumps({'complete':False,'error':str(exc),'commands':commands},indent=2)+'\n');raise
     status['artifacts']={p.name:{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in a.output.iterdir() if p.suffix in ['.pdf','.zip']}

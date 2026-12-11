@@ -16,6 +16,7 @@ def main():
     parser.add_argument('--figures', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tex-bin', type=Path, required=True)
+    parser.add_argument('--applications', type=Path)
     args = parser.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):
         parser.error('Production compilation requires Slurm')
@@ -41,7 +42,12 @@ def main():
         if len(raw) != record['size'] or hashlib.sha256(raw).hexdigest() != record['sha256']:
             raise ValueError('Original figure size/SHA mismatch: ' + name)
         (source / name).write_bytes(raw)
+    application_proof=None
+    if args.applications:
+        from emfm.evaluation.downstream_applications.presentation import stage_application_assets
+        application_proof=stage_application_assets(args.applications,source/'figures',(source/'applications-evidence.json').read_bytes(),style='icml')
     status = {'complete': False, 'job_id': os.environ['SLURM_JOB_ID'],
+              'application_figures': application_proof,
               'source_commit': os.environ['EMFM_JOB_SOURCE_COMMIT']}
     try:
         subprocess.run([os.sys.executable, str(source / 'compile.py'), '--tex-bin', str(args.tex_bin)], check=True)

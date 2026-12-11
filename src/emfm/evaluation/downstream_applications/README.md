@@ -29,3 +29,10 @@ features remain fixed; reference-source sensitivity is evaluated separately.
 Application fitting and biological evaluation consume verified audits,
 reference-only feature panels and independent clinical/flow measurements.
 All donor-level observations and failed settings must be retained.
+# Publication presentation
+
+`presentation.py` selects only the qualified prespecified GPGA primary endpoint
+and verifies a separate application-vector producer before staging its assets
+into either manuscript. Inputs are endpoint rows, the aggregate publication
+evidence bytes and the complete size/SHA manifest. It preserves the original
+comparison figures and cannot select an endpoint by its observed association.

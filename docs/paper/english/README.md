@@ -95,3 +95,12 @@ Generated PDFs/SVGs, LaTeX auxiliary files, review images, and build logs are
 ignored. A verified deliverable set is placed in the local `output/pdf/`
 folder and linked from the completion report. Source commits contain only
 research content, code, and compact publication summaries.
+
+## Biological applications
+
+The main application section and compact figure connect GPGA to islet glycemic
+associations and subject-held-out blood immunophenotype prediction. Complete
+method comparisons, scale grids, reference-design sensitivities and readout-refit
+intervals are retained in the supporting information. Blood readouts explicitly
+use training-donor flow labels. `applications-evidence.json` records the adopted
+aggregate inputs; the source archive includes all vectors for direct compilation.

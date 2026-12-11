@@ -1,5 +1,13 @@
 # English manuscript figures and build
 
+Both production builders accept optional `--applications <completed-run>`.
+The separate application producer is verified against the paper's aggregate
+`applications-evidence.json`, including every vector's full size and SHA-256.
+The main application figure and unchanged full supplement displays are staged
+alongside the five original manuscript figures. Source archives include those
+assets and the publication evidence; direct `compile.py` requires no server or
+research data. Omitting this option preserves the historical builder behavior.
+
 The additional editable ICLR edition is in `docs/paper/iclr/`. Its local
 `compile.py` builds the exact paper inputs without regenerating user-edited
 sources or figures. `build_iclr.py` stages that same self-contained tree and

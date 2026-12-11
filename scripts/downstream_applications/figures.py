@@ -1,4 +1,4 @@
-"""Two compact biological-application figures, including negative sensitivities."""
+"""Render the full comparison or the biological-application presentation."""
 import argparse
 import json
 import os
@@ -10,6 +10,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--storage-root',type=Path,required=True)
     p.add_argument('--run-id',required=True)
+    p.add_argument('--presentation',choices=['comparisons','applications'],default='comparisons')
+    p.add_argument('--publication-evidence',type=Path,default=Path('docs/paper/english/applications-evidence.json'))
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):
         p.error('Scientific figure generation requires Slurm')
@@ -31,6 +33,17 @@ def main():
         return {q.name:json.loads(q.read_text()) for q in folder.glob('*.json')},sha256_file(folder/'completed.json')
     blood,bh=read('blood-full-analysis-v1');core,ch=read('pancreas-core-analysis-v1')
     full,fh=read('pancreas-full-analysis-v2');robust,rh=read('primary-refit-uncertainty-v1')
+    if a.presentation=='applications':
+        from application_layout import render_applications
+        publication=json.loads(a.publication_evidence.read_text(encoding='utf-8'))
+        parents=render_applications(out,root,blood,core,publication,theme)
+        artifacts={q.relative_to(out).as_posix():{'size':q.stat().st_size,'sha256':sha256_file(q)} for q in out.rglob('*') if q.is_file()}
+        (out/'completed.json').write_text(json.dumps({'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],
+            'job_id':os.environ['SLURM_JOB_ID'],'complete':True,'presentation':'biological-applications',
+            'scientific_models_refitted':False,'styles':['nature','icml'],
+            'evidence_summary_sha256':sha256_file(a.publication_evidence),
+            'parents':{'blood':bh,'islet_core':ch,'islet_full':fh,'refit':rh,**parents},'artifacts':artifacts},indent=2))
+        return
     c=core['application-results.json'];f=full['application-results.json'];b=blood['application-results.json']
     colors={'GPGA':'#007F86','EMixed-RNA':'#D58C35','Measured flow':'#5F6570'}
     methods=['GPGA','count-multi','count-pooled','NNLS-multi','EMixed-RNA']

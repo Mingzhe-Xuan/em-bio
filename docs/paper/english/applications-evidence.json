@@ -1,0 +1,2974 @@
+{
+  "schema": "gpga-application-presentation-v1",
+  "purpose": "Biological utility in main text; full comparisons and sensitivities in the supplement",
+  "protocol": {
+    "primary_genes": 1000,
+    "islet_primary_types": 6,
+    "islet_bulk": 89,
+    "islet_phenotyped": 77,
+    "islet_reference_donors": 6,
+    "blood_subjects": 156,
+    "blood_readout": "six original subject-held-out folds; ridge .1; training-flow labels only; age withheld",
+    "target": "selected-panel RNA contribution; phenotype prediction is a separately supervised readout"
+  },
+  "primary": {
+    "islet": {
+      "case": "pancreas",
+      "reference_scope": "core",
+      "panel": 1000,
+      "n": 77,
+      "method": "GPGA",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "endpoint": "beta_RNA_vs_HbA1c",
+      "expected_direction": -1,
+      "spearman": {
+        "n": 77,
+        "r": -0.4636256367271762,
+        "p": 2.1718733663027412e-05,
+        "interval": [
+          -0.6321735309029843,
+          -0.268923482154486
+        ],
+        "resamples": 2000,
+        "status": "complete"
+      },
+      "pearson": {
+        "n": 77,
+        "r": -0.46351672725414006,
+        "p": 2.1828352781701867e-05,
+        "interval": [
+          -0.5992411673109359,
+          -0.3098719922063557
+        ],
+        "resamples": 2000,
+        "status": "complete"
+      },
+      "adjusted_spearman": {
+        "n": 77,
+        "r": -0.40427867829468406,
+        "p": 0.0003538416043470352,
+        "df": 72,
+        "status": "complete"
+      },
+      "adjusted_pearson": {
+        "n": 77,
+        "r": -0.364739024512975,
+        "p": 0.001398203163182694,
+        "df": 72,
+        "status": "complete"
+      }
+    },
+    "blood": [
+      {
+        "case": "blood",
+        "reference_scope": "full",
+        "panel": 1000,
+        "n": 156,
+        "method": "GPGA",
+        "primary": true,
+        "eligible": true,
+        "qualified_subjects": 156,
+        "endpoint": "NK cells",
+        "expected_direction": 1,
+        "RNA_age": {
+          "n": 156,
+          "r": 0.09419436828201418,
+          "p": 0.2421507508794487,
+          "interval": [
+            -0.0525740253443827,
+            0.24349166792687532
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        },
+        "OOF_flow_age": {
+          "n": 156,
+          "r": 0.2399674693366003,
+          "p": 0.0025503567801701483,
+          "interval": [
+            0.09164541296015127,
+            0.386322725935076
+          ],
+          "resamples": 2000,
+          "status": "complete",
+          "q_three_primary_endpoints": 0.0038255351702552224
+        },
+        "independent_flow_concordance": {
+          "n": 156,
+          "r": 0.4594092259104237,
+          "p": 1.614141743710803e-09,
+          "interval": [
+            0.3134965771819554,
+            0.5809046800693911
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        },
+        "measured_flow_age": {
+          "n": 156,
+          "r": 0.3066785006206825,
+          "p": 9.866144379798071e-05,
+          "interval": [
+            0.17729231178912258,
+            0.41793598208496874
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        }
+      },
+      {
+        "case": "blood",
+        "reference_scope": "full",
+        "panel": 1000,
+        "n": 156,
+        "method": "GPGA",
+        "primary": true,
+        "eligible": true,
+        "qualified_subjects": 156,
+        "endpoint": "T cells",
+        "expected_direction": -1,
+        "RNA_age": {
+          "n": 156,
+          "r": -0.289445446193882,
+          "p": 0.00024747010440463935,
+          "interval": [
+            -0.43018813312794,
+            -0.13824420378464575
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        },
+        "OOF_flow_age": {
+          "n": 156,
+          "r": -0.31837282640618514,
+          "p": 5.1129954268821614e-05,
+          "interval": [
+            -0.4631932382778863,
+            -0.1616172480079152
+          ],
+          "resamples": 2000,
+          "status": "complete",
+          "q_three_primary_endpoints": 0.00015338986280646484
+        },
+        "independent_flow_concordance": {
+          "n": 156,
+          "r": 0.5668518821491805,
+          "p": 1.2202989008296726e-14,
+          "interval": [
+            0.44977219119457534,
+            0.6707586688944701
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        },
+        "measured_flow_age": {
+          "n": 156,
+          "r": -0.2223432631795494,
+          "p": 0.0052750343913978365,
+          "interval": [
+            -0.36138193704396665,
+            -0.07298409006710933
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        }
+      },
+      {
+        "case": "blood",
+        "reference_scope": "full",
+        "panel": 1000,
+        "n": 156,
+        "method": "GPGA",
+        "primary": true,
+        "eligible": true,
+        "qualified_subjects": 156,
+        "endpoint": "T cells CD8",
+        "expected_direction": -1,
+        "RNA_age": {
+          "n": 156,
+          "r": -0.034158301332507024,
+          "p": 0.6720549544999934,
+          "interval": [
+            -0.19124123044141314,
+            0.1362984264831259
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        },
+        "OOF_flow_age": {
+          "n": 156,
+          "r": -0.22701972489650774,
+          "p": 0.004372205002462567,
+          "interval": [
+            -0.3779665941075238,
+            -0.06103046106603178
+          ],
+          "resamples": 2000,
+          "status": "complete",
+          "q_three_primary_endpoints": 0.004372205002462567
+        },
+        "independent_flow_concordance": {
+          "n": 156,
+          "r": 0.2399092937214281,
+          "p": 0.0025567050195898747,
+          "interval": [
+            0.08633198740335643,
+            0.3884242684425222
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        },
+        "measured_flow_age": {
+          "n": 156,
+          "r": -0.2418422554353175,
+          "p": 0.0023532649627889934,
+          "interval": [
+            -0.38514996648938266,
+            -0.10260980117904844
+          ],
+          "resamples": 2000,
+          "status": "complete"
+        }
+      }
+    ]
+  },
+  "islet_core": [
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.49349011083918987,
+        "p": 0.0104093159687865
+      },
+      "adjusted_spearman": {
+        "r": -0.5762189435911671,
+        "p": 0.004005851349770156
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.49794522989537704,
+        "p": 0.009634502241817371
+      },
+      "adjusted_spearman": {
+        "r": -0.5887389643609356,
+        "p": 0.0031222190385049343
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5071981694736118,
+        "p": 0.008178077704192986
+      },
+      "adjusted_spearman": {
+        "r": -0.5771199656819627,
+        "p": 0.0039359295629008695
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.4201519971450325,
+        "p": 0.032595545687037875
+      },
+      "adjusted_spearman": {
+        "r": -0.45279689553930147,
+        "p": 0.030036511590238017
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5071981694736118,
+        "p": 0.008178077704192986
+      },
+      "adjusted_spearman": {
+        "r": -0.5771199656819627,
+        "p": 0.0039359295629008695
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.49794522989537704,
+        "p": 0.009634502241817371
+      },
+      "adjusted_spearman": {
+        "r": -0.5887389643609356,
+        "p": 0.0031222190385049343
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.49794522989537704,
+        "p": 0.009634502241817371
+      },
+      "adjusted_spearman": {
+        "r": -0.5887389643609356,
+        "p": 0.0031222190385049343
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.3964325726731952,
+        "p": 0.0036204617485283436
+      },
+      "adjusted_spearman": {
+        "r": -0.37000935197958146,
+        "p": 0.008875939929330758
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.38701917105548306,
+        "p": 0.004591732186733233
+      },
+      "adjusted_spearman": {
+        "r": -0.345970161174661,
+        "p": 0.014892202135968521
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.38141391827402726,
+        "p": 0.005272879718485813
+      },
+      "adjusted_spearman": {
+        "r": -0.3216145350388433,
+        "p": 0.024232485053252286
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.2161478885207558,
+        "p": 0.1237965522672567
+      },
+      "adjusted_spearman": {
+        "r": -0.14760128352781138,
+        "p": 0.3114933876087269
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.3808148836256274,
+        "p": 0.0053506598914850306
+      },
+      "adjusted_spearman": {
+        "r": -0.3222197499046326,
+        "p": 0.02395158780191225
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.38659128916376895,
+        "p": 0.0046408583534470315
+      },
+      "adjusted_spearman": {
+        "r": -0.3461205823373156,
+        "p": 0.014845787733950167
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.38573552538034056,
+        "p": 0.004740496542260445
+      },
+      "adjusted_spearman": {
+        "r": -0.3453829420811932,
+        "p": 0.015074582088287306
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4562075211311493,
+        "p": 3.0484157802802592e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.4005564840937442,
+        "p": 0.00040569559270459214
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4485258845548017,
+        "p": 4.295313507810785e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.3890395386596913,
+        "p": 0.0006132538143266528
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.43703636981282035,
+        "p": 7.066167067445925e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.37294493605651174,
+        "p": 0.0010660161875968288
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.24324035036356947,
+        "p": 0.033036343065381175
+      },
+      "adjusted_spearman": {
+        "r": -0.1711601337329369,
+        "p": 0.14481513562590081
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.43654885599922705,
+        "p": 7.214178333867528e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.37228984153590344,
+        "p": 0.0010896360700222833
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.44722145570221433,
+        "p": 4.549155789751257e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.38813745227222096,
+        "p": 0.0006330285600710512
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.44868399714299406,
+        "p": 4.265455652055733e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.38942013981984064,
+        "p": 0.0006050806936697824
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5424964204572483,
+        "p": 0.004193060648201859
+      },
+      "adjusted_spearman": {
+        "r": -0.6356186299247223,
+        "p": 0.00111648127548089
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5407829131279456,
+        "p": 0.0043384424562379195
+      },
+      "adjusted_spearman": {
+        "r": -0.6386111940596662,
+        "p": 0.0010396498857326289
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.532900779413153,
+        "p": 0.005063473922691042
+      },
+      "adjusted_spearman": {
+        "r": -0.6295288806931225,
+        "p": 0.0012879200280009253
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.4300903396549884,
+        "p": 0.02830304916182639
+      },
+      "adjusted_spearman": {
+        "r": -0.4607590072486479,
+        "p": 0.026921011556340163
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.532900779413153,
+        "p": 0.005063473922691042
+      },
+      "adjusted_spearman": {
+        "r": -0.6295288806931225,
+        "p": 0.0012879200280009253
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5407829131279456,
+        "p": 0.0043384424562379195
+      },
+      "adjusted_spearman": {
+        "r": -0.6386111940596662,
+        "p": 0.0010396498857326289
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5407829131279456,
+        "p": 0.0043384424562379195
+      },
+      "adjusted_spearman": {
+        "r": -0.6386111940596662,
+        "p": 0.0010396498857326289
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.4213780869601324,
+        "p": 0.0018645692194491229
+      },
+      "adjusted_spearman": {
+        "r": -0.38432101407347363,
+        "p": 0.006403444236698583
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.4297217838485591,
+        "p": 0.0014764882300674143
+      },
+      "adjusted_spearman": {
+        "r": -0.3905612023581823,
+        "p": 0.005528909806134112
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.4011392734820513,
+        "p": 0.003206580356700956
+      },
+      "adjusted_spearman": {
+        "r": -0.34690228107366294,
+        "p": 0.014606565170083493
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.2277459635210775,
+        "p": 0.1044195249335278
+      },
+      "adjusted_spearman": {
+        "r": -0.15508411992936932,
+        "p": 0.28732056472141837
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.4011392734820513,
+        "p": 0.003206580356700956
+      },
+      "adjusted_spearman": {
+        "r": -0.34690228107366294,
+        "p": 0.014606565170083493
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.42531460036390295,
+        "p": 0.0016714039111880403
+      },
+      "adjusted_spearman": {
+        "r": -0.38492625589192675,
+        "p": 0.006313651188586226
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.42467277752633165,
+        "p": 0.001701626116295115
+      },
+      "adjusted_spearman": {
+        "r": -0.38393425482481425,
+        "p": 0.006461403786106694
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "GPGA",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4636256367271762,
+        "p": 2.1718733663027412e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.40427867829468406,
+        "p": 0.0003538416043470352
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "count-multi",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4691727533629264,
+        "p": 1.676799158112918e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.4088542284945609,
+        "p": 0.0002984339396061516
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "count-pooled",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.44744544853548696,
+        "p": 4.504598526947888e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.3857056085338418,
+        "p": 0.0006892638752729469
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "NNLS-multi",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.2583983867198123,
+        "p": 0.02326632106822652
+      },
+      "adjusted_spearman": {
+        "r": -0.18696368510151268,
+        "p": 0.11070311557054523
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "EMixed-RNA",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.44744544853548696,
+        "p": 4.504598526947888e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.3857056085338418,
+        "p": 0.0006892638752729469
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "blend-default-full-rna",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.46573380456974167,
+        "p": 1.969536751255552e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.4045457944822829,
+        "p": 0.00035036453843736493
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "blend-emmap-full-rna",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4657074524717096,
+        "p": 1.9719536249012414e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.4045754614746859,
+        "p": 0.0003499802978238945
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.44277029389182865,
+        "p": 0.02350032448869339
+      },
+      "adjusted_spearman": {
+        "r": -0.5169237910487375,
+        "p": 0.011545989243138868
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5287883618228264,
+        "p": 0.005480737785016748
+      },
+      "adjusted_spearman": {
+        "r": -0.6344673498749187,
+        "p": 0.0011473056229195514
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5181646163811493,
+        "p": 0.006695040282060162
+      },
+      "adjusted_spearman": {
+        "r": -0.6112323448267053,
+        "p": 0.0019444003761472084
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.4499670246749002,
+        "p": 0.021083433345260735
+      },
+      "adjusted_spearman": {
+        "r": -0.4822144990893869,
+        "p": 0.01979378245241301
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5181646163811493,
+        "p": 0.006695040282060162
+      },
+      "adjusted_spearman": {
+        "r": -0.6112323448267053,
+        "p": 0.0019444003761472084
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5287883618228264,
+        "p": 0.005480737785016748
+      },
+      "adjusted_spearman": {
+        "r": -0.6344673498749187,
+        "p": 0.0011473056229195514
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.5287883618228264,
+        "p": 0.005480737785016748
+      },
+      "adjusted_spearman": {
+        "r": -0.6344673498749187,
+        "p": 0.0011473056229195514
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.3601481882558321,
+        "p": 0.00872659455055567
+      },
+      "adjusted_spearman": {
+        "r": -0.3296663336498111,
+        "p": 0.02071321548970616
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": false,
+      "qualified_subjects": 51
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.40507578688582185,
+        "p": 0.002893120340271231
+      },
+      "adjusted_spearman": {
+        "r": -0.3541580822387249,
+        "p": 0.01253864651318923
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.2327876242365662,
+        "p": 0.09676333551624014
+      },
+      "adjusted_spearman": {
+        "r": -0.16232974463507394,
+        "p": 0.2651140505287878
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.40507578688582185,
+        "p": 0.002893120340271231
+      },
+      "adjusted_spearman": {
+        "r": -0.3541580822387249,
+        "p": 0.01253864651318923
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.4065733735068215,
+        "p": 0.002781185818843613
+      },
+      "adjusted_spearman": {
+        "r": -0.3725459398893622,
+        "p": 0.008385471092710935
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.4097396995055065,
+        "p": 0.0025570651202271653
+      },
+      "adjusted_spearman": {
+        "r": -0.3824866873370713,
+        "p": 0.006682407241585876
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4084706955460594,
+        "p": 0.00022607825844153404
+      },
+      "adjusted_spearman": {
+        "r": -0.3415832246405926,
+        "p": 0.002896366101726133
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": false,
+      "qualified_subjects": 75
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4447443584872,
+        "p": 5.069972804364588e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.38018358363646987,
+        "p": 0.0008342055186874288
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.266105413809236,
+        "p": 0.01932407950900378
+      },
+      "adjusted_spearman": {
+        "r": -0.19705063140039794,
+        "p": 0.09241808667291784
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4433476972915005,
+        "p": 5.387508317874429e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.37878559064389045,
+        "p": 0.0008750434263344349
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.44206962053694515,
+        "p": 5.69416177540603e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.38057652602689335,
+        "p": 0.0008230427498007386
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.4469315826238616,
+        "p": 4.607426006640849e-05
+      },
+      "adjusted_spearman": {
+        "r": -0.386891995482414,
+        "p": 0.00066128493150723
+      }
+    }
+  ],
+  "islet_full": [
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.22858187772898586,
+        "p": 0.2613648372366117
+      },
+      "adjusted_spearman": {
+        "r": -0.2716377814170345,
+        "p": 0.2099081579779738
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.0466073993570346,
+        "p": 0.8211340773204318
+      },
+      "adjusted_spearman": {
+        "r": -0.08359194090601912,
+        "p": 0.7045383898603661
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.3135718412624019,
+        "p": 0.11878014765516288
+      },
+      "adjusted_spearman": {
+        "r": 0.3929098186249966,
+        "p": 0.06364757101874846
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.14510566373487035,
+        "p": 0.4794020041251348
+      },
+      "adjusted_spearman": {
+        "r": -0.17292250367124323,
+        "p": 0.43009385424764957
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.35332521130222555,
+        "p": 0.0766234652584567
+      },
+      "adjusted_spearman": {
+        "r": 0.3114279339529406,
+        "p": 0.14802965775427493
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.08339320511541573,
+        "p": 0.6854647489696417
+      },
+      "adjusted_spearman": {
+        "r": -0.13357512928616574,
+        "p": 0.5434444856329794
+      }
+    },
+    {
+      "panel": 500,
+      "n": 26,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.08259105327239219,
+        "p": 0.6883405673244504
+      },
+      "adjusted_spearman": {
+        "r": -0.1276706285268289,
+        "p": 0.5615600908377552
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.09451910987966415,
+        "p": 0.5050833308495813
+      },
+      "adjusted_spearman": {
+        "r": -0.10738806586468624,
+        "p": 0.46268151023978465
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.1003383036069771,
+        "p": 0.4791004121415867
+      },
+      "adjusted_spearman": {
+        "r": 0.028815318142610225,
+        "p": 0.844186876961201
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.09875514060763461,
+        "p": 0.4860984308334767
+      },
+      "adjusted_spearman": {
+        "r": 0.1409056029613653,
+        "p": 0.3341913481251607
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.0423518267649297,
+        "p": 0.7656168534430643
+      },
+      "adjusted_spearman": {
+        "r": -0.12260517445934865,
+        "p": 0.40132706218373393
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.25925363818962655,
+        "p": 0.06346343240543943
+      },
+      "adjusted_spearman": {
+        "r": 0.21580312006660732,
+        "p": 0.13642539021943423
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.0458634663563745,
+        "p": 0.7468039322579911
+      },
+      "adjusted_spearman": {
+        "r": 0.01328397898759944,
+        "p": 0.9278173601368997
+      }
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.03709736001162011,
+        "p": 0.7940155932255314
+      },
+      "adjusted_spearman": {
+        "r": 0.0037331725378112112,
+        "p": 0.979689914233359
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": false,
+      "qualified_subjects": 75
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.0710189041964214,
+        "p": 0.5393666557193637
+      },
+      "adjusted_spearman": {
+        "r": 0.02222184434489538,
+        "p": 0.850932880129073
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.06444405573742062,
+        "p": 0.5776475593217415
+      },
+      "adjusted_spearman": {
+        "r": 0.04205247047805708,
+        "p": 0.7220294508154075
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.07192145290328171,
+        "p": 0.5342106305685819
+      },
+      "adjusted_spearman": {
+        "r": -0.018333138305935887,
+        "p": 0.8767931815511829
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.21046103093310556,
+        "p": 0.06617780494940696
+      },
+      "adjusted_spearman": {
+        "r": 0.14493939645124437,
+        "p": 0.2179089981318871
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.026520513732578625,
+        "p": 0.8189074573837697
+      },
+      "adjusted_spearman": {
+        "r": 0.01696295916935484,
+        "p": 0.885937229297063
+      }
+    },
+    {
+      "panel": 500,
+      "n": 77,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.018907630338008297,
+        "p": 0.8703494746851284
+      },
+      "adjusted_spearman": {
+        "r": 0.010797635409967657,
+        "p": 0.9272493928979162
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.15558646550068903,
+        "p": 0.44787592394938947
+      },
+      "adjusted_spearman": {
+        "r": -0.2159069310119691,
+        "p": 0.32244571079980267
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.32453828816993946,
+        "p": 0.10575506019274757
+      },
+      "adjusted_spearman": {
+        "r": -0.4128170572813822,
+        "p": 0.05026278704339464
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.10932176760951497,
+        "p": 0.5949916833078246
+      },
+      "adjusted_spearman": {
+        "r": 0.07444425613961894,
+        "p": 0.7356788592623351
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.01391285225696711,
+        "p": 0.9462187253163552
+      },
+      "adjusted_spearman": {
+        "r": 0.02981177277081453,
+        "p": 0.8925891678005685
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.16346859921548165,
+        "p": 0.42491417930510433
+      },
+      "adjusted_spearman": {
+        "r": 0.08429488507482605,
+        "p": 0.7021635909789867
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.3334485262823137,
+        "p": 0.09597798996159675
+      },
+      "adjusted_spearman": {
+        "r": -0.4236005605905024,
+        "p": 0.0439881728871161
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 26,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.30363349875244594,
+        "p": 0.13156735102971945
+      },
+      "adjusted_spearman": {
+        "r": -0.3925798975982204,
+        "p": 0.06389028670063651
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.0452699041433611,
+        "p": 0.7499739051797383
+      },
+      "adjusted_spearman": {
+        "r": -0.1067263434030407,
+        "p": 0.4654593874029668
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.11522859343863086,
+        "p": 0.4159653044457995
+      },
+      "adjusted_spearman": {
+        "r": -0.14141652725944043,
+        "p": 0.33242386327398954
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.0584486664081581,
+        "p": 0.6806430644703516
+      },
+      "adjusted_spearman": {
+        "r": -0.06187713054625796,
+        "p": 0.6727597670185677
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.13349513858808898,
+        "p": 0.3454364171692561
+      },
+      "adjusted_spearman": {
+        "r": 0.014211720197815596,
+        "p": 0.9227909468361901
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.16576144485007646,
+        "p": 0.2402302582069214
+      },
+      "adjusted_spearman": {
+        "r": 0.08362994044556604,
+        "p": 0.5677967141597686
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.1246524293747746,
+        "p": 0.3786038859377048
+      },
+      "adjusted_spearman": {
+        "r": -0.15049697487021227,
+        "p": 0.30198951498744053
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.11090698633231755,
+        "p": 0.43378012250555753
+      },
+      "adjusted_spearman": {
+        "r": -0.13848459441977626,
+        "p": 0.3426460628140715
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "GPGA",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.11604146368420841,
+        "p": 0.31489452102304333
+      },
+      "adjusted_spearman": {
+        "r": -0.083338064522729,
+        "p": 0.4802344566915234
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "count-multi",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.1045651249912431,
+        "p": 0.3654485886888543
+      },
+      "adjusted_spearman": {
+        "r": -0.1138491153572856,
+        "p": 0.3341249136268649
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "count-pooled",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.007523523988155218,
+        "p": 0.948221986139599
+      },
+      "adjusted_spearman": {
+        "r": 0.013792846362573717,
+        "p": 0.9071484463439274
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "NNLS-multi",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.1039367572445254,
+        "p": 0.3683526977135444
+      },
+      "adjusted_spearman": {
+        "r": 0.05828715967722271,
+        "p": 0.6218087106441945
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "EMixed-RNA",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.11355119042017806,
+        "p": 0.3254622956502148
+      },
+      "adjusted_spearman": {
+        "r": 0.05490785704753111,
+        "p": 0.6421859420386461
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "blend-default-full-rna",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.10412470942012769,
+        "p": 0.36748257298826303
+      },
+      "adjusted_spearman": {
+        "r": -0.11349055829582311,
+        "p": 0.3356594464365459
+      }
+    },
+    {
+      "panel": 1000,
+      "n": 77,
+      "method": "blend-emmap-full-rna",
+      "primary": true,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.10125793668821866,
+        "p": 0.38089048896598376
+      },
+      "adjusted_spearman": {
+        "r": -0.11296592518196019,
+        "p": 0.33791273316463966
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.3913650740127464,
+        "p": 0.04802989631883252
+      },
+      "adjusted_spearman": {
+        "r": -0.4618299806307342,
+        "p": 0.026522437519208547
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.3790278212417667,
+        "p": 0.05618901748681685
+      },
+      "adjusted_spearman": {
+        "r": -0.4742814400564669,
+        "p": 0.022225673975780322
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.11274878226812046,
+        "p": 0.5834259910253361
+      },
+      "adjusted_spearman": {
+        "r": 0.04529852352860802,
+        "p": 0.8373892899564015
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.10497005461671471,
+        "p": 0.6098174223909429
+      },
+      "adjusted_spearman": {
+        "r": 0.1231644684821607,
+        "p": 0.5755646721100833
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": 0.014050760100282491,
+        "p": 0.9456863988625158
+      },
+      "adjusted_spearman": {
+        "r": -0.05774873757674488,
+        "p": 0.7935321777192326
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.3708029860611135,
+        "p": 0.06220191724384927
+      },
+      "adjusted_spearman": {
+        "r": -0.46704633272683427,
+        "p": 0.02464805369237189
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 26,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 26,
+      "spearman": {
+        "r": -0.3708029860611135,
+        "p": 0.06220191724384927
+      },
+      "adjusted_spearman": {
+        "r": -0.46704633272683427,
+        "p": 0.02464805369237189
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.2871087493402202,
+        "p": 0.03904496716911393
+      },
+      "adjusted_spearman": {
+        "r": -0.2851708202191876,
+        "p": 0.04702038159792854
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.24051241133254514,
+        "p": 0.08588587909795883
+      },
+      "adjusted_spearman": {
+        "r": -0.2436551671666632,
+        "p": 0.09158645192576997
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.19502856624332693,
+        "p": 0.16589069953914856
+      },
+      "adjusted_spearman": {
+        "r": 0.05877685251203635,
+        "p": 0.6882995844980843
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.1820290330172124,
+        "p": 0.19651561676964274
+      },
+      "adjusted_spearman": {
+        "r": 0.07142988848124074,
+        "p": 0.6257445421791944
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": 0.11415888870934537,
+        "p": 0.4203354469112214
+      },
+      "adjusted_spearman": {
+        "r": 0.033009585973459266,
+        "p": 0.8218522107307054
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.24361396043727415,
+        "p": 0.08179808011186464
+      },
+      "adjusted_spearman": {
+        "r": -0.23944753827948081,
+        "p": 0.09750597253880236
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 52,
+      "spearman": {
+        "r": -0.23828742549563134,
+        "p": 0.08891570115664672
+      },
+      "adjusted_spearman": {
+        "r": -0.24148645334101537,
+        "p": 0.09460160851152603
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "GPGA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.2621506712230056,
+        "p": 0.021268962505294947
+      },
+      "adjusted_spearman": {
+        "r": -0.22408360600367266,
+        "p": 0.05494550973120749
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "count-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.21372869108908193,
+        "p": 0.061983312539125916
+      },
+      "adjusted_spearman": {
+        "r": -0.1873118876177415,
+        "p": 0.11002849002721832
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "count-pooled",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.17662493705993115,
+        "p": 0.12438258978476915
+      },
+      "adjusted_spearman": {
+        "r": 0.1121729839631937,
+        "p": 0.34133640374031393
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "NNLS-multi",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.13026390878821276,
+        "p": 0.2588202148572935
+      },
+      "adjusted_spearman": {
+        "r": 0.09437926542579474,
+        "p": 0.4237996011129038
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "EMixed-RNA",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": 0.07470819792091082,
+        "p": 0.5184461380596583
+      },
+      "adjusted_spearman": {
+        "r": 0.0337155097718454,
+        "p": 0.7755099559059193
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "blend-default-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.21754708990164473,
+        "p": 0.05735775002212418
+      },
+      "adjusted_spearman": {
+        "r": -0.1868350566159617,
+        "p": 0.11095313425466437
+      }
+    },
+    {
+      "panel": 2000,
+      "n": 77,
+      "method": "blend-emmap-full-rna",
+      "primary": false,
+      "eligible": true,
+      "qualified_subjects": 77,
+      "spearman": {
+        "r": -0.21158099509946843,
+        "p": 0.06471510266979445
+      },
+      "adjusted_spearman": {
+        "r": -0.18571883932644812,
+        "p": 0.11314111938081327
+      }
+    }
+  ],
+  "blood_errors": [
+    {
+      "panel": 500,
+      "n": 52,
+      "control": "count-multi",
+      "primary": false,
+      "RMSE_first": 0.07194285922022244,
+      "RMSE_second": 0.07251393643092091
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.07194285922022244,
+      "RMSE_second": 0.11142701823374102
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.07194285922022244,
+      "RMSE_second": 0.05970733993933766
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.07194285922022244,
+      "RMSE_second": 0.06033256853223611
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.07194285922022244,
+      "RMSE_second": 0.07252411046238932
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.07194285922022244,
+      "RMSE_second": 0.07047230372821993
+    },
+    {
+      "panel": 500,
+      "n": 52,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.07194285922022244,
+      "RMSE_second": 0.06728404510560733
+    },
+    {
+      "panel": 500,
+      "n": 104,
+      "control": "count-multi",
+      "primary": false,
+      "RMSE_first": 0.05354398588677998,
+      "RMSE_second": 0.05422980013484865
+    },
+    {
+      "panel": 500,
+      "n": 104,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.05354398588677998,
+      "RMSE_second": 0.054455306857347
+    },
+    {
+      "panel": 500,
+      "n": 104,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.05354398588677998,
+      "RMSE_second": 0.058128723481370645
+    },
+    {
+      "panel": 500,
+      "n": 104,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.05354398588677998,
+      "RMSE_second": 0.054380417684935324
+    },
+    {
+      "panel": 500,
+      "n": 104,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05354398588677998,
+      "RMSE_second": 0.054231980956344225
+    },
+    {
+      "panel": 500,
+      "n": 104,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05354398588677998,
+      "RMSE_second": 0.05424339634548189
+    },
+    {
+      "panel": 500,
+      "n": 104,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.05354398588677998,
+      "RMSE_second": 0.06632329493147893
+    },
+    {
+      "panel": 500,
+      "n": 156,
+      "control": "count-multi",
+      "primary": false,
+      "RMSE_first": 0.054779241353671626,
+      "RMSE_second": 0.055635010928117415
+    },
+    {
+      "panel": 500,
+      "n": 156,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.054779241353671626,
+      "RMSE_second": 0.05583625175996807
+    },
+    {
+      "panel": 500,
+      "n": 156,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.054779241353671626,
+      "RMSE_second": 0.0580805777021494
+    },
+    {
+      "panel": 500,
+      "n": 156,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.054779241353671626,
+      "RMSE_second": 0.05571326250405686
+    },
+    {
+      "panel": 500,
+      "n": 156,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.054779241353671626,
+      "RMSE_second": 0.05564096981883138
+    },
+    {
+      "panel": 500,
+      "n": 156,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.054779241353671626,
+      "RMSE_second": 0.05568628132979118
+    },
+    {
+      "panel": 500,
+      "n": 156,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.054779241353671626,
+      "RMSE_second": 0.06593253444842426
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.05626704098452183,
+      "RMSE_second": 0.05843956183980901
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.05626704098452183,
+      "RMSE_second": 0.05974683277438385
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.05626704098452183,
+      "RMSE_second": 0.05615688279193953
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05626704098452183,
+      "RMSE_second": 0.05661909237707677
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05626704098452183,
+      "RMSE_second": 0.05664168616359989
+    },
+    {
+      "panel": 1000,
+      "n": 52,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.05626704098452183,
+      "RMSE_second": 0.06728404510560733
+    },
+    {
+      "panel": 1000,
+      "n": 104,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.052351080079380344,
+      "RMSE_second": 0.05324513842644027
+    },
+    {
+      "panel": 1000,
+      "n": 104,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.052351080079380344,
+      "RMSE_second": 0.058054488931971376
+    },
+    {
+      "panel": 1000,
+      "n": 104,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.052351080079380344,
+      "RMSE_second": 0.05313450345024056
+    },
+    {
+      "panel": 1000,
+      "n": 104,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.052351080079380344,
+      "RMSE_second": 0.053122418487684044
+    },
+    {
+      "panel": 1000,
+      "n": 104,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.052351080079380344,
+      "RMSE_second": 0.053112311252262887
+    },
+    {
+      "panel": 1000,
+      "n": 104,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.052351080079380344,
+      "RMSE_second": 0.06632329493147893
+    },
+    {
+      "panel": 1000,
+      "n": 156,
+      "control": "count-pooled",
+      "primary": true,
+      "RMSE_first": 0.05347731424316864,
+      "RMSE_second": 0.05441234930857872
+    },
+    {
+      "panel": 1000,
+      "n": 156,
+      "control": "NNLS-multi",
+      "primary": true,
+      "RMSE_first": 0.05347731424316864,
+      "RMSE_second": 0.05802842880783786
+    },
+    {
+      "panel": 1000,
+      "n": 156,
+      "control": "EMixed-RNA",
+      "primary": true,
+      "RMSE_first": 0.05347731424316864,
+      "RMSE_second": 0.054283364007301035
+    },
+    {
+      "panel": 1000,
+      "n": 156,
+      "control": "blend-default-full-rna",
+      "primary": true,
+      "RMSE_first": 0.05347731424316864,
+      "RMSE_second": 0.054376666146531305
+    },
+    {
+      "panel": 1000,
+      "n": 156,
+      "control": "blend-emmap-full-rna",
+      "primary": true,
+      "RMSE_first": 0.05347731424316864,
+      "RMSE_second": 0.054373120900962316
+    },
+    {
+      "panel": 1000,
+      "n": 156,
+      "control": "training-mean",
+      "primary": true,
+      "RMSE_first": 0.05347731424316864,
+      "RMSE_second": 0.06593253444842426
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "control": "count-multi",
+      "primary": false,
+      "RMSE_first": 0.05495836923572602,
+      "RMSE_second": 0.05533380712034506
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.05495836923572602,
+      "RMSE_second": 0.055291325276615545
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.05495836923572602,
+      "RMSE_second": 0.059762137965089765
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.05495836923572602,
+      "RMSE_second": 0.05469649631844711
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05495836923572602,
+      "RMSE_second": 0.055305607624143466
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05495836923572602,
+      "RMSE_second": 0.05521844823526274
+    },
+    {
+      "panel": 2000,
+      "n": 52,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.05495836923572602,
+      "RMSE_second": 0.06728404510560733
+    },
+    {
+      "panel": 2000,
+      "n": 104,
+      "control": "count-multi",
+      "primary": false,
+      "RMSE_first": 0.052316185804261284,
+      "RMSE_second": 0.052733404994888135
+    },
+    {
+      "panel": 2000,
+      "n": 104,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.052316185804261284,
+      "RMSE_second": 0.05273983672231116
+    },
+    {
+      "panel": 2000,
+      "n": 104,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.052316185804261284,
+      "RMSE_second": 0.057958398723979475
+    },
+    {
+      "panel": 2000,
+      "n": 104,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.052316185804261284,
+      "RMSE_second": 0.052719896942109816
+    },
+    {
+      "panel": 2000,
+      "n": 104,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.052316185804261284,
+      "RMSE_second": 0.05272424064221346
+    },
+    {
+      "panel": 2000,
+      "n": 104,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.052316185804261284,
+      "RMSE_second": 0.052702292574142884
+    },
+    {
+      "panel": 2000,
+      "n": 104,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.052316185804261284,
+      "RMSE_second": 0.06632329493147893
+    },
+    {
+      "panel": 2000,
+      "n": 156,
+      "control": "count-multi",
+      "primary": false,
+      "RMSE_first": 0.05365863380103668,
+      "RMSE_second": 0.053828734203237354
+    },
+    {
+      "panel": 2000,
+      "n": 156,
+      "control": "count-pooled",
+      "primary": false,
+      "RMSE_first": 0.05365863380103668,
+      "RMSE_second": 0.053834332643107254
+    },
+    {
+      "panel": 2000,
+      "n": 156,
+      "control": "NNLS-multi",
+      "primary": false,
+      "RMSE_first": 0.05365863380103668,
+      "RMSE_second": 0.05799396952478206
+    },
+    {
+      "panel": 2000,
+      "n": 156,
+      "control": "EMixed-RNA",
+      "primary": false,
+      "RMSE_first": 0.05365863380103668,
+      "RMSE_second": 0.05376685103564927
+    },
+    {
+      "panel": 2000,
+      "n": 156,
+      "control": "blend-default-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05365863380103668,
+      "RMSE_second": 0.05381973667419537
+    },
+    {
+      "panel": 2000,
+      "n": 156,
+      "control": "blend-emmap-full-rna",
+      "primary": false,
+      "RMSE_first": 0.05365863380103668,
+      "RMSE_second": 0.05379919568594692
+    },
+    {
+      "panel": 2000,
+      "n": 156,
+      "control": "training-mean",
+      "primary": false,
+      "RMSE_first": 0.05365863380103668,
+      "RMSE_second": 0.06593253444842426
+    }
+  ],
+  "blood_refit": [
+    {
+      "control": "count-pooled",
+      "MSE_difference_first_minus_second": -0.00010088061861617932,
+      "interval": [
+        -0.00042470154975633853,
+        8.967767372401352e-05
+      ],
+      "resamples": 2000,
+      "unit": "independent original subject, all copies retain original outer fold",
+      "readout_refitted_each_resample": true,
+      "reference_only_GPGA_features_fixed": true
+    },
+    {
+      "control": "NNLS-multi",
+      "MSE_difference_first_minus_second": -0.0005074754112437001,
+      "interval": [
+        -0.0008895668066126749,
+        7.656335020303398e-05
+      ],
+      "resamples": 2000,
+      "unit": "independent original subject, all copies retain original outer fold",
+      "readout_refitted_each_resample": true,
+      "reference_only_GPGA_features_fixed": true
+    },
+    {
+      "control": "EMixed-RNA",
+      "MSE_difference_first_minus_second": -8.686046928653879e-05,
+      "interval": [
+        -0.0003565442554512514,
+        0.00012330052202177768
+      ],
+      "resamples": 2000,
+      "unit": "independent original subject, all copies retain original outer fold",
+      "readout_refitted_each_resample": true,
+      "reference_only_GPGA_features_fixed": true
+    },
+    {
+      "control": "blend-default-full-rna",
+      "MSE_difference_first_minus_second": -9.699868254871643e-05,
+      "interval": [
+        -0.0002688965673673468,
+        6.354215091573433e-05
+      ],
+      "resamples": 2000,
+      "unit": "independent original subject, all copies retain original outer fold",
+      "readout_refitted_each_resample": true,
+      "reference_only_GPGA_features_fixed": true
+    },
+    {
+      "control": "blend-emmap-full-rna",
+      "MSE_difference_first_minus_second": -9.661313784805773e-05,
+      "interval": [
+        -0.0002690694700683989,
+        6.445439814505484e-05
+      ],
+      "resamples": 2000,
+      "unit": "independent original subject, all copies retain original outer fold",
+      "readout_refitted_each_resample": true,
+      "reference_only_GPGA_features_fixed": true
+    },
+    {
+      "control": "training-mean",
+      "MSE_difference_first_minus_second": -0.0014872759601300446,
+      "interval": [
+        -0.002090323345304672,
+        -0.0005111287378594913
+      ],
+      "resamples": 2000,
+      "unit": "independent original subject, all copies retain original outer fold",
+      "readout_refitted_each_resample": true,
+      "reference_only_GPGA_features_fixed": true
+    }
+  ],
+  "islet_paired": [
+    {
+      "reference_scope": "core",
+      "control": "count-multi",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": 0.005547116635750193,
+      "interval": [
+        -0.009272939330351457,
+        0.023158379678874134
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "core",
+      "control": "count-pooled",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.01618018819168926,
+      "interval": [
+        -0.06046244992328536,
+        0.022593980981491416
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "core",
+      "control": "NNLS-multi",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.20522725000736391,
+      "interval": [
+        -0.3499719352198163,
+        -0.054501533611356595
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "core",
+      "control": "EMixed-RNA",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.01618018819168926,
+      "interval": [
+        -0.06046244992328536,
+        0.022593980981491416
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "core",
+      "control": "blend-default-full-rna",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": 0.002108167842565456,
+      "interval": [
+        -0.01409014981148465,
+        0.02054591772500894
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "core",
+      "control": "blend-emmap-full-rna",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": 0.0020818157445333663,
+      "interval": [
+        -0.013384724213839239,
+        0.018793449364720827
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "full",
+      "control": "count-multi",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.011476338692965313,
+      "interval": [
+        -0.23657320223102152,
+        0.1780276375259692
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "full",
+      "control": "count-pooled",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.12356498767236362,
+      "interval": [
+        -0.36630836081129553,
+        0.11793775583040074
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "full",
+      "control": "NNLS-multi",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.21997822092873381,
+      "interval": [
+        -0.5113304927045702,
+        0.08278378903022622
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "full",
+      "control": "EMixed-RNA",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.22959265410438645,
+      "interval": [
+        -0.45658227189679945,
+        -0.010990942168244248
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "full",
+      "control": "blend-default-full-rna",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.011916754264080717,
+      "interval": [
+        -0.23020088293257596,
+        0.17515210316361576
+      ],
+      "resamples": 2000
+    },
+    {
+      "reference_scope": "full",
+      "control": "blend-emmap-full-rna",
+      "n": 77,
+      "rho_difference_GPGA_minus_control": -0.014783526995989754,
+      "interval": [
+        -0.2301431261369128,
+        0.17307191591277887
+      ],
+      "resamples": 2000
+    }
+  ],
+  "parents": {
+    "blood": {
+      "job_id": "4063",
+      "source_commit": "f5a427d16bec508ceab79a2faa18b5775415f79c",
+      "manifest_sha256": "d6c7a5275c3bae7e49a3c9852fe6bab41faf9d5ef6ad9c6312b4b7d8168276fd",
+      "artifact": "application-results.json",
+      "artifact_sha256": "187f65063bf5e83f1d1a0ceca9c8a0526a44696e6ab2497f5d94c1a2fb91c046"
+    },
+    "islet": {
+      "job_id": "4064",
+      "source_commit": "f5a427d16bec508ceab79a2faa18b5775415f79c",
+      "manifest_sha256": "c73a6cc15e8b2523960f46999a5400d5f9c126b2953bd638e448bb6c6ba2719b",
+      "artifact": "application-results.json",
+      "artifact_sha256": "14a742105dbdd44979cd4856cd3d8510656444ea2f21d82abe215e488c48eba5"
+    },
+    "full": {
+      "job_id": "4075",
+      "source_commit": "555adf681d0d496a82b75a32762c22fb64fc97c1",
+      "manifest_sha256": "c86b089835faca7340ef21f1de957c391271ca56a930836596ed532611daa9c3",
+      "artifact": "application-results.json",
+      "artifact_sha256": "4277666ccbd177a4c3084c218d5a778ec76279568d255899e170daa14a14c0be"
+    },
+    "blood_errors": {
+      "job_id": "4071",
+      "source_commit": "555adf681d0d496a82b75a32762c22fb64fc97c1",
+      "manifest_sha256": "90e244e01eb14eefa06d3b884499b9e43a60ccd6d5558866d683733545e53e2b",
+      "artifact": "paired-flow-errors.json",
+      "artifact_sha256": "b3f6a3bd937c175c07a968c45e4350f3595dc538a87c5d8298fb49adca813f52"
+    },
+    "core_all": {
+      "job_id": "4073",
+      "source_commit": "555adf681d0d496a82b75a32762c22fb64fc97c1",
+      "manifest_sha256": "f557912d3fc7e0ddf0e487eded9c2f22ed629c227067bf1a3ba249b842b11cb5",
+      "artifact": "application-results.json",
+      "artifact_sha256": "f61f60b2b54c64f5041c32175484ca96839d677011169dc0c54abd42769a0aaa"
+    },
+    "refit": {
+      "job_id": "4076",
+      "source_commit": "555adf681d0d496a82b75a32762c22fb64fc97c1",
+      "manifest_sha256": "bd767418d6f2d15b842a75dce937dad86e301fd0e90e94e59b9bfb9105d19597",
+      "artifact": "blood-refit-bootstrap.json",
+      "artifact_sha256": "1821e40527ab505145328a002d872a75f018cc8b9ac34668fc1e04c3126e167c"
+    },
+    "paired": {
+      "job_id": "4076",
+      "source_commit": "555adf681d0d496a82b75a32762c22fb64fc97c1",
+      "manifest_sha256": "bd767418d6f2d15b842a75dce937dad86e301fd0e90e94e59b9bfb9105d19597",
+      "artifact": "islet-paired-correlations.json",
+      "artifact_sha256": "e326e5d72b7c9f207bf8b06ab505fb21ed55a7a93412cec1bca577f9294226ae"
+    }
+  }
+}

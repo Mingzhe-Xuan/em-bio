@@ -53,3 +53,15 @@ efficiency folds have their own same-query errors in the supplement.
 
 The Nature and ICML visual versions contain identical scientific evidence.
 Author-specific administrative fields remain explicitly marked for completion.
+
+## Biological application presentation
+
+The application main figure reports the prespecified 1,000-gene GPGA endpoints:
+islet beta-cell RNA/HbA1c in 77 donors and independent flow readouts in 156
+blood donors. The islet association remains after age/BMI/sex adjustment; the
+held-out supervised flow readout recovers the three prespecified aging directions.
+Complete method comparisons, small-cohort checks, full-reference failures and
+paired readout-refit uncertainty remain in the supplement and original research
+reports. Primary selection, predictions and model settings are unchanged.
+The aggregate evidence is `applications-evidence.json`; the optional figure
+producer is `scripts/downstream_applications/figures.py --presentation applications`.

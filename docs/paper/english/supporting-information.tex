@@ -253,6 +253,191 @@ The two workloads also expose how reference size and query cost enter a repeated
 
 The memory measurements complement the latency comparison. \method\ uses peak process-tree RSS of 120.2~MiB on Kang and 95.1~MiB on Baron, compared with 887.8 and 865.4~MiB for BLEND-EMMAP and 1929.6 and 1630.8~MiB for BayesPrism. Its source-learning and bulk-inference stages both run on CPUs. After the original reference construction, the model operates on gene-by-source arrays and program-level sufficient statistics. The bulk stage profiles one amplitude per program analytically and optimizes the remaining reference-mixture coordinates with an analytic gradient. This compact representation connects the model's statistical design to the observed computational profile. The ledger includes every measured pipeline, its original batch, and the timed query's error so that computational cost can be read together with the corresponding quantitative task. Cold-start latency, resident latency, throughput, CPU memory, and GPU memory each retain their own measurement definition. The main four-task accuracy comparison and these two workload measurements provide complementary summaries of the same recorded implementations.
 
+\section{Biological Application Protocols and Additional Analyses}
+\label{sec:application-details}
+The two application cohorts evaluate biological associations and independently measured immunophenotypes. The prespecified primary analysis uses 1,000 reference-selected genes, all eligible donors, four programs and the existing estimator. Gene panels of 500 and 2,000 and nested donor subsets assess scale sensitivity. Subsets share donors and are not independent replications. All original fits, qualification flags and endpoint definitions are retained.
+
+\subsection{Cohorts, Targets and Subject-Held-Out Readouts}
+The islet application uses 89 Fadista bulk samples (GSE50244) and 1,097 reference cells from the six healthy Segerstolpe donors (E-MTAB-5061) \citep{fadista,music}. HbA1c is observed for 77 bulk donors; the other 12 are excluded only from phenotype analysis. The primary reference contains acinar, alpha, beta, delta, ductal and gamma cells. Each inferred contribution refers to RNA on the selected panel. The main endpoint is the Spearman association of beta-cell RNA contribution with HbA1c. Age, BMI and sex are included in the rank-residual adjustment. Neither the phenotype nor these covariates enters reference construction, program learning or query fitting.
+
+The blood application uses all 156 matched RNA--flow donors, aged 20--74 years, from the Morandini cohort \citep{morandini}. Six RNA-source contributions form the features for a fixed ridge readout with strength 0.1. The eight original flow fields retain their measured gate definitions and can overlap. Six original subject folds give 130 training and 26 held-out donors per fold in the primary analysis; every donor receives one held-out prediction. Standardization and the readout are fitted on the training donors only. Age is used only for subsequent association analysis. The three prespecified age directions are increasing NK and decreasing total T and CD8 T readouts. BH correction uses these three endpoints within each method and setting. Uncalibrated RNA contributions and supervised flow predictions are different outputs: only total-T RNA shows a supported primary age association without calibration, while the main application evaluates the held-out supervised readout.
+
+\subsection{Endpoint Estimates and Scale Sensitivity}
+Table~\ref{tab:application-islet-primary} reports the main islet associations. Table~\ref{tab:application-blood-primary} reports blood macro RMSE over all eight measured flow targets. All methods receive the same selected-panel reference profiles and original donor roles. BLEND default retains its native query-batch edgeR filtering and mixSQP; its EMMAP author core uses the fixed panel with reference-support filtering. Filtered outputs use the recorded source-retained-mass mapping to the original panel RNA target. The full unlabelled query batch is visible to default BLEND; the nested donor counts describe readout training and evaluation cohorts. EMixed denotes the RNA core. These side-by-side endpoints accompany the biological applications; association magnitude alone is not a cell-composition accuracy measure.
+
+\begin{table}[!htbp]
+\caption{Islet primary association in 77 donors; adjusted values account for age, BMI and sex.}\label{tab:application-islet-primary}
+\centering\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Method & $\rho$ & $p$ & Adjusted $\rho$ & Adjusted $p$\\\midrule
+\method & -0.4636 & $2.17\times10^{-5}$ & -0.4043 & $3.54\times10^{-4}$\
+Count multi & -0.4692 & $1.68\times10^{-5}$ & -0.4089 & $2.98\times10^{-4}$\
+Count pooled & -0.4474 & $4.50\times10^{-5}$ & -0.3857 & $6.89\times10^{-4}$\
+NNLS multi & -0.2584 & $2.33\times10^{-2}$ & -0.1870 & $1.11\times10^{-1}$\
+EMixed-RNA & -0.4474 & $4.50\times10^{-5}$ & -0.3857 & $6.89\times10^{-4}$\
+BLEND default & -0.4657 & $1.97\times10^{-5}$ & -0.4045 & $3.50\times10^{-4}$\
+BLEND EMMAP & -0.4657 & $1.97\times10^{-5}$ & -0.4046 & $3.50\times10^{-4}$\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\caption{Blood primary subject-held-out flow RMSE in 156 donors. NA retains an incomplete original method setting.}\label{tab:application-blood-primary}
+\centering\footnotesize
+\begin{tabular}{lr}\toprule
+Method & RMSE\\\midrule
+\method & 0.053477\
+Count multi & NA\
+Count pooled & 0.054412\
+NNLS multi & 0.058028\
+EMixed-RNA & 0.054283\
+BLEND default & 0.054377\
+BLEND EMMAP & 0.054373\
+Training mean & 0.065933\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\caption{Complete blood panel--cohort sensitivity; lower RMSE is favorable.}\label{tab:application-blood-grid}
+\centering\footnotesize
+\begin{tabular}{rrrrrr}\toprule
+Genes & Donors & \method & EMixed-RNA & BLEND default & EMMAP\\\midrule
+500 & 52 & 0.071943 & 0.060333 & 0.072524 & 0.070472\
+500 & 104 & 0.053544 & 0.054380 & 0.054232 & 0.054243\
+500 & 156 & 0.054779 & 0.055713 & 0.055641 & 0.055686\
+1000 & 52 & 0.056267 & 0.056157 & 0.056619 & 0.056642\
+1000 & 104 & 0.052351 & 0.053135 & 0.053122 & 0.053112\
+1000 & 156 & 0.053477 & 0.054283 & 0.054377 & 0.054373\
+2000 & 52 & 0.054958 & 0.054696 & 0.055306 & 0.055218\
+2000 & 104 & 0.052316 & 0.052720 & 0.052724 & 0.052702\
+2000 & 156 & 0.053659 & 0.053767 & 0.053820 & 0.053799\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\caption{Complete six-type islet sensitivity: Spearman associations with HbA1c.}\label{tab:application-islet-grid}
+\centering\footnotesize
+\begin{tabular}{rrrrrr}\toprule
+Genes & Donors & \method & EMixed-RNA & BLEND default & EMMAP\\\midrule
+500 & 26 & -0.4935 & -0.5072 & -0.4979 & -0.4979\
+500 & 52 & -0.3964 & -0.3808 & -0.3866 & -0.3857\
+500 & 77 & -0.4562 & -0.4365 & -0.4472 & -0.4487\
+1000 & 26 & -0.5425 & -0.5329 & -0.5408 & -0.5408\
+1000 & 52 & -0.4214 & -0.4011 & -0.4253 & -0.4247\
+1000 & 77 & -0.4636 & -0.4474 & -0.4657 & -0.4657\
+2000 & 26 & -0.4428 & -0.5182 & -0.5288 & -0.5288\
+2000 & 52 & -0.3601 & -0.4051 & -0.4066 & -0.4097\
+2000 & 77 & -0.4085 & -0.4433 & -0.4421 & -0.4469\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Remaining recorded blood readouts at every scale. NA retains an incomplete setting.}\label{tab:application-blood-other}
+\centering\footnotesize\begin{tabular}{rrrrrr}\toprule
+Genes & Donors & Count multi & Count pooled & NNLS multi & Training mean\\\midrule
+500 & 52 & 0.072514 & 0.111427 & 0.059707 & 0.067284\\
+500 & 104 & 0.054230 & 0.054455 & 0.058129 & 0.066323\\
+500 & 156 & 0.055635 & 0.055836 & 0.058081 & 0.065933\\
+1000 & 52 & NA & 0.058440 & 0.059747 & 0.067284\\
+1000 & 104 & NA & 0.053245 & 0.058054 & 0.066323\\
+1000 & 156 & NA & 0.054412 & 0.058028 & 0.065933\\
+2000 & 52 & 0.055334 & 0.055291 & 0.059762 & 0.067284\\
+2000 & 104 & 0.052733 & 0.052740 & 0.057958 & 0.066323\\
+2000 & 156 & 0.053829 & 0.053834 & 0.057994 & 0.065933\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\caption{Six-type islet associations for the remaining recorded methods.}\label{tab:application-islet-core-other}
+\centering\footnotesize\begin{tabular}{rrrrr}\toprule
+Genes & Donors & Count multi & Count pooled & NNLS multi\\\midrule
+500 & 26 & -0.4979 & -0.5072 & -0.4202\\
+500 & 52 & -0.3870 & -0.3814 & -0.2161\\
+500 & 77 & -0.4485 & -0.4370 & -0.2432\\
+1000 & 26 & -0.5408 & -0.5329 & -0.4301\\
+1000 & 52 & -0.4297 & -0.4011 & -0.2277\\
+1000 & 77 & -0.4692 & -0.4474 & -0.2584\\
+2000 & 26 & -0.5288 & -0.5182 & -0.4500\\
+2000 & 52 & NA & -0.4051 & -0.2328\\
+2000 & 77 & NA & -0.4447 & -0.2661\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\caption{14-label islet associations for the remaining recorded methods.}\label{tab:application-islet-full-other}
+\centering\footnotesize\begin{tabular}{rrrrr}\toprule
+Genes & Donors & Count multi & Count pooled & NNLS multi\\\midrule
+500 & 26 & -0.0466 & 0.3136 & -0.1451\\
+500 & 52 & 0.1003 & 0.0988 & 0.0424\\
+500 & 77 & 0.0710 & 0.0644 & 0.0719\\
+1000 & 26 & -0.3245 & 0.1093 & 0.0139\\
+1000 & 52 & -0.1152 & -0.0584 & 0.1335\\
+1000 & 77 & -0.1046 & 0.0075 & 0.1039\\
+2000 & 26 & -0.3790 & 0.1127 & 0.1050\\
+2000 & 52 & -0.2405 & 0.1950 & 0.1820\\
+2000 & 77 & -0.2137 & 0.1766 & 0.1303\\
+\bottomrule\end{tabular}
+\end{table}
+\subsection{Paired Uncertainty and Reference-Design Sensitivity}
+All bootstrap analyses use 2,000 original-subject resamples. The blood readout-refit analysis keeps all copies of a donor in that donor's original fold, then refits standardization and every supervised readout within each draw. The external reference and unsupervised contribution features remain fixed. Table~\ref{tab:application-refit} reports GPGA minus comparator MSE differences. The intervals include zero for the compared deconvolution readouts, while the training-mean interval is negative. Paired islet correlation differences are provided in Table~\ref{tab:application-paired}; their sign describes the strength of the negative association, not cell-fraction accuracy.
+
+\begin{table}[!htbp]
+\caption{Blood MSE differences after refitting the readout within each donor bootstrap. Negative values favor GPGA.}\label{tab:application-refit}
+\centering\footnotesize
+\begin{tabular}{lrr}\toprule
+Comparator & MSE difference & 95\% interval\\\midrule
+Count pooled & -0.0001009 & $[-0.0004247, 0.0000897]$\
+NNLS multi & -0.0005075 & $[-0.0008896, 0.0000766]$\
+EMixed-RNA & -0.0000869 & $[-0.0003565, 0.0001233]$\
+BLEND default & -0.0000970 & $[-0.0002689, 0.0000635]$\
+BLEND EMMAP & -0.0000966 & $[-0.0002691, 0.0000645]$\
+Training mean & -0.0014873 & $[-0.0020903, -0.0005111]$\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\caption{Paired islet Spearman differences, GPGA minus comparator, in the same 77 donors.}\label{tab:application-paired}
+\centering\footnotesize
+\begin{tabular}{llrr}\toprule
+Reference & Comparator & $\Delta\rho$ & 95\% interval\\\midrule
+Six types & Count multi & 0.0055 & $[-0.0093, 0.0232]$\
+Six types & Count pooled & -0.0162 & $[-0.0605, 0.0226]$\
+Six types & NNLS multi & -0.2052 & $[-0.3500, -0.0545]$\
+Six types & EMixed-RNA & -0.0162 & $[-0.0605, 0.0226]$\
+Six types & BLEND default & 0.0021 & $[-0.0141, 0.0205]$\
+Six types & BLEND EMMAP & 0.0021 & $[-0.0134, 0.0188]$\
+14 labels & Count multi & -0.0115 & $[-0.2366, 0.1780]$\
+14 labels & Count pooled & -0.1236 & $[-0.3663, 0.1179]$\
+14 labels & NNLS multi & -0.2200 & $[-0.5113, 0.0828]$\
+14 labels & EMixed-RNA & -0.2296 & $[-0.4566, -0.0110]$\
+14 labels & BLEND default & -0.0119 & $[-0.2302, 0.1752]$\
+14 labels & BLEND EMMAP & -0.0148 & $[-0.2301, 0.1731]$\
+\bottomrule\end{tabular}
+\end{table}
+
+The additional islet reference retains all 14 original labels, including sparse-source and co-expression labels. It changes label definitions and source support as well as type count. Table~\ref{tab:application-full} records the full sensitivity grid. At 1,000 genes and 77 donors, the GPGA association is $\rho=-0.116$ ($p=0.315$); the two BLEND associations are also nonsignificant. In the 500-gene full-reference setting, GPGA qualifies on 75 of the 77 phenotyped donors; the whole setting is reported as NA rather than scoring a successful subset. These results delimit the evaluated reference design. As demonstrated for the same bulk cohort by MuSiC2, a stronger phenotype association can also reflect reference-state mismatch \citep{music2}; phenotype association is therefore interpreted together with the controlled composition benchmarks and the recorded RNA measurement scale.
+
+\begin{table}[!htbp]
+\caption{Full 14-label islet-reference sensitivity, retaining ineligible settings.}\label{tab:application-full}
+\centering\footnotesize
+\begin{tabular}{rrrrrr}\toprule
+Genes & Donors & \method & EMixed-RNA & BLEND default & EMMAP\\\midrule
+500 & 26 & -0.2286 & 0.3533 & -0.0834 & -0.0826\
+500 & 52 & -0.0945 & 0.2593 & 0.0459 & 0.0371\
+500 & 77 & NA & 0.2105 & 0.0265 & 0.0189\
+1000 & 26 & -0.1556 & 0.1635 & -0.3334 & -0.3036\
+1000 & 52 & -0.0453 & 0.1658 & -0.1247 & -0.1109\
+1000 & 77 & -0.1160 & 0.1136 & -0.1041 & -0.1013\
+2000 & 26 & -0.3914 & 0.0141 & -0.3708 & -0.3708\
+2000 & 52 & -0.2871 & 0.1142 & -0.2436 & -0.2383\
+2000 & 77 & -0.2622 & 0.0747 & -0.2175 & -0.2116\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{nature/application-supp-islet.pdf}
+\caption{Complete original islet application display: primary method associations and donor intervals, the GPGA scale grid, and the six-type versus 14-label reference sensitivity.}\label{fig:application-supp-islet}
+\end{figure}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{nature/application-supp-blood.pdf}
+\caption{Complete original blood application display: measured and held-out age associations, GPGA minus EMixed-RNA RMSE at every scale, and paired MSE intervals with readout refitting. The heatmap's color scale is clipped at $\pm0.002$; printed values retain the actual differences.}\label{fig:application-supp-blood}
+\end{figure}
+
+The original predictions and analysis producers are unchanged. The public research reports retain all tested settings, raw and adjusted endpoint estimates, optimizer qualification, alternative measurement readouts and the independent native BLEND extension. Application figures use the original prespecified primary endpoints; their presentation does not select the primary reference or cohort size using method rankings.
+
 \section{Evidence and Reproduction Index}
 The source repository contains the fixed main configuration, all optional model settings, original evaluation roles, source-code manifests, and scientific result reports. The English manuscript folder provides \texttt{claim-evidence.md}, a compact \texttt{evidence.json} for displayed aggregate values, and \texttt{reference-verification.json}. The plotting/build interface is \texttt{scripts/manuscript/}. Figure generation reads the adopted evidence and frozen annotation tables; it leaves fitted estimators unchanged. The original scientific outputs retain their producer manifests and SHA-256 identities. Generated PDFs, SVGs, build logs, and result archives are kept outside ordinary source commits.
 
