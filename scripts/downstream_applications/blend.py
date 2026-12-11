@@ -13,6 +13,7 @@ def main():
         p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--run-id',required=True)
     p.add_argument('--parent-manifest-sha256',required=True)
+    p.add_argument('--methods',nargs='+',choices=['blend-default-full-rna','blend-emmap-full-rna'])
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):
         p.error('Actual author BLEND fitting requires Slurm and immutable source')
@@ -23,6 +24,8 @@ def main():
     from emfm.evaluation.external_baselines.providers import Provider
     from emfm.evaluation.downstream_applications.blend import METHODS,native_reference,extend_arrays
     from emfm.infrastructure.persistent_workspace import persistent_task_output
+    methods=METHODS if a.methods is None else tuple(a.methods)
+    if len(set(methods))!=len(methods):raise ValueError('Each selected BLEND setting must appear once')
     began=perf_counter();parent=a.fit_directory;done=json.loads((parent/'completed.json').read_text())
     if sha256_file(parent/'completed.json')!=a.parent_manifest_sha256:
         raise ValueError('The exact frozen parent manifest SHA is required')
@@ -39,7 +42,7 @@ def main():
     config={**{k:done[k] for k in ['case','reference_scope','plan','plan_sha256']},
         'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],
         'parent_fit_sha256':sha256_file(parent/'completed.json'),'parent_fit_source':done['source_commit'],
-        'parent_fit_job':done['job_id'],'storage':storage,'methods':METHODS,
+        'parent_fit_job':done['job_id'],'storage':storage,'methods':methods,
         'reference_policy':'Exactly the frozen positive GPGA per-template profiles, dropping only numerical padding aliases; no reference or phenotype tuning',
         'query_policy':'Same complete unlabeled query batch for both author settings; default native filter may use that batch. No clinical labels supplied to author calls.',
         'readout':'Original selected-panel RNA using the existing native retained-mass reference-mixture readout'}
@@ -67,7 +70,7 @@ def main():
     index={g:i for i,g in enumerate(genes)};assert len(index)==len(genes)
     for name in ['metadata.json','reference-sources.json','independent-flow.npz']:
         if (parent/name).exists():shutil.copy2(parent/name,out/name)
-    providers={m:Provider(m,a.source_cache,a.archive_cache,a.rscript) for m in METHODS}
+    providers={m:Provider(m,a.source_cache,a.archive_cache,a.rscript) for m in methods}
     summaries=[]
     for panel in done['plan']['gene_panels']:
         stem='panel-'+str(panel)

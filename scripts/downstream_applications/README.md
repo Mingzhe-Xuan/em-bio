@@ -9,6 +9,10 @@ default filter sees the same unlabeled query batch; no flow or clinical label
 is passed to either author solver. Native filtering and original-panel RNA
 readout remain explicit. Run the existing `analyze.py` and `robustness.py` on
 the extended outputs for unchanged downstream roles and readout budgets.
+An optional `--methods blend-default-full-rna` (or the EMMAP setting) runs a
+solver in its own Slurm job. Omitting the flag retains both original settings.
+Independent scheduling changes neither the inputs nor the native solver; it
+lets the official default comparison finish while the slower EMMAP core runs.
 
 This additive module evaluates real bulk cohorts with independent biological
 phenotypes. It preserves the original estimators and four accuracy benchmarks.
