@@ -40,7 +40,8 @@ def verify_figures(directory,evidence):
     return manifest
 
 
-def timing_table(e,dataset):
+def timing_table(e,dataset,method_name='CSPA'):
+    if method_name not in ['CSPA','GPGA']:raise ValueError('Unsupported manuscript method name')
     rows=sorted([x for x in e['efficiency'] if x['dataset']==dataset],key=lambda r:(r['method']!='shared_count4',LABELS[r['method']]))
     if len(rows)!=22:raise ValueError('All 22 original timing methods required')
     title=dataset.title()
@@ -58,7 +59,8 @@ def timing_table(e,dataset):
             elif 'RMSE' in f:vals.append(f'{v:.6f}')
             else:vals.append(f'{v:.3f}')
         batch='B' if r['method'] in ['bayesprism-full-rna','blend-emmap-full-rna'] else 'A'
-        text.append(LABELS[r['method']]+' & '+' & '.join(vals)+' & '+batch+r'\\')
+        label=method_name if r['method']=='shared_count4' else LABELS[r['method']]
+        text.append(label+' & '+' & '.join(vals)+' & '+batch+r'\\')
     text.extend([r'\bottomrule\end{tabularx}',r'\end{adjustwidth}',r'\end{table}'])
     return '\n'.join(text)+'\n'
 
@@ -97,6 +99,10 @@ def main():
     if not os.environ.get('SLURM_JOB_ID'):p.error('Compilation requires Slurm')
     if not a.source.is_absolute():a.source=Path(__file__).resolve().parents[2]/a.source
     figure_proof=verify_figures(a.figures,(a.source/'evidence.json').read_bytes())
+    method=re.search(r'\\newcommand\{\\method\}\{(CSPA|GPGA)\}',(a.source/'manuscript.tex').read_text(encoding='utf-8'))
+    if not method:raise ValueError('A recognized manuscript method macro is required')
+    method_name=method.group(1)
+    if figure_proof.get('method_display_name','CSPA')!=method_name:raise ValueError('Figure and manuscript method names differ')
     if a.output.exists():raise ValueError('Fresh build directory required')
     a.output.mkdir(parents=True);work=a.output/'work';shutil.copytree(a.source,work,ignore=shutil.ignore_patterns('*.pdf','*.aux','*.log','*.out','*.blg','*.bbl','figures','build'))
     # The supplied class uses an ORCID PDF even though source/build PDFs are excluded.
@@ -104,7 +110,7 @@ def main():
     shutil.copytree(a.figures,work/'figures',ignore=shutil.ignore_patterns('completed.json','*-figure-gallery.pdf'))
     (work/'tables').mkdir(exist_ok=True)
     e=json.loads((work/'evidence.json').read_text(encoding='utf-8'))
-    for d in ['kang','baron']:(work/'tables'/('efficiency-'+d+'.tex')).write_text(timing_table(e,d),encoding='utf-8')
+    for d in ['kang','baron']:(work/'tables'/('efficiency-'+d+'.tex')).write_text(timing_table(e,d,method_name),encoding='utf-8')
     env=os.environ.copy();env['PATH']=str(a.tex_bin.resolve())+os.pathsep+env['PATH'];env['max_print_line']='160'
     for name in ['TEXMFVAR','TEXMFCONFIG','TEXMFHOME']:
         cache=work/name.lower();cache.mkdir();env[name]=str(cache.resolve())

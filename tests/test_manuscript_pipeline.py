@@ -71,6 +71,31 @@ class ManuscriptPipelineTests(unittest.TestCase):
         self.assertLess(float(norm(-.1)),.5)
         self.assertGreater(float(norm(1.)),.5)
 
+    def test_method_display_name_persists_without_changing_numeric_artists(self):
+        import matplotlib.pyplot as plt
+        from matplotlib.text import Text
+        import numpy as np
+        fig, ax = plt.subplots()
+        line, = ax.plot([0, 1], [.3, .7], label='CSPA', color='#007F86')
+        ax.set_yticks([.3, .7], ['CSPA', 'Other'])
+        ax.set_xlabel('RMSE / CSPA')
+        ax.legend()
+        cb = fig.colorbar(ax.imshow([[1., 2.], [3., 4.]]), ax=ax)
+        cb.set_label('Relative to CSPA')
+        before = line.get_xydata().copy()
+        bounds = ax.get_position().bounds
+        self.render.method_display_name(fig, 'GPGA')
+        for _ in range(2):fig.canvas.draw()
+        texts = [item.get_text() for item in fig.findobj(match=Text)]
+        self.assertFalse(any('CSPA' in text for text in texts))
+        self.assertIn('GPGA', texts)
+        self.assertIn('RMSE / GPGA', texts)
+        self.assertIn('Relative to GPGA', texts)
+        np.testing.assert_array_equal(line.get_xydata(), before)
+        self.assertEqual(line.get_color(), '#007F86')
+        self.assertEqual(ax.get_position().bounds, bounds)
+        plt.close(fig)
+
     def test_timing_table_retains_censoring_and_units(self):
         e={'efficiency':[]}
         for i,key in enumerate(self.build.LABELS):
@@ -80,6 +105,8 @@ class ManuscriptPipelineTests(unittest.TestCase):
               'warm_serial_queries_per_second':10.,'cold_same_query_RMSE_median':.02})
         out=self.build.timing_table(e,'kang');self.assertIn('NA & NA',out);self.assertIn('1.0 & --',out)
         self.assertEqual(out.count(' & A\\\\')+out.count(' & B\\\\'),22)
+        renamed=self.build.timing_table(e,'kang','GPGA')
+        self.assertEqual(renamed,out.replace('CSPA','GPGA'))
 
     def test_build_rejects_changed_figure_or_evidence_bytes(self):
         import hashlib

@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import zipfile
@@ -27,6 +28,9 @@ def main():
     shutil.copytree(args.source, source, ignore=shutil.ignore_patterns('build', '*.aux', '*.bbl', '*.blg', '*.log', '*.out', '__pycache__'))
     manifest = json.loads((source / 'figure-provenance.json').read_text(encoding='utf-8'))
     producer = json.loads((args.figures / 'completed.json').read_text(encoding='utf-8'))
+    method = re.search(r'\\newcommand\{\\method\}\{(CSPA|GPGA)\}', (source / 'main.tex').read_text(encoding='utf-8'))
+    if not method or producer.get('method_display_name', 'CSPA') != method.group(1):
+        raise ValueError('Figure and manuscript method names differ')
     if producer['source_commit'] != manifest['original_figure_source_commit']:
         raise ValueError('Original figure producer differs')
     for name, record in manifest['files'].items():

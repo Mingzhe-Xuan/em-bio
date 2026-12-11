@@ -14,10 +14,33 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import FancyArrowPatch, Rectangle
 from matplotlib.colors import TwoSlopeNorm, ListedColormap
+from matplotlib.text import Text
+from matplotlib.ticker import FixedFormatter, FuncFormatter
 
 COLORS = {'CSPA':'#007F86', 'EMixed-RNA':'#D58C35', 'DWLS pooled':'#6D65A8',
           'RNA-Sieve':'#CC6677', 'Kang':'#007F86', 'Baron':'#C55E35'}
 DATASETS = ['Kang','Baron','CellBench','GSE220605']
+
+
+def method_display_name(fig, name='CSPA'):
+    """Rename visible labels while retaining the frozen evidence and plotting data."""
+    if name not in ['CSPA', 'GPGA']:
+        raise ValueError('Unsupported manuscript method name')
+    if name == 'CSPA':
+        return
+    for ax in fig.axes:
+        for axis in [ax.xaxis, ax.yaxis]:
+            for level in ['major', 'minor']:
+                formatter = getattr(axis, 'get_' + level + '_formatter')()
+                if isinstance(formatter, FixedFormatter):
+                    labels = [str(label).replace('CSPA', name) for label in formatter.seq]
+                    getattr(axis, 'set_' + level + '_formatter')(FixedFormatter(labels))
+                elif isinstance(formatter, FuncFormatter):
+                    renamed = FuncFormatter(lambda value, pos, original=formatter:
+                                            str(original(value, pos)).replace('CSPA', name))
+                    getattr(axis, 'set_' + level + '_formatter')(renamed)
+    for artist in fig.findobj(match=Text):
+        artist.set_text(artist.get_text().replace('CSPA', name))
 
 
 def validate(e):
@@ -257,7 +280,8 @@ def efficiency(e):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--storage-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--layout',choices=['original','aligned'],default='original');a=p.parse_args()
+    p.add_argument('--layout',choices=['original','aligned'],default='original')
+    p.add_argument('--method-name',choices=['CSPA','GPGA'],default='CSPA');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID'):p.error('Real evidence rendering requires Slurm')
     if not a.evidence.is_absolute():a.evidence=Path(__file__).resolve().parents[2]/a.evidence
     if a.output.exists():raise ValueError('Fresh figure output required')
@@ -272,6 +296,7 @@ def main():
         with PdfPages(a.output/(style+'-figure-gallery.pdf')) as gallery:
             for name,fn in entries:
                 fig=fn()
+                method_display_name(fig,a.method_name)
                 if a.layout=='aligned':
                     from aligned import audit_layout
                     audit_layout(fig)
@@ -279,6 +304,7 @@ def main():
     paths=[p for p in a.output.rglob('*') if p.is_file()]
     manifest={'source_commit':os.environ.get('EMFM_JOB_SOURCE_COMMIT') or os.popen('git rev-parse HEAD').read().strip(),'job_id':os.environ['SLURM_JOB_ID'],'evidence_sha256':hashlib.sha256(a.evidence.read_bytes()).hexdigest(),'styles':['nature','icml'],'scientific_models_refitted':False,'artifacts':{str(p.relative_to(a.output)):{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths}}
     manifest['layout']=a.layout
+    manifest['method_display_name']=a.method_name
     (a.output/'completed.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8');print('TWO_STYLES_TEN_VECTOR_FIGURES_COMPLETE')
 
 

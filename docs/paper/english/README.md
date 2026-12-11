@@ -1,4 +1,4 @@
-# CSPA: English MDPI journal manuscript
+# GPGA: English MDPI journal manuscript
 
 `manuscript.tex` is the complete English article; `supporting-information.tex`
 contains derivations and extended numerical results. The scientific manuscript
@@ -9,8 +9,7 @@ funding, CRediT roles, and conflict declarations are explicit author fields to
 complete before actual submission; no personal details have been invented.
 
 The title is **Gene Program-Guided Adaptation for Multi-Reference RNA
-Deconvolution**. CSPA identifies the count-supported implementation of this
-framework and retains the existing, unchanged
+Deconvolution**. GPGA abbreviates Gene Program-Guided Adaptation and retains the existing, unchanged
 `shared_count4` pipeline. The Chinese research draft and all earlier methods,
 optional settings, result reports, and negative evidence remain intact.
 

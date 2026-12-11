@@ -16,6 +16,13 @@ to use the page width. Both vector styles use identical evidence and panel
 semantics. The default `--layout original` remains available. Real rendering,
 including a layout-only revision, still runs through Slurm.
 
+The current paper uses **GPGA (Gene Program-Guided Adaptation)**. Render with
+`--method-name GPGA` to change the visible method labels without changing the
+frozen evidence, numeric artists, colors or source identifiers. The original
+`--method-name CSPA` default remains for historical reproduction. The journal
+builder reads the paper's method macro, checks it against the figure manifest,
+and applies the same name to the generated timing tables.
+
 This module renders the fixed, adopted CSPA manuscript evidence. It does not
 refit a deconvolution method, change a benchmark, choose a capacity, or rerun an
 enrichment test. `render.py` produces two complete vector figure sets from the
@@ -45,7 +52,8 @@ software tests can import the validation and table-formatting functions.
 ```bash
 python scripts/manuscript/render.py \
   --evidence docs/paper/english/evidence.json \
-  --storage-root /path/to/task-storage --output /path/to/new-result/figures
+  --storage-root /path/to/task-storage --output /path/to/new-result/figures \
+  --layout aligned --method-name GPGA
 python scripts/manuscript/build.py \
   --source docs/paper/english --figures /path/to/new-result/figures \
   --output /path/to/new-result/build --tex-bin /path/to/tex/bin

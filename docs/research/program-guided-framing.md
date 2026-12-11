@@ -1,7 +1,7 @@
 # Gene program-guided adaptation: manuscript positioning
 
 The manuscript is titled **Gene Program-Guided Adaptation for Multi-Reference
-RNA Deconvolution**. CSPA names the evaluated count-supported implementation;
+RNA Deconvolution**. GPGA abbreviates Gene Program-Guided Adaptation;
 the scientific configuration remains `shared_count4`.
 
 The introduction follows a biological inference problem: tissue expression

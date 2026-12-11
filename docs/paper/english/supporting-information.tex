@@ -7,7 +7,7 @@
 \address{Author affiliations to be supplied by the authors.}
 \corres{Corresponding author details to be supplied by the authors.}
 \graphicspath{{figures/}}
-\newcommand{\method}{CSPA}
+\newcommand{\method}{GPGA}
 \begin{document}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
@@ -222,7 +222,7 @@ BLEND EM-MAP & .01923442 & .01335537 & .45557698\\
 \end{table}
 
 \section{Whole-Reference Deletion and Paired Sensitivity}
-Let $R_m^{(-d)}$ denote macro RMSE after removing reference identity $d$ and refitting method $m$. The fixed-query estimand keeps the original queries and macro weights; the changing-cohort estimand additionally removes the queries of donor $d$ and renormalizes the original remaining weights. The reported effect is $R_{\mathrm{CSPA}}^{(-d)}-R_b^{(-d)}$ against comparator $b$. Table~\ref{tab:deletion} gives the complete range over available identities. The fixed-query analysis was specified after the first cohort-deletion results; both analyses use full reference/program refits. The ranges describe the enumerated finite cohort.
+Let $R_m^{(-d)}$ denote macro RMSE after removing reference identity $d$ and refitting method $m$. The fixed-query estimand keeps the original queries and macro weights; the changing-cohort estimand additionally removes the queries of donor $d$ and renormalizes the original remaining weights. The reported effect is $R_{\mathrm{GPGA}}^{(-d)}-R_b^{(-d)}$ against comparator $b$. Table~\ref{tab:deletion} gives the complete range over available identities. The fixed-query analysis was specified after the first cohort-deletion results; both analyses use full reference/program refits. The ranges describe the enumerated finite cohort.
 
 \begin{table}[!htbp]
 \caption{Complete whole-reference deletion ranges of paired RMSE differences. Negative values favor \method. Each Kang range uses all eight deletions; each Baron range uses all four.}\label{tab:deletion}

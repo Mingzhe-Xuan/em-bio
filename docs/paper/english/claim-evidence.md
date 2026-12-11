@@ -10,7 +10,7 @@ changes the composition-identifying contrasts. The method therefore learns
 which gene totals can adapt together, fits within-group contrasts, and converts
 the fitted coordinates to the resulting RNA contributions. The framework
 specifies a program-level parameter-sharing structure, a conditional estimator,
-and a matched RNA readout. The evaluated CSPA implementation learns its partition
+and a matched RNA readout. The evaluated GPGA implementation learns its partition
 from conditional reference counts.
 
 | Manuscript element | Scientific role | Evidence or derivation |
@@ -26,7 +26,7 @@ from conditional reference counts.
 | Reference-identity stability | Enumerate full refits after actual identity deletion | [Reference deletion](../../research/deconvolution-reference-uncertainty-results-v1.md), strong-neighbor extensions and paired reports |
 | Low computational cost | Measure charged full-pipeline work, resident queries and memory | [22-pipeline efficiency ledger](../../research/deconvolution-efficiency-results-v1.md); two original workloads and two recorded batches |
 
-The manuscript names the implementation CSPA and retains the original method
+The manuscript uses GPGA for Gene Program-Guided Adaptation and retains the original method
 identifier `shared_count4`. MAP-EM is the source-learning algorithm; SLSQP solves
 the separate bulk objective. Standard EM, profiling, and multiple references
 are credited to the appropriate statistical and deconvolution literature. The
@@ -34,7 +34,7 @@ scientific contribution is the program-guided adaptation framework connecting
 parameter sharing, conditional composition inference, and matched RNA
 accounting, supported by the linked empirical evidence. CountClust, scHPF,
 and count-based deconvolution supply prior statistical context. The paper's
-title foregrounds the framework; CSPA and `shared_count4` continue to identify
+title foregrounds the framework; GPGA and `shared_count4` continue to identify
 the same evaluated implementation.
 
 The program-amplitude assumption is stated as a working approximation. It is

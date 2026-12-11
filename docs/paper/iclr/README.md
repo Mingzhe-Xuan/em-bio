@@ -1,8 +1,8 @@
 # 可直接修改、独立编译的 ICLR 版本
 
 论文标题为 **Gene Program-Guided Adaptation for Multi-Reference RNA Deconvolution**。
-引言与摘要突出程序级适配、条件组成推断及 RNA 贡献恢复；CSPA 保留为当前
-计数支持实现的名称，计数模型和标准 MAP-EM 用于学习共享结构。
+方法名为 **GPGA（Gene Program-Guided Adaptation）**。引言与摘要突出程序级适配、
+条件组成推断及 RNA 贡献恢复；计数模型和标准 MAP-EM 用于学习共享结构。
 
 这份目录使用 ICLR 2027 官方**单栏**模板。原来的 MDPI 稿保留在
 `../english/`。正文、文末附录、参考文献、配图和表格均在本目录内，
