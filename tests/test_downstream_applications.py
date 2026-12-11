@@ -5,7 +5,8 @@ from pathlib import Path
 import os
 import subprocess
 import sys
-from emfm.evaluation.downstream_applications.fitting import source_pools, reference_panel
+from emfm.evaluation.downstream_applications.fitting import source_pools, reference_panel, fit_query
+from unittest.mock import patch
 from emfm.evaluation.downstream_applications.statistics import correlation, partial_correlation, oof_flow, paired_error, bh_adjust
 
 
@@ -82,6 +83,18 @@ class ApplicationDesignTests(unittest.TestCase):
             '--storage-root','missing-root','--run-id','test'],capture_output=True,text=True,env=env)
         self.assertNotEqual(r.returncode,0);self.assertIn('statistics require Slurm',r.stderr)
         self.assertNotIn('FileNotFoundError',r.stderr)
+
+    def test_query_failure_preserves_diagnostic_and_other_methods(self):
+        reference=np.asarray([[4.,3.,1.,2.],[1.,2.,4.,3.],[2.,1.,1.,2.],[1.,2.,2.,1.]])
+        reference/=reference.sum(axis=0)
+        reference=reference.reshape(4,2,2);pooled=reference.mean(axis=2)
+        with patch('emfm.evaluation.downstream_applications.fitting.fit_case',side_effect=ValueError('Feasible component simplex required')):
+            fits=fit_query(np.asarray([40.,30.,20.,10.]),reference,pooled,{}, {})
+        self.assertFalse(fits['GPGA']['converged'])
+        self.assertIn('simplex',fits['GPGA']['error'])
+        for name in ['count-multi','count-pooled','NNLS-multi']:
+            self.assertTrue(np.isfinite(fits[name]['weights']).all())
+            self.assertAlmostEqual(fits[name]['weights'].sum(),1.)
 
 
 if __name__=='__main__':unittest.main()

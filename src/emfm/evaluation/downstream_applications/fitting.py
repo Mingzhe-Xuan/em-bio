@@ -69,7 +69,11 @@ def fit_query(counts, reference, pooled, parts, plan):
     coeff,residual=nnls(reference.reshape(len(y),-1),y/y.sum(),maxiter=10000)
     if coeff.sum()<=0:raise ValueError('NNLS produced no source contribution')
     qnn=(coeff/coeff.sum()).reshape(reference.shape[1:]).sum(axis=1)
-    gpga=fit_case(y,reference,'shared_count4',parts,plan,
-        raw_joint=raw['weights'].reshape(reference.shape[1:]),allow_fractional_counts=bool(np.any(y!=np.rint(y))))
+    try:
+        gpga=fit_case(y,reference,'shared_count4',parts,plan,
+            raw_joint=raw['weights'].reshape(reference.shape[1:]),allow_fractional_counts=bool(np.any(y!=np.rint(y))))
+    except (ValueError,RuntimeError,FloatingPointError,np.linalg.LinAlgError) as exc:
+        gpga={'converged':False,'status':'application_query_exception',
+              'error':type(exc).__name__+': '+str(exc),'optimizer_unchanged':True}
     return {'GPGA':gpga,'count-multi':{**raw,'weights':raw['weights'].reshape(reference.shape[1:]).sum(axis=1)},
             'count-pooled':base,'NNLS-multi':{'weights':qnn,'converged':True,'residual':float(residual)}}
