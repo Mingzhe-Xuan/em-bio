@@ -1,0 +1,29 @@
+{
+  "version": "gpga-downstream-applications-v1",
+  "seed": 20261211,
+  "gene_panels": [500, 1000, 2000],
+  "programs": 4,
+  "blood": {
+    "input_directory": "/data/users/xmz/em-bio/runs/clinical-flow-inputs/morandini_original_flow_inputs_20261205_v2",
+    "input_config_sha256": "119a2cf4bd9c1f78e531633575aab569bc5a05462aab40fd66fad4cbaea69fcb",
+    "metadata_path": "data/clinical-blood/morandini_meta.tsv",
+    "metadata_sha256": "2ac7493089b740ba2e946ad58352c89d31314df2d6680bf2ba4e0c6209bb9852",
+    "expected_subjects": 156,
+    "primary_endpoints": ["NK_Cells", "T_Cells", "CD8_T_Cells"],
+    "expected_age_directions": [1, -1, -1],
+    "sample_sizes": [52, 104, 156]
+  },
+  "pancreas": {
+    "data_directory": "/data/users/xmz/em-bio/data/downstream-applications-v1",
+    "resources": [
+      {"name": "GSE50244bulkeset.rds", "role": "bulk", "url": "https://xuranw.github.io/MuSiC/data/GSE50244bulkeset.rds"},
+      {"name": "EMTABesethealthy.rds", "role": "reference", "url": "https://xuranw.github.io/MuSiC/data/EMTABesethealthy.rds"}
+    ],
+    "primary_endpoint": "hba1c",
+    "primary_type": "beta",
+    "expected_direction": -1,
+    "adjustment": ["age", "bmi", "gender"],
+    "diagnostic_boundary": "Continuous HbA1c primary; do not redefine diabetes or optimize a diagnostic cutoff"
+  },
+  "scope": "Prospective real biological applications; GPGA settings fixed, RNA contribution not silently called a cell fraction. Biological phenotype withheld from grouping/feature selection/reference fit. All attempted settings and failures retained. Independent samples, not repeated subsets, determine sample size."
+}
