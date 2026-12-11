@@ -10,9 +10,11 @@ research data. Omitting this option preserves the historical builder behavior.
 
 `review_applications.py --mdpi <build> --iclr <build> --figures <application-run>
 --output <fresh-review>` verifies both builders and all artifact hashes, checks
-the nine-page ICLR main limit and the 55-reference bibliography, and exports
+the nine-page ICLR main limit and the main 55-reference bibliography, and exports
 all PDF pages plus contact sheets for visual inspection. It requires Slurm;
 its successful structural receipt is not a substitute for visual review.
+The separate supplement bibliography is checked against its own actual cited
+source keys; it need not cite every entry in the shared bibliography file.
 
 The additional editable ICLR edition is in `docs/paper/iclr/`. Its local
 `compile.py` builds the exact paper inputs without regenerating user-edited

@@ -4,6 +4,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
+import zipfile
 
 
 def main():
@@ -25,7 +27,14 @@ def main():
     ir=json.loads((a.iclr/'compile-receipt.json').read_text())
     mr=json.loads((a.mdpi/'compile-receipt.json').read_text())
     assert ir['main_pages']<=9 and ir['reference_count']==55
-    assert all(r['reference_count']==55 for r in mr['targets'].values())
+    with zipfile.ZipFile(a.mdpi/'cspa-manuscript-source.zip') as archive:
+        expected={}
+        for target,name in [('manuscript-nature','manuscript.tex'),('manuscript-icml-figures','manuscript.tex'),('supporting-information','supporting-information.tex')]:
+            text=archive.read(name).decode('utf-8')
+            keys={key.strip() for group in re.findall(r'\\cite\w*\{([^}]+)\}',text) for key in group.split(',')}
+            assert set(mr['targets'][target]['reference_keys'])==keys,(target,keys,mr['targets'][target]['reference_keys'])
+            expected[target]=len(keys)
+    assert expected['manuscript-nature']==expected['manuscript-icml-figures']==55
     inputs=[('nature',a.mdpi/'manuscript-nature.pdf','article'),
             ('icml',a.mdpi/'manuscript-icml-figures.pdf','article'),
             ('support',a.mdpi/'supporting-information.pdf','supplement'),
@@ -37,6 +46,7 @@ def main():
         report=inspect_pdf(pdf,kind);reports[label]=report
         assert report['all_text_within_page'] and report['replacement_glyphs']==0 and report['unresolved_double_question']==0,(label,report)
         if kind=='article':assert report['main_float_count_pass'] and report['extracted_reference_count']==55,(label,report)
+        if label=='support':assert len(set(report['reference_number_labels']))==expected['supporting-information']
         with fitz.open(pdf) as doc:
             pages=[]
             for i,page in enumerate(doc):
@@ -55,7 +65,7 @@ def main():
                     sheet.paste(image,(x,y));draw.text(((j%2)*480+12,(j//2)*645+5),label+' / '+str(number),fill='black')
                 target=a.output/(label+'-contact-'+str(start//6+1)+'.jpg');sheet.save(target,quality=90);contacts.append(target.name)
     result={'complete':True,'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],
-            'main_pages':ir['main_pages'],'references':55,'parents':parents,'reports':reports,
+            'main_pages':ir['main_pages'],'references':55,'references_by_mdpi_target':expected,'parents':parents,'reports':reports,
             'contact_sheets':contacts,'focus_pages':focus,'visual_review_pending':True}
     (a.output/'review.json').write_text(json.dumps(result,indent=2)+'\n')
     result['artifacts']={p.name:{'size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
