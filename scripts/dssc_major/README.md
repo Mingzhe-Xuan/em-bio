@@ -20,3 +20,20 @@ state cohorts use their actual available unlabeled query batches; singleton
 biological main folds retain the declared reference-only auxiliary inputs.
 
 No paper source is modified by these scripts. Old v1-v5 results remain intact.
+
+Entry points:
+
+- `run.py`: prepare/search/finish/collect stages for the original 34 main folds.
+- `cohort.py`: full native grid on the existing state or clinical cohort, with
+  exact frozen parent SHA and original query identities. Native budget output
+  and the stricter stationarity flag are retained separately.
+- `paired.py`: join original GPGA and new DSSC predictions, replay macro MSE,
+  preserve reused-library/donor clusters, and report type-level errors.
+- `efficiency.py`: under one 12-CPU allocation, run three cold fresh processes
+  per method/dataset and five conditional refits after one warmup. The cold
+  DSSC workflow uses exactly the 216-candidate paper grid (1080 native CV fits),
+  excluding the extra code endpoint and quick-grid controls. Each cold GPGA
+  call learns its source partition again; all saved predictions are replayed.
+  Fixed-query timing excludes CV for DSSC and source learning for GPGA and is
+  explicitly conditional on those fitted objects. No query answer is reused.
+- `efficiency_worker.py`: one owned child process used by the timing controller.

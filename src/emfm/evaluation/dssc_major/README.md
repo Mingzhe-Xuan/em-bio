@@ -13,6 +13,13 @@ No query composition or clinical phenotype participates in filtering/tuning.
 Initializations vary only the final native fit, not the selected panel, anchor
 design or hyperparameters. Capped fits remain distinct from qualified fits.
 
+`workflow.py` evaluates a complete native grid on an actual unlabeled cohort,
+extends frozen clinical predictions without overwriting any original array,
+and verifies every saved measured-state count hash. `efficiency.py` rebuilds
+the exact original GPGA reference from actual source groups and replays its
+partition before comparing fresh-process timing. No external phenotype or
+composition target is passed to either model.
+
 Use [the scripts](../../../../scripts/dssc_major/README.md) and
 [fixed plan](../../../../configs/dssc-major-v1.json). Real data runs require
 Slurm and immutable source snapshots; generated arrays and logs stay ignored.
