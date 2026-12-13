@@ -29,21 +29,13 @@ def render(output):
     def save(fig,name):
         fig.tight_layout();fig.savefig(figdir/(name+'.pdf'),bbox_inches='tight')
         fig.savefig(figdir/(name+'.svg'),bbox_inches='tight');figures.append((fig,name))
-    source=read('source-NLL');groups=read('grouping-controls');capacity=read('capacity')
+    groups=read('grouping-controls');capacity=read('capacity')
     random=json.loads((data/'random-points.json').read_text())
-    fig,axes=plt.subplots(3,3,figsize=(12,9))
-    for ax,d in zip(axes[0,:2],['kang','baron']):
-        rows=[r for r in source if r['dataset']==d]
-        bars=ax.bar(range(len(rows)),[float(r['NLL_per_RNA']) for r in rows],width=.65,
-                    color=['#007f86',*['#c7d3d3']*(len(rows)-1)])
-        ax.bar_label(bars,fmt='%.6f',padding=3,fontsize=6.5)
-        ax.set_ylim(0,max(float(r['NLL_per_RNA']) for r in rows)*1.15)
-        ax.set_xticks(range(len(rows)),[r['grouping'] for r in rows],rotation=28,ha='right')
-        ax.set(title=d+' / held-out sources',ylabel='NLL per RNA (absolute)')
-    axes[0,2].axis('off');axes[0,2].text(0,1,'Reference source halves are exchanged.\n\nRandom bar: median of five seeds.\nDots: all five seeds; whisker: min-max.\n\nM4 is the common primary setting.\nAbsolute NLL and RMSE; no normalization.',va='top',wrap=True)
+    fig,axes=plt.subplots(2,3,figsize=(12,6.2))
+    fig.suptitle('Random bar: median of 5 seeds; dots: all seeds; whisker: min-max. Common setting: M = 4.',fontsize=9)
     main=read('main-results')
     for j,d in enumerate(['gse220605','baron','kang']):
-        ax=axes[1,j];vals=[float(next(r['RMSE_x100'] for r in main if r['method']=='GPGA' and r['dataset']==d))]
+        ax=axes[0,j];vals=[float(next(r['RMSE_x100'] for r in main if r['method']=='GPGA' and r['dataset']==d))]
         vals += [float(next(r['RMSE_x100'] for r in groups if r['dataset']==d and r['grouping']==g)) for g in ['common-log','type-log']]
         rr=[r for r in random if r['dataset']==d and r['M']==4 and r['method']=='random' and not r['anchor']]
         if len(rr)!=5 or any(r['RMSE'] is None for r in rr):raise ValueError('All five original random seed scores required')
@@ -55,10 +47,10 @@ def render(output):
         ax.scatter(3+np.linspace(-.12,.12,len(rr)),seed_values,color='#825b31',s=16,zorder=3)
         ax.set_ylim(0,max([*vals,*seed_values])*1.18)
         ax.set_xticks(range(4),['Count','Common log','Type log','Random'],rotation=28,ha='right')
-        ax.set(title=d+' / grouping',ylabel='RMSE x 100')
-        ax=axes[2,j];rows=[r for r in capacity if r['dataset']==d]
+        ax.set(title='a  '+d+' / grouping',ylabel='RMSE x 100')
+        ax=axes[1,j];rows=[r for r in capacity if r['dataset']==d]
         ax.plot([int(r['M']) for r in rows],[float(r['RMSE_x100']) for r in rows],'o-',color='#007f86')
-        ax.axvline(4,ls=':',color='.4');ax.set(xscale='log',xticks=[1,2,4,8,16],xticklabels=['1','2','4','8','16'],title=d+' / capacity',xlabel='Programs M',ylabel='RMSE x 100')
+        ax.axvline(4,ls=':',color='.4');ax.set(xscale='log',xticks=[1,2,4,8,16],xticklabels=['1','2','4','8','16'],title='b  '+d+' / capacity',xlabel='Programs M',ylabel='RMSE x 100')
     save(fig,'program-learning-and-ablation')
     rows=read('state-absolute-curves');methods=list(dict.fromkeys(r['method'] for r in rows))
     fig,axes=plt.subplots(1,2,figsize=(11,4.1))

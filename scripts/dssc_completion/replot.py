@@ -36,6 +36,7 @@ def main():
         'parent_manifest_sha256':a.parent_sha256,'parent_source_commit':parent['source_commit'],
         'parent_job_id':parent['job_id'],'models_refitted':False,'scores_recomputed':False,
         'plotting_data_byte_identical':True,'categorical_summaries':'bar plots; random median with all five seeds and min-max',
+        'heldout_source_NLL_displayed':False,
         **{name:parent[name] for name in ['method_datasets_replayed','per_type_rows','scatter_rows']}})
     print('BAR_DISPLAYS_COMPLETE',len(data_names),'unchanged data files')
 

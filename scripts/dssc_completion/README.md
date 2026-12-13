@@ -27,7 +27,8 @@ paired type/scatter diagnostics explicitly retain initialization zero.
 
 `replot.py` validates a complete adopted display parent and redraws from exact
 copies of its data files. It does not score predictions or fit estimators.
-Independent categorical summaries use bars: source NLL and grouping errors
+The grouping/capacity figure contains two rows of three dataset panels; the
+held-out source loss is retained only in archived results. Grouping errors
 start at zero, efficiency uses grouped bars on an explicitly labeled log-time
 axis with recorded SD, and omitted-reference identities use grouped bars.
 The random grouping bar is the five-seed median with every seed and its min-max
