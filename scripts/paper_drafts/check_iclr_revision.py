@@ -103,7 +103,8 @@ def check_data(folder, parent_archive):
         for name in archive.namelist():
             if name.endswith('.tsv') and name not in ['main-results.tsv']:
                 old=tsv(parent.read(name)); new=tsv(archive.read(name))
-                assert all(r in old for r in new),name
+                original_rows={tuple(sorted(r.items())) for r in old}
+                assert all(tuple(sorted(r.items())) in original_rows for r in new),name
     print('ICLR_NUMERICAL_EVIDENCE_PASS')
 
 

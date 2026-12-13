@@ -1291,3 +1291,5 @@
 - 2026-12-14T01:15:42.042170+08:00 ICLR revision 3df135e source commit/push complete; Slurm 4636 launched from exact snapshot. Existing proxy belonged to ongoing MuSiC2 work and was reused without restart. Task output isolated at manuscript-publication/iclr-nine-revision-v1.
 
 - 2026-12-14T01:23:06.960294+08:00 ICLR revision scheduling adjustment: sole compute partition fully allocated by single-threaded two-CPU native jobs. Add isolated immutable Slurm-step launcher to use spare accounted resources without stopping experiments or modifying their logs. Current4636 remains pending; next identity-gated cancel of only this own pending build, then separate editorial step.
+
+- 2026-12-14T01:26:29.439967+08:00 ICLR revision audit optimization: manuscript production is running in a separate Slurm step; full-table original-row verification needs linear-time exact tuple sets for the large functional table. Preserve strict unchanged-number checks and publish correction before re-running the editorial step.
