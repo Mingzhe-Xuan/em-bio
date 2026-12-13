@@ -37,10 +37,12 @@ def render(data,out,clinical):
             vals.append(float(np.median(rr)));a.bar(range(4),vals,color=[COLORS[0],'#96afb6','#c4ac8e','#a6a9b1'],width=.65)
             a.scatter(3+np.linspace(-.15,.15,len(rr)),rr,s=9,color='#343c47',zorder=4)
             a.errorbar(3,vals[-1],yerr=[[vals[-1]-min(rr)],[max(rr)-vals[-1]]],color='#343c47',capsize=2,lw=.7)
-            a.set_xticks(range(4),['Count','Common','Type','Random'],rotation=28,ha='right');a.set_title(NAMES[d],loc='left')
+            a.set_xticks(range(4),['Count','Common','Type','Random'],rotation=28,ha='right');a.set_title(chr(97+j)+'  '+NAMES[d],loc='left')
             a.set_ylim(bottom=0);a.set_ylabel('RMSE ×100' if j==0 else '')
             a=ax[1,j];cr=[r for r in cap if r['dataset']==d];a.plot([int(r['M']) for r in cr],[float(r['RMSE_x100']) if r['RMSE_x100'] else np.nan for r in cr],'-o',color=COLORS[0],ms=3)
-            a.set_xscale('log',base=2);a.set_xticks([1,2,4,8,16],['1','2','4','8','16']);a.set_xlabel('Programs M');a.set_ylabel('RMSE ×100' if j==0 else '');a.set_ylim(bottom=0)
+            a.set_xscale('log',base=2);a.set_xticks([1,2,4,8,16],['1','2','4','8','16']);a.set_xlabel('Programs M');a.set_ylabel('RMSE ×100' if j==0 else '');a.set_ylim(bottom=0);a.set_title(chr(97+len(ds)+j)+'  '+NAMES[d],loc='left')
+            for r in cr:
+                if not r['RMSE_x100']:a.text(int(r['M']),.06,'NA',transform=a.get_xaxis_transform(),ha='center',fontsize=7,color='.4')
         fig.tight_layout(pad=.7,h_pad=.9,w_pad=.8);save(fig,name)
     learning(['gse220605','baron','kang'],'learning');learning(['cellbench'],'cellbench-learning')
     state=json.loads((data/'state-curves.json').read_text())
@@ -143,4 +145,5 @@ def render(data,out,clinical):
             rr=[r for r in dc if r['donor']==donor and r['method']==m];a.plot([r['strength'] for r in rr],[100*np.sqrt(r['MSE']) for r in rr],'-o',ms=2,color=col,label=LABELS[m])
         a.set_title('Donor '+donor,loc='left');a.set_xticks([0,.5,1]);a.set_ylim(bottom=0)
     fig.supxlabel('State strength ρ',fontsize=8);fig.supylabel('RMSE ×100',fontsize=8);fig.legend(*axes.flat[0].get_legend_handles_labels(),loc='lower center',ncol=2,frameon=False);fig.tight_layout(rect=[.02,.08,1,1],pad=.5);save(fig,'state-donors')
-    return {'diagnostic_datasets':diagnostic,'reference_panels':rp,'clinical_parent_sha256':hashlib.sha256((fit/'completed.json').read_bytes()).hexdigest()}
+    return {'diagnostic_datasets':diagnostic,'reference_panels':rp,'clinical_parent_sha256':hashlib.sha256((fit/'completed.json').read_bytes()).hexdigest(),
+        'islet_scatter':[{'HbA1c':float(x),'beta_RNA':float(y)} for x,y in zip(hba[keep],beta[keep])]}

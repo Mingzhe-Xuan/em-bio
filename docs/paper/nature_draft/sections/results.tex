@@ -19,7 +19,7 @@ DSSC's main table entries summarize three final initializations. Its initializat
 \subsection*{The Partition and Its Capacity Affect Adaptation}
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{learning.pdf}
-\caption{\textbf{Grouping and capacity under a common query estimator.} Top: absolute RMSE $\times100$ for GPGA, two log-based partitions and group-size-matched random partitions at $M=4$. The random bar is the median of five seeds; dots show every seed and whiskers their minimum and maximum. Bottom: GPGA capacity curves. All estimates use the original benchmark units and targets. Random seeds measure partition variation, not additional biological replication.}\label{fig:learning}
+\caption{\textbf{Grouping and capacity under a common query estimator.} (a--c) Absolute RMSE $\times100$ for GPGA, two log-based partitions and group-size-matched random partitions at $M=4$. The random bar is the median of five seeds; dots show every seed and whiskers their minimum and maximum. (d--f) GPGA capacity curves. All estimates use the original benchmark units and targets. Random seeds measure partition variation, not additional biological replication.}\label{fig:learning}
 \end{figure}
 GPGA's count-based partition gives the lowest error among the three learned grouping rules on GSE220605 and Baron (\figref{fig:learning}). GSE220605 gives 1.62 for GPGA and 1.78 and 1.77 for common-log and type-specific-log grouping. Baron gives 2.12, 2.50 and 2.90, respectively. Since the query objective is held fixed, these differences concern which expression changes the partition allows the model to share.
 
@@ -30,7 +30,7 @@ Capacity exposes the same tradeoff at another level. The one-program model gives
 \subsection*{Measured State Changes Challenge the Sharing Assumption}
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{state.pdf}
-\caption{\textbf{Measured-state mixtures at fixed RNA truth.} Expression moves between measured control and stimulated profiles over five strengths. Left: absolute RMSE $\times100$. Right: $L_1$ distance between each prediction and its same-seed strength-zero prediction. Curves average the original five seeds within each of eight donors. Native DSSC sees a joint 25-query donor batch; the other displayed methods retain their original query scopes. Full donor curves and selector variants are supplementary.}\label{fig:state}
+\caption{\textbf{Measured-state mixtures at fixed RNA truth.} Expression moves between measured control and stimulated profiles over five strengths. (a) Absolute RMSE $\times100$. (b) $L_1$ distance between each prediction and its same-seed strength-zero prediction. Curves average the original five seeds within each of eight donors. Native DSSC sees a joint 25-query donor batch; the other displayed methods retain their original query scopes. Full donor curves and selector variants are supplementary.}\label{fig:state}
 \end{figure}
 The main Kang benchmark transfers across donors within condition. To examine expression mismatch directly, the state challenge changes expression between measured control and stimulated endpoints while holding type-level RNA contributions fixed. A method that follows the true mixture should remain accurate as expression changes. Prediction drift measures how strongly its inferred mixture moves with state.
 

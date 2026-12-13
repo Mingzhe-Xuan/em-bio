@@ -12,6 +12,14 @@ def fmt(v,n=2):
     if v is None or v=='':return '--'
     return f'{float(v):.{n}f}'
 
+def pval(v):
+    if v is None or v=='':return '--'
+    x=float(v)
+    if 0<x<.0001:
+        mantissa,exponent=f'{x:.2e}'.split('e')
+        return '$'+mantissa+r'\times10^{'+str(int(exponent))+'}$'
+    return f'{x:.4f}'
+
 def table(caption,label,heads,body,widths=None):
     spec=widths or ('l'+'r'*(len(heads)-1))
     env='tabularx' if 'X' in spec else 'tabular'
@@ -86,7 +94,7 @@ def write(data,folder,source):
         body.append([NAMES[d]+' '+esc(c),' / '.join(sizes),str(sum(int(r['ORA_q_le_005']) for r in rr)),str(sum(int(r['both_q_le_005']) for r in rr))])
     s=''
     for j in range(2):
-        s+=table(r'Functional summary by reference case, part '+str(j+1)+'. Hit counts sum term--program entries across GO, Reactome and KEGG. Both requires ordinary and matched $q\leq.05$.','tab:function-'+str(j),['Case','Program sizes','Ordinary','Both'],body[j*10:(j+1)*10])
+        s+=table(r'Functional summary by reference case, part '+str(j+1)+r'. Hit counts sum term--program entries across GO, Reactome and KEGG. Both requires ordinary and matched $q\leq.05$.','tab:function-'+str(j),['Case','Program sizes','Ordinary','Both'],body[j*10:(j+1)*10])
         s+='\nEach case learns a new partition from its retained sources. Program sizes refer to all panel genes, while annotation backgrounds contain the supported genes for each database. The complete term table retains nonsignificant tests and annotation coverage, so absence of matched hits remains visible.\n'
     put('function-cases',s)
     cost=rows(data,'efficiency-matched-DSSC')
@@ -109,12 +117,12 @@ def write(data,folder,source):
         body=[]
         for r in rr:
             stat=json.loads(r['spearman']) if r.get('spearman') else {};adj=json.loads(r['adjusted_spearman']) if r.get('adjusted_spearman') else {}
-            body.append([esc(r['method']),str(r['n']),fmt(stat.get('r'),3),fmt(stat.get('p'),4),fmt(adj.get('r'),3),str(r['eligible'])])
+            body.append([esc(r['method']),str(r['n']),fmt(stat.get('r'),3),pval(stat.get('p')),fmt(adj.get('r'),3),str(r['eligible'])])
         s+=table(scope.replace('-',' ')+' primary panel: 1,000 genes. Correlations compare beta RNA contribution with HbA1c; adjustment uses age, BMI and sex. Eligibility and missing estimates are retained.','tab:'+scope,['Method','n',r'$\rho$','p',r'Adjusted $\rho$','Eligible'],body)
         s+='\nThe phenotype is withheld from expression fitting. The full reference expands the represented types and can change the inferred contribution of the core types. Both reference scopes are retained on the same phenotyped donors, making this a reference-design sensitivity rather than a new cohort validation.\n'
     rr=[r for r in primary if r['scope']=='blood-full' and r.get('endpoint')];body=[]
     for r in rr:
-        stat=json.loads(r['OOF_flow_age']);con=json.loads(r['independent_flow_concordance']);body.append([esc(r['method']),r['endpoint'].replace('T cells CD8','CD8 T').replace('T cells','Total T').replace('NK cells','NK'),fmt(stat['r'],3),fmt(stat.get('q_three_primary_endpoints'),4),fmt(con['r'],3)])
+        stat=json.loads(r['OOF_flow_age']);con=json.loads(r['independent_flow_concordance']);body.append([esc(r['method']),r['endpoint'].replace('T cells CD8','CD8 T').replace('T cells','Total T').replace('NK cells','NK'),fmt(stat['r'],3),pval(stat.get('q_three_primary_endpoints')),fmt(con['r'],3)])
     for start in range(0,len(body),9):
         s+=table(r'Blood primary endpoints, part '+str(start//9+1)+'. All 156 donors receive held-out predictions. Age rho and BH q refer to the predicted-flow age association; concordance is predicted-versus-measured flow correlation.','tab:blood-'+str(start),['Method','Endpoint',r'Age $\rho$','q','Concordance'],body[start:start+9])
         s+='\nReadout fitting uses the training donors\' flow labels, with age excluded. Standardization is refitted within each fold. The three age tests form the prespecified correction family for each method. Direct RNA contributions and the supervised flow readout remain separate outputs.\n'

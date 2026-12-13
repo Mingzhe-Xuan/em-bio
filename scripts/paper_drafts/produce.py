@@ -42,6 +42,8 @@ def main():
         with zipfile.ZipFile(dest/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
             for f in data.iterdir():
                 if f.suffix in ['.tsv','.json'] and 'source-NLL' not in f.name:z.write(f,f.name)
+            scatter='HbA1c\tbeta_RNA\n'+''.join(str(r['HbA1c'])+'\t'+str(r['beta_RNA'])+'\n' for r in meta['islet_scatter'])
+            z.writestr('islet-primary-scatter.tsv',scatter)
         manifest={'evidence_manifest_sha256':a.evidence_sha256,'producer':parent['source_commit'],'producer_job':parent['job_id'],
             'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'build_job':os.environ['SLURM_JOB_ID'],
             'models_refitted':False,'scores_recomputed':False,'imagegen_assets':asset_manifest,

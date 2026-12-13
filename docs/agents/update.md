@@ -1271,3 +1271,5 @@
 - 2026-12-13T20:14:10+08:00 Migrated existing ICLR content into lower Nature Communications2027 block ofdocs/paper/intro.md. Preservedupperdraft/citations/allfigurelinks/lateststyleandbaselineguidance. NewNCresults-led narrative,MethodsafterDiscussion,supplementaryprotocol/CellBench/allanalyses,abstract+availability+authorstatement slots. Officialncommsformatguide linked. Localdocumentonly; noGitpush/SSH/experiment/figure/PDF changes.
 
 - 2026-12-13T20:44:45+08:00 Full manuscript implementation: complete English ICLR main text/mathematical appendix and equivalent NC organization; primary3datasets,allCellBenchappendix,current3DBfunctional evidence,nativeDSSCadverse results,training-only calibration and supervisedbloodreadout retained. Deterministic saved-data plot/table/build module ready for actualSlurm compilation.
+
+- 2026-12-13T20:54:49+08:00 Ready for immutable production: fullsource/evidence table format andartwork checks pass; user supplied explicitdestination-specific GitHub publication authorization afterautomaticreview block. Proceed Slurm build and all-page visual audit.

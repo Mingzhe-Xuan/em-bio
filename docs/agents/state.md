@@ -1142,3 +1142,7 @@ ACTIVE complete, publication-style English ICLR and Nature Communications drafts
 - 2026-12-13T20:22:10+08:00 START authorized full ICLR then Nature drafts: protected source snapshots recorded; empty ICLR draft.tex is target. Evidence, generated conceptual artwork, prose/formulas and layout are separate acceptance units.
 
 - 2026-12-13T20:44:45+08:00 TRANSITION source/citation/math/evidence writing complete; enter Slurm publication rendering and compilation. Sourcechecker passes; exact numerical replay and all-page visual acceptance remain.
+
+- 2026-12-13T20:51:33+08:00 BLOCKED at remote source publication: automaticapproval twice rejected push of69c7fcc to establishedoriginMingzhe-Xuan/em-bio, requesting explicit trusteduserpermission for this manuscript content/destination. Async question pending; no push workaround or remote source upload attempted. Continue local text/table-format checks. Slurm build awaits authorized source synchronization.
+
+- 2026-12-13T20:54:49+08:00 UNBLOCKED user explicitlyauthorizes push of manuscript source/scripts to https://github.com/Mingzhe-Xuan/em-bio and continuing Slurm compilation. Proceed same repository; generated artwork/data/results remain ignored.
