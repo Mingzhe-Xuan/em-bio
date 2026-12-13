@@ -10,9 +10,39 @@ from scipy import sparse
 
 from emfm.evaluation.dssc_baseline.adapter import (
     fit, preprocess, readouts, reference_assignment, source_profile, verified_author)
+from emfm.evaluation.dssc_baseline.summary import summarize_readouts
 
 
 class DSSCReadoutTests(unittest.TestCase):
+    def test_optional_detection_filter_keeps_original_and_excludes_unsupported_gene(self):
+        reference = np.ones((24, 3))
+        for j in range(3):reference[j*8:(j+1)*8, j] = np.arange(20, 28)
+        source = sparse.csr_matrix(np.repeat(reference.T, 2, axis=0))
+        types = np.repeat(range(3), 2)
+        rng = np.random.default_rng(9)
+        mix = rng.uniform(.1, 1, (3, 10))
+        x = (reference @ mix).T
+        x[0, 0] = 0
+        settings = json.loads(Path('configs/dssc-comparison-v1.json').read_text())['preprocessing']
+        _, _, original, _, _ = preprocess(x, source, types, 3, settings)
+        _, _, detected, _, detail = preprocess(x, source, types, 3,
+            {**settings, 'require_query_detection_in_all_samples': True})
+        self.assertIn(0, original)
+        self.assertNotIn(0, detected)
+        self.assertTrue(detail['query_detection_filter'])
+
+    def test_capped_or_missing_fold_prevents_complete_rmse(self):
+        scores = {name: {'calibrated_MSE': .04, 'uncalibrated_MSE': .09}
+                  for name in ['full-rna', 'author-p', 'selected-rna']}
+        rows = [dict(dataset='cellbench', directory=str(i), qualified=True, readouts=scores) for i in range(2)]
+        self.assertAlmostEqual(summarize_readouts(rows, {'cellbench': 2})[0]['RMSE'], .2)
+        rows[1]['qualified'] = False
+        self.assertIsNone(summarize_readouts(rows, {'cellbench': 2})[0]['RMSE'])
+        with self.assertRaisesRegex(ValueError, 'All original'):
+            summarize_readouts(rows[:1], {'cellbench': 2})
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            summarize_readouts([rows[0], rows[0]], {'cellbench': 2})
+
     def test_reference_assignment_handles_six_type_exact_permutation(self):
         rng = np.random.default_rng(23)
         reference = rng.uniform(.1, 3, (20, 6))

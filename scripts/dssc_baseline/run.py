@@ -28,6 +28,7 @@ def main():
     from emfm.evaluation.dssc_baseline.adapter import fit, preprocess, verified_author
 
     protocol = json.loads(args.protocol.read_text(encoding='utf-8'))
+    method = protocol.get('method_name', 'dssc-quickcv-source-markers-full-rna')
     spec = protocol['input']
     if sha256_file(args.input_status) != spec['status_sha256']:
         raise ValueError('Exact original input job receipt required')
@@ -51,7 +52,7 @@ def main():
     for item in selected:
         folder = args.input / item['directory']
         row = {'dataset': item['dataset'], 'fold': item['fold'], 'directory': item['directory'],
-               'method': 'dssc-quickcv-source-markers-full-rna', 'qualified': False, 'MSE': None}
+               'method': method, 'qualified': False, 'MSE': None}
         try:
             with np.load(folder / 'input.npz', allow_pickle=False) as z:
                 x, types, labels = z['queries'], z['source_types'], z['calibration_labels']
@@ -94,7 +95,7 @@ def main():
         (args.output / 'folds.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')
         print(json.dumps(row), flush=True)
     expected = {d: sum(r['dataset'] == d for r in selected) for d in set(r['dataset'] for r in selected)}
-    summary = {'metrics': summarize(rows, expected, 'dssc-quickcv-source-markers-full-rna') if not args.diagnose_only else [],
+    summary = {'metrics': summarize(rows, expected, method) if not args.diagnose_only else [],
                'expected_full_dataset_folds': protocol['datasets'], 'this_run_folds': expected,
                'diagnose_only': args.diagnose_only, 'paper_updated': False}
     (args.output / 'summary.json').write_text(json.dumps(summary, indent=2), encoding='utf-8')

@@ -38,10 +38,11 @@ def preprocess(queries, source, types, k, settings):
     if profile.shape != (x.shape[1], k) or k < 2:
         raise ValueError('Same fixed full gene axis and multiple types required')
     choices = []
+    supported = np.all(x > 0, axis=0) if settings.get('require_query_detection_in_all_samples', False) else np.ones(x.shape[1], bool)
     for j in range(k):
         other = np.max(np.delete(profile, j, axis=1), axis=1)
         score = np.log2((profile[:, j] + 1) / (other + 1))
-        eligible = np.flatnonzero((score >= settings['minimum_log2fc']) &
+        eligible = np.flatnonzero(supported & (score >= settings['minimum_log2fc']) &
                                   (profile[:, j] >= settings['minimum_cpm']))
         order = np.lexsort((eligible, -score[eligible]))
         choices.extend(eligible[order[:settings['markers_per_type']]].tolist())
@@ -62,6 +63,7 @@ def preprocess(queries, source, types, k, settings):
     return bulk, reference, selected, retained, {
         'full_genes': x.shape[1], 'source_marker_union': before_variance,
         'retained_genes': len(selected), 'actual_bulk_columns': len(x),
+        'query_detection_filter': bool(settings.get('require_query_detection_in_all_samples', False)),
         'retained_source_rna_share': retained.tolist(),
         'selection_uses_composition_labels': False}
 

@@ -38,6 +38,16 @@ getPearsonRMSE <- function(RESULTS, P) {
              Pearson = round(cor(observed, predicted), 4))
 }
 start <- proc.time()[['elapsed']]
+set.seed(seed)
+mask.ids <- matrix(sample(rep(seq_len(nfolds), each = length(bulk) / nfolds)), nrow = nrow(bulk))
+mask.checks <- do.call(rbind, lapply(seq_len(nfolds), function(i) {
+  masked <- bulk * (mask.ids != i)
+  data.frame(mask = i, zero_gene_rows = sum(rowSums(masked) == 0),
+             nonfinite_gene_similarity = sum(!is.finite(suppressWarnings(SM(masked)))),
+             nonfinite_sample_similarity = sum(!is.finite(suppressWarnings(SM(t(masked))))))
+}))
+write.csv(mask.checks, file.path(out, 'mask-diagnostics.csv'), row.names = FALSE)
+stopifnot(all(mask.checks$nonfinite_gene_similarity == 0), all(mask.checks$nonfinite_sample_similarity == 0))
 table <- cross_validation(bulk, reference, n_folds = nfolds, seedd = seed,
                           TerCondition = cv.tol, lambda1 = grid[[1]],
                           lambda2 = grid[[2]], lambdaC = grid[[3]], max_num = cv.max)

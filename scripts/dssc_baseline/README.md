@@ -41,3 +41,18 @@ The original bundle and receipt are fully hash checked. Outputs include config,
 folds, native CV/fit records, raw and calibrated predictions, calibration gains,
 R session/resources, and a completed artifact manifest. Generated data and logs
 stay outside Git. See [source pins](../../configs/structured-baseline-audit-v1.json).
+
+`aggregate.py` validates every original per-fold producer and its Slurm receipt,
+rechecks every artifact hash, replays prediction MSEs, and requires all eight
+and six outcomes before a complete dataset RMSE. Capped fits remain explicit
+and prevent a complete score. Its fitting-source argument pins the original
+fit commit independently of later aggregation-only source changes.
+
+The original v1 pilot is retained: sparse marker rows can become all zero in
+the author's random CV masks, producing undefined correlations. The separate
+v2 protocol adds an optional expression-only support filter before source
+ranking: a marker must have observed counts in every permitted bulk column.
+This is transductive expression preprocessing, not source-only eligibility or
+composition supervision. The marker ranking remains source based. Original
+v1 behavior is preserved when the option is absent. The R wrapper records
+the exact native random-mask support and checks finite graph inputs before CV.
