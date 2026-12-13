@@ -13,7 +13,10 @@ prepared/fitted/aggregate producers. Each observed panel, query count vector,
 type axis, evaluation truth and original query weight remains fixed. Remove
 all actual source cells belonging to the selected identity, then rebuild
 source profiles, 32 reference-derived auxiliary inputs, marker selection,
-source-only CV and final fits from the remaining donors. Each query's whole
+native reference-recovery CV and final fits from the remaining donors. CV
+uses the unlabeled query expression together with the reference-derived
+auxiliary inputs and scores reference recovery; it never sees query
+proportions or clinical labels. Each query's whole
 donor remains excluded and at least two real donor/type sources must remain.
 The auxiliary inputs are never evaluated or given extra observed labels.
 

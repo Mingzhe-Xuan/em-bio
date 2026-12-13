@@ -15,3 +15,9 @@ successful-only aggregate. Initialization variability is reported separately.
 Real reference processing, native search, fitting and aggregation run through
 Slurm. Source profiles, native author updates, RNA readout and original panels
 are those of the completed major comparison, not a replacement model.
+
+`display.absolute_errors` preserves the original composition/fold macro weights,
+checks complete prediction axes, replays absolute aggregate RMSE, and exports
+type errors and literal truth/prediction points. Missing folds and failures
+cannot generate a successful-subset aggregate. Error scaling for display is
+only RMSE multiplied by 100; no baseline normalization is used.

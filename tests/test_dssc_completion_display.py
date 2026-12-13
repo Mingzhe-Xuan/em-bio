@@ -1,0 +1,31 @@
+import unittest
+import numpy as np
+from emfm.evaluation.dssc_completion.display import absolute_errors
+
+
+class AbsoluteDisplayTests(unittest.TestCase):
+    def setUp(self):
+        self.c = {('x','a'): {'item': {'components':['A','B']}, 'truth':np.array([[1.,0.],[0.,1.]]),
+                   'ids':['q1','q2'], 'units':['d1','d1'], 'weights':np.array([.75,.25])}}
+        self.p = {('x','a'): {'prediction':np.array([[.8,.2],[.4,.6]]), 'qualified':True}}
+
+    def test_unequal_weights_and_original_units(self):
+        expected=np.sqrt(.75*.04+.25*.16)
+        metrics,types,points=absolute_errors(self.c,self.p,{'x':expected},1e-12)
+        self.assertAlmostEqual(metrics[0]['RMSE'],expected)
+        self.assertTrue(all(abs(r['RMSE']-expected)<1e-12 for r in types))
+        self.assertEqual(len(points),4)
+        self.assertEqual(points[0]['truth'],1.)
+        self.assertEqual(points[0]['original_macro_weight'],.75)
+
+    def test_failed_fold_has_no_successful_subset(self):
+        self.p['x','a']['qualified']=False
+        m,t,p=absolute_errors(self.c,self.p,{'x':None})
+        self.assertIsNone(m[0]['RMSE']);self.assertEqual(t,[]);self.assertEqual(p,[])
+
+    def test_missing_fold_and_bad_metric_rejected(self):
+        with self.assertRaises(ValueError):absolute_errors(self.c,{}, {'x':.1})
+        with self.assertRaises(ValueError):absolute_errors(self.c,self.p,{'x':.1})
+
+
+if __name__=='__main__':unittest.main()

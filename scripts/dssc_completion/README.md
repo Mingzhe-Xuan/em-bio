@@ -3,7 +3,9 @@
 `reference.py` refits the frozen DSSC paper-PCC main pipeline after removal of
 one actual reference donor. The original observed panel and query counts are
 unchanged; marker selection, reference profiles, reference-derived anchors,
-source-only parameter search and final fits are rebuilt from retained sources.
+native reference-recovery parameter search and final fits are rebuilt.
+CV includes unlabeled query expression and reference-derived auxiliary inputs;
+the score uses reference recovery and never query proportions or clinical labels.
 The exact certified-PCC search has the original full grid as fallback. All
 three original final initializations are retained.
 
@@ -15,3 +17,10 @@ Run each dataset/reference-identity deletion through an immutable Slurm
 snapshot with the original input bundle, prepared/main fit roots, pinned author
 cache and recorded R executable. Use a fresh `runs/dssc-completion-v1` output.
 Original results and already-running clinical/efficiency jobs remain intact.
+
+`display.py` uses an exact-hash runtime source plan to validate saved producers,
+replay all original comparison scores, and export absolute main/type/scatter,
+learning/state/cost/reference tables, complete three-database enrichment, and
+standalone PDF/SVG figure drafts. No estimator is fitted. `figures.py` renders
+only these exported tables. Main DSSC results average all three initializations;
+paired type/scatter diagnostics explicitly retain initialization zero.
