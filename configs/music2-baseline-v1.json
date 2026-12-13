@@ -1,0 +1,76 @@
+{
+  "repository": "https://github.com/xuranw/MuSiC",
+  "revision": "f21fe67f5670d5e9fca0ad7550abaae3423eb59c",
+  "files": {
+    "R/analysis.R": {
+      "sha256": "2b4b3ae66cf64d2c0de1fac23cd2f1c9463c3b3947e61c031ab9c66e0edc6137",
+      "size": 12061
+    },
+    "R/construct.R": {
+      "sha256": "99be5a7af680571cb631bcb091f68f0ebe8949447de0321fbe0e0a4b903ee39b",
+      "size": 17223
+    },
+    "R/music2.R": {
+      "sha256": "bef720bf8dfb3babb169689987388691244c3c5074b3fbcf172b0b6dda5382b7",
+      "size": 32593
+    },
+    "R/plot.R": {
+      "sha256": "cf54da188ac6165269321a84bac62fe2892b056c718622619a7a0a35baae9495",
+      "size": 28281
+    },
+    "R/simulation.R": {
+      "sha256": "009b8aff1c00c6bb138694cfcd4f19d630b824c5d8808a9eb5f45ba2bbce92ed",
+      "size": 6957
+    },
+    "R/utils.R": {
+      "sha256": "8d6465e6c3cbb8ad05f4058f45b197de4918219c9a4b67e87a4f5903dc954736",
+      "size": 18910
+    },
+    "R/zzz.R": {
+      "sha256": "119383e079ed9ebbf6da480dfb80c4bc6936d88376d5560b9f54060bd4c33ca2",
+      "size": 272
+    },
+    "DESCRIPTION": {
+      "sha256": "50a00d77af939eb4a4656502a21e33e1fcc658b1096933014b64cfb884138675",
+      "size": 931
+    },
+    "NAMESPACE": {
+      "sha256": "7e36ccae356e96a859a97498e44446426dd2c475b189edbfba8fc94cf6570a0a",
+      "size": 1012
+    }
+  },
+  "nnls": {
+    "version": "1.6",
+    "url": "https://cran.r-project.org/src/contrib/nnls_1.6.tar.gz",
+    "size": 11745,
+    "sha256": "272f6174cfbab744486f7ec44a516cb5845663b28d38fe0b4d2a924673117fda"
+  },
+  "seed": 20261214,
+  "final_seeds": [
+    20261214,
+    20261215,
+    20261216
+  ],
+  "primary": "music2_prop",
+  "defaults": {
+    "n_resample": 20,
+    "sample_prop": 0.5,
+    "maxiter": 200,
+    "expr_low": 20,
+    "prop_r": 0.1,
+    "eps_c": 0.05,
+    "eps_r": 0.01,
+    "cutoff_expr": 0.05,
+    "cutoff_c": 0.05,
+    "cutoff_r": 0.01
+  },
+  "state_modes": [
+    "native-cohort",
+    "reference-auxiliary"
+  ],
+  "original_main_music": [
+    "kang",
+    "baron"
+  ],
+  "scope": "Originalfixedinputs. MuSiC2original25querycohort:strength0control,positivecase; referenceauxiliaryaddsactualwholetrainingdonor control/stim pools, explicit extra condition-expression budget. MuSiC notMuSiC2 on singlecondition original20biologicalfolds. No phenotype-derived diseasegroups or invented technicaldonors."
+}
