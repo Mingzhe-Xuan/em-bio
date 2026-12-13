@@ -33,3 +33,9 @@ receipts/artifact seals, retains every donor/seed/mode, replays the original
 state metric definitions, and reports native convergence separately from finite
 budget outputs. A missing donor invalidates that setting's aggregate; incomplete
 seed sets never acquire a mean or standard deviation from successful subsets.
+
+`--compressed-reference` optionally uses compressed sparse column storage for
+the same measured reference matrix. The author inference functions, defaults,
+counts and random seeds stay fixed. A Slurm diagnostic checks exact count and
+native basis-array equality plus full MuSiC prediction agreement before this
+representation is used. The original triplet path remains available.

@@ -6,6 +6,7 @@ author <- args[1];folder <- args[2];mode <- args[3];set.seed(as.numeric(args[4])
 library(SingleCellExperiment);library(nnls);library(jsonlite)
 for(name in c("analysis.R","construct.R","utils.R","music2.R")) source(file.path(author,"R",name))
 reference <- Matrix::readMM(file.path(folder,"reference.mtx"))
+if(Sys.getenv("EMFM_MUSIC2_COMPRESSED_REFERENCE")=="1")reference <- as(reference,"CsparseMatrix")
 bulk <- t(as.matrix(read.table(file.path(folder,"queries.tsv"),sep="\t",header=FALSE)))
 types <- scan(file.path(folder,"types.tsv"),quiet=TRUE)+1
 donors <- scan(file.path(folder,"donors.tsv"),what="",quiet=TRUE)
@@ -37,12 +38,12 @@ stopifnot(all(is.finite(output)),all(output>=0),max(abs(rowSums(output)-1))<1e-7
 write.table(output,file.path(folder,"cell-fractions.tsv"),sep="\t",quote=FALSE,row.names=FALSE,col.names=FALSE)
 write.table(mass,file.path(folder,"full-source-yields.tsv"),sep="\t",quote=FALSE,row.names=FALSE,col.names=FALSE)
 writeLines(ids,file.path(folder,"output-ids.txt"));saveRDS(result,file.path(folder,"native-result.rds"))
-writeLines(result$DE.genes,file.path(folder,"removed-genes.txt"))
+writeLines(as.character(result$DE.genes),file.path(folder,"removed-genes.txt"))
 write_json(list(function_name=if(mode=="music")"music_prop" else "music2_prop",native_convergence=result$convergence,
  native_iterations=result$n.iter,not_converged_ids=result$id.not.converge,removed_genes=length(result$DE.genes),
  native_defaults_preserved=TRUE,reference_rows=ncol(reference),query_rows=length(ids),
  control_rows=sum(roles=="control"),case_rows=sum(roles=="case"),seconds=unname(proc.time()[3]-started),
  RNA_readout="Native cell fractions times original-panel source mean cell RNA yield; assumes source yields transfer to query",
  native_convergence_semantics="Original MuSiC2 wrapper may stop with one unresolved case; retained unchanged",
- warnings=warnings,R_version=R.version.string,nnls_version=as.character(packageVersion("nnls"))),
+ warnings=warnings,input_reference_class=class(reference),R_version=R.version.string,nnls_version=as.character(packageVersion("nnls"))),
  file.path(folder,"status.json"),auto_unbox=TRUE,pretty=TRUE,na="null",null="null")

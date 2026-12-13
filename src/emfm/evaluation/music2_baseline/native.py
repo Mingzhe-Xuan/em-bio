@@ -18,7 +18,8 @@ def verify_author(root,plan):
             raise ValueError('Exact unchanged MuSiC author files required')
 
 
-def infer(source,types,donors,queries,ids,roles,n_types,*,author,rscript,r_library,output,seed,mode,excluded=None):
+def infer(source,types,donors,queries,ids,roles,n_types,*,author,rscript,r_library,output,seed,mode,excluded=None,compressed_reference=False):
+    if type(compressed_reference) is not bool:raise ValueError('Explicit storage representation option required')
     validate_reference(types,donors,n_types,excluded)
     source=sparse.csr_matrix(source);queries=np.asarray(queries,float)
     if (queries.ndim!=2 or source.shape[1]!=queries.shape[1] or len(ids)!=len(queries)
@@ -42,7 +43,8 @@ def infer(source,types,donors,queries,ids,roles,n_types,*,author,rscript,r_libra
     script=Path(__file__).resolve().parents[4]/'scripts/music2_baseline/native.R'
     cmd=[str(rscript),'--vanilla',str(script),str(author),str(out),mode,str(seed),str(n_types)]
     r=subprocess.run(cmd,capture_output=True,text=True,timeout=21600,
-        env={**os.environ,'R_LIBS_USER':str(r_library),'EMFM_MUSIC2_LIBRARY':str(r_library),'LC_ALL':'C'})
+        env={**os.environ,'R_LIBS_USER':str(r_library),'EMFM_MUSIC2_LIBRARY':str(r_library),
+             'EMFM_MUSIC2_COMPRESSED_REFERENCE':'1' if compressed_reference else '0','LC_ALL':'C'})
     (out/'stdout.txt').write_text(r.stdout);(out/'stderr.txt').write_text(r.stderr)
     if r.returncode:raise RuntimeError('Native '+mode+' failed; full diagnostics retained: '+r.stderr[-1400:])
     detail=json.loads((out/'status.json').read_text())

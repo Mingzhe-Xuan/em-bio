@@ -12,6 +12,7 @@ def main():
     p.add_argument('--donor');p.add_argument('--state-parent',type=Path);p.add_argument('--parent-sha256')
     p.add_argument('--mode',choices=['native-cohort','reference-auxiliary'],default='native-cohort')
     p.add_argument('--seed',type=int,default=20261214)
+    p.add_argument('--compressed-reference',action='store_true')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):p.error('Real fitting requires Slurm snapshot')
     import numpy as np
@@ -27,10 +28,11 @@ def main():
     a.output.mkdir(parents=True,exist_ok=False)
     record={'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],
             'kind':a.kind,'plan_sha256':digest(plan_path),'author_revision':plan['revision'],'seed':a.seed,
+            'compressed_sparse_reference':a.compressed_reference,
             'RNA_readout_assumption':'Original-panel source mean cell RNA yields transfer to query, including case condition',
             'native_cell_fractions_separately_retained':True,'phenotype_or_truth_used_for_inference':False}
     write(a.output/'config.json',record)
-    kw={'author':a.author,'rscript':a.rscript,'r_library':a.r_library,'seed':a.seed}
+    kw={'author':a.author,'rscript':a.rscript,'r_library':a.r_library,'seed':a.seed,'compressed_reference':a.compressed_reference}
     if a.kind=='toy':
         rng=np.random.default_rng(34);types=np.repeat([0,1],18);donors=np.tile(np.repeat(['a','b','c'],6),2)
         means=np.column_stack([np.r_[np.full(15,100),np.full(15,10)],np.r_[np.full(15,10),np.full(15,100)]])
