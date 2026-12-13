@@ -130,7 +130,7 @@ def write(data,folder,source):
     for r in rr:
         stat=json.loads(r['OOF_flow_age']);con=json.loads(r['independent_flow_concordance']);body.append([esc(r['method']),r['endpoint'].replace('T cells CD8','CD8 T').replace('T cells','Total T').replace('NK cells','NK'),fmt(stat['r'],3),pval(stat.get('q_three_primary_endpoints')),fmt(con['r'],3)])
     for start in range(0,len(body),9):
-        s+=table(r'Blood primary endpoints, part '+str(start//9+1)+'. All 156 donors receive held-out predictions. Age rho and BH q refer to the predicted-flow age association; concordance is predicted-versus-measured flow correlation.','tab:blood-'+str(start),['Method','Endpoint',r'Age $\rho$','q','Concordance'],body[start:start+9])
+        s+=table(r'Blood primary endpoints, part '+str(start//9+1)+'. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.','tab:blood-'+str(start),['Method','Endpoint','Age r','q','Concordance'],body[start:start+9])
         s+='\nReadout fitting uses the training donors\' flow labels, with age excluded. Standardization is refitted within each fold. The three age tests form the prespecified correction family for each method. Direct RNA contributions and the supervised flow readout remain separate outputs.\n'
     for scope in ['core','full']:
         rr=json.loads((data/('applications-DSSC-pancreas-'+scope+'.json')).read_text());body=[]

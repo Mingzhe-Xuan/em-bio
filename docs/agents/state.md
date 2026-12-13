@@ -1148,3 +1148,5 @@ ACTIVE complete, publication-style English ICLR and Nature Communications drafts
 - 2026-12-13T20:54:49+08:00 UNBLOCKED user explicitlyauthorizes push of manuscript source/scripts to https://github.com/Mingzhe-Xuan/em-bio and continuing Slurm compilation. Proceed same repository; generated artwork/data/results remain ignored.
 
 - 2026-12-13T21:00:17+08:00 TRANSITION4576 retainedexit1diagnostic; noestimator rerun. OriginalJSON-onlyclinical formatting fix andexplicitNCMethods pass localchecks. Submitfreshimmutablev2; reusehealthy36248proxy, neverrestart.
+
+- 2026-12-13T21:04:25+08:00 TRANSITION4577render/tableoutputcomplete,TeXdependency failure diagnosedandremoved. No experimentchanged. Continuev3compileandvisualreview.

@@ -32,7 +32,7 @@ def main():
             if name.startswith('figures/'):assert digest(a.figures_from/name)==item['sha256']
         shutil.copytree(a.figures_from/'figures',rendered);meta=prior['figure_metadata']
     else:meta=render(data,rendered,Path('/data/users/xmz/em-bio/runs/downstream-applications'))
-    packages=[]
+    packages=[];compile_failures=[]
     for style in ['iclr_draft','nature_draft']:
         dest=a.output/style
         shutil.copytree(root/'docs/paper'/style,dest,ignore=shutil.ignore_patterns('build','*.pdf','*.png','*.svg','*.zip','source-data','evidence-manifest.json'))
@@ -53,8 +53,12 @@ def main():
         (dest/'evidence-manifest.json').write_text(json.dumps(manifest,indent=2))
         entries=['draft'] if style=='iclr_draft' else ['draft','supplement']
         for entry in entries:
-            subprocess.run([sys.executable,str(dest/'compile.py'),'--tex-bin',str(a.tex_bin),'--entry',entry],check=True)
+            result=subprocess.run([sys.executable,str(dest/'compile.py'),'--tex-bin',str(a.tex_bin),'--entry',entry])
+            if result.returncode:compile_failures.append({'style':style,'entry':entry,'exit_code':result.returncode})
         packages.append(dest)
+    if compile_failures:
+        (a.output/'compile-failures.json').write_text(json.dumps(compile_failures,indent=2))
+        raise RuntimeError('Compilation failed: '+str(compile_failures))
     import fitz
     audit={}
     for folder in packages:

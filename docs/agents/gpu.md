@@ -4988,3 +4988,7 @@
 - 2026-12-13T12:56:02.011575+00:00 BEFORE Complete ICLR and NC manuscripts submit v1: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
 
 - 2026-12-13T12:58:18.575297+00:00 BEFORE Complete ICLR and NC manuscripts observe v1: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T13:01:12.420596+00:00 BEFORE Complete ICLR and NC manuscripts submit v2: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T13:02:47.578752+00:00 BEFORE Complete ICLR and NC manuscripts observe v2: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
