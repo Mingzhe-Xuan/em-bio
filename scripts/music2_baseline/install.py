@@ -12,7 +12,7 @@ def main():
     a.output.mkdir(parents=True,exist_ok=False);a.library.mkdir(parents=True,exist_ok=True)
     if (a.library/'nnls').exists():raise ValueError('Do not overwrite another installation; use a fresh task library')
     env={**os.environ,'R_LIBS_USER':str(a.library)}
-    code='install.packages(commandArgs(TRUE)[1],repos=NULL,type="source",lib=commandArgs(TRUE)[2]);stopifnot(requireNamespace("nnls",quietly=TRUE),as.character(packageVersion("nnls"))=="1.6");print(sessionInfo())'
+    code='.libPaths(c(commandArgs(TRUE)[2],.libPaths()));install.packages(commandArgs(TRUE)[1],repos=NULL,type="source",lib=commandArgs(TRUE)[2]);stopifnot(requireNamespace("nnls",quietly=TRUE),as.character(packageVersion("nnls"))=="1.6",normalizePath(find.package("nnls"))==normalizePath(file.path(commandArgs(TRUE)[2],"nnls")));print(sessionInfo())'
     r=subprocess.run([str(a.rscript),'--vanilla','-e',code,str(a.package),str(a.library)],capture_output=True,text=True,env=env,timeout=900)
     (a.output/'installation.stdout').write_text(r.stdout);(a.output/'installation.stderr').write_text(r.stderr)
     if r.returncode:raise RuntimeError('nnls installation failed; complete diagnostics saved')

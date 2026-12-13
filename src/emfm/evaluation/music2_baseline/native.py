@@ -42,7 +42,7 @@ def infer(source,types,donors,queries,ids,roles,n_types,*,author,rscript,r_libra
     script=Path(__file__).resolve().parents[4]/'scripts/music2_baseline/native.R'
     cmd=[str(rscript),'--vanilla',str(script),str(author),str(out),mode,str(seed),str(n_types)]
     r=subprocess.run(cmd,capture_output=True,text=True,timeout=21600,
-        env={**os.environ,'R_LIBS_USER':str(r_library),'LC_ALL':'C'})
+        env={**os.environ,'R_LIBS_USER':str(r_library),'EMFM_MUSIC2_LIBRARY':str(r_library),'LC_ALL':'C'})
     (out/'stdout.txt').write_text(r.stdout);(out/'stderr.txt').write_text(r.stderr)
     if r.returncode:raise RuntimeError('Native '+mode+' failed; full diagnostics retained: '+r.stderr[-1400:])
     detail=json.loads((out/'status.json').read_text())

@@ -2,6 +2,7 @@
 args <- commandArgs(TRUE)
 stopifnot(length(args)==5,nzchar(Sys.getenv("SLURM_JOB_ID")))
 author <- args[1];folder <- args[2];mode <- args[3];set.seed(as.numeric(args[4]) %% .Machine$integer.max)
+.libPaths(c(Sys.getenv("EMFM_MUSIC2_LIBRARY"),.libPaths()))
 library(SingleCellExperiment);library(nnls);library(jsonlite)
 for(name in c("analysis.R","construct.R","utils.R","music2.R")) source(file.path(author,"R",name))
 reference <- Matrix::readMM(file.path(folder,"reference.mtx"))
