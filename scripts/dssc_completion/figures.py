@@ -95,8 +95,8 @@ def render(output):
         ax.set(yscale='log',ylabel='Time (s)',title=title,xticks=range(3),xticklabels=['GSE220605','Baron','Kang']);ax.legend()
     fig.suptitle('Same exclusive 12 CPU / 48 GiB allocation; original pipeline panels and batches',fontsize=9);save(fig,'matched-efficiency')
     rows=read('per-type-errors');methods=list(dict.fromkeys(r['method'] for r in rows))
-    fig,axes=plt.subplots(3,1,figsize=(12,9))
-    for ax,d in zip(axes,['gse220605','baron','kang']):
+    fig,axes=plt.subplots(4,1,figsize=(12,12))
+    for ax,d in zip(axes,['gse220605','baron','kang','cellbench']):
         names=list(dict.fromkeys(r['type'] for r in rows if r['dataset']==d));matrix=np.array([[float(next(r['RMSE_x100'] for r in rows if r['dataset']==d and r['type']==t and r['method']==m)) for t in names] for m in methods])
         im=ax.imshow(matrix,aspect='auto',cmap='magma_r');ax.set_yticks(range(len(methods)),[label(m) for m in methods],fontsize=7);ax.set_xticks(range(len(names)),names,fontsize=7);ax.set_title(d)
         fig.colorbar(im,ax=ax,label='Type RMSE x 100',fraction=.02)

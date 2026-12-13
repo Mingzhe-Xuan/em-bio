@@ -129,11 +129,22 @@ def main():
             for method,mse in ast.literal_eval(row['method_MSE']).items():
                 r={'dataset':row['dataset'],'method':method,'scope':'fixed_original_queries','omitted':row['omitted_reference_donor'],'RMSE':None if mse is None else np.sqrt(mse)}
                 if r not in reference:reference.append(r)
+    with (data/'EMixed-cohort-reference.tsv').open() as f:
+        for row in csv.DictReader(f,delimiter='\t'):
+            for method,rmse in ast.literal_eval(row['RMSE']).items():
+                reference.append({'dataset':row['dataset'],'method':method,'scope':'whole_cohort_deletion',
+                                  'omitted':row['omitted'],'RMSE':rmse})
     deletion=json.loads((data/'DSSC-reference-summary.json').read_text())
     for dataset,block in deletion.items():
         for r in block['absolute_errors']:
             reference.append({'dataset':dataset,'method':'DSSC-paper-pcc','scope':{'fixed-query':'fixed_original_queries','changing-cohort':'whole_cohort_deletion'}[r['scope']],'omitted':r['omitted'],'RMSE':r['mean_RMSE']})
-    table('reference-absolute-errors',reference)
+    unique={}
+    for row in reference:
+        key=tuple(row[k] for k in ['dataset','method','scope','omitted'])
+        if key in unique:
+            if abs(unique[key]['RMSE']-row['RMSE'])>1e-12:raise ValueError('Shared original deletion anchors disagree')
+        else:unique[key]=row
+    table('reference-absolute-errors',list(unique.values()))
     table('dataset-protocol',[{'dataset':d,'placement':'appendix' if d=='cellbench' else 'main',
         'folds':n,'evaluation_rows':sum(len(f['ids']) for k,f in canonical.items() if k[0]==d),
         'independent_donors':{'kang':8,'baron':4}.get(d),'target':next(f['item']['target'] for k,f in canonical.items() if k[0]==d),
