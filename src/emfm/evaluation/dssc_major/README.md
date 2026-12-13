@@ -1,0 +1,18 @@
+# DSSC major-comparator evaluation
+
+This separate module preserves all earlier `dssc_baseline` settings. `core.py`
+constructs source-ranked marker candidates, checks exact native masked support,
+selects parameters using declared source-only scores, and converts native
+outputs to the original RNA target. The full paper and code lambda grids are
+both covered by one union search; selectors are fixed before outcomes.
+
+The shared panel has finite variation for the literal upstream two- and
+five-fold entry masks, including native R recycling for nondivisible sizes.
+This removes the earlier requirement that a marker be detected in every bulk.
+No query composition or clinical phenotype participates in filtering/tuning.
+Initializations vary only the final native fit, not the selected panel, anchor
+design or hyperparameters. Capped fits remain distinct from qualified fits.
+
+Use [the scripts](../../../../scripts/dssc_major/README.md) and
+[fixed plan](../../../../configs/dssc-major-v1.json). Real data runs require
+Slurm and immutable source snapshots; generated arrays and logs stay ignored.

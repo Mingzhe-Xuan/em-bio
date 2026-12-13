@@ -249,3 +249,15 @@ geometry plus independent type annotation. MEAD's native weighted point
 pipeline already has biological results, while its native uncertainty pipeline
 has not been compared. Source pins and tiny synthetic checks support these
 scope decisions; no new benchmark accuracy is reported by this audit.
+
+## DSSC as a major structural-adaptation comparator (2026-12-13)
+
+DSSC is now a priority main comparator for reference adaptation using expression
+relationships. Its [major-baseline protocol](dssc-major-baseline-plan-v1.md)
+requires full source-only tuning, a defensible input panel, matched efficiency,
+paired errors, state/reference stress tests and real downstream applications.
+The existing [four-task quick-search results](dssc-four-datasets-results-v1.md)
+remain a preliminary setting; a zero-graph selection and capped positive-graph
+fits are disclosed. This designation does not certify missing experiments or
+modify the manuscript. Program-count and enrichment analyses retain their
+GPGA-specific interpretation.
