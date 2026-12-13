@@ -153,6 +153,9 @@ The following figures expand the dataset-level averages. Type-level errors use t
 
 \section{Computational Cost and Repeated Queries}
 \label{app:cost}
+\input{sections/efficiency}
+
+\subsection{Timing Protocol and Complete Measurements}
 The matched study alternates methods within one exclusive allocation using 12 CPUs, 48 GiB and single-threaded BLAS. It uses the first original fold in each dataset, chosen by the existing ordering. Three fresh processes measure full cold cost; one warmup precedes five conditional refits. Downloads, upstream dataset creation, scheduler waiting and controller integrity checks are outside timing. Reference program learning and all original query starts are included for GPGA. Native marker selection, certified paper-PCC search, R startup, the original query batch and calibration are included for DSSC.
 
 \input{tables/cost}
@@ -160,6 +163,7 @@ The biological DSSC batches contain a singleton query plus 32 source-derived inp
 
 The certified search makes 20 native CV fits per cold repetition in Kang, Baron and GSE220605. These are the realized fits under the upper-bound certificate; the original scientific grid search remains separately available. Process-tree RSS includes child processes and is reported as sampled peak memory.
 
+\subsection{Earlier All-Method Resource Ledger}
 \input{tables/cost-original}
 The earlier all-method ledger is a separate measurement with its own resource configuration, including pretrained-encoder setup where originally charged. It is preserved for completeness and is not merged with the matched CPU-only study. Its table labels retain the recorded workload and timing fields. Comparing repeated-query costs requires both the reusable reference stage and the remaining solve stage, with the native preprocessing and output mapping included.
 

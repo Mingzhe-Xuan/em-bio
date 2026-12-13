@@ -1,6 +1,6 @@
 # Final editorial review
 
-The compiled article has 34 pages, six main figures and one main table
+The compiled article has 34 pages, five main figures and one main table
 (22 figures and 21 tables including appendices). Build: Slurm `4642`, source
 `4d03af72fc357587cc1eb74ec4fa5325a3706b15`.
 
@@ -10,6 +10,7 @@ The compiled article has 34 pages, six main figures and one main table
 | Islet application | Section 5.1 and Appendix J.1 report GPGA associations and panel/reference sensitivity only. |
 | Ablation | Figure 3 contains Baron grouping and capacity side by side. Figure 7 contains the other benchmarks in Appendix D. All random bars use five-seed means and sample standard deviations, without seed dots. |
 | Perturbation | Appendix E contains the state construction, aggregate results, all variants and donor curves. |
+| Efficiency | Appendix I contains the full timing subsection, figure, measurement protocol and earlier resource ledger; Setups retains a short pointer. |
 | Appendix pointers | References display only the appendix number. All twelve PDF GoTo targets resolve to the corresponding headings. |
 | Main comparison summary | Avg. is the unweighted mean of the three unrounded dataset errors. Every numeric column marks the best value in bold and the second-best with an underline. |
 | Main DSSC row | Dataset point estimates retain the original complete-fold aggregation; no standard deviations or additional caption note. |

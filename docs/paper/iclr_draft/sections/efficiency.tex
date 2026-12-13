@@ -1,0 +1,10 @@
+\subsection{Computation Depends on the Query Workload}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{efficiency.pdf}
+\caption{\textbf{Matched CPU measurements.} Bars show mean seconds with standard deviation on a logarithmic axis. Cold runs use three fresh processes and include reference learning or native panel/parameter selection. Conditional timings use five new whole-batch refits after one warmup, with GPGA's partition or DSSC's panel and parameters fixed. Both methods share one exclusive allocation with 12 CPUs, 48 GiB and single-threaded BLAS. The workload is the first original fold of each dataset.}\label{fig:efficiency}
+\end{figure}
+Reference learning can be reused, so both full startup and subsequent fitting matter. In matched measurements, cold GPGA takes 0.63 seconds on Kang and 0.47 seconds on Baron, compared with 6.66 and 11.04 seconds for DSSC (\figref{fig:efficiency}). Conditional singleton refits take 0.14 and 0.03 seconds for GPGA and 0.39 and 0.34 seconds for DSSC.
+
+The large technical panel changes the cost structure. On GSE220605, cold times are similar, 24.36 and 24.45 seconds. Conditional fitting of the original 18-row batch takes 20.61 seconds for GPGA and 0.50 seconds for DSSC. GPGA fits the original 36,552-gene panel query by query; DSSC jointly fits a 598-marker representation. Panel construction is included in the cold measurement. The two pipelines therefore expose different tradeoffs between panel size, query batching and repeated use.
+
+DSSC timing uses the same paper PCC criterion with a certified first-maximum search: it stops when the source score reaches its exact upper bound, otherwise completing the grid. The scientific main results retain the original complete searches. The cost table reports the actual number of fits, startup, whole-batch latency and process-tree memory, so the accelerated search is accounted for explicitly. Full timing records and the earlier all-method resource ledger are provided below, with their original hardware scopes.

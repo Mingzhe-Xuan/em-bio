@@ -246,7 +246,7 @@ def main():
     (destination/'BUILD.md').write_text(
         '# Compiled ICLR revision\n\n'
         f'- [Article](draft.pdf): {audit["pages"]} pages including references and appendices.\n'
-        '- Six main figures and one main comparison table; 22 figures and 21 tables in total.\n'
+        '- Five main figures and one main comparison table; 22 figures and 21 tables in total.\n'
         f'- Build: Slurm {build_id}; source `{os.environ["EMFM_JOB_SOURCE_COMMIT"]}`.\n'
         '- Four pdfLaTeX passes and one BibTeX pass succeeded. No overfull boxes,\n'
         '  unresolved references/citations or missing glyphs. Twelve named appendix\n'

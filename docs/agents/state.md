@@ -1,5 +1,7 @@
 # Current status
 
+ACTIVE 2026-12-14T02:41:31.982566+08:00 ICLR efficiency appendix move: relocate the full timing subsection and figure from Results to Appendix I, retain all measurements and a short number-only pointer in Setups. Preserve Avg/rank table, figure footer crops and all other content.
+
 COMPLETE 2026-12-14T02:38:27.794861+08:00 ICLR main-table average: Table1 now has Avg. from three unrounded dataset errors; all four columns mark first bold and second underlined. Original33scores/11Decimalmeans/4rankpairs verified; GPGA2.49 andRNA-Sieve3.46. Caption and one Results sentence added. Slurm4642/source4d03af7 exit0;34pages/146artifactSHAs/12PDFlinks; page6 reinspected and other33renders identical. FinalPDF/source/build/review adopted; Nature114files preserved.
 
 COMPLETE 2026-12-14T02:22:11.635071+08:00 ICLR appendix-reference style: all inline appendix pointers display number only (Appendix B, Appendix J.1), with no title/colon/parentheses and all direct links preserved. Slurm4639/source4c98729 exit0;34pages/146artifactSHAs/12PDFGoTo targets/all-pagevisualreview PASS. Updated PDF/source and BUILD/REVIEW installed; previous figure crops and Nature preserved. No remaining tasks or transfers.
@@ -11,6 +13,8 @@ COMPLETE 2026-12-14 ICLR-only nine-item editorial revision: final draft34pages, 
 COMPLETE Nature Communications article15pages plus standalone supplement23pages from the earlier full manuscript task, retained unchanged during the ICLR revision. Latest ICLR status and verification are recorded above; authorship/funding/declarations remain explicit author fields.
 
 # Current plan
+
+ICLR efficiency appendix plan: move the existing block to sections/efficiency.tex under Appendix I; organize protocol/full measurements and earlier ledger, remove the redundant self-reference; update structural checks/figure counts/content map; source checks then published Slurm compile, SHA SFTP and complete visual review. No new timing experiments or numerical changes; Nature preserved.
 
 ICLR main-table average plan: COMPLETE. Avg/ranking formatting and concise context verified, all numeric/source/PDF/link/visual checks passed, artifacts adopted. No remaining average-table tasks/jobs/transfers; preserve independent experiments and proxy.
 
@@ -1198,3 +1202,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T02:26:14.021591+08:00 ICLR main-table average started: user requests Avg. over the three datasets, bold best and underline second-best, brief context explanation. Original scores and DSSC single-initialization selection remain fixed.
 
 - 2026-12-14T02:38:27.794861+08:00 ICLR main-table average COMPLETE: Avg. added with best/second markers across all4columns, caption and briefResults explanation. Slurm4642/source4d03af7 terminal0;34page PDF adopted,146artifactSHAs checked; page6 visually inspected and other33page renders byte-identical. All33scores,11means,4rankpairs,42citations,12PDFGoTo links, original figure crops andNature114hashes pass. FinalPDF SHA821ed99960758f17ffb5a6c2ea1547b17b910ff1fe0e19a41691c97847880c40. No own activejob/transfer.
+
+- 2026-12-14T02:41:31.982566+08:00 ICLR efficiency appendix move started: user asks moving both subsection and image to appendix. Next preserve the full block and place it alongside the existing computational-cost records.

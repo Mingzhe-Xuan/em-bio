@@ -1319,3 +1319,5 @@
 - 2026-12-14T02:29:20.765715+08:00 ICLR main-table average implemented:5-column table,11means,4best+4second markers; concise caption and one results sentence added. Source/data validation passes; original33scores and DSSC draw unchanged.
 
 - 2026-12-14T02:38:27.794861+08:00 ICLR main-table average delivered: five-column Table1 with arithmeticAvg, first-place bold and second-place underlines in eachcolumn; concise caption explains before-rounding mean and ranking, Results gives GPGA2.49 versusRNA-Sieve3.46. Final34page PDF/source/BUILD/REVIEW adopted fromSlurm4642; allnumeric and visual checks pass. Onlypage6render changed; scientificinput scores/Nature/earlierfigurecrops/appendixformat preserved.
+
+- 2026-12-14T02:43:11.648894+08:00 ICLR efficiency appendix source complete: sections/efficiency.tex now included in Appendix I, followed by protocol/full measurements and the earlier resource ledger. Results timing block removed, short Setups pointer added; no numerical or caption changes. Source checks pass.

@@ -62,6 +62,11 @@ def check_sources(folder, figures_required=True):
     assert 'Baron' in ablation and not re.search(r'GSE220605|Kang',ablation)
     assert 'sample standard deviation' in ablation and 'median' not in ablation
     assert '\\label{fig:state}' not in main and '\\label{fig:state}' in appendix
+    assert '\\label{fig:efficiency}' not in main and appendix.count('\\label{fig:efficiency}')==1
+    assert '\\subsection{Computation Depends on the Query Workload}' not in main
+    assert '\\subsection{Computation Depends on the Query Workload}' in appendix
+    assert main.count('\\begin{figure}')==5 and text.count('\\begin{figure}')==22
+    assert '\\appref{app:cost}' in main
     assert '\\includegraphics[width=\\linewidth]{learning-additional.pdf}' in appendix
     islet=(folder/'sections/applications.tex').read_text().split('\\subsection{Islet',1)[1].split('\\subsection{Blood',1)[0]
     islet+=appendix.split('\\subsection{Islet',1)[1].split('\\subsection{Blood',1)[0]
@@ -74,7 +79,7 @@ def check_sources(folder, figures_required=True):
         with zipfile.ZipFile(folder/'source-data.zip') as archive:
             records=list(csv.DictReader(io.StringIO(archive.read('main-results.tsv').decode()),delimiter='\t'))
         check_main_comparison(folder,records)
-    functional=results.split('\\subsection{Programs',1)[1].split('\\subsection{Computation',1)[0]
+    functional=results.split('\\subsection{Programs',1)[1]
     assert '(b) Recurrence' in functional and '(c)' not in functional
     assert 'Fourteen cases' in functional and 'four Baron cases' in functional
     conclusion=(folder/'sections/discussion.tex').read_text().strip()

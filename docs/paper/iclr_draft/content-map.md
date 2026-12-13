@@ -9,7 +9,7 @@
 | Additional ablations | Appendix D | learning-additional.pdf; five-seed mean and sample SD |
 | Measured-state challenge | Appendix E; sections/state-results.tex | state.pdf; state-donors.pdf; complete area table |
 | Program organization | sections/results.tex | function.pdf, allocation and recurrence panels |
-| Matched timing | sections/results.tex; Appendix I | efficiency.pdf; full timing tables |
+| Matched timing | Appendix I; sections/efficiency.tex | efficiency.pdf; full timing tables and earlier resource ledger |
 | GPGA islet application | sections/applications.tex; Appendix J.1 | applications.pdf; tables/islet.tex |
 | Blood application | sections/applications.tex; Appendix J.2 | applications.pdf; blood tables and paired bootstrap |
 | Conclusion | sections/discussion.tex | one paragraph |
