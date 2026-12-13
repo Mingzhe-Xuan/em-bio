@@ -21,7 +21,7 @@ def main():
     import numpy as np
     from emfm.evaluation.external_baselines.io import validated_bundle,validated_method_run
     from emfm.evaluation.paired_analysis.io import canonical_folds,original_main,external_predictions,aligned_prediction
-    from emfm.evaluation.dssc_completion.display import absolute_errors
+    from emfm.evaluation.dssc_completion.display import absolute_errors,canonical_sample_ids
     from emfm.evaluation.paired_analysis.study import write_rows
     if digest(a.plan)!=a.plan_sha256:raise ValueError('Exact display source plan required')
     plan=json.loads(a.plan.read_text());root=Path(plan['root'])
@@ -73,7 +73,8 @@ def main():
                 path=Path(record['source']);field=record['field'];idkey='cell_ids'
                 if path.stat().st_size!=record['size'] or digest(path)!=record['sha256']:raise ValueError('Frozen technical prediction changed')
             with np.load(path,allow_pickle=False) as z:
-                r={'sample_ids':z[idkey].astype(str),'truth':f['truth'] if idkey=='sample_ids' else z['nominal_fractions'], 'prediction':z[field]}
+                ids=canonical_sample_ids(z[idkey],f['ids'],key[0],key[1])
+                r={'sample_ids':ids,'truth':f['truth'] if idkey=='sample_ids' else z['nominal_fractions'], 'prediction':z[field]}
                 q=aligned_prediction(r,f)
             predictions[method][key]={'qualified':True,'prediction':q}
     expected={r[1]:dict(zip([d.lower() for d in evidence['datasets']],r[2])) for r in evidence['main']}

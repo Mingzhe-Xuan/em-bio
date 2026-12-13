@@ -1,9 +1,17 @@
 import unittest
 import numpy as np
-from emfm.evaluation.dssc_completion.display import absolute_errors
+from emfm.evaluation.dssc_completion.display import absolute_errors,canonical_sample_ids
 
 
 class AbsoluteDisplayTests(unittest.TestCase):
+    def test_exact_platform_namespace_preserves_identity_and_order(self):
+        self.assertEqual(canonical_sample_ids(['celseq2:K2','celseq2:K1'],['K1','K2'],'cellbench','celseq2_heldpg_15p0'),['K2','K1'])
+        self.assertEqual(canonical_sample_ids(['K2','K1'],['K1','K2'],'cellbench','celseq2_heldpg_15p0'),['K2','K1'])
+
+    def test_wrong_platform_or_missing_or_duplicate_id_rejected(self):
+        for ids in [['sortseq:K1','sortseq:K2'],['celseq2:K1'],['celseq2:K1','celseq2:K1']]:
+            with self.assertRaises(ValueError):canonical_sample_ids(ids,['K1','K2'],'cellbench','celseq2_heldpg_15p0')
+
     def setUp(self):
         self.c = {('x','a'): {'item': {'components':['A','B']}, 'truth':np.array([[1.,0.],[0.,1.]]),
                    'ids':['q1','q2'], 'units':['d1','d1'], 'weights':np.array([.75,.25])}}

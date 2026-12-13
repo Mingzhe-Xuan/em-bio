@@ -2,6 +2,19 @@
 import numpy as np
 
 
+def canonical_sample_ids(ids, original, dataset, fold):
+    ids=[str(s) for s in ids]
+    if len(ids)!=len(set(ids)) or len(original)!=len(set(original)):
+        raise ValueError('Unique original and saved sample IDs required')
+    if set(ids)==set(original):return ids
+    if dataset=='cellbench':
+        prefix=fold.split('_heldpg_')[0]+':'
+        if all(s.startswith(prefix) for s in ids):
+            plain=[s[len(prefix):] for s in ids]
+            if set(plain)==set(original) and len(plain)==len(set(plain)):return plain
+    raise ValueError('Saved sample namespace is not the original complete query set')
+
+
 def absolute_errors(canonical, predictions, expected_rmse, tolerance=5.1e-7):
     if set(predictions) != set(canonical):
         raise ValueError('All original folds, including failures, are required')
