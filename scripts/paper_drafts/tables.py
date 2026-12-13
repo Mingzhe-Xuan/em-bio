@@ -109,7 +109,13 @@ def write(data,folder,source):
             s+='\nThe recorded cold stage includes the original pipeline work assigned to that method. Warm timings retain the original query stage and repetition counts. Encoder variants can share a cold feature extraction stage, and their full cost is preserved in the ledger rather than summed as independent runs. Full ranges, GPU memory fields and throughput are supplied in the numerical source data.\n'
     put('cost-original',s)
     # Primary application endpoints for every originally eligible method.
-    primary=rows(data,'application-primary-endpoints');s=''
+    primary=[]
+    for scope,n in [('blood-full',156),('pancreas-core',77),('pancreas-full',77)]:
+        for record in json.loads((data/('applications-DSSC-'+scope+'.json')).read_text()):
+            if record['panel']!=1000 or record['n']!=n:continue
+            row={k:json.dumps(v) if isinstance(v,dict) else v for k,v in record.items()}
+            row['scope']=scope;primary.append(row)
+    s=''
     for scope in ['pancreas-core','pancreas-full']:
         rr=[r for r in primary if r['scope']==scope]
         # Source exports use islet-* in some schema versions; select by scope suffix.
@@ -120,7 +126,7 @@ def write(data,folder,source):
             body.append([esc(r['method']),str(r['n']),fmt(stat.get('r'),3),pval(stat.get('p')),fmt(adj.get('r'),3),str(r['eligible'])])
         s+=table(scope.replace('-',' ')+' primary panel: 1,000 genes. Correlations compare beta RNA contribution with HbA1c; adjustment uses age, BMI and sex. Eligibility and missing estimates are retained.','tab:'+scope,['Method','n',r'$\rho$','p',r'Adjusted $\rho$','Eligible'],body)
         s+='\nThe phenotype is withheld from expression fitting. The full reference expands the represented types and can change the inferred contribution of the core types. Both reference scopes are retained on the same phenotyped donors, making this a reference-design sensitivity rather than a new cohort validation.\n'
-    rr=[r for r in primary if r['scope']=='blood-full' and r.get('endpoint')];body=[]
+    rr=[r for r in primary if r['scope']=='blood-full' and r.get('endpoint') and r.get('OOF_flow_age')];body=[]
     for r in rr:
         stat=json.loads(r['OOF_flow_age']);con=json.loads(r['independent_flow_concordance']);body.append([esc(r['method']),r['endpoint'].replace('T cells CD8','CD8 T').replace('T cells','Total T').replace('NK cells','NK'),fmt(stat['r'],3),pval(stat.get('q_three_primary_endpoints')),fmt(con['r'],3)])
     for start in range(0,len(body),9):

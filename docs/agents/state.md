@@ -1146,3 +1146,5 @@ ACTIVE complete, publication-style English ICLR and Nature Communications drafts
 - 2026-12-13T20:51:33+08:00 BLOCKED at remote source publication: automaticapproval twice rejected push of69c7fcc to establishedoriginMingzhe-Xuan/em-bio, requesting explicit trusteduserpermission for this manuscript content/destination. Async question pending; no push workaround or remote source upload attempted. Continue local text/table-format checks. Slurm build awaits authorized source synchronization.
 
 - 2026-12-13T20:54:49+08:00 UNBLOCKED user explicitlyauthorizes push of manuscript source/scripts to https://github.com/Mingzhe-Xuan/em-bio and continuing Slurm compilation. Proceed same repository; generated artwork/data/results remain ignored.
+
+- 2026-12-13T21:00:17+08:00 TRANSITION4576 retainedexit1diagnostic; noestimator rerun. OriginalJSON-onlyclinical formatting fix andexplicitNCMethods pass localchecks. Submitfreshimmutablev2; reusehealthy36248proxy, neverrestart.

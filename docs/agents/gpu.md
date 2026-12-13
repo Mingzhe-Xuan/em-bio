@@ -4984,3 +4984,7 @@
 - 2026-12-13T12:25:53.2671711+00:00 BEFORE new full manuscript work holder: previous holder closed and1080releaseverified; no other dedicatedGuqq2holder now. Start one hidden knownworking reverseSOCKS configuration, ordinary ClearAllForwardings and endtoend200/pull gate beforetask. Authorized scope: Slurm publication rendering from sealed4575data and compilation of new ICLR/NC drafts; no fitting/scoring or data changes. This new holder belongs solely to full manuscript presentation revision and will be retired at completion.
 
 - 2026-12-13T12:26:57.984727+00:00 BEFORE Full ICLR/NC manuscript preflight: Slurm environment and immutable figure package existence; no experiments: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T12:56:02.011575+00:00 BEFORE Complete ICLR and NC manuscripts submit v1: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T12:58:18.575297+00:00 BEFORE Complete ICLR and NC manuscripts observe v1: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
