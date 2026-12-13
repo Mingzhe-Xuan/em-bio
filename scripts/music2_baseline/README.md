@@ -10,3 +10,20 @@ Unmodified native cell fractions, removed genes, convergence reports and warning
 are preserved, alongside the separately labeled source-yield RNA conversion.
 The same-column singleton workaround applies only to MuSiC's matrix interface,
 never to MuSiC2's cohort/resampling data. See the [module](../../src/emfm/evaluation/music2_baseline/README.md).
+
+`install.py` compiles the fixed nnls1.6 tarball into a separate task R library
+under Slurm. `run.py --kind toy` checks both native kernels before real data;
+`--kind main --dataset kang|baron` evaluates MuSiC on all original biological
+folds. `--kind state` evaluates the unchanged 25-query measured-state set for
+one whole-donor exclusion and one of three fixed seeds.
+
+The `native-cohort` setting uses the original five zero-strength controls and
+twenty positive-strength queries as two groups. Positive strengths form a
+heterogeneous treated group, rather than one homogeneous response magnitude.
+The `reference-auxiliary` setting also adds seven measured training-donor pools
+per condition, excluding the query donor. Only auxiliary pool library totals
+are normalized to the original query median; original query counts stay exact.
+This setting uses additional training stimulated-expression information and is
+reported separately. Technical references are not relabeled as biological
+single-cell donors. Clinical HbA1c-derived groups are not used to claim a
+phenotype-blind HbA1c association.

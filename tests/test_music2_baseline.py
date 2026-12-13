@@ -3,6 +3,8 @@ from pathlib import Path
 import numpy as np
 from emfm.evaluation.music2_baseline.contracts import validate_reference,state_roles,source_rna_readout,ordered_predictions
 from emfm.evaluation.music2_baseline.native import verify_author
+from emfm.evaluation.music2_baseline.study import actual_auxiliary
+from scipy import sparse
 
 class Music2Contracts(unittest.TestCase):
     def test_actual_donors_and_whole_exclusion(self):
@@ -33,5 +35,13 @@ class Music2Contracts(unittest.TestCase):
             verify_author(root,plan)
             (root/'R/test.R').write_bytes(b'patched!!')
             with self.assertRaises(ValueError):verify_author(root,plan)
+    def test_actual_auxiliary_pools_no_new_query(self):
+        x=sparse.csr_matrix([[2,1],[1,2],[3,1],[1,3]])
+        y,ids,roles,totals=actual_auxiliary(x,[0,0,1,1],['a','b','a','b'],{'a':[2,3],'b':[4,1]},['a','b'],100)
+        self.assertEqual(y.shape,(4,2));self.assertEqual(roles,['control','control','case','case'])
+        np.testing.assert_allclose(y.sum(1),100)
+        np.testing.assert_allclose(y[0],[500/7,200/7])
+        self.assertEqual(totals,[7.,7.,5.,5.])
+        with self.assertRaises(ValueError):actual_auxiliary(x,[0,0,1,1],['a','b','a','b'],{'a':[2,3]},['a','b'],100)
 
 if __name__=='__main__':unittest.main()

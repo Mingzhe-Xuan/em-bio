@@ -30,7 +30,8 @@ def infer(source,types,donors,queries,ids,roles,n_types,*,author,rscript,r_libra
     if mode=='music2' and (set(roles)!=set(['control','case']) or min(list(roles).count(r) for r in ['control','case'])<4):
         raise ValueError('Actual two-condition cohorts with resampling support required')
     out=Path(output);out.mkdir(parents=True,exist_ok=False)
-    mmwrite(out/'reference.mtx',source.T.tocoo())
+    from threadpoolctl import threadpool_limits
+    with threadpool_limits(limits=1):mmwrite(out/'reference.mtx',source.T.tocoo())
     np.savetxt(out/'queries.tsv',queries,delimiter='\t')
     np.savetxt(out/'types.tsv',np.asarray(types,int),fmt='%d')
     np.savetxt(out/'donors.tsv',np.asarray(donors,str),fmt='%s')
