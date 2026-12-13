@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "major_plan": "configs/dssc-major-v1.json",
+  "datasets": {
+    "kang": {"donors": ["101", "1015", "1016", "1039", "107", "1244", "1256", "1488"], "conditions": ["ctrl", "stim"]},
+    "baron": {"donors": ["human1", "human2", "human3", "human4"], "conditions": ["unpaired_baseline"]}
+  },
+  "primary_selector": "paper-pcc",
+  "search_mode": "certified-pcc",
+  "search_contract": "Exact source-PCC upper-bound certificate, unchanged full-grid fallback and first-maximum selection",
+  "initializations": [0, 1, 2],
+  "minimum_source_donors": 2,
+  "source_policy": "Remove all actual cells of the omitted donor; keep original panel and query, rebuild reference-derived anchors/markers/native source-only search",
+  "estimands": ["fixed-query", "changing-cohort"],
+  "failed_fits_retained": true,
+  "paper_updated": false
+}
