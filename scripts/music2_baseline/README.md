@@ -27,3 +27,9 @@ This setting uses additional training stimulated-expression information and is
 reported separately. Technical references are not relabeled as biological
 single-cell donors. Clinical HbA1c-derived groups are not used to claim a
 phenotype-blind HbA1c association.
+
+`collect.py` validates the exact submitted roster and successful producer
+receipts/artifact seals, retains every donor/seed/mode, replays the original
+state metric definitions, and reports native convergence separately from finite
+budget outputs. A missing donor invalidates that setting's aggregate; incomplete
+seed sets never acquire a mean or standard deviation from successful subsets.
