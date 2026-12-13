@@ -39,3 +39,8 @@ the same measured reference matrix. The author inference functions, defaults,
 counts and random seeds stay fixed. A Slurm diagnostic checks exact count and
 native basis-array equality plus full MuSiC prediction agreement before this
 representation is used. The original triplet path remains available.
+
+`--dense-reference` is another explicit representation option for these small
+selected-gene reference matrices. It is mutually exclusive with compressed
+storage and must pass the same exact-count/native-basis/prediction checks.
+Representation is an implementation choice, never selected by test error.

@@ -7,6 +7,7 @@ library(SingleCellExperiment);library(nnls);library(jsonlite)
 for(name in c("analysis.R","construct.R","utils.R","music2.R")) source(file.path(author,"R",name))
 reference <- Matrix::readMM(file.path(folder,"reference.mtx"))
 if(Sys.getenv("EMFM_MUSIC2_COMPRESSED_REFERENCE")=="1")reference <- as(reference,"CsparseMatrix")
+if(Sys.getenv("EMFM_MUSIC2_DENSE_REFERENCE")=="1")reference <- as.matrix(reference)
 bulk <- t(as.matrix(read.table(file.path(folder,"queries.tsv"),sep="\t",header=FALSE)))
 types <- scan(file.path(folder,"types.tsv"),quiet=TRUE)+1
 donors <- scan(file.path(folder,"donors.tsv"),what="",quiet=TRUE)
