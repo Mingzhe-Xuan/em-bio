@@ -24,3 +24,12 @@ learning/state/cost/reference tables, complete three-database enrichment, and
 standalone PDF/SVG figure drafts. No estimator is fitted. `figures.py` renders
 only these exported tables. Main DSSC results average all three initializations;
 paired type/scatter diagnostics explicitly retain initialization zero.
+
+`replot.py` validates a complete adopted display parent and redraws from exact
+copies of its data files. It does not score predictions or fit estimators.
+Independent categorical summaries use bars: source NLL and grouping errors
+start at zero, efficiency uses grouped bars on an explicitly labeled log-time
+axis with recorded SD, and omitted-reference identities use grouped bars.
+The random grouping bar is the five-seed median with every seed and its min-max
+range shown. Ordered state/capacity curves, enrichment matrices and literal
+truth/prediction scatter plots retain their original graphical roles.

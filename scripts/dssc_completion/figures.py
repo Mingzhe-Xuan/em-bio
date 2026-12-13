@@ -22,6 +22,9 @@ def render(output):
     def read(name):
         with (data/(name+'.tsv')).open() as f:return list(csv.DictReader(f,delimiter='\t'))
     def label(s):return labels.get(s,s)
+    palette={'shared_count4':'#007f86','emixed-rna':'#d58c35',
+             'blend-default-full-rna':'#6d65a8','blend-emmap-full-rna':'#a39bc9',
+             'DSSC-paper-pcc':'#c55e35'}
     figures=[]
     def save(fig,name):
         fig.tight_layout();fig.savefig(figdir/(name+'.pdf'),bbox_inches='tight')
@@ -31,17 +34,26 @@ def render(output):
     fig,axes=plt.subplots(3,3,figsize=(12,9))
     for ax,d in zip(axes[0,:2],['kang','baron']):
         rows=[r for r in source if r['dataset']==d]
-        ax.plot(range(len(rows)),[float(r['NLL_per_RNA']) for r in rows],'o',color='#007f86')
+        bars=ax.bar(range(len(rows)),[float(r['NLL_per_RNA']) for r in rows],width=.65,
+                    color=['#007f86',*['#c7d3d3']*(len(rows)-1)])
+        ax.bar_label(bars,fmt='%.6f',padding=3,fontsize=6.5)
+        ax.set_ylim(0,max(float(r['NLL_per_RNA']) for r in rows)*1.15)
         ax.set_xticks(range(len(rows)),[r['grouping'] for r in rows],rotation=28,ha='right')
         ax.set(title=d+' / held-out sources',ylabel='NLL per RNA (absolute)')
-    axes[0,2].axis('off');axes[0,2].text(0,1,'Reference source halves are exchanged.\n\nRandom dots are five algorithm seeds.\n\nM4 is the common primary setting.',va='top',wrap=True)
+    axes[0,2].axis('off');axes[0,2].text(0,1,'Reference source halves are exchanged.\n\nRandom bar: median of five seeds.\nDots: all five seeds; whisker: min-max.\n\nM4 is the common primary setting.\nAbsolute NLL and RMSE; no normalization.',va='top',wrap=True)
     main=read('main-results')
     for j,d in enumerate(['gse220605','baron','kang']):
         ax=axes[1,j];vals=[float(next(r['RMSE_x100'] for r in main if r['method']=='GPGA' and r['dataset']==d))]
         vals += [float(next(r['RMSE_x100'] for r in groups if r['dataset']==d and r['grouping']==g)) for g in ['common-log','type-log']]
-        ax.scatter([0,1,2],vals,color='#007f86')
         rr=[r for r in random if r['dataset']==d and r['M']==4 and r['method']=='random' and not r['anchor']]
-        ax.scatter([3]*len(rr),[r['RMSE']*100 for r in rr],color='#a06b35',alpha=.7)
+        if len(rr)!=5 or any(r['RMSE'] is None for r in rr):raise ValueError('All five original random seed scores required')
+        seed_values=np.asarray([r['RMSE']*100 for r in rr]);median=float(np.median(seed_values))
+        bars=ax.bar(range(4),[*vals,median],width=.65,color=['#007f86','#c7d3d3','#c7d3d3','#d8b48b'])
+        ax.bar_label(bars,labels=[*[f'{v:.2f}' for v in vals],''],padding=4,fontsize=7)
+        ax.annotate(f'{median:.2f}',(3,seed_values.max()),xytext=(0,6),textcoords='offset points',ha='center',fontsize=7)
+        ax.errorbar(3,median,yerr=[[median-seed_values.min()],[seed_values.max()-median]],fmt='none',color='#825b31',capsize=3,lw=1)
+        ax.scatter(3+np.linspace(-.12,.12,len(rr)),seed_values,color='#825b31',s=16,zorder=3)
+        ax.set_ylim(0,max([*vals,*seed_values])*1.18)
         ax.set_xticks(range(4),['Count','Common log','Type log','Random'],rotation=28,ha='right')
         ax.set(title=d+' / grouping',ylabel='RMSE x 100')
         ax=axes[2,j];rows=[r for r in capacity if r['dataset']==d]
@@ -87,12 +99,14 @@ def render(output):
     save(fig,'functional-organization')
     rows=read('efficiency-matched-DSSC');fig,axes=plt.subplots(1,2,figsize=(10,4))
     for j,d in enumerate(['gse220605','baron','kang']):
-        for method,offset,color in [('GPGA',-.12,'#007f86'),('DSSC',.12,'#c55e35')]:
+        for method,offset,color in [('GPGA',-.18,'#007f86'),('DSSC',.18,'#c55e35')]:
             r=next(r for r in rows if r['dataset']==d and r['method']==method)
             for ax,mean,sd in zip(axes,['cold_mean_seconds','conditional_query_mean_seconds'],['cold_sd_seconds','conditional_query_sd_seconds']):
-                ax.errorbar(j+offset,float(r[mean]),yerr=float(r[sd]),fmt='o',color=color,label=method if j==0 else None,capsize=2)
+                bars=ax.bar(j+offset,float(r[mean]),width=.32,yerr=float(r[sd]),color=color,
+                            label=method if j==0 else None,capsize=2,log=True,error_kw={'lw':.8})
+                ax.bar_label(bars,fmt='%.3f',padding=4,fontsize=7)
     for ax,title in zip(axes,['Cold complete pipeline: 3 fresh processes','Conditional whole-batch refit: 5 repetitions']):
-        ax.set(yscale='log',ylabel='Time (s)',title=title,xticks=range(3),xticklabels=['GSE220605','Baron','Kang']);ax.legend()
+        ax.set(yscale='log',ylabel='Time (s; log scale)',title=title,xticks=range(3),xticklabels=['GSE220605','Baron','Kang']);ax.legend();ax.margins(y=.2)
     fig.suptitle('Same exclusive 12 CPU / 48 GiB allocation; original pipeline panels and batches',fontsize=9);save(fig,'matched-efficiency')
     rows=read('per-type-errors');methods=list(dict.fromkeys(r['method'] for r in rows))
     fig,axes=plt.subplots(4,1,figsize=(12,12))
@@ -114,10 +128,13 @@ def render(output):
     for j,d in enumerate(['kang','baron']):
         for i,scope in enumerate(['fixed_original_queries','whole_cohort_deletion']):
             ax=axes[i,j];rr=[r for r in rows if r['dataset']==d and r['scope']==scope];donors=list(dict.fromkeys(r['omitted'] for r in rr))
-            for m in dict.fromkeys(r['method'] for r in rr):
+            comparison=list(dict.fromkeys(r['method'] for r in rr));width=.8/len(comparison)
+            for index,m in enumerate(comparison):
                 rs=[r for r in rr if r['method']==m]
-                ax.plot([donors.index(r['omitted']) for r in rs],[float(r['RMSE'])*100 for r in rs],'o-',label=label(m),ms=3,lw=.8)
+                positions=np.asarray([donors.index(r['omitted']) for r in rs],float)+(index-(len(comparison)-1)/2)*width
+                ax.bar(positions,[float(r['RMSE'])*100 for r in rs],width=width*.9,label=label(m),color=palette[m])
             ax.set(title=d+' / '+scope,ylabel='RMSE x 100',xticks=range(len(donors)),xticklabels=donors,xlabel='Omitted reference donor')
+            ax.set_ylim(bottom=0)
             if i==0 and j==1:ax.legend(fontsize=7,bbox_to_anchor=(1,.5),loc='center left')
     save(fig,'appendix-reference-deletion')
     with PdfPages(output/'figure-gallery.pdf') as pdf:
