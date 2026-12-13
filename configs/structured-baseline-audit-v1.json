@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-13T02:23:22.553052+00:00",
+  "scope": "Pinned author files for a source-level applicability audit; not an enabled baseline provider or a benchmark result",
+  "methods": {
+    "dssc": {
+      "repository": "JGuan-lab/DSSC",
+      "revision": "d34e1a2972c3911cc9860798fffca9b0e5be1788",
+      "commit_url": "https://github.com/JGuan-lab/DSSC/commit/d34e1a2972c3911cc9860798fffca9b0e5be1788",
+      "files": [
+        {
+          "path": "README.md",
+          "size": 4264,
+          "git_blob_sha1": "4175b5aa84042216e8a2c3c51dac5a29478d9ebe",
+          "sha256": "b7528ea0dca2cef958b70f41eacd7d08138a8dc577884891a614dd75aa50e454",
+          "source_url": "https://raw.githubusercontent.com/JGuan-lab/DSSC/d34e1a2972c3911cc9860798fffca9b0e5be1788/README.md"
+        },
+        {
+          "path": "code/DSSC.R",
+          "size": 7242,
+          "git_blob_sha1": "716b9c5f04529fbf658392424ff3f26bd7989d5b",
+          "sha256": "91e855657082968921a5895ce0f859f790e5a88ce5341535a3159666d6bc0285",
+          "source_url": "https://raw.githubusercontent.com/JGuan-lab/DSSC/d34e1a2972c3911cc9860798fffca9b0e5be1788/code/DSSC.R"
+        },
+        {
+          "path": "code/data_preparation.R",
+          "size": 22715,
+          "git_blob_sha1": "3ef753a0178ad1a35b9ea33111a62ddb9eaa736c",
+          "sha256": "6c16b282dab6ad535fdf457072f6a5ce25f062f1a622a7c77c675ccb4c08d2d0",
+          "source_url": "https://raw.githubusercontent.com/JGuan-lab/DSSC/d34e1a2972c3911cc9860798fffca9b0e5be1788/code/data_preparation.R"
+        },
+        {
+          "path": "code/example.R",
+          "size": 3355,
+          "git_blob_sha1": "775c08bd1f7ea13ed3a33cb1324687970de6d731",
+          "sha256": "12adda724596b25bd0773e87d1465513e722b6df95ac6fc41f18500741ccc52f",
+          "source_url": "https://raw.githubusercontent.com/JGuan-lab/DSSC/d34e1a2972c3911cc9860798fffca9b0e5be1788/code/example.R"
+        },
+        {
+          "path": "code/function_help.R",
+          "size": 46668,
+          "git_blob_sha1": "ccfa6caae6a5d90d7cd30de5ddd899cb25638005",
+          "sha256": "f6af97585ed3291d62d2008e60d5bce34aec1056a689746a429ab8d7c5e2b9fa",
+          "source_url": "https://raw.githubusercontent.com/JGuan-lab/DSSC/d34e1a2972c3911cc9860798fffca9b0e5be1788/code/function_help.R"
+        },
+        {
+          "path": "code/test.R",
+          "size": 42579,
+          "git_blob_sha1": "39854252733ae58263d8642f405402b3484e0534",
+          "sha256": "58d95cbffb0491c4f72a9fcb6e9b5e3cb0bcf1b4008e4ac371dc9ce15c648b60",
+          "source_url": "https://raw.githubusercontent.com/JGuan-lab/DSSC/d34e1a2972c3911cc9860798fffca9b0e5be1788/code/test.R"
+        }
+      ],
+      "paper_doi": "10.1186/s12864-024-10728-x"
+    },
+    "cscd": {
+      "repository": "empiricalbayes/CSCDRNA",
+      "revision": "0d952d128e0fa20bd7244ba44a7fc401b392c265",
+      "commit_url": "https://github.com/empiricalbayes/CSCDRNA/commit/0d952d128e0fa20bd7244ba44a7fc401b392c265",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 940,
+          "git_blob_sha1": "757f8fcb00f404c4e7f63abb69bf4abd89dab78e",
+          "sha256": "84852a8d024602b5a99212b12673cbeab825d53547248b0f59c8caf94e8a9ba0",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/DESCRIPTION"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 158,
+          "git_blob_sha1": "8e9ab17eaf08ab7dd5eb8690261e9c065063b72a",
+          "sha256": "d4fb5f3f8cc8be98def7f3e33a7163d81728409f39e617d7aa68ae913a70c8b5",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/NAMESPACE"
+        },
+        {
+          "path": "R/CSCD.R",
+          "size": 17102,
+          "git_blob_sha1": "c8841184d929212790c916c42815dbb9d38b9bbc",
+          "sha256": "b3e6beb8fb28f405c4025981781ab270b116098c9025ed56318758e4ae7c3ca4",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/R/CSCD.R"
+        },
+        {
+          "path": "R/example_data.R",
+          "size": 2538,
+          "git_blob_sha1": "833a9885672c91108badd1b6831d2205fa23cbd0",
+          "sha256": "3b22371ba99a04928466e4d4c0fe6aa21f77d333cc857c05cbb23f91f5abad0a",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/R/example_data.R"
+        },
+        {
+          "path": "README.md",
+          "size": 2715,
+          "git_blob_sha1": "0229a3ba34891aa76e017db7e55ab94bd6246c76",
+          "sha256": "f699c34910b909b87b2566167c4f0bbb4061517ca1cfc9bd9a01582e39455b35",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/README.md"
+        },
+        {
+          "path": "data-raw/DATASET.R",
+          "size": 634,
+          "git_blob_sha1": "f70106859bc04d9d1181e6dff971cd18a4a30a39",
+          "sha256": "eb1de8753e1d5fd4e9dac81aabdd2fffd2a221207b1daf2d1008685e4bf8d648",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/data-raw/DATASET.R"
+        },
+        {
+          "path": "man/CSCD.Rd",
+          "size": 3329,
+          "git_blob_sha1": "30b36238b8159e8c12c1b2430767ca3d79de166a",
+          "sha256": "5f53e7d454821e038a5bf151c144542f017536f968e005d4872f39d3396fa2d1",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/man/CSCD.Rd"
+        },
+        {
+          "path": "man/example_data.Rd",
+          "size": 2599,
+          "git_blob_sha1": "a3d5551db714cac566d01cf67c60de016e905485",
+          "sha256": "fd592e74ab5ec39b7f64d39596589b08e4c7808d11c1d2ce48178b2a1ba6e0fe",
+          "source_url": "https://raw.githubusercontent.com/empiricalbayes/CSCDRNA/0d952d128e0fa20bd7244ba44a7fc401b392c265/man/example_data.Rd"
+        }
+      ],
+      "paper_doi": "10.1093/bioadv/vbac049"
+    },
+    "linseed": {
+      "repository": "ctlab/LinSeed",
+      "revision": "2435a8ceeec90ae7c26e8633a498fd60ace5ff65",
+      "commit_url": "https://github.com/ctlab/LinSeed/commit/2435a8ceeec90ae7c26e8633a498fd60ace5ff65",
+      "files": [
+        {
+          "path": "DESCRIPTION",
+          "size": 995,
+          "git_blob_sha1": "ce6ed528e8dcb40425b3cea910847172f636da79",
+          "sha256": "3c7a503d0d7f7012f7bdea89d39a07efae701400a76d5cabc3eb12313b0bb884",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/DESCRIPTION"
+        },
+        {
+          "path": "LICENSE",
+          "size": 1098,
+          "git_blob_sha1": "16e4a3e1848b75f8acdbda19b1d81dfa8e41bce7",
+          "sha256": "eb507fe4a7eccc8bf3d28dfe3bccd9fecbfe43664b81094b938fecfeb6e3d25d",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/LICENSE"
+        },
+        {
+          "path": "NAMESPACE",
+          "size": 562,
+          "git_blob_sha1": "6dd9c9a9d70fbbe3d4e822b3a94e21691effe017",
+          "sha256": "3b6504816b8b72e99ddb361def3c4a86a6e83cf40bf5aeb0cf138db424fbb857",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/NAMESPACE"
+        },
+        {
+          "path": "R/RcppExports.R",
+          "size": 427,
+          "git_blob_sha1": "8af673c7933b38e1fa140d9142a7b4ec310e431b",
+          "sha256": "5330c71bea49b9a76033f8976997749fd8a32bf5c81cae411f6035bce11a860c",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/RcppExports.R"
+        },
+        {
+          "path": "R/datasetLiverBrainLung.R",
+          "size": 1586,
+          "git_blob_sha1": "62f1b87c22486b0d7c8a1771271bcc19935ff32f",
+          "sha256": "7e2e1d7a30590825cd8d7d1611cb00d243a6a66d1506a7df466e2ff7b430b271",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/datasetLiverBrainLung.R"
+        },
+        {
+          "path": "R/dsa.R",
+          "size": 1905,
+          "git_blob_sha1": "bceb28f6ca56aed4bfe350ab27e36153563bc857",
+          "sha256": "e7d34100ce285fb8569477bd5f3d5b769a7a2953dbd33aa332d44b46e0541412",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/dsa.R"
+        },
+        {
+          "path": "R/estimateNoise.R",
+          "size": 3201,
+          "git_blob_sha1": "5a3fd48cb99afcad340e366246548c097ad123e6",
+          "sha256": "bbc1b77e305717d8f2f7a61844b22af38f2f315d5701f49eda2b2117be3e53c0",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/estimateNoise.R"
+        },
+        {
+          "path": "R/geneCollapse.R",
+          "size": 1902,
+          "git_blob_sha1": "345b991abb9bdad10f697ae3fd660e1c5e7c1b5e",
+          "sha256": "1800187aedbf88fb6790c1ec52ae23272c303786c8cacf5e0eaf66fc8321b98e",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/geneCollapse.R"
+        },
+        {
+          "path": "R/generateData.R",
+          "size": 4065,
+          "git_blob_sha1": "856bdb75470d70e59230714520f5898bd75b4e38",
+          "sha256": "f5799ec96461a34ac586546d9e1872a1e5ae215161173ce5feee27ddb446a88b",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/generateData.R"
+        },
+        {
+          "path": "R/hinge.R",
+          "size": 200,
+          "git_blob_sha1": "b5aa2705165fdf1a5bb0c587d48ef483bc03a1a5",
+          "sha256": "25f30729efed4ae1ed8d9354890e7603d6bd6e96c6b5549417e4d1405a7ea05d",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/hinge.R"
+        },
+        {
+          "path": "R/hysime.R",
+          "size": 2352,
+          "git_blob_sha1": "4c4285e67b0511e59096257b471a5ab56d05acb9",
+          "sha256": "a2c4c5036e1f6e807354296c3b010959a96c152eb90a05e457513bc8083357ec",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/hysime.R"
+        },
+        {
+          "path": "R/linseedObject.R",
+          "size": 32728,
+          "git_blob_sha1": "695d572d82a362f6d4aba4d8f8788ed73440cc0e",
+          "sha256": "412be18565bd89733150d73f19a019850e9f840d804137bfab5e3f51571d5032",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/linseedObject.R"
+        },
+        {
+          "path": "R/plotProportions.R",
+          "size": 4728,
+          "git_blob_sha1": "c2b2c09f0d2bbebe68da812146db0c14b2337ef0",
+          "sha256": "75be735c966a8ef16c3c74368ff30950a4bbf9d580ce2a6acf7ba5d943c5713f",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/plotProportions.R"
+        },
+        {
+          "path": "R/preprocess.R",
+          "size": 4076,
+          "git_blob_sha1": "efe211145cdd230b2a4ec3d93cdc58d8c0606581",
+          "sha256": "33edbc191cdb3124532b579e6bb8aaf509c9a9d1bed39550d3f9ea2bdea31541",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/preprocess.R"
+        },
+        {
+          "path": "R/projectiveProjection.R",
+          "size": 1540,
+          "git_blob_sha1": "16be1ac03e49b7bce10c97cb3a35645a115e7171",
+          "sha256": "0f6b2ff28837514ee801965d7c50e22745ac6cfa9c165b749e799e60ca2dc143",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/projectiveProjection.R"
+        },
+        {
+          "path": "R/proportionsLiverBrainLung.R",
+          "size": 1736,
+          "git_blob_sha1": "3a8013b2e0bdeefdaa2ee9cc00f6379eb15194ee",
+          "sha256": "f8de86fa03d932425efc9035afb0b0829572123d55605cfaaef090f5992fc459",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/proportionsLiverBrainLung.R"
+        },
+        {
+          "path": "R/sisal.R",
+          "size": 7289,
+          "git_blob_sha1": "602af7dd613deedc9f97db81a1027f66b0164e76",
+          "sha256": "dd5c5e4aa1ebd06557a2994be06d486f64a578816674a57b6aeac2fa1371c47a",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/sisal.R"
+        },
+        {
+          "path": "R/softNeg.R",
+          "size": 254,
+          "git_blob_sha1": "8da5a8f9f9ed88f57ecb1ae0bdc10c010b6a44e8",
+          "sha256": "272363934408ecba755d204692fc68faca6b9f0c60a4d75b845e4b10c71dcbec",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/softNeg.R"
+        },
+        {
+          "path": "R/utils.R",
+          "size": 3139,
+          "git_blob_sha1": "e9405758d4ecbc21caa7e179e978e20dff944c66",
+          "sha256": "4e4898910e12dab09f16931e50d18edd408814dbb2438e985541af84e0562778",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/utils.R"
+        },
+        {
+          "path": "R/vca.R",
+          "size": 2514,
+          "git_blob_sha1": "f7f0836e99f427adfa67d612e7412c4d3abcd9b5",
+          "sha256": "b2e7e7500fb382364914611e7493e8d2bc859b9173594f9b76f0b930a547ef26",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/R/vca.R"
+        },
+        {
+          "path": "Readme.md",
+          "size": 3522,
+          "git_blob_sha1": "f37699a7b82783b4a03cd2d0ff8ccad6c7c9f312",
+          "sha256": "52d262d62c061966dfff5808e1b26b66e1924750ac8d4ca543af4ed87f983e69",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/Readme.md"
+        },
+        {
+          "path": "man/LinseedObject.Rd",
+          "size": 15818,
+          "git_blob_sha1": "01d65fa980e7ffb52be6aa9b66087ed61c17e302",
+          "sha256": "1cc58c15289ac162523e772308223a0a963f71bf9672c9c3802659830469cfb1",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/LinseedObject.Rd"
+        },
+        {
+          "path": "man/collapseGenes.Rd",
+          "size": 495,
+          "git_blob_sha1": "85187800c77a00202b4285ddfe0e95fe91359d0e",
+          "sha256": "8d17f6cd2e5d79e6295f961c03313d235365b4b3a5be80046847521d11e1a116",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/collapseGenes.Rd"
+        },
+        {
+          "path": "man/datasetLiverBrainLung.Rd",
+          "size": 1651,
+          "git_blob_sha1": "6466a0da6850024892428456a9a75592d99b0d7d",
+          "sha256": "95cbf5ad32661ab4ea71513607016a60741859547fc2ec5173e9d8c7833ab401",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/datasetLiverBrainLung.Rd"
+        },
+        {
+          "path": "man/dotPlotPropotions.Rd",
+          "size": 727,
+          "git_blob_sha1": "ca8f1b4979cec4f5c91a10b334caf6515c8e66ef",
+          "sha256": "3f1141b21a3bf8f523389125e55c26c3d3088692ae3719a30d107e7436a2021e",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/dotPlotPropotions.Rd"
+        },
+        {
+          "path": "man/estimateAdditiveNoise.Rd",
+          "size": 888,
+          "git_blob_sha1": "2c8e15c9e1f517730f3b5ac3fd11012ff2efd356",
+          "sha256": "1a0860a28cf4beed11834ab538e481a7f67093779cf4b391ae95eac83a23086d",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/estimateAdditiveNoise.Rd"
+        },
+        {
+          "path": "man/estimateNoise.Rd",
+          "size": 1346,
+          "git_blob_sha1": "862cf9fc975ec0885d1aec3965dcdaaa664ee34c",
+          "sha256": "3299239a13414e9ddc7cf552dd28900afb58773ab6349427170c9265bbeb0774",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/estimateNoise.Rd"
+        },
+        {
+          "path": "man/fastDSA.Rd",
+          "size": 478,
+          "git_blob_sha1": "5371db7e07680de15b541a4d10118ed3062ddb80",
+          "sha256": "1dc706dbbefb34599e20c7974e032d3fa33f4f4f1bb663ae884a20b580ee6322",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/fastDSA.Rd"
+        },
+        {
+          "path": "man/generateMixedData.Rd",
+          "size": 1634,
+          "git_blob_sha1": "ed2764553bc9d554ec0789f345d36569e988ce23",
+          "sha256": "61aebda14a89f6b7cc2257e0a9e5cd39515bcb59470e4776f60f458f78e782e7",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/generateMixedData.Rd"
+        },
+        {
+          "path": "man/getProjectiveProjection.Rd",
+          "size": 454,
+          "git_blob_sha1": "c6f2ca0fff36e3bd26096d9e14bfdc2b62d0881d",
+          "sha256": "cf999773c4c46f20188449914c2b49447b94e9389cda8d224fbab5a239d69918",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/getProjectiveProjection.Rd"
+        },
+        {
+          "path": "man/guessOrder.Rd",
+          "size": 462,
+          "git_blob_sha1": "95f9f8bdfefe19ca8e31feed8df5ca24d270f661",
+          "sha256": "443ece994bb8660cab0309d3be1f39223754a95f38b83f898f233dda1a6a38c8",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/guessOrder.Rd"
+        },
+        {
+          "path": "man/hinge.Rd",
+          "size": 324,
+          "git_blob_sha1": "10e0137d0f033c53c734573b92232ddc02600875",
+          "sha256": "a9d2ee1279468754c372bca9066bc4adf0174196e199f7efdaec94f3c793219a",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/hinge.Rd"
+        },
+        {
+          "path": "man/hysime.Rd",
+          "size": 827,
+          "git_blob_sha1": "5b239f8d3aaeb48967d137410973465c0e18c969",
+          "sha256": "4e2bf6cdee26ba16b422e75f829f4f8c1249f590f679671b758941c426fac400",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/hysime.Rd"
+        },
+        {
+          "path": "man/is_logscale.Rd",
+          "size": 294,
+          "git_blob_sha1": "e6b5980e94f6e08aa595784f66cc8f04ce2c1eb1",
+          "sha256": "552d1e4c2ab004ef934df10a1c571bfbc790eec899d7085862e1f7d215d0ed8f",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/is_logscale.Rd"
+        },
+        {
+          "path": "man/linearizeDataset.Rd",
+          "size": 321,
+          "git_blob_sha1": "0d32df683e30774986a22c67c940f7c6bfb7968b",
+          "sha256": "b005c58c135432f632914982cc24ff62cafbd5f8b80660331ca6c5c3c4102af0",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/linearizeDataset.Rd"
+        },
+        {
+          "path": "man/logDataset.Rd",
+          "size": 288,
+          "git_blob_sha1": "b398e9a0c90ca522c83c33b513cf88a93e4b2201",
+          "sha256": "760bd12207ead5bafccaae5c29355af215508622c1e2507c24e5faa245a7df98",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/logDataset.Rd"
+        },
+        {
+          "path": "man/plotProportions.Rd",
+          "size": 676,
+          "git_blob_sha1": "8a31f7bcd82034f701e23ae50bfd9276961aeb17",
+          "sha256": "c57018df5700de1644a97a34327cd8537744340e6effbe13a85df7455379a52a",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/plotProportions.Rd"
+        },
+        {
+          "path": "man/preprocessDataset.Rd",
+          "size": 1404,
+          "git_blob_sha1": "abc40b13b68e64f4ce612f9a6471482dc9ca609a",
+          "sha256": "a7a65b6eec9c8a15f08cf2d9199c390817410d0013283a4a39170119bf65dc81",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/preprocessDataset.Rd"
+        },
+        {
+          "path": "man/preprocessGSE.Rd",
+          "size": 634,
+          "git_blob_sha1": "8ba420d92c21b199ac32c52479c31273b7bf0e5a",
+          "sha256": "f1c46b8280de7d4e97dfcc255ca1312634c4cbd29676e3b79075acd9a0b67de6",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/preprocessGSE.Rd"
+        },
+        {
+          "path": "man/projectiveProjection.Rd",
+          "size": 471,
+          "git_blob_sha1": "e512ce312e8320a2b47eff71e3dcc8d22fe37c44",
+          "sha256": "e34a3745b9f66315ae798475877f352c88a0b33474e96c09282031985bbf8023",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/projectiveProjection.Rd"
+        },
+        {
+          "path": "man/proportionsLiverBrainLung.Rd",
+          "size": 1800,
+          "git_blob_sha1": "3144184abe54a327bafd596ab40b8ed55d7410e9",
+          "sha256": "f5692635842a5f40ba9fc87e3b748886a14f240b1c0160446fb9c526ba7530f4",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/proportionsLiverBrainLung.Rd"
+        },
+        {
+          "path": "man/pureDsa.Rd",
+          "size": 486,
+          "git_blob_sha1": "86a1c54e64f941d1008150510dda1308e521d62e",
+          "sha256": "c2c9edcd200241eef0107b4c3f0edc0f3108e00a99d5122f7e6acb6152e4fd4a",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/pureDsa.Rd"
+        },
+        {
+          "path": "man/runDSA.Rd",
+          "size": 508,
+          "git_blob_sha1": "00eb6271cbb49d5e11c60d164ecd03acdd6d9ebe",
+          "sha256": "8eb0b3789e3e653795e273568a268e89ce3d11163df75f2222d12d98e4bfb0bd",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/runDSA.Rd"
+        },
+        {
+          "path": "man/sampleFromSimplexUniformly.Rd",
+          "size": 528,
+          "git_blob_sha1": "dbd839dc614404a8464a357b12878dc3cafbb3d2",
+          "sha256": "129c91ed11385d5d864172dfa0de94e62fe86f447901af2a39533773aafd59ae",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/sampleFromSimplexUniformly.Rd"
+        },
+        {
+          "path": "man/sisal.Rd",
+          "size": 1037,
+          "git_blob_sha1": "5d988022dade98857fe02d3fb93cb0ee910b0c87",
+          "sha256": "a47f649c1c2f0c9aa81255fb9f9062f6d8bd4ddb7f4755fdbd5c24cd0d7d4073",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/sisal.Rd"
+        },
+        {
+          "path": "man/softNeg.Rd",
+          "size": 310,
+          "git_blob_sha1": "e5db35bee472e1704d8433e79447810ba8b68dc6",
+          "sha256": "d5669f93f87730e0243ffeb094e1246f75febef105f9c145334aa72e84336bbe",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/softNeg.Rd"
+        },
+        {
+          "path": "man/vca.Rd",
+          "size": 504,
+          "git_blob_sha1": "eb805d5f7a1bc711a42de19f287c46bb77f3f164",
+          "sha256": "eb54ca695791f709a3cf310556058593a3cb70f01683858b50ce80e3603e82ec",
+          "source_url": "https://raw.githubusercontent.com/ctlab/LinSeed/2435a8ceeec90ae7c26e8633a498fd60ace5ff65/man/vca.Rd"
+        }
+      ],
+      "paper_doi": "10.1038/s41467-019-09990-5"
+    }
+  },
+  "integration_enabled": false
+}

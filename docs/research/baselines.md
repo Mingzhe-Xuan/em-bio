@@ -236,3 +236,16 @@ already equals our pinned asset. The November refresh therefore does not require
 a silent baseline replacement or duplicate download. API/card copies are cached
 under cache/baseline-refresh-audit; a second task-compatible pretrained pipeline
 remains outstanding, and related State variants are not independent FM families.
+
+## Current RNA deconvolution: structured baseline audit (2026-12-13)
+
+The earlier sections preserve the perturbation-task history. For the current
+four deconvolution tasks, see the [DSSC / CSCD / Linseed source and applicability
+audit](structured-baselines-audit.md). DSSC is a priority candidate on the
+existing CellBench / GSE220605 multi-bulk inputs; single-query biological folds
+cannot directly supply its bulk-derived gene correlations. CSCD has an
+additional centering and reference-subject contract, and Linseed needs cohort
+geometry plus independent type annotation. MEAD's native weighted point
+pipeline already has biological results, while its native uncertainty pipeline
+has not been compared. Source pins and tiny synthetic checks support these
+scope decisions; no new benchmark accuracy is reported by this audit.
