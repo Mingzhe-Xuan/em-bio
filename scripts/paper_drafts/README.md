@@ -14,3 +14,17 @@ unchanged; Nature Communications uses standard LaTeX article format and a separa
 supplement. No conference page cap is enforced in these completeness-first drafts.
 
 `check.py` performs lightweight source, citation and protected-file validation.
+
+`revise_iclr.py --parent COMPLETE_DRAFTS_V5 --output NEW_DIRECTORY` produces the
+ICLR-only editorial revision from the SHA-pinned Slurm 4580 package. It copies
+verified unchanged assets, redraws the Baron and supplementary ablations with
+five-seed means and sample standard deviations, and redraws the two-panel
+functional figure. It exports only the retained dataset and application records;
+the original parent and Nature manuscript remain unchanged. The single complete
+DSSC initialization was drawn once and is frozen in
+`iclr_revision_selection.json`. This metadata is separate from article captions.
+
+`check_iclr_revision.py --pending-figures` checks the source requirements before
+publication. The producer also runs source, original-number, PDF-text, TeX-log
+and actual PDF GoTo checks, then renders all pages for visual review. No model
+fitting is performed. Agent compilation and figure rendering require Slurm.

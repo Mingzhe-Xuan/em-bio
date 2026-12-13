@@ -1279,3 +1279,7 @@
 - 2026-12-13T22:52:47+08:00 Delivered complete editable ICLR and Nature manuscripts:ICLR39pages,NCmain15+supp23;main3datasets/allCellBenchsupplement;mechanism/workflowimagegenassets+saved-resultvectors/27fullICLRtables;absoluteRMSE100/barplots/noNLL. Mathprofiling/RNAreadout/baselinebudgets/primary+adverseanalyses/clinicalsupervision documented. All77pages visuallyaccepted and265artifactSHAsverified; source-dataarchive38rawfilesunchanged,authors/declarations explicit.
 
 - 2026-12-13T22:58:06+08:00 Work complete: allmanuscriptassets/PDFs deliveredlocally,source/tables/BUILDnotes published07ead2a. No newexperiments. Ownproxyandallworkconnectionsclosed,1080releaseconfirmed. Remainingidentity/funding/conflict/data-releasefieldsareexplicitlyreservedforauthors.
+
+- 2026-12-14T01:03:18.789459+08:00 START ICLR nine-item editorial revision; scope limited to docs/paper/iclr_draft and isolated manuscript producer/checks. Detailed acceptance plan recorded before implementation; will commit only task files and append-only journal entries, preserve prior changes.
+
+- 2026-12-14T01:13:10.069191+08:00 ICLR revision source implementation ready: removed dataset across text/tables/citations/diagnostics, GPGA-only islet tables, Baron main and additional appendix ablations, state appendix, explicit section-title links, frozen uniform DSSC initialization draw 1, two-panel functional display and concise setups/conclusion. Isolated producer preserves sealed parent/Nature; prepublication static checks pass. Next publish source then Slurm rendering/compile.

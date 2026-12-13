@@ -1,0 +1,16 @@
+{
+  "initialization": 1,
+  "candidate_initializations": [
+    0,
+    1,
+    2
+  ],
+  "draw": "one uniform secrets.choice draw over complete initializations, shared across all main datasets",
+  "selector": "paper-pcc",
+  "parent_archive_sha256": "cd7e4f22ed879b7bfc31933d94090f920f3b1314f55aa8c04c44efa8fd05a126",
+  "RMSE": {
+    "gse220605": 0.017715615256203927,
+    "baron": 0.037789681619118,
+    "kang": 0.06219030181489103
+  }
+}

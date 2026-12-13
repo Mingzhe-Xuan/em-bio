@@ -1,8 +1,12 @@
 # Current status
 
+ACTIVE 2026-12-14 ICLR-only nine-item editorial revision: remove all CellBench material; GPGA-only islet application; Baron-only main ablation with random mean/SD and no dots; state challenge to appendix; explicit linked appendix sections; one random complete DSSC initialization in main table; remove functional example-term panel; short Results setups; one-paragraph conclusion. Preserve Nature draft and unrelated MuSiC2 work below.
+
 COMPLETE full English ICLR draft39pages and Nature Communications article15pages + standalone supplement23pages in docs/paper/{iclr_draft,nature_draft}. Scientific sources/figures/formulas/tables populated;7mainfigures/1maintable,allCellBenchsupplementary,absoluteerrors,noNLLdisplay. Two imagegen schematics; empiricalvectors/data unchanged fromvalidated4579. FinalSlurm4580/sourcea703f91/exit0;265artifactSHAs,38rawnumericalfiles,43citations,all77pagesvisualPASS,0overfull/undefined/missingglyph. SourceandPDFadoptedintorequestedfolders; oldintro/papers/PDFprotectedhashesunchanged. Authorship/funding/declarations remainexplicitauthorfields.
 
 # Current plan
+
+ICLR revision: (1) audit sources/evidence and record acceptance checks; (2) edit sections/tables and add isolated revision producer for evidence-derived panels, filtered supplementary data and provenance; (3) static/data checks, commit/push source, reuse healthy proxy and git-pull gate, Slurm-only rendering/compilation; (4) SFTP full-SHA adoption, PDF text/link checks and visual inspection of every page. No estimator refits or original evidence edits. Existing module scripts/paper_drafts retains its README and adds revision-specific entry point.
 
 COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/data archives are in the requested local folders. Finalsource/tables/buildnotes published as07ead2a to user-authorizedorigin. Exactown36440holderandverifiedchildrenclosedafterterminal/source/streamchecks;1080releasedandallordinaryclientsclosed. No remaining jobs, approvals or scientific work in this task. Author identity/funding/declarations remainforauthors.
 
@@ -1158,3 +1162,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-13T22:52:47+08:00 COMPLETE manuscriptadoption/visualacceptance:265fullSHA-artifacts/3PDFs/77pages; allinputsand38numericalZIPmembers exactlyreplayproducerhashes,2extra plotting/labeltablesvalid. Bothrequestedsourcefoldersselfcontainedfordirectcompile. No source-heldoutNLLorrelativeerrorpresentation;methodsretainlikelihooddefinitions. CuratedgeneratedTeXtables/panelsareversionedmanuscriptsource,rawgeneratedfilesignored.
 
 - 2026-12-13T22:58:06+08:00 COMPLETE closure: latest07ead2apulled,4580sourcea703f91terminal0/noactiveownedjob/zero1080streams;exact36440PID/create/cmd/childrenguards andnootherconsumerpassed. Soleholderretired,1080released,ordinaryhandlesclosed. Final77pages/all265artifact/datahash/link/sourcechecks pass.
+
+- 2026-12-14T01:03:18.789459+08:00 ICLR nine-item editorial revision started; original scientific evidence and unrelated MuSiC2 state preserved. Next audit and implement sources, then Slurm render/compile and inspect PDF.

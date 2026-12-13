@@ -31,14 +31,3 @@ The six immune types include closely related T-cell and monocyte populations. Th
 \begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-kang-2.pdf}\caption{Kang predicted-versus-true contributions, methods 7--11. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-kang2}\end{figure}
 
 \figref{fig:scatter-kang2} adds BLEND EM-MAP, BayesPrism, DSSC and the frozen encoders on the same Kang targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.
-\subsection{CellBench: type errors and predictions}
-The CellBench task mixes three lung cancer lines at known RNA masses across two platforms and four input amounts. Replicate libraries are nested within physical mixtures. Both platform and amount shifts contribute to the evaluated transfer, with all eight folds retained.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{type-cellbench.pdf}\caption{CellBench absolute type-specific RMSE $\times100$. Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.}\label{fig:type-cellbench}\end{figure}
-
-\figref{fig:type-cellbench} shows GPGA's type-specific RMSE $\times100$ ranging from 6.96 for H1975 to 8.80 for H2228. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-cellbench-1.pdf}\caption{CellBench predicted-versus-true contributions, methods 1--6. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-cellbench1}\end{figure}
-
-\figref{fig:scatter-cellbench1} compares GPGA, EMixed-RNA, both DWLS references, RNA-Sieve and BLEND default. GPGA's macro RMSE $\times100$ is 7.94. Point density reflects the original query--type records, while the score retains composition and fold weights.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-cellbench-2.pdf}\caption{CellBench predicted-versus-true contributions, methods 7--11. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-cellbench2}\end{figure}
-
-\figref{fig:scatter-cellbench2} adds BLEND EM-MAP, BayesPrism, DSSC and the frozen encoders on the same CellBench targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.

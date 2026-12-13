@@ -80,7 +80,7 @@ The first term fits the bulk profile; the second removes the incentive to fit pr
 \begin{proposition}[Amplitude profiling]
 For positive reference profiles and nonempty programs, maximizing the multinomial query likelihood in Equation~\eqref{eq:bulk} over $a$ at fixed $u$ gives $\hat a_m=F_m/h_m(u)$. The resulting objective for $u$ differs from $J(u)$ only by a data-dependent constant.
 \end{proposition}
-The result follows by a Lagrange multiplier for $\sum_ma_mh_m=1$; the complete proof appears in Appendix~\ref{app:proof}. It links conditioning to an explicit expression-adaptation model. It also supplies a direct readout after mixture fitting.
+The result follows by a Lagrange multiplier for $\sum_ma_mh_m=1$; the complete proof appears in \appref{app:proof}. It links conditioning to an explicit expression-adaptation model. It also supplies a direct readout after mixture fitting.
 
 \subsection{Recovering the Type-Level RNA Contribution}
 Program adaptation changes each template's total yield. Recover
@@ -94,4 +94,4 @@ The factor $Z_c$ converts a baseline template coordinate into adapted RNA mass. 
 
 The same result can be viewed as a normalized adapted dictionary. Template $c$ has profile $\widetilde\phi_{gc}=\hat a_{\hat z_g}\phi_{gc}/Z_c$ and contribution $v_c=\hat u_cZ_c$. Each adapted profile sums to one, and the fitted bulk profile is $p_g=\sum_cv_c\widetilde\phi_{gc}$. This gives the usual mixture interpretation after adaptation and explains why the reported weights differ from the baseline coordinates.
 
-At $M=1$, $F_1=h_1=1$ and GPGA reduces to ordinary fixed-profile multinomial mixture fitting. Increasing $M$ allows more expression change while conditioning away more aggregate information. Useful capacity therefore depends on how much type information remains within the groups. We evaluate this tradeoff directly rather than selecting $M$ using query truth. The implementation uses analytic gradients and three-start constrained optimization; convergence and boundary handling are detailed in the appendix.
+At $M=1$, $F_1=h_1=1$ and GPGA reduces to ordinary fixed-profile multinomial mixture fitting. Increasing $M$ allows more expression change while conditioning away more aggregate information. Useful capacity therefore depends on how much type information remains within the groups. We evaluate this tradeoff directly rather than selecting $M$ using query truth. The implementation uses analytic gradients and three-start constrained optimization; convergence and boundary handling are detailed in \appref{app:proof}.

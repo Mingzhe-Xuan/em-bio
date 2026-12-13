@@ -1,0 +1,13 @@
+\subsection{Results under Measured State Changes}
+\label{app:state-results}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{state.pdf}
+\caption{\textbf{Measured-state mixtures at fixed RNA truth.} Expression moves between measured control and stimulated profiles over five strengths. (a) Absolute RMSE $\times100$. (b) $L_1$ distance between each prediction and its same-seed strength-zero prediction. Curves average the original five seeds within each of eight donors. Native DSSC sees a joint 25-query donor batch; the other displayed methods retain their original query scopes. Donor-specific curves appear in \figref{fig:state-donors}; selector variants are listed in \tabref{tab:state-areas}.}\label{fig:state}
+\end{figure}
+The main Kang benchmark transfers across donors within condition. To examine expression mismatch directly, the state challenge changes expression between measured control and stimulated endpoints while holding type-level RNA contributions fixed. A method that follows the true mixture should remain accurate as expression changes. Prediction drift measures how strongly its inferred mixture moves with state.
+
+GPGA starts with lower error than native DSSC at strength zero. DSSC has lower mean squared error at each of the four nonzero strengths (\figref{fig:state}). Integrating the original MSE curve over the strength range gives 0.016622 for GPGA and 0.012971 for DSSC. Their $L_1$ drift areas are 0.499139 and 0.392767. At the fully changed endpoint, DSSC has lower error for six donors and GPGA for two. Thus the ordering is supported by most, but not all, donors.
+
+Relative to the one-program model and the size-matched random four-program control, GPGA reduces integrated MSE from 0.019626 and 0.021923 to 0.016622. The one-program model nevertheless has smaller integrated drift than GPGA, 0.445448 versus 0.499139. Accuracy and drift answer different questions: drift measures movement from a method's own starting prediction, which may already contain error. The full absolute error and drift curves are reported together.
+
+Exploratory controls further characterize DSSC's behavior. Fixing its source-derived panel and parameters gives integrated MSE near 0.0190 for the 25-query version and 0.0128 for a singleton version. A fixed-signature marker-panel NNLS control reaches 0.012588. These controls retain the original native DSSC result and show that the marker representation and the way the joint objective is fitted materially affect this challenge. The measured endpoints contain type-specific responses, providing a demanding test of GPGA's shared program amplitudes.

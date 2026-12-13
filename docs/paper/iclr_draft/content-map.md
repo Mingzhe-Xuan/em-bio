@@ -1,18 +1,19 @@
-# Content and evidence map
+# ICLR content and evidence map
 
-| Content | Editable location | Evidence / display |
+| Content | Editable source | Display |
 |---|---|---|
-| Problem and mechanism | sections/introduction.tex | concept.png; primary references |
-| Prior work and foundation-model rationale | sections/related.tex (ICLR); Introduction (Nature) | original model papers and DECONVersation |
-| Source count model, conditional query fit, RNA recovery | sections/method.tex | equations and workflow.png |
-| Main3 comparison | sections/results.tex; tables/main.tex | sealed main-results.tsv, 11 methods |
-| Grouping and capacity | sections/results.tex | learning.pdf; five random seeds |
-| Measured-state challenge | sections/results.tex | state.pdf; eight donors, 200 queries |
-| Functional organization | sections/results.tex | function.pdf; three databases, 86,900 tests |
-| Matched timing | sections/results.tex | efficiency.pdf; cold / conditional scopes |
-| Islet and blood applications | sections/applications.tex (ICLR); Results (Nature) | applications.pdf; primary and sensitivity tables |
-| Proofs, protocols, CellBench, full diagnostics | sections/appendix.tex and generated panel sections | complete source-data.zip and evidence manifest |
+| Mechanism and model | sections/introduction.tex; sections/method.tex | concept.png; workflow.png; equations |
+| Brief Results setups | sections/results.tex | detailed protocols in Appendix B |
+| Three-dataset comparison | tables/main.tex | original absolute RMSE, 11 methods |
+| Baron ablation | sections/results.tex | learning.pdf, two panels side by side |
+| Additional ablations | Appendix D | learning-additional.pdf; five-seed mean and sample SD |
+| Measured-state challenge | Appendix E; sections/state-results.tex | state.pdf; state-donors.pdf; complete area table |
+| Program organization | sections/results.tex | function.pdf, allocation and recurrence panels |
+| Matched timing | sections/results.tex; Appendix I | efficiency.pdf; full timing tables |
+| GPGA islet application | sections/applications.tex; Appendix J.1 | applications.pdf; tables/islet.tex |
+| Blood application | sections/applications.tex; Appendix J.2 | applications.pdf; blood tables and paired bootstrap |
+| Conclusion | sections/discussion.tex | one paragraph |
 
-Generated tables and PDF/SVG figures are installed after the validated build.
-The Nature draft combines application text in Results and puts the complete
-appendix into supplement.tex. Both PDFs preserve the same scientific evidence.
+All appendix pointers include the numbered section title and a direct PDF link.
+The isolated revision producer is scripts/paper_drafts/revise_iclr.py. The Nature
+draft and immutable original experiment packages are preserved separately.
