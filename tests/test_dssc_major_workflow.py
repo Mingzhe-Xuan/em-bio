@@ -7,12 +7,36 @@ from unittest.mock import patch
 
 import numpy as np
 
-from emfm.evaluation.dssc_major.workflow import full_search,extend_predictions,original_state_rows
+from emfm.evaluation.dssc_major.workflow import (full_search,extend_predictions,original_state_rows,
+    source_tuning_anchors,fixed_panel_batch)
 from emfm.evaluation.dssc_major.efficiency import gpga_geometry
 from emfm.evaluation.dssc_major.analysis import state_summary,initialization_summary
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_query_count_control_uses_reference_only_anchors_and_identical_frozen_panel(self):
+        from scipy import sparse
+        source=sparse.csr_matrix([[10,1,2],[2,10,1],[9,1,3],[2,9,3]])
+        anchors,detail=source_tuning_anchors(source,np.asarray([0,1,0,1]),np.asarray(['d1','d1','d2','d2']),
+            2,17,{'donor':'held','source_donors':['d1','d2']})
+        self.assertEqual(anchors.shape,(32,3));self.assertEqual(detail['original_query_rows'],0)
+        np.testing.assert_allclose(anchors.sum(1),1e6)
+        with tempfile.TemporaryDirectory(dir='tmp') as directory:
+            root=Path(directory);template=root/'template';template.mkdir()
+            np.savez_compressed(template/'panel.npz',positions=np.asarray([2,0]),retained=[.2,.3],reference=np.ones((2,2)))
+            (template/'reference.tsv').write_text('2\t3\n4\t5\n')
+            first=np.asarray([[2.,9,1]])
+            one=fixed_panel_batch(template,np.concatenate([first,anchors]),root/'one')
+            many=fixed_panel_batch(template,np.concatenate([first,first*7,anchors]),root/'many')
+            a=np.loadtxt(one/'bulk.tsv');b=np.loadtxt(many/'bulk.tsv')
+            np.testing.assert_allclose(a[:,0],b[:,0]);np.testing.assert_allclose(a[:,1:],b[:,2:])
+            np.testing.assert_allclose(a.sum(0),1e6)
+            for name in ['panel.npz','reference.tsv']:
+                self.assertEqual((one/name).read_bytes(),(template/name).read_bytes())
+                self.assertEqual((many/name).read_bytes(),(template/name).read_bytes())
+            with self.assertRaisesRegex(ValueError,'positive selected-panel'):
+                fixed_panel_batch(template,np.asarray([[0,9,0],[0,8,0]]),root/'bad')
+
     def test_initialization_variation_is_not_best_seed_or_successful_fold_selection(self):
         folds=[[{'initialization':seed,'fixed_budget_MSE':score**2,'qualified':True}
                 for seed,score in enumerate([.1,.2,.3])] for _ in range(4)]

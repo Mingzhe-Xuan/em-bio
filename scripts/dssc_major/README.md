@@ -27,6 +27,11 @@ Entry points:
 - `cohort.py`: full native grid on the existing state or clinical cohort, with
   exact frozen parent SHA and original query identities. Native budget output
   and the stricter stationarity flag are retained separately.
+- `query_control.py`: exploratory state diagnostic proposed after observing
+  the native-cohort results. Tune only on 32 reference-derived anchors, then
+  fix the panel/reference/parameters across one-real-query and 25-real-query
+  batches with those same anchors. Retain three initializations and all
+  original queries; this does not replace the primary native-cohort setting.
 - `paired.py`: join original GPGA and new DSSC predictions, replay macro MSE,
   preserve reused-library/donor clusters, and report type-level errors.
 - `state_summary.py`: add all eight DSSC donor cohorts to the original eight

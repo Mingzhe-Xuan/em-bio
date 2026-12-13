@@ -3,11 +3,36 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import product
 import json
 from pathlib import Path
+import shutil
 from time import perf_counter
 
 import numpy as np
 
 from .core import rscript_call, csv_rows, select_parameters, fit_prepared
+
+
+def source_tuning_anchors(source,types,groups,k,seed,audit):
+    from emfm.evaluation.dssc_baseline.anchors import reference_anchor_batch
+    # The existing validated wrapper accepts a prefix. It is source-derived
+    # here and discarded; no real query can enter the tuning batch.
+    prefix=np.asarray(source.sum(axis=0)).reshape(1,-1)
+    batch,detail=reference_anchor_batch(prefix,source,types,groups,k,seed,count=32,
+        heldout_donor=audit['donor'],allowed_donors=audit['source_donors'])
+    return batch[1:].copy(),{**detail,'original_query_rows':0,'source_only_prefix_discarded':True}
+
+
+def fixed_panel_batch(template,queries,output):
+    from emfm.evaluation.dssc_baseline.adapter import simplex
+    output=Path(output);output.mkdir(parents=True,exist_ok=False)
+    with np.load(Path(template)/'panel.npz',allow_pickle=False) as z:positions=z['positions']
+    y=np.asarray(queries,float)
+    if y.ndim!=2 or len(y)<2 or len(positions)==0 or positions.max()>=y.shape[1] or positions.min()<0:
+        raise ValueError('Complete original gene axis and multi-column native batch required')
+    if not np.isfinite(y).all() or np.any(y<0) or np.any(y[:,positions].sum(1)<=0):
+        raise ValueError('Finite nonnegative counts with positive selected-panel mass required')
+    np.savetxt(output/'bulk.tsv',simplex(y[:,positions]).T*1e6,delimiter='\t')
+    for name in ['reference.tsv','panel.npz']:shutil.copy2(Path(template)/name,output/name)
+    return output
 
 
 def full_search(prepared, author, output, seed, plan, rscript, *, workers=6, paper_only=False):

@@ -261,3 +261,5 @@ remain a preliminary setting; a zero-graph selection and capped positive-graph
 fits are disclosed. This designation does not certify missing experiments or
 modify the manuscript. Program-count and enrichment analyses retain their
 GPGA-specific interpretation.
+
+The [independent major-comparator evidence report](dssc-major-baseline-results-v1.md) now contains complete full-grid main34, all510final-fit/readout replay, paired grouped errors and the original200query state challenge. Clinical and matched-cost stages are listed by completion status; native-cohort DSSC state advantages are retained. A separately declared exploratory control fixes source-derived anchors/panel/tuning while varying real-query count. Paper insertion remains pending review.
