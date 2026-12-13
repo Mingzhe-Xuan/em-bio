@@ -1283,3 +1283,11 @@
 - 2026-12-14T01:03:18.789459+08:00 START ICLR nine-item editorial revision; scope limited to docs/paper/iclr_draft and isolated manuscript producer/checks. Detailed acceptance plan recorded before implementation; will commit only task files and append-only journal entries, preserve prior changes.
 
 - 2026-12-14T01:13:10.069191+08:00 ICLR revision source implementation ready: removed dataset across text/tables/citations/diagnostics, GPGA-only islet tables, Baron main and additional appendix ablations, state appendix, explicit section-title links, frozen uniform DSSC initialization draw 1, two-panel functional display and concise setups/conclusion. Isolated producer preserves sealed parent/Nature; prepublication static checks pass. Next publish source then Slurm rendering/compile.
+
+- 2026-12-14T01:03:18.789459+08:00 START ICLR nine-item editorial revision; scope limited to docs/paper/iclr_draft and isolated manuscript producer/checks. Detailed acceptance plan recorded before implementation; will commit only task files and append-only journal entries, preserve prior changes.
+
+- 2026-12-14T01:13:10.069191+08:00 ICLR revision source implementation ready: removed dataset across text/tables/citations/diagnostics, GPGA-only islet tables, Baron main and additional appendix ablations, state appendix, explicit section-title links, frozen uniform DSSC initialization draw 1, two-panel functional display and concise setups/conclusion. Isolated producer preserves sealed parent/Nature; prepublication static checks pass. Next publish source then Slurm rendering/compile.
+
+- 2026-12-14T01:15:42.042170+08:00 ICLR revision 3df135e source commit/push complete; Slurm 4636 launched from exact snapshot. Existing proxy belonged to ongoing MuSiC2 work and was reused without restart. Task output isolated at manuscript-publication/iclr-nine-revision-v1.
+
+- 2026-12-14T01:23:06.960294+08:00 ICLR revision scheduling adjustment: sole compute partition fully allocated by single-threaded two-CPU native jobs. Add isolated immutable Slurm-step launcher to use spare accounted resources without stopping experiments or modifying their logs. Current4636 remains pending; next identity-gated cancel of only this own pending build, then separate editorial step.

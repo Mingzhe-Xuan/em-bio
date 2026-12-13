@@ -201,6 +201,9 @@ def main():
     parser.add_argument('--tex-bin',type=Path,default=Path('/data/users/xmz/em-bio/environments/manuscript-offline-build/.TinyTeX/bin/x86_64-linux'))
     args=parser.parse_args()
     assert os.environ.get('SLURM_JOB_ID') and os.environ.get('EMFM_JOB_SOURCE_COMMIT'), 'Slurm source snapshot required'
+    build_id=os.environ['SLURM_JOB_ID']
+    step_id=os.environ.get('SLURM_STEP_ID','')
+    if step_id.isdigit():build_id+='.'+step_id
     assert sha(args.parent/'completed.json')==PARENT_MANIFEST_SHA
     parent=json.loads((args.parent/'completed.json').read_text())
     assert parent['complete'] and parent['job_id']=='4580'
@@ -226,7 +229,7 @@ def main():
     with zipfile.ZipFile(parent_archive) as archive:
         chart_audit=render(archive,figures)
         lineage,exported=export_data(archive,destination/'source-data.zip',selection)
-    manifest={'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'build_job':os.environ['SLURM_JOB_ID'],
+    manifest={'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'build_job':build_id,
               'parent_manifest_sha256':PARENT_MANIFEST_SHA,'parent_build_job':'4580',
               'parent_archive_sha256':sha(parent_archive),'models_refitted':False,
               'scope':{'main_datasets':list(DATASETS),'islet_methods':['GPGA']},
@@ -260,7 +263,7 @@ def main():
             doc[0].get_pixmap(dpi=180).save(previews/(name+'.png'))
     (args.output/'page-audit.json').write_text(json.dumps(audit,indent=2)+'\n')
     artifacts={str(f.relative_to(args.output)):{'size':f.stat().st_size,'sha256':sha(f)} for f in args.output.rglob('*') if f.is_file()}
-    (args.output/'completed.json').write_text(json.dumps({'complete':True,'job_id':os.environ['SLURM_JOB_ID'],
+    (args.output/'completed.json').write_text(json.dumps({'complete':True,'job_id':build_id,
         'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'parent_manifest_sha256':PARENT_MANIFEST_SHA,
         'artifacts':artifacts},indent=2)+'\n')
     print('COMPLETE',args.output, 'pages',len(document))

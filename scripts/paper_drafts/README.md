@@ -28,3 +28,9 @@ DSSC initialization was drawn once and is frozen in
 publication. The producer also runs source, original-number, PDF-text, TeX-log
 and actual PDF GoTo checks, then renders all pages for visual review. No model
 fitting is performed. Agent compilation and figure rendering require Slurm.
+
+`slurm_step.py` supports a short manuscript build inside spare resources of an
+existing Slurm allocation. It uses a Git archive of the exact published source,
+records the full `allocation.step` identifier and writes a separate editorial
+receipt. It never overwrites the allocation's experiment/source-export receipts.
+The caller must verify ownership, free allocated CPU/memory and separate outputs.
