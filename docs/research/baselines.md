@@ -250,6 +250,36 @@ pipeline already has biological results, while its native uncertainty pipeline
 has not been compared. Source pins and tiny synthetic checks support these
 scope decisions; no new benchmark accuracy is reported by this audit.
 
+## MuSiC / MuSiC2 native-input audit and measurements (2026-12-14)
+
+The pinned author MuSiC kernel completed all original Kang16/Baron4 folds.
+Source-yield RNA conversion gives macro RMSE 0.045207/0.037222, compared with
+the existing GPGA values 0.037293/0.021210. Native cell fractions are retained
+separately. The conversion assumes original-panel source cell RNA yields
+transfer to the query; it does not supply target cell counts or condition-specific
+RNA yields.
+
+These are **MuSiC initial estimates, not MuSiC2 results**. The original main
+interface lacks the two-condition cohorts required by `music2_prop`; technical
+RNA references are not relabeled as biological cells or donors. Native MuSiC2
+completed all 48 original-state calls: eight donors, 200 original queries,
+three fixed seeds, and two declared cohort settings. MSE area is
+0.006683 +/- 0.000465 for the original cohort and 0.005634 +/- 0.000214 with
+actual training-donor auxiliary pseudobulks, versus the existing GPGA 0.016622
+and DSSC paper-PCC 0.012971. Both MuSiC2 settings also have lower excess-error
+and L1-drift areas. These results do not support a GPGA state-error advantage.
+
+All calls have finite complete predictions; author stopping flags hold for
+3/24 and 15/24 calls, respectively. Thirty post-fit null-list export errors
+were repaired from sealed native RDS files without refitting, retaining the
+original failures and stopping flags. The original cohort's resampled control
+design has at most two rows for six type-specific coefficients; it remains a
+limited-input diagnostic. The auxiliary setting additionally uses training-side
+stimulated expression. Both use known condition groups and batch queries, and
+neither is a matched single-query replacement. No partial-donor or successful-seed
+subset was substituted for the declared full-grid result. See the
+[dedicated report](music2-baseline-results-v1.md) for complete scores and limits.
+
 ## DSSC as a major structural-adaptation comparator (2026-12-13)
 
 DSSC is now a priority main comparator for reference adaptation using expression

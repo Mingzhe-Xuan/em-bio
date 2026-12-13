@@ -68,8 +68,7 @@ def main():
                     mode='music',excluded=excluded,output=a.output/item['directory'],**kw)
                 with np.load(folder/'evaluation.npz',allow_pickle=False) as z:truth,groups=z['truth'],z['groups']
                 if item['calibration_rows']!=0:raise ValueError('Biological fold must not receive calibration labels')
-                entry.update(qualified=True,MSE=float(fraction_mse(rna,truth,groups)),
-                             native_cell_fraction_MSE_descriptive_only=float(fraction_mse(cell,truth,groups)),detail=detail)
+                entry.update(qualified=True,MSE=float(fraction_mse(rna,truth,groups)),detail=detail)
             except (ValueError,RuntimeError,OSError,FloatingPointError) as exc:entry['error']=type(exc).__name__+': '+str(exc)
             rows.append(entry);write(a.output/'folds.json',rows);print('MUSIC_ORIGINAL_FOLD',a.dataset,item['fold'],entry['qualified'],flush=True)
         expected={'kang':16,'baron':4}[a.dataset]

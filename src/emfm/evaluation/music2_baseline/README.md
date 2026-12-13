@@ -19,6 +19,13 @@ Actual fits and metrics run in immutable Slurm snapshots. See
 [scripts](../../../../scripts/music2_baseline/README.md) and
 [config](../../../../configs/music2-baseline-v1.json).
 
+Early archived fold JSONs contain a deprecated
+`native_cell_fraction_MSE_descriptive_only` field comparing different units.
+It is not cell-fraction accuracy and is never used in the reported RNA RMSE.
+Future writers omit it; original archives and native probability matrices are
+preserved. Missing native DE lists are distinct from explicitly returned empty
+lists, and are reported as unavailable rather than zero.
+
 `recovery.py` supports only the known null-list post-fit export error, under an
 explicit collection flag. It verifies and reads the completed native result
 without refitting, preserves the original failed export, and never recovers an

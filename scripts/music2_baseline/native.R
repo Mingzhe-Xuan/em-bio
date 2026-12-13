@@ -41,7 +41,9 @@ write.table(mass,file.path(folder,"full-source-yields.tsv"),sep="\t",quote=FALSE
 writeLines(ids,file.path(folder,"output-ids.txt"));saveRDS(result,file.path(folder,"native-result.rds"))
 writeLines(as.character(result$DE.genes),file.path(folder,"removed-genes.txt"))
 write_json(list(function_name=if(mode=="music")"music_prop" else "music2_prop",native_convergence=result$convergence,
- native_iterations=result$n.iter,not_converged_ids=result$id.not.converge,removed_genes=length(result$DE.genes),
+ native_iterations=result$n.iter,not_converged_ids=result$id.not.converge,
+ removed_genes=if("DE.genes" %in% names(result))length(result$DE.genes) else NULL,
+ removed_genes_available="DE.genes" %in% names(result),
  native_defaults_preserved=TRUE,reference_rows=ncol(reference),query_rows=length(ids),
  control_rows=sum(roles=="control"),case_rows=sum(roles=="case"),seconds=unname(proc.time()[3]-started),
  RNA_readout="Native cell fractions times original-panel source mean cell RNA yield; assumes source yields transfer to query",
