@@ -1,8 +1,8 @@
 # Final editorial review
 
 The compiled article has 34 pages, six main figures and one main table
-(22 figures and 21 tables including appendices). Build: Slurm `4589.1`, source
-`45e9d92aeda8b75f27a863e96ffc44f103803a9b`.
+(22 figures and 21 tables including appendices). Build: Slurm `4638`, source
+`0943e505777b6fc807f8d2b6523215ddf69578cd`.
 
 | Requested change | Verified final placement |
 |---|---|
@@ -16,9 +16,12 @@ The compiled article has 34 pages, six main figures and one main table
 | Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |
 | Conclusion | Section 6 contains one paragraph summarizing the formulation and core results. |
 
-All 34 pages were visually checked. After the final axis-margin adjustment,
-32 page renders were byte-identical to the inspected version; pages 7 and 20
-were checked again. The changed figures were also checked at 180 dpi.
+All 34 pages were visually checked. In the footer-label revision,
+31 page renders match the previously inspected version; pages 2, 3 and 4 were
+checked again individually and in the contact sheet. Figure 1 clips 82 bp from
+the image bottom and Figure 2 clips 44 bp, removing the standalone schematic
+labels while retaining both enclosing frames and all diagram contents.
+The original PNG hashes remain unchanged.
 No clipped labels, overlapping elements, figure-only pages or large float gaps
 remain. Four pdfLaTeX passes and one BibTeX pass succeeded, with no overfull
 boxes, unresolved references/citations or missing glyphs.

@@ -1,6 +1,6 @@
 # Current status
 
-ACTIVE 2026-12-14T01:49:50.099887+08:00 ICLR Figure1/2 footer crop: clip only the schematic illustration/workflow footer text in native TeX; preserve all diagram content and evidence. Recompile through Slurm and inspect revised pages.
+COMPLETE 2026-12-14T01:59:46.186707+08:00 ICLR Figure1/2 footer crop: bottom schematic labels omitted through82bp/44bp native trim/clip; full diagram frames/content and original PNG SHA hashes retained. Slurm4638/source0943e50 exit0,34pages,146artifactSHAs,12PDFappendixlinks and allpagevisualreview PASS (pages2/3/4 rechecked;31renders unchanged). FinalPDF adopted to draft folder and output copy; Nature114files unchanged. No remaining crop jobs or transfers.
 
 COMPLETE 2026-12-14 ICLR-only nine-item editorial revision: final draft34pages, 6main/22total figures and21tables; all9requested changes implemented. Slurm4589.1/source45e9d92 exit0;145artifactfullSHA, original-number checks,42citations,12actualPDFappendixlinks and all34pagevisualreview PASS. PDF/source/figures/data installed in docs/paper/iclr_draft and output/pdf/gpga-drafts/manuscript-iclr.pdf. Nature114files plus2deliveryPDFs unchanged; no model refits or ongoing MuSiC2 experiment/holder changes.
 
@@ -8,7 +8,7 @@ COMPLETE Nature Communications article15pages plus standalone supplement23pages 
 
 # Current plan
 
-ICLR figure-footer crop: inspect original PNG bounds; add minimal trim/clip to the two includegraphics calls; source/link/asset checks, publish source, Slurm-only compile using verified available resources; fullSHA SFTP/adoption and all-page layout review. No diagram regeneration or scientific changes.
+ICLR figure-footer crop: COMPLETE. Native TeX clipping is verified in rendered Figures1/2; updated34-page PDF, BUILD/REVIEW notes and source adopted. No remaining work; preserve independent MuSiC2 jobs and its existing proxy.
 
 ICLR revision: COMPLETE. Final34-page PDF and editable sources adopted and verified; build/review/provenance notes accompany the draft. No remaining editorial jobs, transfers or requested work. Preserve independent ongoing MuSiC2 tasks and their existing healthy proxy.
 
@@ -1178,3 +1178,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T01:45:14.475499+08:00 ICLR revision COMPLETE: all9requirements audited against current source and rendered34-page PDF.145files fullSHA checked;12namedappendixGoTo targets,42citations,0overfull/undefined/missingglyph; all34pages inspected, final7/20rechecked after axis margin adjustment, remaining32pixel-identical. FinalPDF SHA acb8a8a321190e32ccf862fc9c91aa19c250c1cad5fb15899f27c1226792dbb7. Nature114files and2deliveryPDF hashes unchanged. Owneditorial4589.0/.1steps terminal0; no editorialjobs/SSHtransfers remain. Existing holder belongs to ongoing MuSiC2 work and is preserved.
 
 - 2026-12-14T01:49:50.099887+08:00 ICLR figure-footer crop started. User requests removing the bottom schematic illustration/workflow words in Figures1/2. Next inspect image boundaries and implement native TeX clipping.
+
+- 2026-12-14T01:59:46.186707+08:00 ICLR footer crop COMPLETE:34page PDF adopted fromSlurm4638/source0943e50; both requested bottom labels absent, enclosing frames and all contents intact. All3changedpages2/3/4 inspected;31page renders identical to previousfullyreviewed version.146artifactsize/SHA checks and12actualappendixGoTo links pass. PNGhashes unchanged; Nature114files unchanged. FinalPDF SHA cc84653cc3ff8ef50a03e0da496e44075ab09bf6f6869dc31e5fdc71650b7705; no own activejobs/transfers.

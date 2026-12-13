@@ -1303,3 +1303,5 @@
 - 2026-12-14T01:49:50.099887+08:00 START ICLR figure-footer crop as a minimal native TeX layout change, followed by Slurm compile and rendered-page checks.
 
 - 2026-12-14T01:51:02.348039+08:00 ICLR footer crop implemented with native includegraphics trim/clip in introduction.tex and method.tex; original illustration assets and numerical evidence unchanged. Static source check passes; publish and Slurm compile next.
+
+- 2026-12-14T01:59:46.186707+08:00 ICLR footer crop delivered: native includegraphics clipping removes both standalone schematic footer labels. PDF remains34pages; Figures1/2 and affectedpages2-4 visually checked, no content cut or layoutdefects. Source and build/review metadata updated, fullSHA SFTP adoption complete; originalimages/Nature/scientificresults preserved.
