@@ -25,12 +25,15 @@ def main():
     for name,sha in asset_manifest.items():assert digest(a.assets/name)==sha
     from figures import render,component_labels
     from tables import write,panels
-    rendered=a.output/'figures'
+    rendered=a.output/'figures';archive_parent=None
     if a.figures_from:
         prior=json.loads((a.figures_from/'completed.json').read_text());assert prior['complete']
+        assert prior['evidence_manifest_sha256']==a.evidence_sha256
         for name,item in prior['artifacts'].items():
             if name.startswith('figures/'):assert digest(a.figures_from/name)==item['sha256']
         shutil.copytree(a.figures_from/'figures',rendered);meta=prior['figure_metadata']
+        archive_parent=a.figures_from/'nature_draft/source-data.zip'
+        assert digest(archive_parent)==prior['artifacts']['nature_draft/source-data.zip']['sha256']
     else:meta=render(data,rendered,Path('/data/users/xmz/em-bio/runs/downstream-applications'))
     packages=[];compile_failures=[]
     for style in ['iclr_draft','nature_draft']:
@@ -43,17 +46,22 @@ def main():
             text=texfile.read_text(encoding='utf-8')
             if any(ord(c)<32 and c not in '\n\r' for c in text):
                 raise ValueError('Unexpected control character in TeX: '+str(texfile))
-        with zipfile.ZipFile(dest/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
-            for f in data.iterdir():
-                if f.suffix in ['.tsv','.json'] and 'source-NLL' not in f.name:z.write(f,f.name)
-            scatter='HbA1c\tbeta_RNA\n'+''.join(str(r['HbA1c'])+'\t'+str(r['beta_RNA'])+'\n' for r in meta['islet_scatter'])
-            z.writestr('islet-primary-scatter.tsv',scatter)
-            z.writestr('component-labels.tsv','dataset\toriginal_component_index\tcell_line\n'+''.join(d+'\t'+i+'\t'+name+'\n' for (d,i),name in component_labels().items()))
+        if archive_parent:
+            shutil.copy2(archive_parent,dest/'source-data.zip')
+            assert digest(dest/'source-data.zip')==digest(archive_parent)
+        else:
+            with zipfile.ZipFile(dest/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
+                for f in data.iterdir():
+                    if f.suffix in ['.tsv','.json'] and 'source-NLL' not in f.name:z.write(f,f.name)
+                scatter='HbA1c\tbeta_RNA\n'+''.join(str(r['HbA1c'])+'\t'+str(r['beta_RNA'])+'\n' for r in meta['islet_scatter'])
+                z.writestr('islet-primary-scatter.tsv',scatter)
+                z.writestr('component-labels.tsv','dataset\toriginal_component_index\tcell_line\n'+''.join(d+'\t'+i+'\t'+name+'\n' for (d,i),name in component_labels().items()))
         manifest={'evidence_manifest_sha256':a.evidence_sha256,'producer':parent['source_commit'],'producer_job':parent['job_id'],
             'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'build_job':os.environ['SLURM_JOB_ID'],
             'models_refitted':False,'scores_recomputed':False,'imagegen_assets':asset_manifest,
             'clinical_parent_sha256':meta['clinical_parent_sha256'],
             'figure_parent':{'path':str(a.figures_from),'manifest_sha256':digest(a.figures_from/'completed.json')} if a.figures_from else None,
+            'source_data_archive_parent_sha256':digest(archive_parent) if archive_parent else None,
             'style_reference':'https://arxiv.org/html/2510.24105v1 (organization only; independently written prose)',
             'inputs':{n:v for n,v in parent['artifacts'].items() if n.startswith('data/') and 'source-NLL' not in n}}
         (dest/'evidence-manifest.json').write_text(json.dumps(manifest,indent=2))
