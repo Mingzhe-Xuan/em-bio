@@ -19,6 +19,12 @@ actual inference/resource measurements are recorded separately. Clinical and
 state cohorts use their actual available unlabeled query batches; singleton
 biological main folds retain the declared reference-only auxiliary inputs.
 
+Source/reference-scored CV describes its recovery target. Native CV still
+fits masked unlabeled query expression; native-mask support checks also use
+that expression. Query donors are excluded from the reference, and query
+composition labels and clinical phenotypes never enter selection. Only the
+exploratory query-count control restricts CV inputs to reference-derived rows.
+
 No paper source is modified by these scripts. Old v1-v5 results remain intact.
 
 Entry points:
@@ -50,7 +56,7 @@ Entry points:
   diagnostic and never replaces the primary scores.
 - `efficiency.py`: under one 12-CPU allocation, run three cold fresh processes
   per method/dataset and five conditional refits after one warmup. The cold
-  DSSC workflow uses exactly the 216-candidate paper grid (1080 native CV fits),
+  DSSC workflow defaults to the 216-candidate paper grid (1080 native CV fits),
   excluding the extra code endpoint and quick-grid controls. Each cold GPGA
   call learns its source partition again; all saved predictions are replayed.
   Fixed-query timing excludes CV for DSSC and source learning for GPGA and is

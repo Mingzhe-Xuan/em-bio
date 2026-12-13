@@ -2,7 +2,7 @@
 
 This separate module preserves all earlier `dssc_baseline` settings. `core.py`
 constructs source-ranked marker candidates, checks exact native masked support,
-selects parameters using declared source-only scores, and converts native
+selects parameters using declared source-reference recovery scores, and converts native
 outputs to the original RNA target. The full paper and code lambda grids are
 both covered by one union search; selectors are fixed before outcomes.
 
@@ -10,6 +10,9 @@ The shared panel has finite variation for the literal upstream two- and
 five-fold entry masks, including native R recycling for nondivisible sizes.
 This removes the earlier requirement that a marker be detected in every bulk.
 No query composition or clinical phenotype participates in filtering/tuning.
+Native CV fits masked unlabeled query expression; its scoring target is the
+training reference. Reference-only CV inputs apply to the separately declared
+query-count diagnostic, rather than to the default native workflow.
 Initializations vary only the final native fit, not the selected panel, anchor
 design or hyperparameters. Capped fits remain distinct from qualified fits.
 

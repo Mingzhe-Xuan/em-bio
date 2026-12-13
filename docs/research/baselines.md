@@ -254,7 +254,7 @@ scope decisions; no new benchmark accuracy is reported by this audit.
 
 DSSC is now a priority main comparator for reference adaptation using expression
 relationships. Its [major-baseline protocol](dssc-major-baseline-plan-v1.md)
-requires full source-only tuning, a defensible input panel, matched efficiency,
+requires full reference-scored tuning, a defensible input panel, matched efficiency,
 paired errors, state/reference stress tests and real downstream applications.
 The existing [four-task quick-search results](dssc-four-datasets-results-v1.md)
 remain a preliminary setting; a zero-graph selection and capped positive-graph
@@ -262,4 +262,17 @@ fits are disclosed. This designation does not certify missing experiments or
 modify the manuscript. Program-count and enrichment analyses retain their
 GPGA-specific interpretation.
 
-The [independent major-comparator evidence report](dssc-major-baseline-results-v1.md) now contains complete full-grid main34, all510stored-setting/initialization-record and readout replay, paired grouped errors and the original200query state challenge. Clinical and matched-cost stages are listed by completion status; native-cohort DSSC state advantages are retained. A separately declared exploratory control fixes source-derived anchors/panel/tuning while varying real-query count. Paper insertion remains pending review.
+The [independent major-comparator evidence report](dssc-major-baseline-results-v1.md)
+contains the complete full-grid 34-fold main evaluation, replay of all 510 stored
+setting/initialization records, paired grouped errors, per-type errors and the
+original 200-query state challenge. Blood (156 subjects) and both islet reference
+scopes (89 fitted subjects; 77 with HbA1c) now include DSSC, with 2,000 paired
+subject resamples and refitted blood readouts. Core and full islet results are
+retained together. Matched efficiency is tracked in the report's readiness table.
+Default native CV fits masked, unlabeled query expression and scores reference
+recovery; it excludes query donors from the reference and never uses evaluation
+proportions or downstream phenotypes. Exploratory query-count and fixed-signature
+controls assess the interpretation of DSSC's state advantage. The optional
+certified score-ceiling search preserves the original selection criterion and
+first maximum; main-fold and clinical prediction equivalence are checked before
+adoption. Paper insertion remains pending review.
