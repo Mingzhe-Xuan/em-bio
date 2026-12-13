@@ -18,7 +18,7 @@ q_k=\frac{r_k\theta_k}{\sum_jr_j\theta_j}.
 Thus a type can contribute more RNA through more cells or greater RNA yield per cell \citep{music}. Biological aggregate benchmarks directly measure the RNA contribution target. Physical-mixture benchmarks retain their published nominal targets and the original training-only yield calibration, as specified in the evaluation protocol.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{workflow.png}
+\centering\includegraphics[trim=0bp 44bp 0bp 0bp,clip,width=\linewidth]{workflow.png}
 \caption{\textbf{GPGA workflow.} Reference learning groups genes by count-supported source patterns within each type. The hard gene partition transfers to each query together with the original reference profiles. Query fitting uses within-program relative expression, followed by amplitude recovery and an RNA-contribution readout. Source-allocation parameters describe reference variation; only their induced partition enters the query adaptation. All matrix values and profiles in this diagram are schematic.}\label{fig:workflow}
 \end{figure}
 

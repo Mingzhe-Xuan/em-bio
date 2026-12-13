@@ -1299,3 +1299,7 @@
 - 2026-12-14T01:37:24.866663+08:00 ICLR revision final typography adjustment: add capacity-curve headroom after visual inspection; generate accurate BUILD metadata. Next short immutable Slurm step and SHA-cached SFTP; compare every page against reviewedv2 and inspect changed pages.
 
 - 2026-12-14T01:45:14.475499+08:00 ICLR revision DELIVERED: docs/paper/iclr_draft/draft.pdf34pages and complete editable sources/figures/tables/filtered source data adopted fromSlurm4589.1/source45e9d92. Nine edits verified including Baron-only main ablation, SD bars without seed dots, appendix state challenge, GPGA-only islet results, point-estimate DSSC row, two-panel functional plot, brief Results setups, explicit appendix headings and single-paragraph conclusion. BUILD/REVIEW notes updated; original data/Nature/otherwork preserved.
+
+- 2026-12-14T01:49:50.099887+08:00 START ICLR figure-footer crop as a minimal native TeX layout change, followed by Slurm compile and rendered-page checks.
+
+- 2026-12-14T01:51:02.348039+08:00 ICLR footer crop implemented with native includegraphics trim/clip in introduction.tex and method.tex; original illustration assets and numerical evidence unchanged. Static source check passes; publish and Slurm compile next.
