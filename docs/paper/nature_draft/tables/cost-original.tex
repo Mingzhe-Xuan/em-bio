@@ -1,0 +1,72 @@
+\begin{table}[!htb]\centering\small
+\caption{Kang original resource ledger, methods 1--11. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-kang0}
+\begin{tabular}{lrrrr}\toprule
+Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
+epic & 0.968 & 0.391 & 224.56 & True\\
+dwls-mean-cpm & 2.170 & 1.533 & 295.47 & True\\
+emixed-rna & 1.217 & 0.631 & 229.32 & True\\
+rna-sieve & 4.896 & 3.922 & 2086.09 & True\\
+state600m|lora & 135.198 & 0.509 & 6719.43 & True\\
+shared\_count4 & 0.666 & 0.145 & 120.16 & True\\
+dcq-positive-adaptation & 1.718 & 1.106 & 348.66 & True\\
+blend-default-full-rna & 9.590 & 3.797 & 887.91 & True\\
+mead-native-weighted & 10.191 & 9.479 & 1171.38 & True\\
+blade-source-panel-rna & 178.039 & 120.118 & 6570.84 & True\\
+geneformer-cancer104m|pseudo & 210.680 & 1.965 & 2239.81 & True\\
+\bottomrule\end{tabular}\end{table}
+
+The Kang ledger includes statistical solvers, pretrained encoders and recorded adaptations. An incomplete EPIC-variance entry has no successful-subset timing. The full archive retains its failure record and original repetition ranges.
+\begin{table}[!htb]\centering\small
+\caption{Kang original resource ledger, methods 12--22. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-kang11}
+\begin{tabular}{lrrrr}\toprule
+Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
+state600m|frozen & 17.105 & 0.465 & 6719.70 & True\\
+dwls-author-python & 1.718 & 1.122 & 143.10 & True\\
+state100m|frozen & 11.339 & 0.449 & 3549.77 & True\\
+geneformer-v1|pseudo & 181.423 & 1.941 & 2136.75 & True\\
+geneformer-v1|frozen & 9.391 & 1.958 & 1684.59 & True\\
+epic-variance & -- & -- & -- & False\\
+state100m|lora & 69.404 & 0.501 & 4710.07 & True\\
+geneformer-cancer104m|frozen & 12.252 & 1.951 & 1980.57 & True\\
+mead-core & 1.017 & 0.423 & 279.69 & True\\
+bayesprism-full-rna & 76.296 & 72.976 & 1929.63 & True\\
+blend-emmap-full-rna & 28.551 & 22.709 & 887.76 & True\\
+\bottomrule\end{tabular}\end{table}
+
+Additional Kang encoder routes have distinct cold setup costs. Views sharing one extraction stage retain that full pipeline cost in each row and are not summed as independent runs. GPU memory is retained where measured.
+\begin{table}[!htb]\centering\small
+\caption{Baron original resource ledger, methods 1--11. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-baron0}
+\begin{tabular}{lrrrr}\toprule
+Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
+blade-source-panel-rna & 197.523 & 138.892 & 6353.96 & True\\
+geneformer-v1|frozen & 9.233 & 1.962 & 1693.76 & True\\
+emixed-rna & 0.766 & 0.227 & 189.12 & True\\
+dwls-author-python & 1.367 & 0.803 & 121.63 & True\\
+mead-native-weighted & 7.954 & 7.422 & 807.52 & True\\
+mead-core & 0.917 & 0.348 & 210.79 & True\\
+state100m|frozen & 11.090 & 0.333 & 3535.53 & True\\
+dwls-mean-cpm & 1.468 & 0.906 & 167.44 & True\\
+epic-variance & 1.017 & 0.466 & 213.98 & True\\
+geneformer-v1|pseudo & 173.942 & 1.955 & 2115.42 & True\\
+shared\_count4 & 0.466 & 0.033 & 95.14 & True\\
+\bottomrule\end{tabular}\end{table}
+
+The Baron ledger uses its original pancreatic donor workload. GPGA appears under the internal shared-count configuration name. These earlier median timings retain a different resource scope from the later matched mean-and-SD measurements.
+\begin{table}[!htb]\centering\small
+\caption{Baron original resource ledger, methods 12--22. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-baron11}
+\begin{tabular}{lrrrr}\toprule
+Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
+state100m|lora & 67.051 & 0.372 & 4715.89 & True\\
+state600m|lora & 97.773 & 0.401 & 6719.21 & True\\
+geneformer-cancer104m|frozen & 11.694 & 1.937 & 1975.84 & True\\
+geneformer-cancer104m|pseudo & 227.440 & 1.928 & 2211.25 & True\\
+dcq-positive-adaptation & 1.619 & 1.090 & 323.21 & True\\
+rna-sieve & 2.730 & 1.722 & 1519.20 & True\\
+epic & 0.917 & 0.374 & 192.22 & True\\
+blend-default-full-rna & 9.292 & 3.377 & 865.44 & True\\
+state600m|frozen & 16.708 & 0.369 & 6719.56 & True\\
+bayesprism-full-rna & 69.810 & 68.196 & 1630.82 & True\\
+blend-emmap-full-rna & 9.397 & 3.557 & 865.39 & True\\
+\bottomrule\end{tabular}\end{table}
+
+The remaining Baron routes include frozen and adapted encoders and both BLEND interfaces. Cold and warm stages keep their original charging boundaries. Repetition ranges, sampled memory and serial throughput are available in the ledger TSV.

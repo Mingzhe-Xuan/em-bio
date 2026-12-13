@@ -1,0 +1,13 @@
+\begin{table}[!htb]\centering\small
+\caption{Matched full timing and memory. Cold: three fresh processes; conditional batch: five refits. Mean $\pm$ SD in seconds. RSS is cold sampled peak process-tree MiB. Original CPU allocation and native workloads are described in the text.}\label{tab:cost}
+\begin{tabular}{lrrr}\toprule
+Dataset / method & Cold s & Batch s & RSS MiB\\\midrule
+Kang / GPGA & 0.633 $\pm$ 0.029 & 0.144 $\pm$ 0.000 & 116.54\\
+Kang / DSSC & 6.662 $\pm$ 0.029 & 0.387 $\pm$ 0.003 & 257.82\\
+Baron / GPGA & 0.466 $\pm$ 0.000 & 0.033 $\pm$ 0.000 & 94.67\\
+Baron / DSSC & 11.037 $\pm$ 0.000 & 0.345 $\pm$ 0.001 & 211.00\\
+CellBench / GPGA & 32.397 $\pm$ 0.104 & 15.034 $\pm$ 0.007 & 114.55\\
+CellBench / DSSC & 9.735 $\pm$ 0.000 & 0.373 $\pm$ 0.002 & 224.34\\
+GSE220605 / GPGA & 24.364 $\pm$ 0.050 & 20.609 $\pm$ 0.073 & 156.32\\
+GSE220605 / DSSC & 24.448 $\pm$ 0.029 & 0.499 $\pm$ 0.004 & 226.36\\
+\bottomrule\end{tabular}\end{table}

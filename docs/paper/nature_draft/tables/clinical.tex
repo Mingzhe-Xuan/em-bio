@@ -1,0 +1,103 @@
+\begin{table}[!htb]\centering\small
+\caption{pancreas core primary panel: 1,000 genes. Correlations compare beta RNA contribution with HbA1c; adjustment uses age, BMI and sex. Eligibility and missing estimates are retained.}\label{tab:pancreas-core}
+\begin{tabular}{lrrrrr}\toprule
+Method & n & $\rho$ & p & Adjusted $\rho$ & Eligible\\\midrule
+GPGA & 77 & -0.464 & $2.17\times10^{-5}$ & -0.404 & True\\
+count-multi & 77 & -0.469 & $1.68\times10^{-5}$ & -0.409 & True\\
+count-pooled & 77 & -0.447 & $4.50\times10^{-5}$ & -0.386 & True\\
+NNLS-multi & 77 & -0.258 & 0.0233 & -0.187 & True\\
+EMixed-RNA & 77 & -0.447 & $4.50\times10^{-5}$ & -0.386 & True\\
+DSSC-paper-pcc & 77 & -0.158 & 0.1694 & -0.074 & True\\
+DSSC-paper-pcc-strict & 77 & -0.158 & 0.1694 & -0.074 & True\\
+DSSC-code-pcc & 77 & -0.158 & 0.1694 & -0.074 & True\\
+DSSC-code-pcc-strict & 77 & -0.158 & 0.1694 & -0.074 & True\\
+\bottomrule\end{tabular}\end{table}
+
+The six-type reference yields negative beta-RNA point associations for every listed method. GPGA and the count-model controls have similar strong associations, whereas native DSSC is weaker. The phenotype and adjustment covariates are excluded from expression fitting.
+\begin{table}[!htb]\centering\small
+\caption{pancreas full primary panel: 1,000 genes. Correlations compare beta RNA contribution with HbA1c; adjustment uses age, BMI and sex. Eligibility and missing estimates are retained.}\label{tab:pancreas-full}
+\begin{tabular}{lrrrrr}\toprule
+Method & n & $\rho$ & p & Adjusted $\rho$ & Eligible\\\midrule
+GPGA & 77 & -0.116 & 0.3149 & -0.083 & True\\
+count-multi & 77 & -0.105 & 0.3654 & -0.114 & True\\
+count-pooled & 77 & 0.008 & 0.9482 & 0.014 & True\\
+NNLS-multi & 77 & 0.104 & 0.3684 & 0.058 & True\\
+EMixed-RNA & 77 & 0.114 & 0.3255 & 0.055 & True\\
+DSSC-paper-pcc & 77 & -0.243 & 0.0330 & -0.202 & True\\
+DSSC-paper-pcc-strict & 77 & -0.243 & 0.0330 & -0.202 & True\\
+DSSC-code-pcc & 77 & -0.243 & 0.0330 & -0.202 & True\\
+DSSC-code-pcc-strict & 77 & -0.243 & 0.0330 & -0.202 & True\\
+\bottomrule\end{tabular}\end{table}
+
+Expanding to fourteen types weakens the GPGA association and changes the ordering of several controls. These are the same 77 phenotyped donors as in the core analysis. The comparison therefore assesses reference design while holding the association cohort fixed.
+\begin{table}[!htb]\centering\small
+\caption{Blood primary endpoints, part 1. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.}\label{tab:blood-0}
+\begin{tabular}{lrrrr}\toprule
+Method & Endpoint & Age r & q & Concordance\\\midrule
+GPGA & NK & 0.240 & 0.0038 & 0.459\\
+GPGA & Total T & -0.318 & 0.0002 & 0.567\\
+GPGA & CD8 T & -0.227 & 0.0044 & 0.240\\
+count-pooled & NK & 0.234 & 0.0049 & 0.402\\
+count-pooled & Total T & -0.325 & 0.0001 & 0.536\\
+count-pooled & CD8 T & -0.158 & 0.0486 & 0.278\\
+NNLS-multi & NK & 0.106 & 0.1866 & 0.137\\
+NNLS-multi & Total T & -0.306 & 0.0002 & 0.464\\
+NNLS-multi & CD8 T & -0.310 & 0.0002 & 0.166\\
+\bottomrule\end{tabular}\end{table}
+
+GPGA recovers the three prespecified age directions. Count-pooled and NNLS-multi show different strengths across endpoints, illustrating that aggregate error does not determine every phenotype association. These are Pearson correlations of held-out predictions.
+\begin{table}[!htb]\centering\small
+\caption{Blood primary endpoints, part 2. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.}\label{tab:blood-9}
+\begin{tabular}{lrrrr}\toprule
+Method & Endpoint & Age r & q & Concordance\\\midrule
+EMixed-RNA & NK & 0.228 & 0.0063 & 0.403\\
+EMixed-RNA & Total T & -0.330 & $7.80\times10^{-5}$ & 0.539\\
+EMixed-RNA & CD8 T & -0.154 & 0.0542 & 0.284\\
+DSSC-paper-pcc & NK & 0.200 & 0.0185 & 0.440\\
+DSSC-paper-pcc & Total T & -0.267 & 0.0022 & 0.154\\
+DSSC-paper-pcc & CD8 T & -0.047 & 0.5578 & 0.300\\
+DSSC-paper-pcc-strict & NK & 0.200 & 0.0185 & 0.440\\
+DSSC-paper-pcc-strict & Total T & -0.267 & 0.0022 & 0.154\\
+DSSC-paper-pcc-strict & CD8 T & -0.047 & 0.5578 & 0.300\\
+\bottomrule\end{tabular}\end{table}
+
+EMixed-RNA and native DSSC have different age and concordance patterns across gates. The strict PCC alias is identical to its native PCC output here. All age tests use the same three-endpoint correction family within method.
+\begin{table}[!htb]\centering\small
+\caption{Blood primary endpoints, part 3. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.}\label{tab:blood-18}
+\begin{tabular}{lrrrr}\toprule
+Method & Endpoint & Age r & q & Concordance\\\midrule
+DSSC-code-pcc & NK & 0.200 & 0.0185 & 0.440\\
+DSSC-code-pcc & Total T & -0.267 & 0.0022 & 0.154\\
+DSSC-code-pcc & CD8 T & -0.047 & 0.5578 & 0.300\\
+DSSC-code-pcc-strict & NK & 0.200 & 0.0185 & 0.440\\
+DSSC-code-pcc-strict & Total T & -0.267 & 0.0022 & 0.154\\
+DSSC-code-pcc-strict & CD8 T & -0.047 & 0.5578 & 0.300\\
+\bottomrule\end{tabular}\end{table}
+
+Code-PCC and strict code-PCC reproduce paper-PCC estimates in this setting. They remain for implementation completeness and do not multiply independent biological evidence. Each subject contributes one held-out prediction.
+\begin{table}[!htb]\centering\small
+\caption{Islet core reference: full-cohort panel sensitivity. Eligible false marks a retained fixed-budget diagnostic rather than a qualified endpoint estimate.}\label{tab:clinical-panel-core}
+\begin{tabular}{lrrrr}\toprule
+Method & Genes & $\rho$ & Adjusted $\rho$ & Eligible\\\midrule
+GPGA & 500 & -0.456 & -0.401 & True\\
+DSSC-paper-pcc & 500 & -0.158 & -0.077 & True\\
+GPGA & 1000 & -0.464 & -0.404 & True\\
+DSSC-paper-pcc & 1000 & -0.158 & -0.074 & True\\
+GPGA & 2000 & -0.408 & -0.342 & True\\
+DSSC-paper-pcc & 2000 & -0.157 & -0.071 & True\\
+\bottomrule\end{tabular}\end{table}
+
+Across the three core panels, GPGA retains a negative association before and after adjustment. DSSC has weaker point associations in the same scope. Panel changes retain the original cohort and phenotype definition.
+\begin{table}[!htb]\centering\small
+\caption{Islet full reference: full-cohort panel sensitivity. Eligible false marks a retained fixed-budget diagnostic rather than a qualified endpoint estimate.}\label{tab:clinical-panel-full}
+\begin{tabular}{lrrrr}\toprule
+Method & Genes & $\rho$ & Adjusted $\rho$ & Eligible\\\midrule
+GPGA & 500 & -- & -- & False\\
+DSSC-paper-pcc & 500 & -0.220 & -0.122 & True\\
+GPGA & 1000 & -0.116 & -0.083 & True\\
+DSSC-paper-pcc & 1000 & -0.243 & -0.202 & True\\
+GPGA & 2000 & -0.262 & -0.224 & True\\
+DSSC-paper-pcc & 2000 & -0.219 & -0.173 & True\\
+\bottomrule\end{tabular}\end{table}
+
+With the full reference, DSSC has more negative point associations at the two larger panels. GPGA's 500-gene fixed-budget entry retains its failed qualification flag. The complete archive also includes the original smaller cohort settings and optional selectors.

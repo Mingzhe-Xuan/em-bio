@@ -5012,3 +5012,7 @@
 - 2026-12-13T14:27:12.804597+00:00 BEFORE network-only diagnostic after explicit1080connectionrefused. Pullgatecannotrununtilproxyrestored. Allowedbeforepull: checkloopbacklistenerandexactrecordedownlocalholder36248; noresultsreading/jobs. PreviousSFTPcompletedandclosed. Retireonlydead/unusableexactownholderifpresent, confirm1080empty, startonesoleproxythenhealth/pull.
 
 - 2026-12-13T14:28:40.9418270+00:00 BEFORE new full manuscript work holder: previous holder closed and1080releaseverified; no other dedicatedGuqq2holder now. Start one hidden knownworking reverseSOCKS configuration, ordinary ClearAllForwardings and endtoend200/pull gate beforetask. Authorized scope: Slurm publication rendering from sealed4575data and compilation of new ICLR/NC drafts; no fitting/scoring or data changes. This new holder belongs solely to full manuscript presentation revision and will be retired at completion.
+
+- 2026-12-13T14:33:44.913622+00:00 BEFORE Complete ICLR and NC manuscripts submit v5: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T14:36:01.692466+00:00 BEFORE Complete ICLR and NC manuscripts fetch v5: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.

@@ -1,0 +1,16 @@
+\begin{table}[!htb]\centering\small
+\caption{Complete CellBench comparison on nominal RNA-mass fractions. Absolute RMSE $\times100$ over the original eight folds. DSSC summarizes three final initializations; the remaining rows are the original adopted estimates.}\label{tab:cellbench}
+\begin{tabular}{lr}\toprule
+Method & CellBench\\\midrule
+GPGA & 7.94\\
+EMixed-RNA & 7.66\\
+DWLS pooled & 8.83\\
+DWLS mean CPM & 9.00\\
+RNA-Sieve & 8.87\\
+BLEND default & 8.23\\
+BLEND EM-MAP & 7.93\\
+BayesPrism & \textbf{7.14}\\
+State 600M frozen & 8.46\\
+Geneformer cancer frozen & 13.57\\
+DSSC & 9.26 $\pm$ 0.01\\
+\bottomrule\end{tabular}\end{table}

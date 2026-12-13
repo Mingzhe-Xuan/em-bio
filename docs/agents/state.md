@@ -1,10 +1,10 @@
 # Current status
 
-ACTIVE complete, publication-style English ICLR and Nature Communications drafts from latest intro.md and sealed no-NLL evidence. Preserve original outlines, old papers and all unrelated changes. No new estimator experiments.
+COMPLETE full English ICLR draft39pages and Nature Communications article15pages + standalone supplement23pages in docs/paper/{iclr_draft,nature_draft}. Scientific sources/figures/formulas/tables populated;7mainfigures/1maintable,allCellBenchsupplementary,absoluteerrors,noNLLdisplay. Two imagegen schematics; empiricalvectors/data unchanged fromvalidated4579. FinalSlurm4580/sourcea703f91/exit0;265artifactSHAs,38rawnumericalfiles,43citations,all77pagesvisualPASS,0overfull/undefined/missingglyph. SourceandPDFadoptedintorequestedfolders; oldintro/papers/PDFprotectedhashesunchanged. Authorship/funding/declarations remainexplicitauthorfields.
 
 # Current plan
 
-1. Audit evidence/citations and generate two conceptual figures with imagegen. 2. Write self-contained ICLR draft, formulas, main3 results and full appendices. 3. Replot scientific panels from immutable results and compile under Slurm; inspect every PDF page and fix layout. 4. Produce equivalent Nature Communications article and supplementary information, compile and inspect. Modules: docs/paper/{iclr_draft,nature_draft}/{sections,figure,tables}; scripts/paper_drafts handles deterministic evidence tables, publication-size plots and builds, with README interfaces. Keep author/release fields honest. No page cap.
+Deliver39/15/23pagePDFs andeditablelocalfolders. Publishcuratedtext/tables/buildnotes only toexplicitlyauthorizedorigin; generatedfigures,dataZIP/PDFsremainignored. Closeexactown36440proxyafterlatestpull/terminal/streamchecksandverify1080released. No furtherexperimentsorbuildsscheduled.
 
 # 变更记录
 
@@ -1154,3 +1154,5 @@ ACTIVE complete, publication-style English ICLR and Nature Communications drafts
 - 2026-12-13T21:37:28+08:00 TRANSITION allmainpages visuallyreviewed; v4 sourcefixes supplementpreamble,contextfloatplacement,canonicaltechnicalcell-line labels,bothreferenceestimands andNCtailblank. Functionalexample nowshowsonejointlysupportedtermperavailableprogramwithfullwidthsource/recurrencepanels. No empiricalresultchanged, no estimatorrefit. Nextcompileall3PDFs andinspectfullsupplement/revisedpages.
 
 - 2026-12-13T21:54:34+08:00 TRANSITION finalcandidate4579compilecomplete; downloadingfullpackageandreviewingsupplement. v5willfixcaptionmultiplicationcharactersandNCtailbalance,withvectorsunchanged. No newmodelruns/metricselection.
+
+- 2026-12-13T22:52:47+08:00 COMPLETE manuscriptadoption/visualacceptance:265fullSHA-artifacts/3PDFs/77pages; allinputsand38numericalZIPmembers exactlyreplayproducerhashes,2extra plotting/labeltablesvalid. Bothrequestedsourcefoldersselfcontainedfordirectcompile. No source-heldoutNLLorrelativeerrorpresentation;methodsretainlikelihooddefinitions. CuratedgeneratedTeXtables/panelsareversionedmanuscriptsource,rawgeneratedfilesignored.

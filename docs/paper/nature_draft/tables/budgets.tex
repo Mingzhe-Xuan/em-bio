@@ -1,0 +1,13 @@
+\begin{table}[!htb]\centering\small
+\caption{Information and selection budgets. Biological query composition labels are withheld throughout. Technical calibration and supervised blood readout labels retain their designated training roles.}\label{tab:budgets}
+\begin{tabularx}{\linewidth}{p{.17\linewidth}p{.39\linewidth}X}\toprule
+Methods & Learned / selected from references & Query input\\\midrule
+GPGA & Four programs; exposure priors; three source-only starts; three query starts. & Individual biological queries; original technical rows.\\
+EMixed-RNA & Original probability model and fixed recorded settings. & Original native interface.\\
+DWLS (two views) & Author weighting; pooled counts or mean CPM. & Original native interface.\\
+RNA-Sieve & Reference expression uncertainty; recorded author settings. & Original native interface.\\
+BLEND (two solvers) & Default mixSQP / EM-MAP; documented panel filtering and RNA mapping. & Native query batch where required.\\
+BayesPrism & Cell-state allocation and documented update/readout. & Original native interface.\\
+DSSC & Source-only paper PCC; original grid and three final starts. & Singleton + 32 source-derived inputs; native technical batch; 25-query state batch.\\
+Frozen encoders & Checkpoint fixed; reference-donor selection of view and linear/RBF head. & Aligned aggregate profile; original technical calibration.\\
+\bottomrule\end{tabularx}\end{table}

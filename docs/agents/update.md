@@ -1275,3 +1275,5 @@
 - 2026-12-13T20:54:49+08:00 Ready for immutable production: fullsource/evidence table format andartwork checks pass; user supplied explicitdestination-specific GitHub publication authorization afterautomaticreview block. Proceed Slurm build and all-page visual audit.
 
 - 2026-12-13T21:37:28+08:00 Firstcomplete mainPDFs reviewed:ICLR38pages,NC17pages. Maintext/figures/formulaslegible,nooverfull. Publicationpolish fixesheading/floatcontext, removesrepeatedappendixnotes, addsmissingchanging-cohortfiguresfromexistingdata, andeliminatesNCnearlyemptytailpage. Newlicensedfloat-controldependencybundledforself-containedbuild.
+
+- 2026-12-13T22:52:47+08:00 Delivered complete editable ICLR and Nature manuscripts:ICLR39pages,NCmain15+supp23;main3datasets/allCellBenchsupplement;mechanism/workflowimagegenassets+saved-resultvectors/27fullICLRtables;absoluteRMSE100/barplots/noNLL. Mathprofiling/RNAreadout/baselinebudgets/primary+adverseanalyses/clinicalsupervision documented. All77pages visuallyaccepted and265artifactSHAsverified; source-dataarchive38rawfilesunchanged,authors/declarations explicit.

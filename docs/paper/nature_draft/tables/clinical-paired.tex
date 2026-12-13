@@ -1,0 +1,45 @@
+\begin{table}[!htb]\centering\small
+\caption{Paired blood readout-refit bootstrap. Difference is GPGA minus the control in out-of-fold MSE over eight flow targets; 2,000 subject resamples, RNA features fixed.}\label{tab:blood-paired}
+\begin{tabular}{lrr}\toprule
+Control & $\Delta$MSE & 95\% interval\\\midrule
+count-pooled & -0.000101 & [-0.000425, 0.000090]\\
+NNLS-multi & -0.000507 & [-0.000890, 0.000077]\\
+EMixed-RNA & -0.000087 & [-0.000357, 0.000123]\\
+DSSC-paper-pcc & -0.000963 & [-0.001903, -0.000404]\\
+DSSC-paper-pcc-strict & -0.000963 & [-0.001903, -0.000404]\\
+DSSC-code-pcc & -0.000963 & [-0.001903, -0.000404]\\
+DSSC-code-pcc-strict & -0.000963 & [-0.001903, -0.000404]\\
+training-mean & -0.001487 & [-0.002090, -0.000511]\\
+\bottomrule\end{tabular}\end{table}
+
+Every resample retains each subject's original fold and refits standardization and ridge coefficients. Multiple DSSC PCC aliases can have identical predictions; they describe the same result rather than independent biological comparisons.
+\begin{table}[!htb]\centering\small
+\caption{Paired islet correlation differences, part 1. GPGA minus control on the same 77 phenotyped donors; 2,000 subject resamples.}\label{tab:islet-paired-0}
+\begin{tabular}{lrrr}\toprule
+Scope & Control & $\Delta\rho$ & 95\% interval\\\midrule
+core & count-multi & 0.006 & [-0.009, 0.023]\\
+core & count-pooled & -0.016 & [-0.060, 0.023]\\
+core & NNLS-multi & -0.205 & [-0.350, -0.055]\\
+core & EMixed-RNA & -0.016 & [-0.060, 0.023]\\
+core & DSSC-paper-pcc & -0.305 & [-0.495, -0.108]\\
+core & DSSC-paper-pcc-strict & -0.305 & [-0.495, -0.108]\\
+core & DSSC-code-pcc & -0.305 & [-0.495, -0.108]\\
+core & DSSC-code-pcc-strict & -0.305 & [-0.495, -0.108]\\
+full & count-multi & -0.011 & [-0.237, 0.178]\\
+full & count-pooled & -0.124 & [-0.366, 0.118]\\
+\bottomrule\end{tabular}\end{table}
+
+The core-reference difference against DSSC is negative and its interval excludes zero. Differences against the count-model controls are small and include zero. Paired intervals use the same donors and outcome, conditional on fitted contributions.
+\begin{table}[!htb]\centering\small
+\caption{Paired islet correlation differences, part 2. GPGA minus control on the same 77 phenotyped donors; 2,000 subject resamples.}\label{tab:islet-paired-10}
+\begin{tabular}{lrrr}\toprule
+Scope & Control & $\Delta\rho$ & 95\% interval\\\midrule
+full & NNLS-multi & -0.220 & [-0.511, 0.083]\\
+full & EMixed-RNA & -0.230 & [-0.457, -0.011]\\
+full & DSSC-paper-pcc & 0.127 & [-0.136, 0.368]\\
+full & DSSC-paper-pcc-strict & 0.127 & [-0.136, 0.368]\\
+full & DSSC-code-pcc & 0.127 & [-0.136, 0.368]\\
+full & DSSC-code-pcc-strict & 0.127 & [-0.136, 0.368]\\
+\bottomrule\end{tabular}\end{table}
+
+The full-reference GPGA-minus-DSSC difference changes sign and its interval spans zero. The comparison retains this weaker result alongside the core result. Association strength is evaluated separately from cell-number accuracy.

@@ -1,0 +1,16 @@
+\begin{table}[!htb]\centering\small
+\caption{Main benchmark comparison. Absolute RMSE $\times100$; smaller is better. Bold marks the lowest dataset estimate. DSSC reports the mean $\pm$ initialization SD over three final starts; other rows retain their original adopted estimates. GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions.}\label{tab:main}
+\begin{tabular}{lrrr}\toprule
+Method & GSE220605 & Baron & Kang\\\midrule
+GPGA & \textbf{1.62} & \textbf{2.12} & 3.73\\
+EMixed-RNA & 2.00 & 2.92 & 6.17\\
+DWLS pooled & 3.90 & 3.64 & 4.65\\
+DWLS mean CPM & 3.89 & 3.81 & 5.04\\
+RNA-Sieve & 2.58 & 4.21 & \textbf{3.57}\\
+BLEND default & 5.79 & 2.58 & 7.31\\
+BLEND EM-MAP & 2.73 & 2.57 & 7.31\\
+BayesPrism & 1.73 & 4.76 & 5.50\\
+State 600M frozen & 2.80 & 14.90 & 14.93\\
+Geneformer cancer frozen & 2.85 & 11.55 & 10.83\\
+DSSC & 1.75 $\pm$ 0.02 & 3.78 $\pm$ 0.00 & 6.23 $\pm$ 0.01\\
+\bottomrule\end{tabular}\end{table}
