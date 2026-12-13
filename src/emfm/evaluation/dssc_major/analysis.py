@@ -3,6 +3,28 @@ import numpy as np
 from emfm.evaluation.state_mixture.summary import grid_area
 
 
+def initialization_summary(folds,initializations,expected):
+    """Every original fold contributes; incomplete seeds are never imputed."""
+    if len(folds)!=expected:raise ValueError('Complete original fold denominator required')
+    rows=[]
+    for seed in initializations:
+        selected=[next((r for r in f if r['initialization']==seed),None) for f in folds]
+        if any(sum(r['initialization']==seed for r in f)>1 for f in folds):
+            raise ValueError('One final fit per initialization/fold required')
+        complete=all(r is not None and np.isfinite(r['fixed_budget_MSE']) for r in selected)
+        stationary=sum(r is not None and bool(r['qualified']) for r in selected)
+        score=float(np.sqrt(np.mean([r['fixed_budget_MSE'] for r in selected]))) if complete else None
+        rows.append({'initialization':seed,'native_budget_RMSE':score,'stationary_folds':stationary,
+                     'strict_RMSE':score if complete and stationary==expected else None})
+    result={'initializations':rows,'expected_folds':expected,'best_seed_selected':False,
+            'variability_scope':'Final random initialization at fixed panel, CV and anchors; not biological uncertainty'}
+    for field,label in [('native_budget_RMSE','native_budget'),('strict_RMSE','strict')]:
+        values=[r[field] for r in rows];complete=all(v is not None for v in values)
+        result[label+'_mean_RMSE']=float(np.mean(values)) if complete else None
+        result[label+'_sd_RMSE']=float(np.std(values,ddof=1)) if complete and len(values)>1 else None
+    return result
+
+
 def state_summary(rows,donors,methods):
     strengths=[0,.25,.5,.75,1];seeds=[11,23,37,53,71]
     expected={(d,m,r,n) for d in donors for m in methods for r in strengths for n in seeds}

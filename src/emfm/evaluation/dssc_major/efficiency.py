@@ -26,7 +26,18 @@ def gpga_geometry(parent,item,data,source,plan,*,learn):
         for kind,names in enumerate(groups):
             columns=[]
             for group in names:
-                rows=np.flatnonzero((data['source_types']==kind)&(data['source_groups'].astype(str)==str(group)))
+                if item['dataset']=='gse220605':
+                    # The immutable external bundle stores individual pure-library
+                    # IDs here, whereas native GPGA groups those same libraries.
+                    matches=[r for r in audit['reference']['source_libraries']
+                             if r['type']==kind and str(r['group'])==str(group)]
+                    if len(matches)!=1:raise ValueError('One original group/library identity record required')
+                    ids=list(map(str,matches[0]['source_ids']))
+                    rows=np.flatnonzero((data['source_types']==kind)&np.isin(data['source_groups'].astype(str),ids))
+                    if len(set(ids))!=len(ids) or len(rows)!=len(ids) or set(data['source_groups'][rows].astype(str))!=set(ids):
+                        raise ValueError('Exact complete original pure-library identities required')
+                else:
+                    rows=np.flatnonzero((data['source_types']==kind)&(data['source_groups'].astype(str)==str(group)))
                 if not len(rows):raise ValueError('Every actual original source group required')
                 used.extend(rows.tolist());columns.append(np.asarray(source[rows].sum(0)).ravel())
             counts.append(np.column_stack(columns))

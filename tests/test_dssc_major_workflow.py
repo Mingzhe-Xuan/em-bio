@@ -9,10 +9,24 @@ import numpy as np
 
 from emfm.evaluation.dssc_major.workflow import full_search,extend_predictions,original_state_rows
 from emfm.evaluation.dssc_major.efficiency import gpga_geometry
-from emfm.evaluation.dssc_major.analysis import state_summary
+from emfm.evaluation.dssc_major.analysis import state_summary,initialization_summary
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_initialization_variation_is_not_best_seed_or_successful_fold_selection(self):
+        folds=[[{'initialization':seed,'fixed_budget_MSE':score**2,'qualified':True}
+                for seed,score in enumerate([.1,.2,.3])] for _ in range(4)]
+        summary=initialization_summary(folds,[0,1,2],4)
+        self.assertAlmostEqual(summary['native_budget_mean_RMSE'],.2)
+        self.assertAlmostEqual(summary['native_budget_sd_RMSE'],.1)
+        folds[2][1]['qualified']=False
+        summary=initialization_summary(folds,[0,1,2],4)
+        self.assertIsNone(summary['strict_mean_RMSE'])
+        self.assertAlmostEqual(summary['native_budget_mean_RMSE'],.2)
+        folds[2].pop()
+        self.assertIsNone(initialization_summary(folds,[0,1,2],4)['native_budget_mean_RMSE'])
+        with self.assertRaisesRegex(ValueError,'denominator'):initialization_summary(folds[:-1],[0,1,2],4)
+
     def test_state_areas_weight_donors_and_keep_drift_separate_from_accuracy(self):
         rows=[]
         for donor,scale in [('a',.1),('b',.2)]:
@@ -69,7 +83,7 @@ class WorkflowTests(unittest.TestCase):
         from scipy import sparse
         from emfm.evaluation.count_supported_programs.inputs import source_reference
         counts=[np.asarray([[3,5],[7,2],[1,4]],float),np.asarray([[2,6],[8,4],[3,9]],float)]
-        groups=[['a','b'],['a','b']]
+        groups=[['donorA','donorB'],['donorA','donorB']]
         ref,common=source_reference(counts,[.25,.25],group_names=groups)
         data={'source_types':np.asarray([0,0,1,1]),'source_groups':np.asarray(['a','b','a','b'])}
         source=sparse.csr_matrix(np.vstack([x.T for x in counts]));labels=np.asarray([0,1,0])
@@ -82,13 +96,19 @@ class WorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir='tmp') as directory:
             root=Path(directory)
             (root/'program-audits.json').write_text(json.dumps([{'first_fold':'first','geometry':'geometry0',
-                'reference':{'actual_groups_by_type':groups}}]))
+                'reference':{'actual_groups_by_type':groups,'source_libraries':[
+                    {'type':kind,'group':group,'source_ids':[library]}
+                    for kind in range(2) for group,library in zip(groups[kind],['a','b'])]}}]))
             np.savez_compressed(root/'program-references.npz',geometry0_reference=ref,geometry0_count=labels)
             with patch('emfm.evaluation.count_supported_programs.fitting.prepare_count_programs',fake):
                 for learn in [True,False]:
                     r,parts=gpga_geometry(root,item,data,source,{},learn=learn)
                     np.testing.assert_array_equal(parts['count'],labels)
                     np.testing.assert_allclose(r,ref)
+            changed={**data,'source_groups':data['source_groups'].copy()}
+            changed['source_groups'][3]='x'
+            with self.assertRaisesRegex(ValueError,'pure-library identities'):
+                gpga_geometry(root,item,changed,source,{},learn=False)
 
 
 if __name__=='__main__':unittest.main()

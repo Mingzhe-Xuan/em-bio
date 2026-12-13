@@ -89,6 +89,19 @@ class MajorNativeTests(unittest.TestCase):
             for a,b in zip(sorted(native,key=key),sorted(chunked,key=key)):
                 self.assertEqual(a.keys(),b.keys())
                 for name in a:np.testing.assert_allclose(a[name],b[name],equal_nan=True,atol=1e-12)
+            rscript_call('fit',author,folder/'fit',17,[prepared.resolve(),20,1e-5,.001,.001,1000],executable)
+            rscript_call('trace',author,folder/'trace',17,[prepared.resolve(),20,1e-5,.001,.001,1000,'5,20'],executable)
+            for name in ['C.tsv','P.tsv']:
+                np.testing.assert_allclose(np.loadtxt(folder/'fit'/name),np.loadtxt(folder/'trace'/name),atol=1e-12)
+            trace=csv_rows(folder/'trace/fit.csv')
+            self.assertEqual([r['cap'] for r in trace],[5,20])
+            for row in trace:
+                np.testing.assert_allclose(row['total_objective'],sum(row[k] for k in ['reconstruction','reference','sample','gene']),rtol=1e-12)
+            x=np.loadtxt(prepared/'bulk.tsv');ref=np.loadtxt(prepared/'reference.tsv')
+            c=np.loadtxt(folder/'trace/C.tsv');p=np.loadtxt(folder/'trace/P.tsv')
+            sg=1/(2-np.corrcoef(x));ss=1/(2-np.corrcoef(x.T))
+            expected=np.sum((x-c@p)**2)+1000*np.sum((c-ref)**2)+.001*np.sum((ss-p.T@p)**2)+.001*np.sum((sg-c@c.T)**2)
+            np.testing.assert_allclose(trace[-1]['total_objective'],expected,rtol=1e-12)
 
 
 if __name__=='__main__':unittest.main()

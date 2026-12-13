@@ -20,6 +20,12 @@ the exact original GPGA reference from actual source groups and replays its
 partition before comparing fresh-process timing. No external phenotype or
 composition target is passed to either model.
 
+The original external GSE input bundle labels individual pure libraries, while
+native GPGA groups them by source. Rebuild these groups using the frozen
+program audit's exact type/group/source-library IDs, with full one-to-one
+library coverage, before replaying the reference and partition. CellBench's
+external input already carries its mRNA-amount group labels.
+
 Use [the scripts](../../../../scripts/dssc_major/README.md) and
 [fixed plan](../../../../configs/dssc-major-v1.json). Real data runs require
 Slurm and immutable source snapshots; generated arrays and logs stay ignored.

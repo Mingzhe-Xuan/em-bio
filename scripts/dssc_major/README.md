@@ -32,6 +32,12 @@ Entry points:
 - `state_summary.py`: add all eight DSSC donor cohorts to the original eight
   methods, replay every old state curve/area, and report total error, excess
   error and false composition drift over the full fixed state interval.
+- `audit.py`: independently replay every saved readout for all folds/selectors/
+  initializations and report both native-budget and strict mean/SD without
+  selecting the best seed or omitting failures. Optional full-objective traces
+  use the first fixed fold of each dataset, source-selected primary/positive
+  penalties and 100/300/1000/3000/10000 iterations; the extended budget remains
+  diagnostic and never replaces the primary scores.
 - `efficiency.py`: under one 12-CPU allocation, run three cold fresh processes
   per method/dataset and five conditional refits after one warmup. The cold
   DSSC workflow uses exactly the 216-candidate paper grid (1080 native CV fits),
@@ -40,3 +46,8 @@ Entry points:
   Fixed-query timing excludes CV for DSSC and source learning for GPGA and is
   explicitly conditional on those fitted objects. No query answer is reused.
 - `efficiency_worker.py`: one owned child process used by the timing controller.
+
+"Strict" and the internal `stationarity_qualified` field mean that the native
+relative squared iterate-change criterion was met before the cap. They are
+not KKT or global-optimality certificates. Complete finite budget outputs are
+reported alongside these stopping flags because the paper allows capped runs.
