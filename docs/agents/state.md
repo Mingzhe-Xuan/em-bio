@@ -1172,3 +1172,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T01:03:18.789459+08:00 ICLR nine-item editorial revision started; original scientific evidence and unrelated MuSiC2 state preserved. Next audit and implement sources, then Slurm render/compile and inspect PDF.
 
 - 2026-12-14T01:15:42.042170+08:00 ICLR revision SOURCE phase completed: 3df135e published; healthy existing proxy reused, latest pull verified; Slurm 4636 submitted for saved-evidence panels, filtered export, PDF checks and all-page rendering. No Nature modifications or estimator fits. Next inspect authoritative job terminal and output.
+
+- 2026-12-14T01:30:10.661627+08:00 ICLR revision rendering stage: original4636 confirmed pending and precisely cancelled; first4587 pending srun never ran due existing unrelated step. New step under verified batch-only4589 uses sourceb0c1a15 and isolated step-v2 output; no experiment was stopped or logs overwritten. Next verify actual terminal receipt and render output.

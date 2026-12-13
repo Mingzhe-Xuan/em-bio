@@ -11,5 +11,14 @@ commands also work. The agent compiles through Slurm as required by AGENTS.md.
 `tables/` contains editable evidence tables. `evidence-manifest.json` records the
 exact input package and all output hashes. No new estimator experiments are used.
 
+The current editorial version keeps Baron grouping/capacity in the main text,
+with additional datasets and measured-state analyses in named, linked appendix
+sections. Islet applications report GPGA's association and sensitivity; blood
+comparisons retain their original supervised-readout protocol. The ICLR-only
+producer and verification commands are documented in
+`../../../scripts/paper_drafts/README.md`; this workflow leaves the Nature draft
+and original experiment packages unchanged. `BUILD.md` identifies the compiled
+source and `REVIEW.md` records the final visual inspection.
+
 Authors, affiliations, funding and final release accession identifiers require
 the authors' completion before submission. Results and references are populated.

@@ -1293,3 +1293,7 @@
 - 2026-12-14T01:23:06.960294+08:00 ICLR revision scheduling adjustment: sole compute partition fully allocated by single-threaded two-CPU native jobs. Add isolated immutable Slurm-step launcher to use spare accounted resources without stopping experiments or modifying their logs. Current4636 remains pending; next identity-gated cancel of only this own pending build, then separate editorial step.
 
 - 2026-12-14T01:26:29.439967+08:00 ICLR revision audit optimization: manuscript production is running in a separate Slurm step; full-table original-row verification needs linear-time exact tuple sets for the large functional table. Preserve strict unchanged-number checks and publish correction before re-running the editorial step.
+
+- 2026-12-14T01:30:42.423705+08:00 ICLR revision build complete at Slurm4589.0/sourceb0c1a15; draft34pages, source/data/PDF text/log/12link checks pass. Separate editorial step exited0; parentMuSiC2 batch continues unchanged. Fetch and visual adoption next.
+
+- 2026-12-14T01:37:24.866663+08:00 ICLR revision final typography adjustment: add capacity-curve headroom after visual inspection; generate accurate BUILD metadata. Next short immutable Slurm step and SHA-cached SFTP; compare every page against reviewedv2 and inspect changed pages.
