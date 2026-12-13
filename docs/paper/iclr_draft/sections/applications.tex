@@ -1,0 +1,24 @@
+\section{Downstream Applications}
+\label{sec:applications}
+We examine two uses of inferred RNA contributions: association with a metabolic phenotype and prediction of independently measured blood immunophenotypes. The first uses an unsupervised expression estimate; the second adds a supervised readout trained on separate donors. Both retain prespecified primary panels and endpoints.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{applications.pdf}
+\caption{\textbf{Applications to metabolic and immune phenotypes.} (a) Beta-cell RNA contribution versus HbA1c in 77 phenotyped islet donors, using the six-type reference and 1,000-gene panel. Each point is one donor. (b) Age correlations for measured flow and GPGA's subject-held-out flow predictions in 156 blood donors. (c) Correlations between predicted and measured flow for the three prespecified endpoints. Bars summarize correlations; intervals are subject-bootstrap percentile intervals from the completed analysis. The blood readout uses training-donor flow labels, with age excluded from training.}\label{fig:applications}
+\end{figure}
+
+\subsection{Islet RNA Contributions and Glycemic Status}
+The islet analysis uses 89 Fadista bulk samples and 1,097 reference cells from six healthy Segerstolpe donors \citep{fadista,music}. HbA1c is available for 77 bulk donors. It measures glycemic status over the preceding months. Reference construction, program learning and query fitting use expression only. The primary reference covers acinar, alpha, beta, delta, ductal and gamma cells, and the primary panel contains 1,000 genes.
+
+GPGA's beta-cell RNA contribution is negatively associated with HbA1c (Spearman $\rho=-0.464$, $p=2.17\times10^{-5}$; \figref{fig:applications}a). Rank-residual adjustment for age, BMI and sex gives $\rho=-0.404$ ($p=3.54\times10^{-4}$). Native DSSC gives $\rho=-0.158$ before adjustment. A paired donor bootstrap estimates the GPGA-minus-DSSC correlation difference as $-0.305$, with a 95\% interval of $[-0.495,-0.108]$.
+
+Reference scope materially affects the association. With the full 14-type reference, GPGA gives $\rho=-0.116$ ($p=0.315$), while DSSC gives $\rho=-0.243$ ($p=0.033$). The paired difference is 0.127 with interval $[-0.136,0.368]$. Both scope results are retained, together with panel sensitivities in the appendix. The outcome is an association with a type's RNA contribution on the selected panel; interpreting cell abundance requires the RNA-yield relationship in Equation~\eqref{eq:target}.
+
+\subsection{Blood Immunophenotypes and Age}
+The blood cohort contains 156 matched RNA--flow donors aged 20--74 years \citep{morandini}. GPGA yields six RNA-source features. A ridge readout with strength 0.1 maps those features to eight measured flow fields using six original subject folds. Each fold contains 130 training donors and 26 held-out donors. Standardization and readout fitting use the training donors only, so every reported prediction is out of fold. Age enters the subsequent association analysis and is absent from readout training.
+
+The three prespecified age directions are increasing NK and decreasing total T and CD8 T measurements. GPGA's predicted flow readouts follow these directions, with age correlations 0.240, $-0.318$ and $-0.227$. The corresponding measured-flow correlations are 0.307, $-0.222$ and $-0.242$. All three predicted associations meet the three-endpoint BH threshold ($q=0.0038$, 0.00015 and 0.0044). Predicted-versus-measured correlations are 0.459 for NK, 0.567 for total T and 0.240 for CD8 T (\figref{fig:applications}b,c).
+
+The readout is a separate supervised component. Direct RNA-age correlations are 0.094, $-0.289$ and $-0.034$ for the three endpoints, so the primary uncalibrated RNA result is clearest for total T. Mapping RNA features to the measured flow gates changes the target and uses training labels. The eight flow fields can overlap and retain their original gate definitions.
+
+Across all eight flow targets, the paired GPGA-minus-DSSC out-of-fold MSE difference is $-0.000963$. A 2,000-resample subject bootstrap refits standardization and the readout within each resample, giving a 95\% interval of $[-0.001903,-0.000404]$. The deconvolution features and original outer folds remain fixed. This evaluates the usefulness of the expression-derived features for a supervised phenotype task in the observed cohort. Full method, panel, cohort-size and reference-scope comparisons are supplementary.

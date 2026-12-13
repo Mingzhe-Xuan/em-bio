@@ -1,0 +1,115 @@
+\section*{Methods}
+\label{sec:method}
+We first define the observations and the quantity to estimate, then derive reference learning and query adaptation. \figref{fig:workflow} summarizes their interface. Throughout, a \emph{source} is an observed donor, condition or reference-library group. A \emph{template} is an actual type--source pair. The same template index is used in both stages.
+
+\subsection*{Observations, Templates and RNA Contributions}
+Let $g\in\{1,\ldots,G\}$ index genes on an evaluated panel, $c\in\{1,\ldots,C\}$ index templates, and $k(c)$ identify the type of template $c$. Write $\mathcal C_k=\{c:k(c)=k\}$. The observed reference counts are $X_{gc}$. For query fitting, smooth and normalize each template across genes,
+\begin{equation}
+\phi_{gc}=\frac{X_{gc}+\epsilon_c}{\sum_j(X_{jc}+\epsilon_c)},\qquad \sum_g\phi_{gc}=1.
+\label{eq:profiles}
+\end{equation}
+Reference learning uses the unsmoothed $X$, preserving the evidence carried by counts. Query fitting uses the positive profiles $\phi$. Let $y_g$ be the bulk counts, $N=\sum_g y_g>0$ and $f_g=y_g/N$.
+
+The output $q_k$ is the fraction of selected-panel RNA contributed by type $k$. If $\theta_k$ is its cell-number fraction and $r_k$ its mean RNA yield on this panel, then
+\begin{equation}
+q_k=\frac{r_k\theta_k}{\sum_jr_j\theta_j}.
+\label{eq:target}
+\end{equation}
+Thus a type can contribute more RNA through more cells or greater RNA yield per cell \citep{music}. Biological aggregate benchmarks directly measure the RNA contribution target. Physical-mixture benchmarks retain their published nominal targets and the original training-only yield calibration, as specified in the evaluation protocol.
+
+
+
+\subsection*{Learning Programs from Within-Type Source Allocations}
+For gene $g$ and type $k$, let $T_{gk}=\sum_{c\in\mathcal C_k}X_{gc}$. A latent assignment $z_g\in\{1,\ldots,M\}$ groups genes whose counts are allocated similarly across sources of the same type. The reference model is
+\begin{equation}
+z_g\sim\operatorname{Categorical}(\omega),\qquad
+X_{g,\mathcal C_k}\mid T_{gk},z_g=m
+\sim\operatorname{Multinomial}(T_{gk},\pi_{m,\mathcal C_k}),
+\label{eq:source}
+\end{equation}
+with conditional independence across type blocks and $\sum_{c\in\mathcal C_k}\pi_{mc}=1$. A program may have different source-allocation patterns in different types. Conditioning on $T_{gk}$ removes the overall abundance of that gene in that type from the allocation comparison.
+
+Let $E_c=\sum_gX_{gc}$ and $b_c=E_c/\sum_{j\in\mathcal C_{k(c)}}E_j$. We use exposure-centered Dirichlet priors with parameters $1+\tau b_c$ for each program--type block and $1+\eta/M$ for $\omega_m$. With $s_{gm}=\sum_cX_{gc}\log\pi_{mc}$, MAP-EM iterates
+\begin{align}
+R_{gm}&=\frac{\omega_m\exp(s_{gm})}{\sum_\ell\omega_\ell\exp(s_{g\ell})},\label{eq:estep}\\
+\pi_{mc}&=\frac{\sum_gR_{gm}X_{gc}+\tau b_c}{\sum_gR_{gm}T_{g,k(c)}+\tau},
+&\omega_m&=\frac{\sum_gR_{gm}+\eta/M}{G+\eta}.\label{eq:mstep}
+\end{align}
+These are ordinary MAP-EM updates for the specified mixture. The main configuration uses $M=4$ and $\tau=\eta=1$. Three reference-only initializations are compared by their converged posterior objective. The selected solution yields $\hat z_g=\arg\max_mR_{gm}$ and $\mathcal G_m=\{g:\hat z_g=m\}$. The partition is then fixed for all queries using that reference.
+
+The count support has a direct interpretation. For a nonzero type block, define $r_{gc}=X_{gc}/T_{gk}$. Up to a term constant across programs,
+\begin{equation}
+s_{gm}=-\sum_{k:T_{gk}>0}T_{gk}
+D_{\mathrm{KL}}(r_{g,\mathcal C_k}\Vert\pi_{m,\mathcal C_k})+\operatorname{const}_g.
+\label{eq:kl}
+\end{equation}
+The reference model therefore groups source patterns through a count-weighted divergence. A gene with sparse evidence exerts less influence on its program's source pattern. This weighting follows from the observation model.
+
+\subsection*{Conditional Mixture Fitting within Programs}
+Let $u\in\simplex^{C-1}$ be baseline mixture coordinates over templates, and define
+\begin{equation}
+\mu_g(u)=\sum_c\phi_{gc}u_c,\quad
+B_{mc}=\sum_{g\in\mathcal G_m}\phi_{gc},\quad
+h_m(u)=\sum_cB_{mc}u_c.
+\label{eq:masses}
+\end{equation}
+Here $\mu$ is the unadapted bulk profile and $h_m$ its total mass in program $m$. GPGA allows an amplitude $a_m\geq0$ shared by all genes in program $m$ and by all templates. The adapted query probabilities satisfy
+\begin{equation}
+p_g=a_{\hat z_g}\mu_g(u),\qquad \sum_m a_mh_m(u)=1.
+\label{eq:bulk}
+\end{equation}
+This sharing assumption specifies the allowed target expression change. It preserves each template's relative gene expression within a program while changing its allocation of expression across programs.
+
+Let $Y_m=\sum_{g\in\mathcal G_m}y_g$ and $F_m=Y_m/N$. Conditioning on these observed program totals removes the amplitudes,
+\begin{equation}
+y_{\mathcal G_m}\mid Y_m,u\sim
+\operatorname{Multinomial}\left(Y_m,\frac{\mu_{\mathcal G_m}(u)}{h_m(u)}\right).
+\label{eq:conditional}
+\end{equation}
+The query estimator minimizes the normalized negative conditional log likelihood,
+\begin{equation}
+\hat u=\arg\min_{u\in\simplex^{C-1}}J(u),\qquad
+J(u)=-\sum_gf_g\log\mu_g(u)+\sum_mF_m\log h_m(u).
+\label{eq:query}
+\end{equation}
+The first term fits the bulk profile; the second removes the incentive to fit program totals through mixture weights. Within-program expression contrasts determine $u$.
+
+\begin{proposition}[Amplitude profiling]
+For positive reference profiles and nonempty programs, maximizing the multinomial query likelihood in Equation~\eqref{eq:bulk} over $a$ at fixed $u$ gives $\hat a_m=F_m/h_m(u)$. The resulting objective for $u$ differs from $J(u)$ only by a data-dependent constant.
+\end{proposition}
+The result follows by a Lagrange multiplier for $\sum_ma_mh_m=1$; the complete proof appears in Supplementary Methods. It links conditioning to an explicit expression-adaptation model. It also supplies a direct readout after mixture fitting.
+
+\subsection*{Recovering the Type-Level RNA Contribution}
+Program adaptation changes each template's total yield. Recover
+\begin{equation}
+\hat a_m=\frac{F_m}{h_m(\hat u)},\qquad
+Z_c=\sum_m\hat a_mB_{mc},\qquad
+\hat q_k=\sum_{c\in\mathcal C_k}\hat u_cZ_c.
+\label{eq:readout}
+\end{equation}
+The factor $Z_c$ converts a baseline template coordinate into adapted RNA mass. All contributions are nonnegative, and $\sum_k\hat q_k=\sum_m\hat a_mh_m=1$. Summing $u$ alone would omit the expression change being modeled. A program with no query counts has $\hat a_m=0$.
+
+At $M=1$, $F_1=h_1=1$ and GPGA reduces to ordinary fixed-profile multinomial mixture fitting. Increasing $M$ allows more expression change while conditioning away more aggregate information. Useful capacity therefore depends on how much type information remains within the groups. We evaluate this tradeoff directly rather than selecting $M$ using query truth. The implementation uses analytic gradients and three-start constrained optimization; convergence and boundary handling are detailed in the appendix.
+
+\subsection*{Evaluation design}
+\label{sec:evaluation}
+The evaluation separates three questions: whether the inferred contributions match known mixtures, how the sharing structure behaves under reference and state variation, and whether the resulting features are useful in biological cohorts. All comparisons use completed experiments with fixed data roles. The dataset and protocol table is in the Supplementary Information.
+
+\paragraph{Main benchmarks and target units.}
+GSE220605 contains physical mixtures of six cell lines, with six known compositions and three libraries per composition \citep{squid}. Each outer fold holds out all libraries of one composition; the remaining compositions supply the original calibration labels. Its target is nominal cell-number fraction, reached through training-only RNA-yield calibration. Baron contains four pancreatic donors and six retained cell types \citep{baron}. Kang contains eight immune donors, each measured in control and interferon-stimulated conditions, yielding 16 donor--condition pools and six retained types \citep{kang}. In Baron and Kang, the complete query donor is excluded before gene selection, reference construction and program learning. Kang's main references match the query condition. These two tasks evaluate the RNA contributions measured from the held-out cells. The separate measured-state challenge tests changing expression state at fixed RNA truth. CellBench and all its analyses appear in the appendix \citep{cellbench}.
+
+\paragraph{Comparators and their roles.}
+EMixed-RNA supplies a probabilistic reference-mixture comparison; DWLS tests feature weighting with pooled-count and mean-CPM references; RNA-Sieve models uncertainty in single-cell reference expression \citep{emixed,dwls,rnasieve}. BLEND tests individualized reference integration using its recorded default mixSQP and EM-MAP solvers. BayesPrism tests cell-state allocation and expression recovery. DSSC tests joint expression and composition estimation constrained by sample and gene similarities \citep{blend,bayesprism,dssc}. State 600M and Geneformer cancer 104M test frozen representations with training-only selected readouts. The appendix reports other completed checkpoints and adaptations. Together these baselines span fixed signatures, uncertain references, reference integration, expression recovery, cohort factorization and transferred representations.
+
+The information budget follows each method's documented interface. GPGA fits each biological query separately. DSSC uses 32 reference-derived auxiliary inputs with a biological singleton and its native full batch for technical mixtures. In the measured-state challenge, native DSSC jointly receives the 25 unlabeled queries from a donor. This scope is part of the evaluated method. No query composition truth or phenotype is used for biological model selection. Technical calibration labels and the supervised blood readout are explicitly retained in their designated training roles.
+
+\paragraph{Metrics and independent units.}
+For evaluation unit $i$, let $e_i$ be the mean squared error across types and its original query weights. We report
+\begin{equation}
+\operatorname{RMSE}=\sqrt{\sum_iw_ie_i},\qquad \sum_iw_i=1.
+\label{eq:metric}
+\end{equation}
+Technical compositions receive equal macro weight, with libraries nested within composition; biological pools retain the original donor--condition weights. Tables and error plots use absolute RMSE $\times100$, displayed to two decimals. This is a unit conversion. It does not divide by a baseline error. Donors and physical mixture groups supply the independent units, while optimization starts and sampling seeds describe separate sources of variation \citep{pseudorep,bestde}.
+
+\paragraph{Analyses.}
+Grouping controls use common-log, type-specific-log and five group-size-matched random partitions with the same query estimator. Capacity varies over $M\in\{1,2,4,8,16\}$. The state challenge uses measured control and stimulated profiles from eight donors, five state levels and five sampling seeds, yielding 200 queries at fixed type-level RNA contributions. Functional analysis uses GO Biological Process, Reactome and KEGG, panel-specific backgrounds and expression/detection-matched permutations. Matched timing compares GPGA and DSSC in the same allocation with three fresh-process measurements and five conditional batch refits. Reference deletion, complete type errors, prediction scatter and all analysis tables are supplementary.

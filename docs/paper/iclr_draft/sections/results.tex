@@ -1,0 +1,57 @@
+\section{Results and Analysis}
+\label{sec:results}
+\subsection{Composition Estimation across Three Main Benchmarks}
+\input{tables/main}
+GPGA has the lowest reported error on GSE220605 and Baron (\tabref{tab:main}). On the physical mixtures, its RMSE $\times100$ is 1.62, followed by BayesPrism at 1.73 and DSSC at 1.75. On pancreatic donor transfer, GPGA reaches 2.12, compared with 2.57 for BLEND EM-MAP and 2.92 for EMixed-RNA. These results cover both a nominal target calibrated on training mixtures and a directly observed held-out RNA target.
+
+Kang gives a different ordering. RNA-Sieve reaches 3.57 and GPGA 3.73, followed by pooled-reference DWLS at 4.65. GPGA improves substantially over its one-program configuration on this task, but the lowest error belongs to a model with a different treatment of reference uncertainty. The comparison therefore motivates examining the partition and state assumptions separately from overall benchmark ranking.
+
+The two tested frozen representation readouts have larger errors on these main tasks. Geneformer's cancer checkpoint gives 2.85, 11.55 and 10.83 on GSE220605, Baron and Kang, respectively; State 600M gives 2.80, 14.90 and 14.93. Appendix~\ref{app:fm} reports the additional trained readouts and adaptations. These are concrete encoder--readout evaluations with stated training budgets. They compare a transferred representation with an explicit mixture model on the same evaluation targets.
+
+DSSC's main table entries summarize three final initializations. Its initialization variation is small relative to the method differences here, with RMSE $\times100$ standard deviations of 0.02 on GSE220605, less than 0.01 on Baron and 0.01 on Kang after rounding. The appendix retains more precision and the full selector audit. Per-type errors and prediction scatter complement the macro averages without changing the original weighting.
+
+\subsection{The Partition and Its Capacity Affect Adaptation}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{learning.pdf}
+\caption{\textbf{Grouping and capacity under a common query estimator.} Top: absolute RMSE $\times100$ for GPGA, two log-based partitions and group-size-matched random partitions at $M=4$. The random bar is the median of five seeds; dots show every seed and whiskers their minimum and maximum. Bottom: GPGA capacity curves. All estimates use the original benchmark units and targets. Random seeds measure partition variation, not additional biological replication.}\label{fig:learning}
+\end{figure}
+GPGA's count-based partition gives the lowest error among the three learned grouping rules on GSE220605 and Baron (\figref{fig:learning}). GSE220605 gives 1.62 for GPGA and 1.78 and 1.77 for common-log and type-specific-log grouping. Baron gives 2.12, 2.50 and 2.90, respectively. Since the query objective is held fixed, these differences concern which expression changes the partition allows the model to share.
+
+On Kang, type-specific-log grouping reaches 3.53 and common-log grouping 3.71, compared with 3.73 for count-based grouping. The result identifies a useful boundary of the count-supported construction. A partition that fits reference allocation patterns need not optimize every downstream mixture task. Random groups provide a size-matched check of whether gene identity and grouping matter beyond the number of amplitudes.
+
+Capacity exposes the same tradeoff at another level. The one-program model gives errors of 1.77, 2.54 and 7.31 on GSE220605, Baron and Kang. With two programs, these become 1.66, 2.30 and 3.49. GSE220605 improves further to 1.43 at eight programs, while Baron is best among the tested capacities at four. Kang's best tested capacity is two. We keep four as the common main setting rather than choosing a separate optimum using each query benchmark. Additional programs increase flexibility and remove additional program-total information; their benefit depends on the retained within-program contrasts.
+
+\subsection{Measured State Changes Challenge the Sharing Assumption}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{state.pdf}
+\caption{\textbf{Measured-state mixtures at fixed RNA truth.} Expression moves between measured control and stimulated profiles over five strengths. Left: absolute RMSE $\times100$. Right: $L_1$ distance between each prediction and its same-seed strength-zero prediction. Curves average the original five seeds within each of eight donors. Native DSSC sees a joint 25-query donor batch; the other displayed methods retain their original query scopes. Full donor curves and selector variants are supplementary.}\label{fig:state}
+\end{figure}
+The main Kang benchmark transfers across donors within condition. To examine expression mismatch directly, the state challenge changes expression between measured control and stimulated endpoints while holding type-level RNA contributions fixed. A method that follows the true mixture should remain accurate as expression changes. Prediction drift measures how strongly its inferred mixture moves with state.
+
+GPGA starts with lower error than native DSSC at strength zero. DSSC has lower mean squared error at each of the four nonzero strengths (\figref{fig:state}). Integrating the original MSE curve over the strength range gives 0.016622 for GPGA and 0.012971 for DSSC. Their $L_1$ drift areas are 0.499139 and 0.392767. At the fully changed endpoint, DSSC has lower error for six donors and GPGA for two. Thus the ordering is supported by most, but not all, donors.
+
+Relative to the one-program model and the size-matched random four-program control, GPGA reduces integrated MSE from 0.019626 and 0.021923 to 0.016622. The one-program model nevertheless has smaller integrated drift than GPGA, 0.445448 versus 0.499139. Accuracy and drift answer different questions: drift measures movement from a method's own starting prediction, which may already contain error. The full absolute error and drift curves are reported together.
+
+Exploratory controls further characterize DSSC's behavior. Fixing its source-derived panel and parameters gives integrated MSE near 0.0190 for the 25-query version and 0.0128 for a singleton version. A fixed-signature marker-panel NNLS control reaches 0.012588. These controls retain the original native DSSC result and show that its advantage in this challenge is compatible with the chosen input representation as well as joint adaptation. The measured endpoints contain type-specific responses, providing a demanding test of GPGA's shared program amplitudes.
+
+\subsection{Programs Organize Reference Variation and Function}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{function.pdf}
+\caption{\textbf{Reference programs and functional organization.} (a) Learned source-allocation patterns for the first Kang control reference case; probabilities are centered relative to source exposure within each type. (b) Representative functional terms with ordinary and matched-permutation support in that case. (c) Recurrence of selected terms across eight control and eight stimulated donor-exclusion cases. The analysis uses the joint three-database correction family of 86,900 tests. Program identifiers are local to each reference fit.}\label{fig:function}
+\end{figure}
+We next ask what the learned groups contain. The first Kang control case has program sizes 245, 78, 406 and 5 genes. The source-allocation view in \figref{fig:function} shows how each group varies among reference sources within types. These patterns are the quantities used during reference learning; their functional annotations are obtained after fitting.
+
+Across the 20 biological reference cases, at least one term is supported by ordinary enrichment in every case. Fourteen cases retain a term meeting both ordinary and expression/detection-matched permutation criteria at $q\leq0.05$. The four Baron cases have no jointly supported matched term. The complete family comprises GO Biological Process, Reactome and KEGG with 86,900 tests, using each selected panel as its background and correcting across the declared family \citep{go,reactome,kegg,bh}.
+
+Several functions recur across donor exclusions. Cytoplasmic translation appears in eight of eight Kang control cases and six of eight stimulated cases; innate immune response appears in four and two, respectively. These recurrences describe themes across fits. Because a new partition is learned for each reference, a numbered program is interpreted within its own fit. The annotations connect the statistical allocation structure with coordinated biological functions, while the matched analysis accounts for the expression and detection properties that can influence which genes enter a group.
+
+\subsection{Computation Depends on the Query Workload}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{efficiency.pdf}
+\caption{\textbf{Matched CPU measurements.} Bars show mean seconds with standard deviation on a logarithmic axis. Cold runs use three fresh processes and include reference learning or native panel/parameter selection. Conditional timings use five new whole-batch refits after one warmup, with GPGA's partition or DSSC's panel and parameters fixed. Both methods share one exclusive allocation with 12 CPUs, 48 GiB and single-threaded BLAS. The workload is the first original fold of each dataset.}\label{fig:efficiency}
+\end{figure}
+Reference learning can be reused, so both full startup and subsequent fitting matter. In matched measurements, cold GPGA takes 0.63 seconds on Kang and 0.47 seconds on Baron, compared with 6.66 and 11.04 seconds for DSSC (\figref{fig:efficiency}). Conditional singleton refits take 0.14 and 0.03 seconds for GPGA and 0.39 and 0.34 seconds for DSSC.
+
+The large technical panel changes the cost structure. On GSE220605, cold times are similar, 24.36 and 24.45 seconds. Conditional fitting of the original 18-row batch takes 20.61 seconds for GPGA and 0.50 seconds for DSSC. GPGA fits the original 36,552-gene panel query by query; DSSC jointly fits a 598-marker representation. Panel construction is included in the cold measurement. The two pipelines therefore expose different tradeoffs between panel size, query batching and repeated use.
+
+DSSC timing uses the same paper PCC criterion with a certified first-maximum search: it stops when the source score reaches its exact upper bound, otherwise completing the grid. The scientific main results retain the original complete searches. The cost table reports the actual number of fits, startup, whole-batch latency and process-tree memory, so the accelerated search is accounted for explicitly. Full timing records, CellBench and the earlier all-method resource ledger are kept in the appendix with their original hardware scopes.

@@ -1,0 +1,12 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-12-13",
+  "purpose": "Conceptual schematics only; every empirical result uses saved numerical evidence",
+  "assets": {
+    "concept.png": {"sha256": "29cffc1d83c4c0596c5f32ae05ba662757d98909f88f6f5aa10027eebd49e636", "meaning": "Composition versus expression state; one shared amplitude per gene program preserves within-program type contrasts"},
+    "workflow.png": {"sha256": "faf71e68c39c4ff18a5bdc517e848415f524bf46d202c7695e17887676e8e42f", "meaning": "Reference counts to partition; original profiles and partition to conditional query fitting; amplitude recovery to RNA contribution"}
+  },
+  "writing_reference": "https://arxiv.org/html/2510.24105v1",
+  "writing_reference_use": "Organization of problem, formalization, factor analysis and application; independently written scientific text",
+  "writing_reference_spotlight_provenance": "https://github.com/ssfgunner/IIS"
+}

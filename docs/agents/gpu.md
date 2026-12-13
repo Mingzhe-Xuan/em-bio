@@ -1702,3 +1702,3285 @@
 - 2026-12-05T15:31:56.178414+00:00 BEFORE exact3480 terminalwatch/SFTP:reuse holder17256; strict ordinarySSH/no forwarding, repo HTTPS health/lockedpull first. Bounded30s durable-exit watch, no resubmission. Complete manifest hashes already computed within Slurm; login only stat/light JSON receipts, no NPZ parsing/hash batch. All outputs incl failures SFTP binary/resume/temp/SHA/rename; local NPZ bytes only.
 
 - 2026-12-05T15:44:19.855434+00:00 BEFORE planned mixed-invariant submission connection:reuse exact17256 holder/creation1796484575022 if healthy; strict no-forward ordinary SSH/repo end-to-endHTTPS thenlockedpull first. Existing3480 terminal/adopted; submit exclusive lineage-operator-invariant-v1 CPU1/8G/10min using unchanged .venv-lineage and Slurmwrapper. No login source editing/array processing, no duplicate old jobs. All results/failures binarySFTP/SHA then exact proxy closure/release confirmation.
+
+- 2026-12-05T15:45:39.829922+00:00 BEFORE ordinary optional-operator submission:reuse exact hidden holder17256 creation1796484575022. Strict host keys/no ordinary forwarding, repo HTTPS health then locked pull first. Submit only exclusive lineage-operator-invariant-v1 CPU1/8G/10min through unchanged Slurm wrapper and existing isolated .venv-lineage; record exact source/command/job/outputs. No data computation/source edits on login.
+
+- 2026-12-05T15:46:43.207401+00:00 BEFORE exact3483 terminalwatch/SFTP:reuse holder17256; strict ordinarySSH/no forwarding, repo HTTPS health/lockedpull first. Bounded30s durable-exit watch, no resubmission. Complete manifest hashes already computed within Slurm; login only stat/light JSON receipts, no NPZ parsing/hash batch. All outputs incl failures SFTP binary/resume/temp/SHA/rename; local NPZ bytes only.
+
+- 2026-12-05T15:49:25.1650828+00:00 END operator work:3480 and3483 terminal exit0/all98files SFTP size/fullSHA adopted. Before exact owned proxy stop PID17256/creation1796484575022; no live task jobs/ordinary connections. Afterstop diagnostic exception only1080/listener and curl7, no results/source/jobs.
+
+- 2026-12-05T15:49:26.973668+00:00 BEFORE postworkdiagnostic-onlySSH:alllineageadoptiondone,owned17256holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T16:11:53.713850+00:00 BEFORE planned new temporal dedicated proxy and work connections:prior17256confirmedclosed/1080released, no live task jobs. Inspect current task SSH holders, start exactly one hidden audited loopback1080-to-local7897 holder if none; capture PID/creation immediately. Strict work SSH/no forwarding, end-to-end repo HTTPS then locked gitpull before any task reads/submission. Two exclusive CPU1/8G/10min Slurm jobs only:temporal finite and existing-LARRY readiness. Reuse unchanged .venv-lineage; no login/source edits/simulation/data rank or hash batch, no FMenv changes. Binary SFTP/fullSHA adoption for all failures/results; close exact holder and confirm1080release at end. New operational records are local only, not part of public push.
+
+- 2026-12-05T16:13:06.447106+00:00 BEFORE ordinary temporal/readiness submission:reuse exact hiddenPID27544/creation1796487171403. Strict host keys/no work forwarding;repo HTTPS thenlockedpull first. Only two exclusive CPU1/8G/10min Slurm submissions, existing isolated env and persistent task storage. No login compute/source editing/data hash batch. Preserve receipt before sbatch and every job; no resubmission after observer errors.
+
+- 2026-12-05T16:15:38.736522+00:00 BEFORE exact3487/3488 terminalwatch/SFTP:reuse27544/creation1796487171403. Strict work SSH/no forwarding, repo HTTPS/lockedpull first. Bounded30s global durable-exit watch;inspect each existing receipt/job only,no resubmit. Complete hashes computed in Slurm, login stat/JSON-only; NPZ opaque binarySFTP/resume/temp/SHA adoption, no local arrays. Failed partial NPZ remains server-side pending Slurm hash inventory; retain available failure logs/receipts.
+
+- 2026-12-05T16:23:41.3207079+00:00 END operator work:3487 and3488 terminal exit0/all67files SFTP size/fullSHA adopted. Before exact owned proxy stop PID27544/creation1796487171403; no live task jobs/ordinary connections. Afterstop diagnostic exception only1080/listener and curl7, no results/source/jobs.
+
+- 2026-12-05T16:23:43.332452+00:00 BEFORE postworkdiagnostic-onlySSH:alllineageadoptiondone,owned27544holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T16:51:33.787215+00:00 BEFORE planned raw-pair proxy and ordinary submission connections:prior27544exactclosed/1080release confirmed,no live task jobs. Inspect task SSHholders and start exactly one hidden audited loopback1080-to-local7897 holder if none;recordPID/creation immediately. WorkSSH strict/no forward,repo end-to-end HTTPS thenlockedpull first. Submit only exclusive raw-pair CPU1/8G/30min replay using existing .venv-lineage and owned persistent root; all50inputhashes/NPZ parsing and fitting onSlurm. No login compute/source edits,no environment changes,no old jobs modified. BinarySFTP temp/resume/fullSHA adoption;close exact holder/verify1080free at end. New docs/agents stay local,not public payload.
+
+- 2026-12-05T16:53:46.536547+00:00 BEFORE raw-pair replay ordinary submission:reuse exact hiddenPID33812/creation1796489554547. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/8G/30min Slurm replay of existing3487input observations using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T16:56:26.055863+00:00 BEFORE exact3493 watch/adoption:reuse33812/creation1796489554547. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T16:58:57.641294+00:00 BEFORE exact3493 watch/adoption:reuse33812/creation1796489554547. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T17:17:55.3191197+00:00 END operator work:3493 terminal exit0/all60files SFTP size/fullSHA adopted. Before exact owned proxy stop PID33812/creation1796489554547; no live task jobs/ordinary connections. Afterstop diagnostic exception only1080/listener and curl7, no results/source/jobs.
+
+- 2026-12-05T17:17:57.082526+00:00 BEFORE postworkdiagnostic-onlySSH:alllineageadoptiondone,owned33812holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T17:48:48.439073+00:00 BEFORE planned bounded-study dedicatedproxy/work connections:prior33812exactclosed/1080releaseconfirmed,no live taskjobs. Inspect taskSSHholders,start exactly one hidden audited1080-to-local7897holder ifnone,recordPID/creation immediately. Strict ordinarySSH/no forwarding,repo end-to-endHTTPS thenlockedpull first. One exclusive CPU1/8G/30minSlurm job using unchanged .venv-lineage and ownedtaskroot; allparenthashes/NPZ/simulation/fitting onSlurm. No login/source edits/datahashbatch,no newenv or otherjob changes. BinarySFTP/temp/resume/fullSHA fulladoption,thencloseexactholder/verify1080free. Operationaljournals remain local,not public payload.
+
+- 2026-12-05T17:55:06.569325+00:00 BEFORE bounded instrument replay/stress ordinary submission:reuse exact hiddenPID34384/creation1796493290012. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/8G/30min Slurm800attempt fixed study using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T17:55:37.315463+00:00 BEFORE exact3499 watch/adoption:reuse34384/creation1796493290012. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T17:57:01.876088+00:00 BEFORE exact3499 watch/adoption:reuse34384/creation1796493290012. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T18:13:29.8158783+00:00 Exact34384 holder already absent on fresh CIM, zero auditedconfig holders; close guard safely refused StopProcess. All3499output already adopted. Before diagnostic-only SSH check1080/curl and release; no restart or unrelated session kill.
+
+- 2026-12-05T18:13:29.958688+00:00 BEFORE postworkdiagnostic-onlySSH:alllineageadoptiondone,owned34384holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T18:33:23.177193+00:00 BEFORE planned consistency study dedicatedproxy/work connections:prior34384CIMabsent and1080release verified,lastperiodclosed. InspectauditedconfigSSHholders/startatmostonehiddenholder ifnone,recordPID/creation. Strict ordinarySSH/noforward,repoHTTPSend-to-end thenlockedpull first. OneexclusiveCPU1/8G/30minSlurm130dataset/test run,unchanged.venv-lineage/ownedtaskroot. Allparenthashbatches,arrays,simulation/bootstrap onlySlurm;no loginfit/source edits. Receiptbefore sbatch,no duplicatesonwatchtimeout. BinarySFTP/temp/resume/fullSHAadopt,closeexactholder/verify1080free. Privateoperationaljournalsnotpublic.
+
+- 2026-12-05T18:33:50.301745+00:00 BEFORE consistency null/power study ordinary submission:reuse exact hiddenPID2836/creation1796495627619. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/8G/30min Slurm130test fixed study using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T18:34:39.118690+00:00 BEFORE exact3500 watch/adoption:reuse2836/creation1796495627619. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T18:38:58.2565125+00:00 END3500 complete/all50filesadopted. BeforeexactownedPID2836/creation1796495627619 stop; no livejobs/workconnections. Postcloseonly1080/curl diagnostic.
+
+- 2026-12-05T18:38:59.906842+00:00 BEFORE postworkdiagnostic-onlySSH:alllineageadoptiondone,owned2836holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T18:59:48.931134+00:00 BEFORE planned binnedstudyproxy/workperiod:prior2836exactabsent/1080releaseconfirmed,endlastperiod. FreshCIM inspectauditedtaskconfigholders,startatmostonehiddenholder ifnone andrecordPID/creation. StrictnoforwardordinarySSH/repoHTTPShealth/lockedpull first. UniqueCPU1/8G/30minSlurm330dataset990attemptjob,unchanged.venv-lineage/privateownedtaskroot;allactualarrays,simulation/bootstrap/batchhashonlySlurm. Receiptbeforesbatch,no duplicateonobserverexpiry. BinarySFTP/temp/resume/fullSHAadoptionthenexactholderclose/1080release. Operationaljournalsstaylocal.
+
+- 2026-12-05T19:00:17.947558+00:00 BEFORE binned exploration/confirmation ordinary submission:reuse exact hiddenPID40580/creation1796497215403. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/8G/30min Slurm990test fixed study using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T19:03:39.240782+00:00 BEFORE exact3501 watch/adoption:reuse40580/creation1796497215403. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T19:08:29.348987+00:00 BEFORE recoverydiagnostic-onlySSH:3501lastlive3:36/observerexit-1,notterminal;freshCIM40580absent+stderrVlabreset. UnderAGENTSexceptiononly1080loopback/end-to-endcurl,notresults/source/jobs. No proxyrestart untilrelease/unhealthyconfirmed; no unrelatedsessionkill.
+
+- 2026-12-05T19:09:06.578052+00:00 BEFORE singlefreshrecoveryholder:40580CIMabsent/reset stderr andserver1080empty/curl7verified. StartonehiddennewrecordPID/creation,thenstrictordinaryworkSSHhealth/lockedpull first,watchsame3501/adoptonly. No resubmit,sourcenotchanged,notrestartinghealthyproxy.
+
+- 2026-12-05T19:09:08.983722+00:00 BEFORE exact3501 watch/adoption:reuse24524/creation1796497747291. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T19:10:37.402052+00:00 BEFORE fresh24524TLS diagnostic-onlyworkSSH:healthycheckfailed35/EOF onfirstnewholder;stopblindnewholders. ComparelocalSOCKS/public andremote1080/GitHubroot+repo+PyPIpaths,SSH/Vlabprocessidentity. UnderAGENTSexception no pull-dependentresults/jobs/sourceoperations untilend-to-endhealth+pull succeeds.3501stillunknownterminal,no resubmit.
+
+- 2026-12-05T19:13:21.431718+00:00 BEFORE closeunhealthy24524/static7897route:exactlocalCIMidentitylive;freshremoteGitHubroot/repo/PyPIallTLS35,localHTTP/SOCKS7897same35,localdirectGitHub200. ssh-G confirmsuser-configreverse-dynamic1080[socks]. Stoponly24524withcreation1796497747291/staticconfmatch,verify1080release underdiagnosticexception,thenoneuserconfiguredreverse-dynamicholder/health/pull/same3501watch. No globalnetworkchanges or blindnewholders.
+
+- 2026-12-05T19:13:23.883601+00:00 BEFORE recoverydiagnostic-onlySSH:3501lastlive3:36/observerexit-1,notterminal;exact24524unhealthyrouteintentionallystopped/absentCIMchecked. UnderAGENTSexceptiononly1080loopback/end-to-endcurl,notresults/source/jobs. No proxyrestart untilrelease/unhealthyconfirmed; no unrelatedsessionkill.
+
+- 2026-12-05T19:14:02.474392+00:00 BEFORE exact3501 watch/adoption:reuse29280/creation1796498040676. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T19:18:52.199847+00:00 Networkrecoveryevidence:40580Vlabreset/CIMabsent/1080free;single24524staticreplacementfailedTLS35bothremote/local7897,localdirectGitHub200. Reviewedreverseforwardlesson115,verifiedssh-Guserconfigured[socks]. Exact24524/creation1796497747291stoppedafterhealthfailure/1080free. Freshuserreverse-dynamic29280/creation1796498040676passedHTTPS200/lockedpull andverified3501exit0,211fileSFTPadoptionongoing. No resubmit. Currentholder29280 ishealthy andmustreuse,notrestart.
+
+- 2026-12-05T19:26:53.4428528+00:00 END3501 complete/all211filesadopted. BeforeexactownedPID29280/creation1796498040676 stop; no livejobs/workconnections. Postcloseonly1080/curl diagnostic.
+
+- 2026-12-05T19:26:55.053527+00:00 BEFORE postworkdiagnostic-onlySSH:alllineageadoptiondone,owned29280holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T19:56:40.153835+00:00 BEFORE planned familyperiod:prior29280exactclosed/1080releaseverified,no live taskjobs. InspectfreshCIMalltaskholderconfigs/startatmostonehiddenuserconfiguredreverse-dynamicifnone/recordPIDcreation. Lastperiodlocal7897TLSfailed,directGitHub200;verifycurrentlocaldirectpathbeforeusingdynamic,keephealthyholder. StrictordinarySSH/noforward,repopath/HTTPShealth/lockedpull first. UniqueCPU1/8G/30minSlurm24dataset96fit job,unchanged.venv-lineage/ownedroot;allactualsimulation/training/scoring/hashbatchonSlurm. Receiptbefore sbatch,noduplicateonwatchtimeout. SFTPtemp/resume/fullSHAalloutputs,exactholdercloseand1080release. Operationalrecordsremainlocal.
+
+- 2026-12-05T19:57:25.131310+00:00 BEFORE unknownfamily fit ordinary submission:reuse exact hiddenPID37704/creation1796500643035. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/8G/30min Slurm24dataset96fit study using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T20:01:14.784778+00:00 BEFORE unknownfamily fit ordinary submission:reuse exact hiddenPID37704/creation1796500643035. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/8G/30min Slurm24dataset96fit study using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T20:05:04.636190+00:00 BEFORE exact3504 watch/adoption:reuse37704/creation1796500643035. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T20:20:52.341687+00:00 BEFORE known-thinning real-count audit ordinary submission:reuse exact hiddenPID37704/creation1796500643035. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/2G/5min Slurm real6task count/mask/fold audit, no RNA or fitting using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T20:21:59.809496+00:00 BEFORE exact3505 watch/adoption:reuse37704/creation1796500643035. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T20:31:00.874227+00:00 BEFORE end-of-stage ordinarymanagement:reuse37704/creation1796500643035;strictSSH/no workforwarding,repoHTTPS/lockedpull956195b first. Checkexact3504/3505 durable receipts andqueue targets only,both129+14files fullyadopted. No newsubmission/sourceedit/compute. Thencloseexactholder anddiagnosticconfirm1080release.
+
+- 2026-12-05T20:31:54.1625348+00:00 END3504+3505 complete/all143filesadopted. BeforeexactownedPID37704/creation1796500643035 stop; no livejobs/workconnections. Postcloseonly1080/curl diagnostic.
+
+- 2026-12-05T20:32:05.589222+00:00 BEFORE postworkdiagnostic-onlySSH:alllineageadoptiondone,owned37704holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T20:51:53.3972867+00:00 BEFORE sole hidden reverse-dynamic proxy for observed-count study ed9d8af:previous37704closed/1080releaseverified;guard existingtaskholderszero;userconfiguredloopback1080/directlocaloutbound;no ordinarycommand inholder.
+
+- 2026-12-05T20:52:03.478824+00:00 BEFORE observed-count real predictive study ordinary submission:reuse exact hiddenPID34864/creation1796503913437. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/8G/20min Slurm real6task48fit132starts2688group study, no RNA/FM;allfittingonSlurm using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T20:53:51.858619+00:00 BEFORE exact3507 watch/adoption:reuse34864/creation1796503913437. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T21:14:09.536949+00:00 BEFORE frozen-prediction globalbarcode uncertainty ordinary submission:reuse exact hiddenPID34864/creation1796503913437. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/4G/5min Slurm5000draws7pairedcomparisons fixedfituncertainty, no RNA/FM/refitting using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T21:16:15.631350+00:00 BEFORE exact3508 watch/adoption:reuse34864/creation1796503913437. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T21:27:21.875631+00:00 BEFORE human external lineage opaqueacquisition ordinary submission:reuse exact hiddenPID34864/creation1796503913437. Strict SSH/no work forwarding,repo HTTPS/lockedpull first. One exclusive CPU1/4G/30min Slurm single2640664779byte authorS3 asset acquisition/directnodeHEAD/fullSHA/HDF5metadata only;noexpressionvalues/fit/FM using unchanged isolated env. Receipt before sbatch;no login fitting/hashbatch, no duplicate job, no source edits. Journals local only.
+
+- 2026-12-05T21:29:49.635856+00:00 BEFORE exact3509 watch/adoption:reuse34864/creation1796503913437. Strict no-forward workSSH,repo HTTPS andlockedpull first. Bounded40s durable-status watch plus short stdouttail and owneddownloadprefixstat only; never infer terminal from queue disappearance or resubmit on observer expiry. Successful output hashes already Slurm; login stat/lightJSON only, binarySFTP/temp/resume/fullSHA adoption. Onfailedpartialrun adopt only receipt/status/log/config,leave generated traces for separate Slurm hash inventory. No local input arrays or login fitting.
+
+- 2026-12-05T22:00:49.621419+00:00 BEFORE binaryresumableSFTPexternalupload+Slurmfinalization:sourceopaqueHTTPSIfMatch/fullsize/sourceSHA complete;reuseexactholder34864/creation1796503913437. StrictworkSSH/noforwarding/repoHTTPS+lockedpull first. OnlyownedSHA-derivedtemporaryfileandJSON receipts onlogin,NOrawarrayparse/largehash/compute;allfulltargetSHA/HDF5metadata inuniqueCPU1_4G5minSlurm plusafterokmetadataauditCPU1_8G10min. Existing3509failure/defaultsourceunchanged;no otheruserdata overwrite.
+
+- 2026-12-05T22:08:32.015123+00:00 BEFORE post35723failedSFTP ordinaryrouteprobe:sourcefullopaque684081...complete,uploadprocessconfirmedterminal1/BrokenPipe,no Slurmfinalizer submitted. Reviewed priorbulkSFTP/native2MiB/ACK/zlib lessons. Reuse34864 ifrepoE2Ehealthpasses,lockedpull78453cd first. StatonlyexactSHA-derivedpartial/sourceopmarker,thenauthorpublicS3HEAD andonebounded1MiB HTTPSresource-range viaexistingloopbackSOCKS. DownloadIO/networkdiagnostic allowedonlogin;no largehash/arrayparse/inference;do notrenamepartialorassumeanytransfercomplete. No proxyrestart/no unknown SSHkills.
+
+- 2026-12-05T22:12:24.844823+00:00 BEFORE post35723failedSFTP ordinaryrouteprobe:sourcefullopaque684081...complete,uploadprocessconfirmedterminal1/BrokenPipe,no Slurmfinalizer submitted. Reviewed priorbulkSFTP/native2MiB/ACK/zlib lessons. Reuse34864 ifrepoE2Ehealthpasses,lockedpull78453cd first. StatonlyexactSHA-derivedpartial/sourceopmarker,thenauthorpublicS3HEAD andonebounded1MiB HTTPSresource-range viaexistingloopbackSOCKS. DownloadIO/networkdiagnostic allowedonlogin;no largehash/arrayparse/inference;do notrenamepartialorassumeanytransfercomplete. No proxyrestart/no unknown SSHkills.
+
+- 2026-12-05T22:21:55.318128+00:00 BEFORE soleCPU1networkprobeSlurm:62797verifiedGuqq2hostname=node42 andonlySlurmnode=node42;authorS3SOCKSHEAD200/1MiBGET206 inordinaryloginproof. Do notassumeloopbackinjob:repoHTTPShealth/lockedpullfirst,unique2minprobe explicitlyonnode42/curl_chunkproxy1080/exact1MiB SHA againstlocalopaqueprefix. All network/hashofprobeinsideSlurm,nofullfiletransfer/sourceedit/actualmatrixread. Existinghealthy34864holderreused,oldSFTP7536640B and3509failure preserved.
+
+- 2026-12-05T22:24:06.377060+00:00 BEFORE correctedv2 soleCPU1networkprobeSlurm;3511failedbeforeanynetwork fromplaceholder collision,retainfailure andrequireterminalfirst:62797verifiedGuqq2hostname=node42 andonlySlurmnode=node42;authorS3SOCKSHEAD200/1MiBGET206 inordinaryloginproof. Do notassumeloopbackinjob:repoHTTPShealth/lockedpullfirst,unique2minprobe explicitlyonnode42/curl_chunkproxy1080/exact1MiB SHA againstlocalopaqueprefix. All network/hashofprobeinsideSlurm,nofullfiletransfer/sourceedit/actualmatrixread. Existinghealthy34864holderreused,oldSFTP7536640B and3509failure preserved.
+
+- 2026-12-05T22:26:48.701748+00:00 BEFORE exact3511/3512 probe adoption:healthy34864reuse/no workforwarding/repoHTTPS+pullfirst. Durablestatus/probeJSON/receipt/stdoutstderr only,allsmall<2MiB;stat/JSONlightchecks andSFTPtemp/fullSHA. No fullHDF5/arrayread or largehash onlogin.3511configurationfailure notnetworkmeasurement. No resubmission.
+
+- 2026-12-05T22:29:21.775898+00:00 BEFORE postworkdiagnostic-onlySSH:oldowned34864freshCIMabsent/1080refused/SSHreset,owned34864holderclosed/absentchecked. UnderAGENTSdiagnosticexception onlyssloopback1080/end-to-endcurl toconfirmrelease,expectedemptylistener/curl7;no gitpull/results/source/jobsafterintentionalproxyclose.
+
+- 2026-12-05T22:30:19.8895507+00:00 BEFORE sole hidden reverse-dynamic proxy for exact3511-3512probe result recovery at78453cd:previous34864remote-reset/freshCIMabsent/diagnostic1080empty-curl7verified;guard existingtaskholderszero;userconfiguredloopback1080/directlocaloutbound;no ordinarycommand inholder.
+
+- 2026-12-05T22:30:29.779015+00:00 BEFORE exact3511/3512 probe adoption:healthy34864reuse/no workforwarding/repoHTTPS+pullfirst. Durablestatus/probeJSON/receipt/stdoutstderr only,allsmall<2MiB;stat/JSONlightchecks andSFTPtemp/fullSHA. No fullHDF5/arrayread or largehash onlogin.3511configurationfailure notnetworkmeasurement. No resubmission.
+
+- 2026-12-05T22:36:02.479237+00:00 BEFORE fresh39016epoch singlev3 diagnostic afterPROVEN34864reset/CIMabsent/1080release/new39016creation1796509819938/HTTPS200.3512old-epochcurl56retained. Onefixed1KiB64KiB1MiBseries/no retries;onfreshTLSfailurestopblindbulk/reconnect. Require3512terminalbeforev3:62797verifiedGuqq2hostname=node42 andonlySlurmnode=node42;authorS3SOCKSHEAD200/1MiBGET206 inordinaryloginproof. Do notassumeloopbackinjob:repoHTTPShealth/lockedpullfirst,unique2minprobe explicitlyonnode42/curl_chunkproxy1080/exact1MiB SHA againstlocalopaqueprefix. All network/hashofprobeinsideSlurm,nofullfiletransfer/sourceedit/actualmatrixread. Existinghealthy34864holderreused,oldSFTP7536640B and3509failure preserved.
+
+- 2026-12-05T22:38:53.925954+00:00 BEFORE exact3513 fresh-epoch probe adoption:39016creation1796509819938reuse/no workforwarding/repoHTTPS+pullfirst. Durablestatus/probeJSON/receipt/stdoutstderr only,allsmall<2MiB;stat/JSONlightchecks andSFTPtemp/fullSHA. No fullHDF5/arrayread or largehash onlogin.3513isonefresh fixed3size probe;no retry orresubmit. No resubmission.
+
+- 2026-12-05T22:50:30.783657+00:00 BEFORE optional remote metadata submission: reuse dedicated holder 39016/1796509819938; strict host-key/no work forwarding/repo HTTPS health and locked pull first.3513 proved actual node42 proxy path in this epoch. Upload only181744B opaque part-hash manifest using SFTP temporary/full source-target SHA thenrename; existing large SFTP prefix untouched. Unique SlurmCPU1/8G/20min onnode42 performs all HDF5/obs reads, perpart hashes, pairing and schema. Zero range retries,256MiB budget, no expression values/local real-data parsing/no login analysis.
+
+- 2026-12-05T22:50:50.529236+00:00 BEFORE optional remote metadata submission: reuse dedicated holder 39016/1796509819938; strict host-key/no work forwarding/repo HTTPS health and locked pull first.3513 proved actual node42 proxy path in this epoch. Upload only181744B opaque part-hash manifest using SFTP temporary/full source-target SHA thenrename; existing large SFTP prefix untouched. Unique SlurmCPU1/8G/20min onnode42 performs all HDF5/obs reads, perpart hashes, pairing and schema. Zero range retries,256MiB budget, no expression values/local real-data parsing/no login analysis.
+
+- 2026-12-05T22:51:41.762348+00:00 BEFORE optional remote metadata submission: reuse dedicated holder 39016/1796509819938; strict host-key/no work forwarding/repo HTTPS health and locked pull first.3513 proved actual node42 proxy path in this epoch. Upload only181744B opaque part-hash manifest using SFTP temporary/full source-target SHA thenrename; existing large SFTP prefix untouched. Unique SlurmCPU1/8G/20min onnode42 performs all HDF5/obs reads, perpart hashes, pairing and schema. Zero range retries,256MiB budget, no expression values/local real-data parsing/no login analysis.
+
+- 2026-12-05T22:53:25.122089+00:00 BEFORE exact remote metadata 3520 terminal observer/adoption: reuse dedicated 39016/1796509819938; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-05T22:54:28.555230+00:00 BEFORE diagnostic-only connection after fresh39016epoch Git pull TLS termination (webHEAD200 butgitexit72): stop blind retries/restarts. Inspect exactlocalholderCIM+error,local public GitHub/S3 HTTPS, and ordinarySSH onlyloopback/current-userSSH plus endpoint health. No jobs/results/data operations before successful pull.3520 remains submitted; never resubmit.
+
+- 2026-12-05T22:55:25.6438478+00:00 BEFORE new sole hidden holder for3520 result recovery: previous39016CIMabsent/errorConnectionreset,remote1080empty/curl7,localpublicGitHub+S3both200,ordinaryVlabSSHdiagnosticworked. No stale session killed, no blind TLS retry. Preserve prior logs; new epoch must pass HTTPS+pull before results.
+
+- 2026-12-05T22:55:36.760213+00:00 BEFORE exact remote metadata 3520 terminal observer/adoption: reuse dedicated 11600/1796511325672; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-05T22:57:03.555162+00:00 BEFORE one external audit cache continuation after3520terminal/failure6recordsfullyadopted: old39016reset diagnosedlocalpublic200/VlabordinaryOK/CIMabsent/1080release;new11600creation1796511325672healthyHTTPS+pullproved by lastobserver. Reuse11600, do NOT restart.3520saved10verifiedparts9.79MB;new exclusivev2run same source/protocol/manifest with cachedparts rehashed onSlurm. CPU1/8G/20min,node42,range retries0, no duplicate/no expression read.
+
+- 2026-12-05T22:58:20.185237+00:00 BEFORE exact remote metadata 3522 terminal observer/adoption: reuse dedicated 11600/1796511325672; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-05T22:59:41.785507+00:00 BEFORE diagnostic-only connection after fresh39016epoch Git pull TLS termination (webHEAD200 butgitexit72): stop blind retries/restarts. Inspect exactlocalholderCIM+error,local public GitHub/S3 HTTPS, and ordinarySSH onlyloopback/current-userSSH plus endpoint health. No jobs/results/data operations before successful pull.3520 remains submitted; never resubmit.
+
+- 2026-12-05T23:00:31.3793383+00:00 BEFORE one sole hidden holder for3522 result recovery: previous11600CIMabsent/errorConnectionreset,remote1080empty/curl7,localpublicGitHub+S3both200,ordinaryVlabSSHdiagnosticworked. No stale session killed, no blind TLS retry. Preserve prior logs; new epoch must pass HTTPS+pull before results.
+
+- 2026-12-05T23:00:43.345942+00:00 BEFORE exact remote metadata 3522 terminal observer/adoption: reuse dedicated 42364/1796511631394; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-05T23:02:53.839178+00:00 BEFORE targeted SFTP bypass for exact failedpart1237:3520/3522bothTLS56on1297088512-1298137087;secondhadzero newbytes. Localopaque sameauthor exactHTTP206 range succeeded/fullpartSHA87df436...matches canonicalmanifest. Reuse current42364 ifhealthy,repoHTTPS+pullfirst. SFTP only1MiB toowncacheunique temporary;Slurm CPU1/8G20min checks fullpartSHAagainstexisting manifest BEFORErename and resumes same optionalmetadata protocol innewv3output. No source edits/loginhash/localarrayread/no network retry. IfSFTPfailsretainpartial/nojob.
+
+- 2026-12-05T23:04:01.317630+00:00 BEFORE exact remote metadata 3523 terminal observer/adoption: reuse dedicated 42364/1796511631394; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-05T23:05:33.165133+00:00 BEFORE exact remote metadata 3523 terminal observer/adoption: reuse dedicated 42364/1796511631394; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-05T23:06:38.620176+00:00 BEFORE diagnostic-only connection after fresh39016epoch Git pull TLS termination (webHEAD200 butgitexit72): stop blind retries/restarts. Inspect exactlocalholderCIM+error,local public GitHub/S3 HTTPS, and ordinarySSH onlyloopback/current-userSSH plus endpoint health. No jobs/results/data operations before successful pull.3520 remains submitted; never resubmit.
+
+- 2026-12-05T23:07:27.9578891+00:00 BEFORE optional SINGLE-JUMP transport experiment:42364CIMabsent/Vlabremoteclose/1080released andlocalpublic200 diagnosed. Original directholder config preserved. One hidden holder retains required reverseSOCKS1080 and addsONLYloopback127.0.0.1:22242->Guqq2loopback22; ordinary authenticatedwork/SFTP travels throughsamejump TCP path,realGuqq2hostkey pinned,no ownforwarding. Hypothesis fewerindependentVlabconnections mayhelp,NOT established. No ordinarycommands inholder/no publicbinding/no SSH killed.
+
+- 2026-12-05T23:07:38.776779+00:00 BEFORE exact remote metadata 3523 terminal observer/adoption: reuse dedicated 40976/1796512047977; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-05T23:08:38.559098+00:00 BEFORE optional single-jump resource continuation after3523terminalTLS56: sameholder40976/creation1796512047977,ordinarywork through22242 soNOnewVlabSSHconnection.3520/22/23failuresretained;part1237SlurmfullSHAsuccess and~25cachedpartsprogress. Uniquev4output+receipt,CPU1/8G20minsameobsaudit/manifest/protocol/retries0. New source97ade13 onlyassumptiondocdelta;setexpectedsourceexplicitly. No SFTPbootstrap replay. This tests transport hypothesis notscientificsuccess.
+
+- 2026-12-05T23:11:28.581297+00:00 BEFORE exact remote metadata 3524 terminal observer/adoption: reuse dedicated 40976/1796512047977; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-06T01:57:30.660860+00:00 BEFORE closing-period diagnostic only:40976exactCIMabsent/singlejumpstderrVlabremoteclose/22242refused;no processkilled. Stop transport retry loop after reviewed lessons;thisconnection ONLY confirms1080released/endtoendrefused under diagnostic exception. Do not inspect3524/results or submitnewrequiredscopebeforehealthyrepo pull. No active ownedholder expected.
+
+- 2026-12-06T02:05:19.6329937+00:00 BEFORE new network work period:40976exactCIMabsent/1080releaseverifiedpriorperiod;guardalltaskholderszero. StartonehiddenoriginalreverseSOCKS1080holder;ordinaryworkClearAllForwardings. Purposefirst3524terminaladoption,thenoptionalrequired5fieldSlurm auditifneeded. No restarthealthyholder/no ordinarycommandinholder/no publicbinding.
+
+- 2026-12-06T02:05:29.171043+00:00 BEFORE exact remote metadata 3524 terminal observer/adoption: reuse dedicated 17160/1796522719665; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-06T02:07:31.396360+00:00 BEFORE first required_obs_only realaudit:3524confirmedexit1and6failedrecordsfullyadopted. Different testedprotocol omits unrelatedroot/obs/RNAschemaenumeration, sameauthor5fields/sourceSHA/manifest/cache. Reuseholder17160/1796522719665; strictknownhosts/no workforwarding/E2EHTTPS+lockedpullfirst. Unique SlurmCPU1/8G/20minnode42;holdordinaryworkconnection forboundedstatus polling andsmallartifactSFTP, not dedicatedproxyforcommands. No localrealarrayread/loginanalysis/no duplicate/newhiddenfallback.
+
+- 2026-12-06T02:09:55.168377+00:00 BEFORE diagnostic-only after3526freshTLS56: inspect exact17160/CIM/log/publicHTTPS/ordinaryVlabSSH/loopback/E2E only; no data/results/jobs beforepull. New hypothesis backgroundprocess lifetime undertoolhost may contribute; NOT proven. Consider a tool-heldforeground SSHsession as explicit alternative, no port/default changes/no restarthealthyholder.
+
+- 2026-12-06T02:10:18.2950962+00:00 BEFORE optional tool-held foreground dedicated proxy:17160exactCIMabsent/localpublic200/remote1080empty-curl7 diagnosed. One ssh-N-T session will remain owned by exec session handle rather than detached Start-Process. Original user reverseSOCKS1080 config unchanged, hidden pipe execution/no ordinarycommands/no publicport. Must retain handle and verify E2E beforework; hypothesis only.
+
+- 2026-12-06T02:11:16.1262265+00:00 Dedicated TOOL-HELD session13547 live; exactPID41188 creation1796523026932. Do not startanotherholder; use originalworkconnections/no workforwarding.
+
+- 2026-12-06T02:11:26.117035+00:00 BEFORE tool-held-session13547 alternative sameprotocol continuation:3526terminaland6recordsadopted; no newdetachedholder;verifylivehandle. Different testedprotocol omits unrelatedroot/obs/RNAschemaenumeration, sameauthor5fields/sourceSHA/manifest/cache. Reuseholder41188/1796523026932; strictknownhosts/no workforwarding/E2EHTTPS+lockedpullfirst. Unique SlurmCPU1/8G/20minnode42;holdordinaryworkconnection forboundedstatus polling andsmallartifactSFTP, not dedicatedproxyforcommands. No localrealarrayread/loginanalysis/no duplicate/newhiddenfallback.
+
+- 2026-12-06T02:19:13.451343+00:00 BEFORE independent catalog semantic audit: toolheld13547 exact41188reuse; strictknownhosts/no workforwards/HTTPS+lockedpullfirst. One exclusiveCPU1/4G/5minSlurm verifies adopted3527manifest+metadataSHA, readsCSVandcomputesreport-onlysentinels/collisions/size/capacity. NOHDF5/expressions/network/fits injob. Holdordinaryconnectionforboundedterminalpoll/SFTPsmallresults. No editsources/loginanalysis/localrealCSVparse.
+
+- 2026-12-06T02:20:57.256864+00:00 BEFORE exact remote metadata 3528 terminal observer/adoption: reuse dedicated 41188/1796523026932; strict knownhosts/no work forwarding/repo HTTPS health+locked pull first. Only exact durable exit/squeue and small precomputed artifacts; no HDF5/expression parsing or bulk hashing onlogin/local. SFTP temp/full SHA for <=2MiB artifacts, explicitly defer larger. Never resubmit.
+
+- 2026-12-06T02:30:16.473560+00:00 BEFORE independent RAWASSIGNMENT provenance audit:3527and3528successfullyadopted;exportoriginalnullableclone_id/well_id plus5fields,rawcross-tabandgroupmissingness,no filtering. Different testedprotocol omits unrelatedroot/obs/RNAschemaenumeration, sameauthor5fields/sourceSHA/manifest/cache. Reuseholder41188/1796523026932; strictknownhosts/no workforwarding/E2EHTTPS+lockedpullfirst. Unique SlurmCPU1/8G/20minnode42;holdordinaryworkconnection forboundedstatus polling andsmallartifactSFTP, not dedicatedproxyforcommands. No localrealarrayread/loginanalysis/no duplicate/newhiddenfallback.
+
+- 2026-12-06T02:31:28.385452+00:00 BEFORE independent RAWASSIGNMENT provenance audit:3527and3528successfullyadopted;exportoriginalnullableclone_id/well_id plus5fields,rawcross-tabandgroupmissingness,no filtering. Different testedprotocol omits unrelatedroot/obs/RNAschemaenumeration, sameauthor5fields/sourceSHA/manifest/cache. Reuseholder41188/1796523026932; strictknownhosts/no workforwarding/E2EHTTPS+lockedpullfirst. Unique SlurmCPU1/8G/20minnode42;holdordinaryworkconnection forboundedstatus polling andsmallartifactSFTP, not dedicatedproxyforcommands. No localrealarrayread/loginanalysis/no duplicate/newhiddenfallback.
+
+- 2026-12-06T02:37:13.659227+00:00 BEFORE fullRNASTRUCTURE audit after3527/28/29realmetadata success:reuse TOOLHELD13547/41188;original fullstructural protocol nowwithlonglivedlivehandle andcache.NoRNAvalues. Different testedprotocol omits unrelatedroot/obs/RNAschemaenumeration, sameauthor5fields/sourceSHA/manifest/cache. Reuseholder41188/1796523026932; strictknownhosts/no workforwarding/E2EHTTPS+lockedpullfirst. Unique SlurmCPU1/8G/20minnode42;holdordinaryworkconnection forboundedstatus polling andsmallartifactSFTP, not dedicatedproxyforcommands. No localrealarrayread/loginanalysis/no duplicate/newhiddenfallback.
+
+- 2026-12-06T02:58:48.879244+00:00 BEFORE diagnostic-only aftertoolheld13547authoritativeexit1/Vlabremoteclose: exact41188CIM/localpublicGitHEAD/ordinaryVlabloopback1080+E2E only.3530failedrecordsadopted, no newsource/results/jobs beforepull. Toolheldinterval enabled3527/28/29butdidNOT solvealltransport. No restarthealthyholder/no processkill.
+
+- 2026-12-06T02:59:22.1915438+00:00 BEFORE newtoolheldworkperiod: old41188CIMabsent/13547terminal/remote1080released-curl7/localpublic200verified. Guardsoleholder byexistingrecordclosed;new dedicatedoriginal1080ssh-N-T only, offlinehumaninputs andsubsequentcountstudysubmission afterrepoHTTPS+pull. No publicbind/sourceedit/logincompute.
+
+- 2026-12-06T03:00:06.5180920+00:00 Newtoolhelddedicatedsession86533 exactPID10768/creation1796525962939;onlyoneholder/no ordinarycommandsinholder. Purposeofflinehumaninputpreparationandcountstudy;workHTTPS+pullfirst.
+
+- 2026-12-06T03:00:16.861165+00:00 BEFORE independent HUMANCOUNTINPUTS: reuseonlytoolheld86533/currentexactrecord; strictknownhosts/no workforwards/HTTPS+lockedpullfirst. One exclusiveCPU1/4G/5minSlurm verifiesadopted3529rawmanifest/metadata/rawcross-tab; excludesverifiedrawmissingandunknownconditionrows, globalaliasfolds,earlycapacity7domains,cellnestedmasks, no futureselection. NOHDF5/expressions/network/fits injob. Holdordinaryconnectionforboundedterminalpoll/SFTPsmallresults. No editsources/loginanalysis/localrealCSVparse.
+
+- 2026-12-06T03:06:16.653321+00:00 BEFORE independent HUMANOBSERVEDSTUDY: reuseonlytoolheld86533/currentexactrecord;3532all7ready/15filesadopted/sourcealiaseschecked;56fits154starts2156predgroups462selectedrows, allfitsCPU1Slurm. strictknownhosts/no workforwards/HTTPS+lockedpullfirst. One exclusiveCPU1/4G/5minSlurm verifiesadopted3529rawmanifest/metadata/rawcross-tab; excludesverifiedrawmissingandunknownconditionrows, globalaliasfolds,earlycapacity7domains,cellnestedmasks, no futureselection. NOHDF5/expressions/network/fits injob. Holdordinaryconnectionforboundedterminalpoll/SFTPsmallresults. No editsources/loginanalysis/localrealCSVparse.
+
+- 2026-12-06T03:54:20.396524+00:00 Authorized connection: Gate latest repository pull and submit one Slurm-only paired IFN source integrity/raw sparse export audit; no clone work or login-node data decoding. Reuse exact dedicated holder86533/PID10768 if end-to-end healthy; strict knownhosts and work connection without forwarding.
+
+- 2026-12-06T03:55:33.548286+00:00 Authorized connection: gated pull then read durable exit3536 and small raw-integrity stdout/stderr/audit status only. Reuse dedicated proxy86533, no login data processing and no resubmit.
+
+- 2026-12-06T03:57:25.364940+00:00 Authorized SFTP upload: after exact pull and healthy proxy, upload previously fullSHA-verified opaque EH2259 to private dataset .Rda.partial only; resumable binary transfer. Slurm acquire/download_file will fullSHA+MD5 verify and rename before any R decode. New exclusive retry receipt only after3536 durable DNS exit1; existing failed run retained. No source patch/login data parsing.
+
+- 2026-12-06T03:58:21.985668+00:00 Authorized SFTP upload: after exact pull and healthy proxy, upload previously fullSHA-verified opaque EH2259 to private dataset .Rda.partial only; resumable binary transfer. Slurm acquire/download_file will fullSHA+MD5 verify and rename before any R decode. New exclusive retry receipt only after3536 durable DNS exit1; existing failed run retained. No source patch/login data parsing.
+
+- 2026-12-06T04:00:40.459084+00:00 BEFORE native SFTP continuation: same EH2259 task-only .Rda.partial; sftp server wrapper enforces healthyloopbackGitHub andlockedgitpull beforeprotocol. Strict knownhosts/pinned key; ClearAllForwardings=yes; existingsole86533holder retained. Reput localopaque file only, no interpretation/adoption/ordinaryGitdata. Bound helper180seconds; partialretainedonfailure.
+
+- 2026-12-06T04:02:29.642117+00:00 Authorized source-resource staging only: after sameholder health andpull, verify MGHP HEAD via explicit loopbackSOCKS and perform one deadline90s opaque HTTPS resume into exacttask .Rda.partial onlogin (downloads explicitly permitted). NativeSFTP255/Vlabclose andParamikoEOF retained, no blindrepeat/nohealthyholderrestart. Slurm remains responsible for fullSHA/MD5, formalrename, Rdecode andallbiology. No newcompute job inthisconnection.
+
+- 2026-12-06T04:03:58.084503+00:00 BEFORE diagnosis-only after86533authoritativeexit/Vlabclose: verify exact10768CIM, localdirectGitHub+MGHPHEAD andremote loopback1080/E2E/currentuserSSHonly. No taskdata/jobs/results beforepull, no unknownprocesskills. Existing sourceprefix13,512,704 retainedunadopted; TLS56 onoldholder, not evidenceofmodeldefect.
+- 2026-12-06T04:06:15.9240102Z BEFORE new dedicated holder: old86533/PID10768 authoritativelydead, CIM absent andremote1080empty/curl7, localGitHub/MGHPHEAD200. Start exactlyone foregroundtool-held reverseSOCKS for deconvolution source staging andSlurm raw audit; no ordinarycommandsinholder; workconnectionshealth/pullfirst.
+
+- 2026-12-06T04:06:45.4953028+00:00 Newtoolhelddedicatedsession3418 exactPID14380/creation1796529975958;onlyoneholder/no ordinarycommandsinholder. Purposeofflinehumaninputpreparationandcountstudy;workHTTPS+pullfirst.
+
+- 2026-12-06T04:06:45.647417+00:00 Authorized source-resource staging only: after sameholder health andpull, verify MGHP HEAD via explicit loopbackSOCKS and perform one deadline90s opaque HTTPS resume into exacttask .Rda.partial onlogin (downloads explicitly permitted). NativeSFTP255/Vlabclose andParamikoEOF retained, no blindrepeat/nohealthyholderrestart. Slurm remains responsible for fullSHA/MD5, formalrename, Rdecode andallbiology. No newcompute job inthisconnection.
+
+- 2026-12-06T04:09:28.886466+00:00 BEFORE diagnostic-only following fresh3418 authoritativeVlabexit andMGHPTLS56: exactPID14380absence, localpublicHEAD andremote1080/E2E only. Stopblindbulkproxyreconnects. Independent localDNS nowshows sourcepublicIPs192.69.103.246/247/248; a future distinct Slurm directIP probe may distinguish computeDNSfailurefromegressfailure without sending bulk viaVlab. No tasks/results beforepull.
+- 2026-12-06T04:10:28.0250551Z BEFORE sole dedicated management-only holder:3418/PID14380 confirmeddead/CIMabsent/remote1080empty/curl7/localpublicGit+MGHP200. Start exactlyone holder forsmallpull+newSlurm directDNSprobe; no repeatedbulkproxy route.
+
+- 2026-12-06T04:10:58.7033300+00:00 Newtoolhelddedicatedsession80756 exactPID43832/creation1796530228078;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T04:10:58.890209+00:00 BEFORE distinct network diagnostic: currentdedicatedholder onlysmallGitmanagement, no furtherbulkSOCKS/SFTP. Healthyendtoend+pull thenoneexclusiveSlurm1CPU/256MB/2min MGHPHTTPS HEAD onlocalDNS-publicIP192.69.103.246, canonicalhostname/certificate unchanged. Distinguish computeDNS6 from directegress, no science data decoded or proxy assumption. No repeateddownloadjob.
+
+- 2026-12-06T04:12:05.646972+00:00 BEFORE probe3537 status: health/pullfirst; read exact durableexit andsmallHEADlogs, no biology parsing ornewsubmissions; reuse80756holder.
+
+- 2026-12-06T04:13:27.116272+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:14:56.684326+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:15:27.008358+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:15:54.098865+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:16:22.774872+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:16:48.012219+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:17:18.588020+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:18:39.523591+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:19:10.130382+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:19:40.599216+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:20:06.951246+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:20:34.280280+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:21:03.079386+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:21:57.876166+00:00 BEFORE bounded2MiB SFTP continuation: after persistentbulkSFTP/HTTPS failures and3537directIPtimeout, use priorlessons max2MiB closed payload perworkconnection ratherthanpersistent bulkroute. Reuse healthy80756controlholder; health/pullfirst. Exactexistingtask.Rda.partial only, seeklocalsourceatremoteprefix, binaryappend<=2MiB, ACK/sizechecked; finalSlurmSHA/MD5 stillmandatory. Oneconnection/onepayload only, no blindautomaticretry ornewjob.
+
+- 2026-12-06T04:22:15.180970+00:00 Authorized SFTP upload: after exact pull and healthy proxy, upload previously fullSHA-verified opaque EH2259 to private dataset .Rda.partial only; resumable binary transfer. Slurm acquire/download_file will fullSHA+MD5 verify and rename before any R decode. New exclusive retry receipt only after3536 durable DNS exit1; existing failed run retained. No source patch/login data parsing.
+
+- 2026-12-06T04:23:18.328188+00:00 Authorized connection: gated pull then read durable exit3536 and small raw-integrity stdout/stderr/audit status only. Reuse dedicated proxy86533, no login data processing and no resubmit.
+
+- 2026-12-06T04:25:29.381065+00:00 BEFORE Rlayout diagnostic: health/pullfirst, submit oneSlurm originalfullSHA/MD5verifiedEH2259 Rattribute-class/slotnamesonly probe after3541Rexportfailedlegacyassayslayout. No packageinstall/sourcepatch onserver, no expressionvalues printed, no fitting. Preserve3541failedrun.
+
+- 2026-12-06T04:26:09.779579+00:00 BEFORE deconv read-only watch deconv-kang-R-layout-probe-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T04:26:47.666611+00:00 BEFORE deconv read-only watch deconv-kang-R-layout-probe-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T04:28:14.815951+00:00 BEFORE Rlayout diagnostic v2: avoid S4 superclass predicates requiring absent namespace: health/pullfirst, submit oneSlurm originalfullSHA/MD5verifiedEH2259 Rattribute-class/slotnamesonly probe after3541Rexportfailedlegacyassayslayout. No packageinstall/sourcepatch onserver, no expressionvalues printed, no fitting. Preserve3541failedrun.
+
+- 2026-12-06T04:29:02.221903+00:00 BEFORE deconv read-only watch deconv-kang-R-layout-probe-v2-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T04:32:21.341252+00:00 Authorized connection: Gate latest repository pull and submit one Slurm-only paired IFN source integrity/raw sparse export audit; no clone work or login-node data decoding. Reuse exact dedicated holder80756/PID43832 if end-to-end healthy; strict knownhosts and work connection without forwarding.
+
+- 2026-12-06T04:32:47.143633+00:00 Authorized connection: gated pull then read durable exit3536 and small raw-integrity stdout/stderr/audit status only. Reuse dedicated proxy80756, no login data processing and no resubmit.
+
+- 2026-12-06T04:34:10.155819+00:00 BEFORE3545smallreportSFTPadoption: health/pullfirst; fetchcompleted/audit/config/Rtest+exportreports/status/receipt only, compute onlysmallreport hashes onlogin, allsource numericarrays/metadataCSV remainserver. Binarytemporarydownloads andfullSHA beforeformalrename. Not acomplete numericaldata backup. No newjobs.
+
+- 2026-12-06T04:38:47.716870+00:00 BEFORE firstactualH1deconvolutionfit: healthy80756holder/endtoend+lockedpullfirst; exclusiveSlurm1CPU/8GB/30min frozenlabeledv2 observed16pools/160fits/192rows. Fullparentmanifest89b40c... andindependentstatus48fc70... pinned/alloriginalartifactshashesvalidatedonSlurm. Exactsource/no leak/no FM/clone work. No resubmitunknownjob.
+
+- 2026-12-06T04:40:14.801065+00:00 BEFORE deconv read-only watch deconvolution-program-screen-labeled-v2-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T04:42:27.399063+00:00 BEFORE3547screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact7056069source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T04:44:20.012598+00:00 BEFORE3547screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact7056069source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T04:45:48.211005+00:00 BEFORE3547screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact7056069source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T04:47:39.353058+00:00 BEFORE3547screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact7056069source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T04:57:24.334020+00:00 BEFORE immutable3547diagnosticSlurm: health+latestpullfirst, oneexclusive1CPU/2GB/5min job rehashfullproducer/status+artifacts andreadfrozenpredictions/traces. Perdonor/pertype/lineage/EMdirectdiagnosticsonSlurm, no refit/selection/targetchange. Allsource17filesalreadyfullSFTP/SHAadopted. No clone/FM expansion.
+
+- 2026-12-06T04:59:06.648688+00:00 BEFORE deconv read-only watch deconvolution-program-diagnostics-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T05:00:22.547691+00:00 BEFORE3550screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact7056069source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T05:05:07.888406+00:00 BEFORE endstage managementconnection: healthy80756/pulllatest9f8039ffirst, verifyexact3545/3547/3550durableexit0 andnoactiveexactjobs. ThenlocallyCIM-checkPID43832/creation1796530228078/commandline andstoponlythattaskdedicatedNholder; verifyGuqq2loopback1080releasedfromsamealreadygatedworkconnection. No otherSSHsessions touched, nosourceediting/resultsdeletion/newjobs.
+
+- 2026-12-06T05:05:23.986502+00:00 CLOSED80756exactPID43832afteridentityguard; samegatedworkconnectionconfirmed1080unbound. All3545/3547/3550terminalsuccess. No pendingnetwork/compute forcompletedH1stage, no unknownsessionkills.
+- 2026-12-06T05:18:32.9780912Z BEFORE dedicated reference-audit networkstage: previous80756/PID43832 exactclosed/1080released, nowCIMconfirms0matchingtaskholders. Start exactlyoneforegroundreverseSOCKS forsmallsourcepull/128fitSlurmmanagement/resultSFTP only; no resourcebulkdownload, no ordinarycommandsinholder. Workconnectionshealth+pullfirst.
+
+- 2026-12-06T05:19:24.3198382+00:00 Newtoolhelddedicatedsession19243 exactPID32420/creation1796534313027;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T05:19:24.457723+00:00 BEFOREfixed-panelreferenceaudit: sole19243holder, endtoendGitHubhealth+lockedlatestpullfirst. ExclusiveSlurm1CPU/8GB/20min128fits, pin3545rawand3547fullscreen/status, rehashallsourceartifactsonSlurm. Preserveeveryoldgeneaxis/target/replay; oracleexplicitnondeployable. No realdata parsingonlogin/no sourcepatch/no clonedirection.
+
+- 2026-12-06T05:20:45.295559+00:00 BEFORE deconv read-only watch deconvolution-reference-construction-audit-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T05:26:31.367061+00:00 BEFORE3551screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact7056069source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;fixedpanelprior/oraclediagnostics only. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T05:27:49.365151+00:00 BEFORE3551screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact7056069source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;fixedpanelprior/oraclediagnostics only. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:00:49.574278+00:00 BEFOREdiagnostic-onlyafter19243authoritativeVlabremoteclose: verifyexactPID32420absence/localGitHubpublicHEAD/Guqq2loopback1080andE2Eonly, noresults/jobs/gitreadbeforepull, no unknownSSHkills.3551alreadyterminalandall9filesadopted; nextcontextstudycodepublishedbutnotyetserverexecuted. No blindrestarthealthyholder.
+
+- 2026-12-06T06:03:34.800157+00:00 CORRECTIONpreviouspurpose: context48f5f25 committedlocally butpushreset; notconfirmedpublished(originstill7c5da3e). Old19243/PID32420alreadyCIMabsent; localGitHubHEAD28. BEFOREdiagnostic-onlyVlabconnection:1080listener/currentproxyE2E only, noresults/jobs/repopull-bypass. Parallelindependentlocalpublic/proxyroutechecks; no newholder untilport-releaseproof/no unknownPIDkills.
+- 2026-12-06T06:07:28.1086539Z BEFORE sole contextstudy holder:19243/PID32420 absenceandremote1080empty/curl7confirmed; existinglocal7897GitHub200/directpublicMS/API200 diagnosed. Start exactlyoneoriginalreverse-dynamicNholder; verifyitsactualendtoendGitHubpathfromworkconnectionbeforepull. No bulkdownloads/restarthealthyproxy/no hiddenstaticforwardchanges.
+
+- 2026-12-06T06:10:08.3752579+00:00 Newtoolhelddedicatedsession98111 exactPID2800/creation1796537248158;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T06:10:08.586008+00:00 BEFOREpaired-referencecontexteligibility: sole98111holder, endtoendGitHubhealth+lockedlatestpullfirst. ExclusiveSlurm1CPU/8GB/30min512fits, pin3545rawand3547fullscreen/status, rehashallsourceartifactsonSlurm. Preserveeveryoldgeneaxis/target/replay; oracleexplicitnondeployable. No realdata parsingonlogin/no sourcepatch/no clonedirection.
+
+- 2026-12-06T06:17:02.845759+00:00 BEFORE deconv read-only watch deconvolution-context-transfer-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T06:20:23.982895+00:00 BEFORE deconv read-only watch deconvolution-context-transfer-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T06:21:38.601175+00:00 BEFORE network-only diagnosis after existing holder98111 TLS EOF and timeout: permitted pre-pull exception limited to loopback listening, current-user SSH and explicit endpoint health; no source/experiment reads or jobs. Preserve holder until exact evidence; do not start duplicate.
+
+- 2026-12-06T06:22:49.006304+00:00 BEFORE bounded network-only diagnosis: original98111 SOCKS reaches api.github.com200 but direct GitHub timesout; local existingHTTP7897 GitHub200. Test curl preproxy chaining original remote1080 to existingWindowsloopback7897, without newholder/listener/configchanges. Only endpoint health before pull; no experiments.
+
+- 2026-12-06T06:23:51.755715+00:00 BEFORE deconv read-only watch deconvolution-context-transfer-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T06:24:41.393878+00:00 BEFORE deconv read-only watch deconvolution-context-transfer-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T06:25:24.429309+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:26:15.235501+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:26:30.149428+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:27:20.996987+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:27:35.063441+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:28:16.023538+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:28:32.436265+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:29:12.809158+00:00 BEFORE3555screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact48f5f25source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;cross-type predictive eligibility only; pureanchors notbulkdeployable. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:40:14.369195+00:00 BEFOREbulk-onlycoupledcontextprototype: sole98111holder withverifiedchainthroughoriginalSOCKS/localHTTP7897, endtoendGitHubhealth+lockedlatestpullfirst. ExclusiveSlurm1CPU/8GB/60min320fits, pin3545rawand3547fullscreen/status, rehashallsourceartifactsonSlurm. Preserveeveryoldgeneaxis/target/replay; oracleexplicitnondeployable. No realdata parsingonlogin/no sourcepatch/no clonedirection.
+
+- 2026-12-06T06:42:05.874928+00:00 BEFORE deconv read-only watch deconvolution-coupled-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T06:43:53.359545+00:00 BEFORE deconv read-only watch deconvolution-coupled-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T06:44:25.415403+00:00 BEFORE3556screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact2f4550dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;bulk-onlyfractionprototype, 320fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:44:41.861196+00:00 BEFORE3556screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact2f4550dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;bulk-onlyfractionprototype, 320fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:46:50.678140+00:00 BEFORE3556screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact2f4550dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;bulk-onlyfractionprototype, 320fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T06:47:05.290856+00:00 BEFORE3556screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact2f4550dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;bulk-onlyfractionprototype, 320fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:03:21.846674+00:00 BEFORERNA-sampling-orderoptionalGEMprototype: sole98111holder withverifiedchainthroughoriginalSOCKS/localHTTP7897, endtoendGitHubhealth+lockedlatestpullfirst. ExclusiveSlurm1CPU/8GB/60min352fits, pin3545rawand3547fullscreen/status, rehashallsourceartifactsonSlurm. Preserveeveryoldgeneaxis/target/replay; oracleexplicitnondeployable. No realdata parsingonlogin/no sourcepatch/no clonedirection.
+
+- 2026-12-06T07:05:01.747382+00:00 BEFORE deconv read-only watch deconvolution-rna-sampling-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T07:07:25.223380+00:00 BEFORE deconv read-only watch deconvolution-rna-sampling-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T07:10:02.530969+00:00 BEFORE deconv read-only watch deconvolution-rna-sampling-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T07:11:58.434208+00:00 BEFORE deconv read-only watch deconvolution-rna-sampling-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T07:13:08.933978+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:13:24.633356+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:14:50.096095+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:15:02.925845+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:15:37.497918+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:15:52.842953+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:17:23.117088+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:17:38.161273+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:18:59.710728+00:00 BEFORE3559screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact0f560c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;RNA-sampling-orderprototype, 352fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:29:49.581881+00:00 BEFOREoptionaltrialdomainnumericaldirectregression: sole98111holder withverifiedchainthroughoriginalSOCKS/localHTTP7897, endtoendGitHubhealth+lockedlatestpullfirst. ExclusiveSlurm1CPU/8GB/10min176directfits, pin3545rawand3547fullscreen/status, rehashallsourceartifactsonSlurm. Preserveeveryoldgeneaxis/target/replay; oracleexplicitnondeployable. No realdata parsingonlogin/no sourcepatch/no clonedirection.
+
+- 2026-12-06T07:30:35.450116+00:00 BEFORE deconv read-only watch deconvolution-rna-sampling-direct-v2-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T07:30:55.982647+00:00 BEFORE3563screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactec1dcc7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;optionaltrialdomainregression, 176directfits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T07:36:46.480806+00:00 BEFORE RNA-context completedstageclosure: existing98111 originalreverseSOCKS+verifiedexistinglocalHTTP7897chainhealth andlatestlockedpullfirst; exact3551/3555/3556/3559/3563durableexit0/source/noactivejobchecks. ThenCIMguardPID2800/creation1796537248158/command andstoponlyownNholder, samealreadygatedworkconnectionverify1080released. No otherSSH/job/source/datachange.
+
+- 2026-12-06T07:36:52.558786+00:00 CLOSED98111PID2800afterexactCIMcreation/commandguard; samegatedordinaryconnectionconfirmedGuqq2loopback1080released. Allfiveownedstagejobsdurableexit0/notactive. Nextnetworkperiodneedsnewsoleholder; knownworkingchainreusesoriginalSOCKStoexistingWindows7897, notblinddirectGitHuvretries.
+- 2026-12-06T07:53:03.5726803+00:00 BEFORE new initialization network period: previous98111/PID2800 exact-closed and1080 release recorded; currentlocal taskholder count0. Start one original reverse-dynamic loopback holder only, no work commands; follow with existing SOCKS-to-localHTTP7897 end-to-end route and locked pull before any task access. Work/jump connections explicitly ClearAllForwardings=yes.
+
+- 2026-12-06T07:54:14.044928+00:00 BEFOREpreregisteredfourstartinitializationdiagnostic: sole47889holder withverifiedchainthroughoriginalSOCKS/localHTTP7897, endtoendGitHubhealth+lockedlatestpullfirst. ExclusiveSlurm1CPU/8GB/60min400fitsplus64importedcosts, pin3545rawand3547fullscreen/status, rehashallsourceartifactsonSlurm. Preserveeveryoldgeneaxis/target/replay; oracleexplicitnondeployable. No realdata parsingonlogin/no sourcepatch/no clonedirection.
+
+- 2026-12-06T07:55:41.715048+00:00 BEFORE deconv read-only watch deconvolution-context-initialization-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T07:58:10.772769+00:00 BEFORE deconv read-only watch deconvolution-context-initialization-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T08:00:34.920456+00:00 BEFORE deconv read-only watch deconvolution-context-initialization-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T08:01:17.070862+00:00 BEFORE3566screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactee428e2source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;preregisteredfourstartNLLonlydiagnostic,400fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:01:33.320752+00:00 BEFORE3566screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactee428e2source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;preregisteredfourstartNLLonlydiagnostic,400fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:09:56.920900+00:00 BEFORE3566screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactee428e2source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;preregisteredfourstartNLLonlydiagnostic,400fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:10:13.914389+00:00 BEFORE3566screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactee428e2source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;preregisteredfourstartNLLonlydiagnostic,400fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:14:43.807951+00:00 BEFORE3566screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactee428e2source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;preregisteredfourstartNLLonlydiagnostic,400fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:14:59.717031+00:00 BEFORE3566screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactee428e2source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;preregisteredfourstartNLLonlydiagnostic,400fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:15:12.918722+00:00 BEFORE3566screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactee428e2source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;preregisteredfourstartNLLonlydiagnostic,400fits, fullpairingcontrols andoldbaselinereplay; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:38:38.832182+00:00 BEFOREreferencecapacity/pairedbiasSlurmsubmission: reuseverifiedsole47889originalSOCKS/localHTTP7897chain,endtoendhealth+latestlockedpullfirst. Exclusive1CPU/8GB/30min528fittingrecords1248predictions; raw3545/base3547/init3566protocol/source/status/allartifactSHAonSlurm. Puretype/knownanchorcellnumbersareoracleonly,no fractionaccuracyclaim. No sourcepatch/logincompute/cloneresearch;newruntimejournalslocalonly.
+
+- 2026-12-06T08:39:22.183201+00:00 BEFOREreferencecapacity/pairedbiasSlurmsubmission: reuseverifiedsole47889originalSOCKS/localHTTP7897chain,endtoendhealth+latestlockedpullfirst. Exclusive1CPU/8GB/30min528fittingrecords1248predictions; raw3545/base3547/init3566protocol/source/status/allartifactSHAonSlurm. Puretype/knownanchorcellnumbersareoracleonly,no fractionaccuracyclaim. No sourcepatch/logincompute/cloneresearch;newruntimejournalslocalonly.
+
+- 2026-12-06T08:40:23.680374+00:00 BEFORE deconv read-only watch deconvolution-reference-capacity-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T08:40:41.655904+00:00 BEFORE3572screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact9d027ddsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;oraclecapacity/targetexcludedpairedgenebias528fits1248rows; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:41:18.113141+00:00 BEFORE3572screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact9d027ddsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;oraclecapacity/targetexcludedpairedgenebias528fits1248rows; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T08:56:18.942023+00:00 BEFOREgene-contextSlurmsubmission: reusehealthysole47889originalSOCKS/localHTTP7897chain, endtoendhealth+latestlockedpullbeforetask. Unique1CPU/8GB/60min128newfits32importedfreecost; raw3545/base3547/sampling3559/regression3563/init3566/capacity3572 source/status/protocol/fullpayloadSHAonSlurm. Heldoutpuretypecountsneverfittinginput. No olddefaults/sourcepatch/logincompute/cloneresearch. Runtimejournalremainslocal.
+
+- 2026-12-06T08:57:27.381800+00:00 BEFORE deconv read-only watch deconvolution-gene-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T08:58:31.694154+00:00 BEFORE deconv read-only watch deconvolution-gene-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T09:00:09.173312+00:00 BEFORE deconv read-only watch deconvolution-gene-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T09:00:49.112617+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:01:03.434185+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:01:49.270892+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:02:05.307042+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:02:54.846707+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:03:11.912921+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:04:37.409625+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:04:53.099012+00:00 BEFORE3573screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5651794source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T09:10:59.799289+00:00 BEFORE gene-context completedstageclosure: existing47889 originalreverseSOCKS+verifiedexistinglocalHTTP7897chainhealth andlatestlockedpullfirst; exact3566/3572/3573durableexit0/source/noactivejobchecks. ThenCIMguardPID41940/creation1796543590620/command andstoponlyownNholder, samealreadygatedworkconnectionverify1080released. No otherSSH/job/source/datachange.
+
+- 2026-12-06T09:11:07.498937+00:00 CLOSED47889PID41940afterexactCIMcreation/commandguard; samegatedordinaryconnectionconfirmedGuqq2loopback1080released. Allthreeownedstagejobsdurableexit0/notactive. Nextnetworkperiodneedsnewsoleholder; knownworkingchainreusesoriginalSOCKStoexistingWindows7897, notblinddirectGitHuvretries.
+
+- 2026-12-06T09:23:31.258885+00:00 BEFOREnested-templatecontextnetworkperiod: previous47889/PID41940exactclosed1080released; checkauthoritativelocalCIMnoGuqq2dedicatedholderbeforestartingonesoleoriginalSOCKS1080tool-heldsession. ReuseknownworkingSOCKStoexistingHTTP7897chain, no newstaticforward/proxyport. OrdinaryworkClearAllForwardings=yes andhealth+lockedlatestpullbeforetask; submitone128fitSlurmCPUjob/allparentSHA. ActualmatricesonlySlurm, journalslocal.
+
+- 2026-12-06T09:24:29.5399887+00:00 Newtoolhelddedicatedsession39465 exactPID35792/creation1796549044139;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T09:25:03.372574+00:00 BEFOREgene-contextSlurmsubmission: reusehealthysole39465originalSOCKS/localHTTP7897chain, endtoendhealth+latestlockedpullbeforetask. Unique1CPU/8GB/60min128nestedfits32importedfreecost; raw3545/base3547/sampling3559/regression3563/init3566/capacity3572 source/status/protocol/fullpayloadSHAonSlurm. Heldoutpuretypecountsneverfittinginput. No olddefaults/sourcepatch/logincompute/cloneresearch. Runtimejournalremainslocal.
+
+- 2026-12-06T09:26:28.381986+00:00 BEFORE deconv read-only watch deconvolution-template-gene-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T09:34:30.659157+00:00 BEFOREindependentBaronacquisitionandaudit: existing39465originalSOCKS/HTTP7897chainhealth+latestlockedpullfirst; officialGSE84133sourcearchiveonlycurlresumeonloginIOintoprivateownedtaskdatasets.part/exclusivefilelock, noSHA/parseonlogin. ThenoneSlurm1CPU/8GB/30minfullSHA/tar/CSV/annotationaudit/conversion. Sourcefirstobservedfingerprintnotprovidercertificate. Keep3574separateunchangednorresubmit; datasetnotchosenbycurrentnewscore. No otherdata/sourcechange.
+
+- 2026-12-06T09:35:47.747147+00:00 BEFOREsource-sync-storage-diagnostic: lastpullfailedNoSpacewritinglooseGitobjectbeforeanyBarondownload/job. Reusehealthy39465chain; firstattemptrequiredlatestpull, ifsamefailureonlylightdf/df-i/quota/knownrepo-pathstat diagnostics neededtorestorepullprerequisite. No experimentresults/sourcepatch/jobsubmission/deletion, no lineageinspect. Sourcegatefailureisfilesystemnotnetwork; do not restarthealthyholder.
+
+- 2026-12-06T09:37:10.707903+00:00 BEFOREboundedtask-cache-storageinspection: sourcefilesystemroot1.8Tfull/0available,inodes5%,data7.3Tfree; notproxyfailure. Firstpullattemptagain, ifsameNoSpaceonlyknownrepo/cachetop-levelmetadataandconfirmedpackage-wheelmetadatafornon-destructivestorage-reliefplanning. No model/checkpoint/scientificresult/lineageinspection or deletion; nojobsubmission. Needidentifyownedignoredsmallinstallerfilebeforecopy/hash/migrate, neverothersdata.
+
+- 2026-12-06T09:39:07.214345+00:00 BEFOREsource-prerequisiterepair: rootfullthreepullfailures, datafree7.3T, identifyownedignoredcache/range-diagnostic.bin exactly1MiB oldnetworkdiagnostic notcode/result. Firstrequiredpullattempt; onlyifNoSpacepersists, migrateONEexplicitregularUID-ownedoldcachefiletoverifiedprivatepersistentcachewithsource/target/sourceSHA+inodechecks, preserveoriginalpathassame-content symlink. No scientificdataorotheruserfilesremoved, no batchprocessing, no model/lineageinspection. Thenhealth+lockedpullmustsucceedbeforeanyexperimentoperations. Ifotherfailureorownershipambiguitystop.
+
+- 2026-12-06T09:41:09.994390+00:00 BEFOREstorage-deficitdiagnosticandpath-restoration: oneold1MiBdiagnosticcopied+source/target/sourceSHAverifiedinprivatepersistentcache, originalunlinkbutlongsymlinkcreationENOSPC; no scientificcontentlost, data-copy/migrationrecordpreserved. Sourcepathrestorationusesprivatepersistenthardlinkshortaliasandfastsymlink; verifyfullcontenthash. Firstrequiredpullattemptthenonlystatvfsandexactinstaller-cachemetadata/nojobs/results/lineage. Do notrepeatmigrationorunlinkotherfileswithoutallocated-block/space-deficitevidence.
+
+- 2026-12-06T09:43:49.336789+00:00 BEFOREboundedinstaller-cache-relief: firstpullattempt; ifsameNoSpace, inspectONLY3knownsoftware-bootstrapcachetop-levelmetadata, selectONEregularcurrentUIDsingle-linkoldinstallerarchive32-128MiB withallocatedblocks>=32MiB, ignored/untracked. Boundedshortcopy/streamSHA/sourceinodechecks toprivatepersistentcache, stagefastsymlinkbeforeatomicreplace tokeepallcontent/path. No sourceedits/scientific/model/lineageinspection/jobsubmission. Ifavailableblocksremain0stopwithoutrepeatingmigration; onlyifwritablespacereturnshealth+lockedlatestpull.
+
+- 2026-12-06T09:45:36.835162+00:00 BEFOREliteralknownsoftwareinstaller-relief: prior32MiBarchivefilterfoundnone; metadataidentifiedcompletedr-base-core_4.1.2-1ubuntu2_amd64.deb26,022,488B/allocated26,025,984B/1link/UID1010. Thisexplicit.deb isthird-partyinstaller notactiveenvironment/model/science. Firstpullattemptthenone26MBboundedcopy+streamSHA/inodeguard, fastsymlinkstagedbeforeatomicreplacement preservingbytes/path; originalscientificdatauntouched. Ifwritablespacereturnshealth+pullrequired; noblindcandidate/deletionloop.
+
+- 2026-12-06T09:47:36.227511+00:00 BEFOREpostmigrationvalidation: exact26MBRinstallertransactionfinishedthenpostcheckincorrectlycomparedresolvedpathstringsforhardlinkaliases. Do NOTrerunmigration; firsthealth+pull, thenvalidateexistingownedrecord/target/sourceinodeidentityviaos.path.samefileandfullSHA. Ifgatefailedonlystoragevalidationandoneconditionalpullafterspace>0, noresultsuntilgate. Afterrestoredgateonlyexact3574status/squeue/scontrolmetadata, no science rescoring.
+
+- 2026-12-06T09:49:06.770226+00:00 BEFOREindependentBaronacquisitionandaudit: existing39465originalSOCKS/HTTP7897chainhealth+latestlockedpullfirst; officialGSE84133sourcearchiveonlycurlresumeonloginIOintoprivateownedtaskdatasets.part/exclusivefilelock, noSHA/parseonlogin. ThenoneSlurm1CPU/8GB/30minfullSHA/tar/CSV/annotationaudit/conversion. Sourcefirstobservedfingerprintnotprovidercertificate. Keep3574separateunchangednorresubmit; datasetnotchosenbycurrentnewscore. No otherdata/sourcechange.
+
+- 2026-12-06T09:49:08.052220+00:00 BEFORE deconv read-only watch deconvolution-template-gene-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T10:35:19.328179+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:35:19.629058+00:00 BEFOREresumableofficialBaronIOdownload: priorHTTP200partial2,887,601of29,122,560Bprogress, timeout120snotcomplete; preserveprefix. Healthy39465proxy+latestpullfirst. Oneexclusivefilelock/backgroundcurlIOonly(max1800s/researchUA/resume), explicitPID/starttickreceiptandterminaldownloadreceipt, no numericalprocessingonlogin/no autoauditbeforecomplete. ResourceacquisitionallowedlightIOexception; actualSHA/CSVmustSlurm. No duplicatewriter; task-privateignoreddata only.
+
+- 2026-12-06T10:35:35.774031+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:36:55.214247+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:38:04.092155+00:00 BEFOREspecificBarondownloadwatch: healthyexisting39465chain+latestlockedpullfirst; exactmanagerPID296565/starttick716269337 andrawpartstat/terminaldownloadreceipt, no sourceparsing/checksums/logincompute. SubmitexclusiveSlurmauditonlyafterofficialHTTPcompletioncode0and29,122,560B, otherwisewaitsameprocess; do notrestartdownloadorproxybasedonobservationtimeout.
+
+- 2026-12-06T10:39:16.790629+00:00 BEFORE deconv read-only watch deconvolution-baron-audit-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T10:41:15.215401+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:45:22.812991+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:45:49.314395+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:46:15.693947+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:46:39.217266+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:47:04.533187+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:47:31.837867+00:00 BEFORE3574screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact73862c7source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:51:27.933500+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:55:41.868156+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:55:56.926542+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:56:10.641732+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:56:26.224161+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:56:43.638417+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T10:56:58.004179+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:04:45.638829+00:00 Beforecontinuingrawinputbackupafter5successful2MiBwindowsandoneTLSobservationtimeout: retainhealthy39465soleholder/verifiedprefix, no writeralive. PrivateBaronadopteronlyextendsendtoendGitHubobservationwindow8/15s→10/30s(10sconnectasAGENTSexample), stillrequiresHTTP200+lockedlatestpull+sameallSHA, no gatecriterionorproxychange. Do not treattimeoutasproxydeathorrestart. Nextgoalturnmustverifythissamebackuphandlebeforeanotherwriter; networkperiodstillongoing.
+
+- 2026-12-06T11:04:53.513614+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:05:08.622141+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:05:20.906613+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:05:34.537520+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:05:48.727950+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:06:01.694234+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:06:18.999843+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:06:32.616979+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:06:47.708966+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:07:08.249394+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:07:25.546873+00:00 BEFORE3580screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactebbc3c5source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;condition-specificcross-typecovariance128fits128rowsand32importedfreecost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:11:37.540641+00:00 BEFORE nested-context-and-independent-input completedstageclosure: existing39465 originalreverseSOCKS+verifiedexistinglocalHTTP7897chainhealth andlatestlockedpullfirst; exact3574/3580durableexit0/source/noactivejobchecks. ThenCIMguardPID35792/creation1796549044139/command andstoponlyownNholder, samealreadygatedworkconnectionverify1080released. No otherSSH/job/source/datachange.
+
+- 2026-12-06T11:11:43.627543+00:00 CLOSED39465PID35792afterexactCIMcreation/commandguard; samegatedordinaryconnectionconfirmedGuqq2loopback1080released. Bothownedstagejobsdurableexit0/notactive. Nextnetworkperiodneedsnewsoleholder; knownworkingchainreusesoriginalSOCKStoexistingWindows7897, notblinddirectGitHuvretries.
+
+- 2026-12-06T11:29:23.7519534+00:00 BEFORE newdedicatedGuqq2holder forpublishedstrict96deconvolutionvalidationa8e4040: last39465closedand1080releaseconfirmed; freshCIMcheckmustshowzeroownholder; newonlyNoriginalreverseSOCKSloopback1080, no ordinarycommands. Nextworkconnectionhealth+lockedpullfirst, allcomputeSlurm.
+
+- 2026-12-06T11:29:59.2117575+00:00 Newtoolhelddedicatedsession84643 exactPID28908/creation1796556577753;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T11:30:07.934465+00:00 BEFOREstrict96Slurmsubmission: ordinaryClearAllForwardingsworkconnection, solefreshoriginalNholder, chainedendtoendGitHubhealth+latestlockedpullfirst. Submitunique1CPU/8GB/60min96fitswithraw3545/base3547/template3574fullSHAonSlurm; allinnercosts, no real-datafit/login/local, no clonework, no serversourcepatch. Runtimejournalslocalonly.
+
+- 2026-12-06T11:30:57.642276+00:00 BEFORE deconv read-only watch deconvolution-template-context-validation-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T11:32:46.325605+00:00 BEFORE deconv read-only watch deconvolution-template-context-validation-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T11:33:05.295673+00:00 BEFORE3590screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta8e4040source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;strict96fits96rowswith16newpaidfreebaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:33:44.416308+00:00 BEFORE3590screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta8e4040source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;strict96fits96rowswith16newpaidfreebaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:34:07.268359+00:00 BEFORE3590screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta8e4040source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;strict96fits96rowswith16newpaidfreebaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:34:31.811567+00:00 BEFORE3590screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta8e4040source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;strict96fits96rowswith16newpaidfreebaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:34:56.133146+00:00 BEFORE3590screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta8e4040source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;strict96fits96rowswith16newpaidfreebaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:35:19.276285+00:00 BEFORE3590screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta8e4040source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;strict96fits96rowswith16newpaidfreebaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:35:42.190124+00:00 BEFORE3590screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta8e4040source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;strict96fits96rowswith16newpaidfreebaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:43:04.682674+00:00 BEFOREindependentBaron48Slurmsubmission: reusehealthy84643soleoriginalreverseSOCKS/localHTTPchain, ordinaryClearAllForwardingsconnectionhealth+latestlockedpullfirst. Unique1CPU/8GB/60min48fits raw3580+strict3590status/source/protocol/fullpayloadSHAallSlurm. Frozen4donors6typestraining-onlysingleconditionidentity500/min100/pseudocount.5; no independentaccuracyseen/configtuning/clonework/serversourcepatch.
+
+- 2026-12-06T11:43:38.715650+00:00 BEFORE deconv read-only watch deconvolution-baron-context-validation-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T11:44:20.057934+00:00 BEFORE3592screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactf278076source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;independent48fits48rowswith8newpaidfamilybaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:44:49.044209+00:00 BEFORE3592screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexactf278076source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;independent48fits48rowswith8newpaidfamilybaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T11:55:16.711813+00:00 BEFOREreference-decomposition160Slurmsubmission: reusehealthy84643soleoriginalreverseSOCKS/localHTTPchain; ordinaryClearAllForwardingsconnectionendtoendhealth+latestlockedpullfirst. Unique1CPU/8GB/60min160fits withraw3545/base3547/strict3590/Baronaudit3580/firstindependent3592allstatus/source/protocol/payloadSHAonSlurm. Same20pools/targets/panels,3paidfamilyseeds,5frozencontrols, bothcohortsnowdevelopment, no falseindependentclaim, no clone/sourcepatch/logincompute.
+
+- 2026-12-06T11:56:36.128280+00:00 BEFORE deconv read-only watch deconvolution-reference-decomposition-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T11:57:56.491261+00:00 BEFORE deconv read-only watch deconvolution-reference-decomposition-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T11:58:20.703627+00:00 BEFORE3593screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact5e7309bsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;newbiologydecomposition160fits160rowswith60newpaidfamilybaselinesandallinnercost; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T12:00:58.061696+00:00 BEFORE3593byte-preservingtransportpacking: original10artifacts84,701,144B; bounded2MiBperconnectionwouldrequire41connections. Submitstandard-librarygzipbyte-copyasSlurm(notlogin), keepalloriginalscientificfilesunchanged, copyonly2largeoriginalfileswithproducerSHAwhilecompressingtoownedpersistentcache. LocalwillonlydecodegzipbytesandhashwithoutJSON/numericparse. No trackedsourceedit, no newscientifichypothesis/resultselection. Existinghealthy84643andlockedpullfirst.
+
+- 2026-12-06T12:02:45.737678+00:00 BEFORE deconv read-only watch deconvolution-reference-decomposition-transfer-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T12:03:21.151270+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:05:34.916300+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:06:26.541919+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:07:07.140102+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:07:54.437755+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:08:29.788604+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:09:13.230431+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:09:48.214354+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:10:26.956137+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:11:07.794723+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:11:52.739026+00:00 BEFOREpacked3593SFTPadoption: healthy84643+lockedpullfirst; independentoriginal3593andowntransportjobterminal0/source/manifestchecks. Packed2MiBperconnectionwithfullcompressedSHA; streamdecodegzipopaquebytesonly(noJSONarrays/numericalanalysis), verifyexactoriginalsize/SHAthenatomicrename. Alloriginal10filesrequiredbeforeproducer-summaryread; originalserverartifactsunchanged.
+
+- 2026-12-06T12:17:16.771628+00:00 BEFOREcompletedresearchstageclosure: full3590/3592/3593originalartifactadoptioncomplete,3594bytepackterminal0. Reusehealthy84643/chain+latestlockedpullfirst, exactfourjobdurableterminal0/source/squeuechecksonly (no clonejobs). ThenCIMguard28908/creation1796556577753/commandandstoponlyownNholder, sameordinaryworkconnectionverifyGuqq2loopback1080released.
+
+- 2026-12-06T12:17:28.422739+00:00 CLOSED84643PID28908afterexactidentityguard; samealready-gatedworkconnectionverifiedGuqq2loopback1080released. Fourownedjobs3590/3592/3593/3594allterminal0/notactive. No task proxy or download remains. Allruntimejournalskeptlocal.
+
+- 2026-12-06T12:32:14.8187391+00:00 BEFORE newdedicatedGuqq2Nholder forpublishedH3oraclecapacity: previous84643preciselyclosed/1080releaseconfirmed; freshCIMmustshowzeroexistingGuqq2Nholders. NewonlyoriginalreverseSOCKSloopback1080, ordinaryconnectionsClearAllForwardings/chainhealth+lockedpullfirst, allactualscienceSlurm.
+
+- 2026-12-06T12:32:44.8461528+00:00 Newtoolhelddedicatedsession77668 exactPID27884/creation1796560342194;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T12:32:52.413156+00:00 BEFOREH3oraclecapacitySlurmsubmission: solefreshoriginalNholder/currentmetadata, ordinaryClearAllForwardingsworkconnectionhealthchain+latestlockedpullfirst. Unique1CPU/8GB/30min640oracleprojectionrows original20pools, raw3545/base3547/kang3590/Baron3580/firstvalidation3592/decomposition3593fullstatus/source/protocol/payloadSHAonSlurm. No real-datafit/eval/local/login; notdeployedEM; no clone/sourcepatch/newdependencies.
+
+- 2026-12-06T12:33:32.429480+00:00 BEFORE deconv read-only watch deconvolution-type-response-capacity-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T12:34:00.852861+00:00 BEFORE3595screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact9b3d21dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;oraclecrosshalf640scores40sourcebasisauditsneitherdeployedRNAinferenceornovelalgorithm; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T12:55:42.310385+00:00 BEFOREcount-context200target40sourceSlurmsubmission: reusehealthy77668soleoriginalreverseSOCKS/localHTTPchain, ordinaryClearAllForwardingsworkconnectionhealth+latestlockedpullfirst. Unique1CPU8GB60minold20pools; sourcecountIPFno3waytrainedonlyonknowntrainingtypes, no targetpuretypefit. All7raw/parentstatus/source/protocol/payloadSHAonSlurm; sourcecostsnotfree; twofixedsourcepseudos/fourcontrols/gatesfrozen. No clone/sourcepatch/login/localactualcompute/dependencyinstall.
+
+- 2026-12-06T12:57:18.050003+00:00 BEFORE deconv read-only watch deconvolution-count-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T13:04:05.912497+00:00 BEFORE deconv read-only watch deconvolution-count-context-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T13:04:34.084404+00:00 BEFORE3598screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact74d7854source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;countsourceIPF40fitsand200targetfitsallsourceandtargetcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T13:05:18.399626+00:00 BEFORE3598screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact74d7854source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;countsourceIPF40fitsand200targetfitsallsourceandtargetcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T13:05:41.092106+00:00 BEFORE3598screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact74d7854source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;countsourceIPF40fitsand200targetfitsallsourceandtargetcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T13:06:01.528842+00:00 BEFORE3598screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact74d7854source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;countsourceIPF40fitsand200targetfitsallsourceandtargetcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T13:06:23.804882+00:00 BEFORE3598screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact74d7854source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;countsourceIPF40fitsand200targetfitsallsourceandtargetcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T13:06:48.775579+00:00 BEFORE3598screenSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact74d7854source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;countsourceIPF40fitsand200targetfitsallsourceandtargetcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T13:27:01.946367+00:00 BEFOREH3/countstageclosure: all3595/3598originalartifactsadopted+fullSHA, source/resultspublicationconfirmed. Reusehealthy77668chain+latestlockedpullfirst, exact2ownjobterminal0/source/notactivechecks; thenCIMguard27884/1796560342194/commandstoponlyownNholder, samegatedordinaryconnectionverify1080released. No clone/unknownSSH/datachanges.
+
+- 2026-12-06T13:27:12.485108+00:00 CLOSED77668PID27884afterexactidentityguard; samegatedordinaryworkconnectionconfirmedGuqq2loopback1080released.3595/3598bothterminal0/notactive; alloriginalresultsfullyadopted, no taskproxy/download/jobsremain. Newruntimejournalslocalonly.
+
+- 2026-12-06T13:45:50.929921+00:00 BEFOREnewnetworkperiod/sourceprecision: confirmfreshCIMzeroexistingGuqq2originalNholder, createonesolededicatedholderforhealth+lockedpull/sourceprecision160sourceIPFSlurmsubmission/poll/fullopaqueSFTP. Sameoriginalconfig/loopback1080; no clone/networkdownload/newpackages. OrdinaryworkconnectionsClearAllForwardings, localWindowsHTTP7897chainendtoendGithealthfirst. ExactPID/startrecordbeforeworkandcloseendverify1080released. Scientific fits/scoring/parenthashesonlySlurm.
+
+- 2026-12-06T13:47:01.2940972+00:00 Newtoolhelddedicatedsession90875 exactPID43020/creation1796564797742;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T13:47:01.476912+00:00 BEFOREsource-precision160sourceIPF17856scoresSlurmsubmission: reusecurrenthealthysoleoriginalreverseSOCKS/localHTTPchain, ordinaryClearAllForwardingsworkconnectionhealth+latestlockedpullfirst. Unique1CPU8GB60minold20pools; sourcecellhalvesandIPFtrainedonlyonknowntrainingtypes, no targetpuretypefit. All8raw/parentstatus/source/protocol/payloadSHAonSlurm; sourcecostsnotfree; twofixedsourcepseudos/twoseeds/twocommoncontrols/gatesfrozen. No clone/sourcepatch/login/localactualcompute/dependencyinstall.
+
+- 2026-12-06T13:47:47.359182+00:00 BEFORE deconv read-only watch deconvolution-source-precision-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T13:48:25.202225+00:00 BEFORE3617sourceprecisionSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta6c4801source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;160sourceIPFs17856crosscellscoresexplicitsourcecostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T13:49:18.657339+00:00 BEFORE3617sourceprecisionSFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexacta6c4801source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;160sourceIPFs17856crosscellscoresexplicitsourcecostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:02:34.147385+00:00 BEFOREcellreliability440target80sourceSlurmsubmission: reusecurrenthealthysoleoriginalreverseSOCKS/localHTTPchain, ordinaryClearAllForwardingsworkconnectionhealth+latestlockedpullfirst. Unique1CPU8GB60minold20pools; sourcecrosscovtrainedonlyonknowntrainingcells, no targetpuretypefit. All9raw/parentstatus/source/protocol/payloadSHAonSlurm; sourcecostsnotfree; twofixedsourcepseudos/twoseeds/twocommoncontrols/gatesfrozen. No clone/sourcepatch/login/localactualcompute/dependencyinstall.
+
+- 2026-12-06T14:03:36.429234+00:00 BEFORE deconv read-only watch deconvolution-cell-reliability-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T14:05:42.618343+00:00 BEFORE deconv read-only watch deconvolution-cell-reliability-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T14:07:53.136873+00:00 BEFORE deconv read-only watch deconvolution-cell-reliability-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T14:08:16.213222+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:09:21.051578+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:09:39.003480+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:09:57.239770+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:10:12.201095+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:10:44.306886+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:10:57.479149+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:11:19.613587+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:11:36.367630+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:11:54.537728+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:12:12.534126+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:12:35.438893+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:12:50.070980+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:13:09.146795+00:00 BEFORE3619cellreliabilitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact6117b2dsource. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;80sourcecovariances440targetfitsallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:17:06.518414+00:00 BEFOREprecision/reliabilitystageclosure: all3617/3619originalartifactsadopted+fullSHA, source/resultspublicationconfirmed. Reusehealthy90875chain+latestlockedpullfirst, exact2ownjobterminal0/source/notactivechecks; thenCIMguard43020/1796564797742/commandstoponlyownNholder, samegatedordinaryconnectionverify1080released. No clone/unknownSSH/datachanges.
+
+- 2026-12-06T14:17:17.509113+00:00 CLOSED90875PID43020afterexactidentityguard; samegatedordinaryworkconnectionconfirmedGuqq2loopback1080released.3617/3619bothterminal0/notactive; alloriginalresultsfullyadopted, no taskproxy/download/jobsremain. Newruntimejournalslocalonly.
+
+- 2026-12-06T14:37:32.078012+00:00 BEFOREnewpairedpredictivitynetworkperiod: freshCIMconfirmzeroexistingGuqq2originalNholder (prior90875closed/1080released), createexactlyonesolededicatedoriginalholderwithsameconfig/loopback1080. Purpose health+lockedpull/publishedpairedoracleSlurmsubmit/watch/completeSFTP; no clone/bulkdownload/newpackages. OrdinaryClearAllForwardings workconnections/knownendpoint+hostkeyguards; usecurrentSOCKS->existingWindows7897HTTPchainendtoendhealth, reusehealthyholder. ExactPID/startrecordbeforeworkandclose+1080releaseafter. Allrealdatafits/scoringonlySlurm.
+
+- 2026-12-06T14:38:14.3964337+00:00 Newtoolhelddedicatedsession29522 exactPID18832/creation1796567872585;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T14:38:14.598761+00:00 BEFOREpairedpredictivity3840scoresSlurmsubmission: reusecurrentsoleoriginalNholder andexplicitlocalHTTPchain, ordinaryClearAllForwardingshealth+lockedlatestpullfirst. Unique1CPU8GB30minjob, exactpublishedsource and4raw/parentfullSHA/status/source/protocolvalidatorsallSlurm. Input-querytypeprofilesoracleonly/validationnotfit/wholequeryexcluded; no bulkaccuracyclaim, no clone/sourcepatch/logincompute/newdeps. Receiptpreventsduplicatejob.
+
+- 2026-12-06T14:38:52.086070+00:00 BEFORE deconv read-only watch deconvolution-paired-predictivity-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T14:45:27.556989+00:00 BEFORE3621pairedpredictivitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact2fa7634source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;16source32splits128oraclepredictionattempts3840rawscoresallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:51:23.271591+00:00 BEFOREnetwork-onlyprepullEXCEPTIONdiagnosis: pairedholder29522PID18832creation1796567872585toolterminalexit1confirmedConnectionreset. 3621alreadyterminal0; adoptionopaque2MiBprefixpreserved. ChecklocalexactPID/Guqq2Nholders+HTTP7897publichealth first, thenstrictordinaryClearAllForwardingsconnectionONLYloopback1080listen/currentusersshdPIDstarts/endtoendchainhealth; nopull/job/result/dataoperationsbeforeproxyrecovery. No terminateunknownSSH; iflistenergone markoldholderclosedandstartonesolefreshholder.
+
+- 2026-12-06T14:51:57.040350+00:00 BEFOREsinglefreshholderrecovery: old29522toolterminalreset/PID18832absent/nootherNholder, remote1080releasedandendtoendcurl7refused, localHTTP7897GitHub200allverified. StartonesolefreshoriginalNholder/sameconfig/port; recordnewPID/start thenhealth+lockedpullbeforeSFTPresume3621. No job resubmission/no orphan kill.
+
+- 2026-12-06T14:52:29.4361192+00:00 Newtoolhelddedicatedsession79697 exactPID43796/creation1796568717705;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T14:52:29.824560+00:00 BEFORE3621pairedpredictivitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact2fa7634source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;16source32splits128oraclepredictionattempts3840rawscoresallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T14:53:37.095741+00:00 BEFORE3621pairedpredictivitySFTPadoption: health/pullfirst, requireindependentdurableexit0 andcompleteexact2fa7634source. Read/hashonlysmallmanifest+status onlogin; sourceproduceralreadyhashesallartifactsonSlurm. ResumableopaqueSFTPmax2MiBperconnection totemporaryfiles; fullSHA beforeformalrename; keepallpredictions/traces withoutlocalrescoring;16source32splits128oraclepredictionattempts3840rawscoresallcostsnocloneresearch; hypothesisexploratory. Printonlysmallscalar summaryaftercompleteartifactadoption. No resubmit.
+
+- 2026-12-06T15:05:27.870310+00:00 BEFOREpairedpredictivitystageclosure: all3621artifactsadopted/SHA/publicresultsconfirmed. Reusehealthy79697chain+latestlockedpullfirst, own3621terminal0/source/notactivecheck; thenCIMguard43796/1796568717705/commandstoponlyownNholder, samegatedworkconnectionverify1080released. No clone/unknownSSH/datachanges; laternewRNAmetadataauditpublicInternetonlynonewGuqq2workplannedthisperiod.
+
+- 2026-12-06T15:05:37.345249+00:00 CLOSED79697PID43796afterexactidentityguard; samegatedworkconnectionconfirmedGuqq2loopback1080released.3621terminal0/notactive/alloriginalresultsfullyadopted; no taskproxy/download/jobsremain. Newruntimejournalslocalonly.
+
+- 2026-12-06T15:48:50.1951092+00:00 BEFORE RNAage staging networkperiod: freshCIM foundno existing dedicatedtaskNholder. Startsoleoriginal ssh N T guqq2-direct-holder.conf; purpose officialGEO boundedbyte staging and exactsource Slurmschemaaudit. No clonework/GPU/sourceedits/remoteloginparsing; chainedHTTPShealth andlockedpullbeforetask; closeexactPID/start plusverify1080releaseend.
+
+- 2026-12-06T15:49:15.0489905+00:00 Newtoolhelddedicatedsession4953 exactPID23128/creation1796572130338;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T15:49:20.536370+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T15:50:21.705529+00:00 BEFORE RNAage diagnose: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T15:50:55.589080+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T15:51:57.214165+00:00 BEFORE RNAage diagnose: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T15:55:47.625514+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T15:57:51.536813+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T15:58:50.087066+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:00:11.394045+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:01:28.635700+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:02:50.564396+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:04:15.039757+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:05:39.995953+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:07:02.695702+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:08:47.137290+00:00 BEFORE RNAage stage: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:10:05.098277+00:00 BEFORE RNAage submit: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:10:44.616384+00:00 BEFORE RNAage watch: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:11:05.681511+00:00 BEFORE RNAage source/schema fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T16:16:34.242948+00:00 BEFORE RNAage submit: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:17:29.433676+00:00 BEFORE RNAage watch: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:18:48.383534+00:00 BEFORE RNAage watch: currentsoleoriginalNholder; ordinaryClearAllForwardings hostkey/endpointchecked work connection; chainedHTTPShealth+lockedexactpublishedpullfirst. Login byte staging <=16MiB; no fullsourcehash/decompression/matrixparse outsideSlurm. One1CPU8GB1h exactsource job, noGPU/newdeps/clonework/sourcepatch. Result adoption SFTP separate.
+
+- 2026-12-06T16:19:27.351262+00:00 BEFORE RNAage source/schema fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T16:23:35.588946+00:00 BEFORERNAage3632and3633stageclosure: all3633artifactsadopted/SHA/publicresultsconfirmed. Reusehealthy4953chain+latestlockedpullfirst, own3633terminal0/source/notactivecheck; thenCIMguard23128/1796572130338/commandstoponlyownNholder, samegatedworkconnectionverify1080released. No clone/unknownSSH/datachanges; laternewRNAmetadataauditpublicInternetonlynonewGuqq2workplannedthisperiod.
+
+- 2026-12-06T16:23:44.331496+00:00 CLOSED4953PID23128afterexactidentityguard; samegatedworkconnectionconfirmedGuqq2loopback1080released.3633terminal0/notactive/alloriginalresultsfullyadopted; no taskproxy/download/jobsremain. Newruntimejournalslocalonly.
+
+- 2026-12-06T16:47:09.0804193+00:00 BEFORE fixedbenchmark programprofileperiod: freshCIM noexistingNholder, original4953closed/startguard1080releasearchived. StartsoleoriginalreverseSOCKS onlyforhealth/gitpull/Slurmsubmit/watch/SFTPadoption. ExistingKangBaron20pools120methodattempts, no newdatasets/RNAage/clonework/extraobservedchannels. OrdinaryworkconnectionsClearAllForwardings health+lockedexactpullfirst; allrealcomputeSlurm. Closeexactholderand1080atend.
+
+- 2026-12-06T16:47:54.0719896+00:00 Newtoolhelddedicatedsession47275 exactPID1792/creation1796575629099;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T16:48:00.562052+00:00 BEFORE fixedbenchmark120fitsprogramprofilesubmit: reusecurrentsolehealthyNholder, ordinaryClearAllForwardingshealth+lockedexactpublishedpull. OneCPU8GB1h Slurm; original3545/3547/3590/3580/3592inputs/status/source/protocol/artifactallSHAvalidatedonSlurm. Keeporiginal20pools/panel/UMItruth; sourcegroupsonlytrainingreferences. No newbench/download/RNAage/clone/querypuretypefit/sourcepatch/logincompute. Unique receipt no automaticresubmit.
+
+- 2026-12-06T16:48:34.936873+00:00 BEFORE deconv read-only watch deconvolution-program-profile-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T16:49:57.674134+00:00 BEFORE deconv read-only watch deconvolution-program-profile-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T16:50:20.553304+00:00 BEFORE fixedbenchmarkprogramprofile fixedbenchmarkfitresults fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T16:55:07.560260+00:00 BEFOREfixedbenchmarkprogramprofilestageclosure: all3634artifactsadopted/SHA/publicresultsconfirmed. Reusehealthy47275chain+latestlockedpullfirst, own3634terminal0/source/notactivecheck; thenCIMguard1792/1796575629099/commandstoponlyownNholder, samegatedworkconnectionverify1080released. No clone/unknownSSH/datachanges; nextfixedbenchmarkhypothesislocalmath/codefirst; no newdatasets/RNAage/clonework.
+
+- 2026-12-06T16:55:15.908955+00:00 CLOSED47275PID1792afterexactidentityguard; samegatedworkconnectionconfirmedGuqq2loopback1080released.3634terminal0/notactive/alloriginalresultsfullyadopted; no taskproxy/download/jobsremain. Newruntimejournalslocalonly.
+
+- 2026-12-06T17:16:05.0300420+00:00 BEFORE localizedfixedbenchmarkperiod: freshCIMfoundnoexistingNholder,47275closed/1080releasedarchived. StartsoleoriginalreverseSOCKS forhealth/gitpull/oneSlurmjob/watch/SFTP140rowadoption. Original20KangBaroncases/sourcegroups/observedUMItruth only,no newdatasets/RNAage/clone/extraobservations. OrdinaryClearAllForwardings HTTPShealth+lockedexactpullfirst; realallSlurm. CloseexactPID/start/commandandverify1080releasedend.
+
+- 2026-12-06T17:16:59.9493001+00:00 Newtoolhelddedicatedsession9667 exactPID7148/creation1796577365061;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T17:17:09.852461+00:00 BEFORE fixedbenchmark140rowslocalizedprogramCVsubmit: reusecurrentsolehealthyNholder, ordinaryClearAllForwardingshealth+lockedexactpublishedpull. OneCPU8GB1h Slurm; original3545/3547/3590/3580/3592and3634profileinputs/status/source/protocol/artifactallSHAvalidatedonSlurm. Keeporiginal20pools/panel/UMItruth; sourcegroupsonlytrainingreferences. No newbench/download/RNAage/clone/querypuretypefit/sourcepatch/logincompute. Unique receipt no automaticresubmit.
+
+- 2026-12-06T17:18:10.521898+00:00 BEFORE deconv read-only watch deconvolution-localized-program-cv-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T17:20:35.935294+00:00 BEFORE deconv read-only watch deconvolution-localized-program-cv-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T17:21:34.622106+00:00 BEFORE fixedbenchmarklocalizedprogramCV same-benchmark fits and scores fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T17:21:51.885521+00:00 BEFORE fixedbenchmarklocalizedprogramCV same-benchmark fits and scores fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T17:36:15.666319+00:00 BEFOREposthoc3635capacitysubmit: reusecurrentsoleoriginal9667holder, ordinaryClearAllForwardingschainedHTTPShealth+lockedpublishedpullfirst. One1CPU4GB15minSlurm onlyparsesfrozen3635artifacts/truth-basedfinitefamilybounds; no newfits/newdata/newbench/RNAage/clone/sourcepatch/loginanalysis. Originalprimaryremainsfailed, oracleonlydiagnostic. Unique receipt no resubmit.
+
+- 2026-12-06T17:37:11.189430+00:00 BEFORE deconv read-only watch deconvolution-localized-program-capacity-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T17:37:26.751102+00:00 BEFORE fixedbenchmarklocalizedcapacitydiagnostic posthoc finite-family capacity diagnostics fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T17:43:32.193377+00:00 BEFORElocalizedCVcapacitystageclosure:3635all31+3636all7filesfulladoption/SHAandpublicreportsconfirmed; current9667healthychain+latestlockedpullfirst. Checkown3635/3636terminal0/source/notqueued, exactCIM7148/start1796577365061/commandstoponlyownNholder, samegatedconnectionconfirm1080release. No newbench/RNAage/clone/unknownSSH/datachanges.
+
+- 2026-12-06T17:43:40.549052+00:00 CLOSED9667PID7148afterexactPID/start/commandguard; samegatedworkconnectionconfirmedGuqq2loopback1080released.3635/3636terminal0/all38filesfullyadopted; no live taskjobs/download/proxy. Newruntimejournalslocalonly.
+
+- 2026-12-06T17:58:22.7573532+00:00 BEFORE source_fraction_risk network period: code3048833 published,127tests PASS. Newsole dedicated original N holder only after freshCIM confirmsnone; ordinary ClearAllForwardings end-to-end chainedHTTPS/lockedexactpull before oneCPU Slurm372fits. No newbench/download/clone/RNAage/GPU/logincompute; journalslocalonly; closeexactownholderandverify1080release afteralloutputsadopted.
+
+- 2026-12-06T17:59:02.9958750+00:00 Newtoolhelddedicatedsession52081 exactPID40852/creation1796579918759;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-06T17:59:08.519525+00:00 BEFORE fixedbenchmark372fits_source_fraction_risk_submit: reusecurrentsolehealthyNholder, ordinaryClearAllForwardingshealth+lockedexactpublishedpull. OneCPU8GB1h Slurm; original3545/3547/3590/3580/3592inputs/status/source/protocol/artifactallSHAvalidatedonSlurm. Keeporiginal20pools/panel/UMItruth; sourcegroupsonlytrainingreferences. No newbench/download/RNAage/clone/querypuretypefit/sourcepatch/logincompute. Unique receipt no automaticresubmit.
+
+- 2026-12-06T17:59:53.042778+00:00 BEFORE deconv read-only watch deconvolution-source-fraction-risk-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T18:01:03.433110+00:00 BEFORE deconv read-only watch deconvolution-source-fraction-risk-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T18:02:33.498862+00:00 BEFORE deconv read-only watch deconvolution-source-fraction-risk-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-06T18:02:58.617275+00:00 BEFORE fixedbenchmark_source_fraction_risk source-only fraction-risk diagnostics fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T18:03:12.051268+00:00 BEFORE fixedbenchmark_source_fraction_risk source-only fraction-risk diagnostics fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T18:03:25.160740+00:00 BEFORE fixedbenchmark_source_fraction_risk source-only fraction-risk diagnostics fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-06T18:11:49.249006+00:00 BEFOREsourcefractionperiodclosure:3638all11files/SHAadopted,reportsbfbab29published. Reuse52081healthychainandlockedlatestpullfirst, own3638exit0/notqueuedonly, exactCIM40852/start1796579918759/commandstopownholderthen samegatedconnectionconfirm1080released. No newbench/download/clone/datachanges.
+
+- 2026-12-06T18:11:59.633713+00:00 CLOSED52081PID40852afterexactPID/start/commandguard; samegatedworkconnectionconfirmedGuqq2loopback1080released.3638terminal0/all11files6185624Bfulladoption, no tasklivejobs/download/proxy. Newruntimejournalslocalonly.
+
+- 2026-12-07T01:45:05.3699359+00:00 BEFORE affine-cone four-existing-benchmark period: newcore/native adapters16targetedtiny pass, full143regression running. FreshCIM noexistingholderbeforeoneNproxy; ordinaryClearAllForwardingsHTTPS/lockedpull first. Initialreadonlypreflight own CellBench/GSE frozen source-cache metadata/path/status only; aftertests/publication exactpull submit3CPU Slurmjobs KangBaron/CellBench/GSE, no newbench/download/clone/RNAage/logincompute. FullSFTPSHA adoption, closeexactownholderatend.
+
+- 2026-12-07T01:45:46.0294504+00:00 Newtoolhelddedicatedsession69707 exactPID42464/creation1796607919515;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-07T01:47:15.966380+00:00 BEFOREaffine-cone-3jobsubmission:143tinyPASS/publishedallowlist16files. Reuse69707solehealthyholder; HTTPS+lockedexactpull first, readonlyownfrozennativecachemetadata/sourceconfig/status checks, thenunique3receipts KangBaron20fits,CellBenchall8fold,GSEall6fold. 1CPU8GB, biological2h/native23h<=day. No newbench/data/assets/clone/RNAage/logincompute/sourceedits. No autoresubmit.
+
+- 2026-12-07T01:49:09.161352+00:00 BEFOREreadonlywatchaffine3639/3640/3641:reuse69707soleholder, health+lockedexactpull first; onlythreeexactreceiptterminal/source/queue/smallstdoutstderr. No newjobs/resubmits/clone/readmatrix/logincompute.
+
+- 2026-12-07T01:50:11.068611+00:00 BEFOREreadonlywatchaffine3639/3640/3641:reuse69707soleholder, health+lockedexactpull first; onlythreeexactreceiptterminal/source/queue/smallstdoutstderr. No newjobs/resubmits/clone/readmatrix/logincompute.
+
+- 2026-12-07T01:51:21.259783+00:00 BEFORE fixedbenchmark_affine_cone_bio same-benchmark biological cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T01:53:06.297228+00:00 BEFOREownpendingnativequeueplanning:healthy69707+exact1634f33pullfirst, inspectonly3640/3641requestedtime/startestimate/partitionlimits. No resource/jobchangesyet, no data/newbench/sourceedits. Need avoidpublishing/pullingnewHEADwhileexpected1634jobsstillpending.
+
+- 2026-12-07T01:55:31.322344+00:00 BEFOREownpendingresourcetimeadjustment:3640/3641verifiedPENDINGPriority/unknownstart/23hrequest, biological20casecompleted32s. ReduceonlyownexactpendingCellBenchTimeLimit6h/GSE2hforbackfill, no canceled/restarted/resubmittedjob, no sample/fititeration/accuracybudgetchange. Reusehealthy69707+1634exactpullfirst; verifysource/receipt/owner/name/statebeforeupdate, skipalreadyrunning.
+
+- 2026-12-07T01:57:19.028979+00:00 BEFOREreadonlywatchaffine3639/3640/3641:reuse69707soleholder, health+lockedexactpull first; onlythreeexactreceiptterminal/source/queue/smallstdoutstderr. No newjobs/resubmits/clone/readmatrix/logincompute.
+
+- 2026-12-07T01:59:07.776258+00:00 BEFOREreadonlywatchaffine3639/3640/3641:reuse69707soleholder, health+lockedexactpull first; onlythreeexactreceiptterminal/source/queue/smallstdoutstderr. No newjobs/resubmits/clone/readmatrix/logincompute.
+
+- 2026-12-07T02:05:31.564705+00:00 BEFOREfailed3640prefixretention/GSEsourcegateproof:reusehealthy69707+1634pullfirst. Readown3640terminal1/config/receipt, allterminalpartialfiles size+opaqueSHAonly bounded16MiB total(noarrayparse/scoring), SFTP<=2MiB/readv4/temporary/fullSHA. Verify3641alreadyrunningconfigsource1634 beforefuturecodepublish; do nottouchrunningjob.
+
+- 2026-12-07T02:08:41.785338+00:00 BEFOREcorrectedCellBenchsuccessor:145tests/585a738published, failed3640terminal1/all7filesSHAadopted. Healthy69707HTTPS+lockedexactpullfirst; verifyoldfailure/source thenuniquev2receipt/runid single1CPU8GB6h originalall8folds. GSE3641alreadyloaded1634sourceproven, no cancel/restart/resubmit. No newbench/data/labels/accuracybudgetchange.
+
+- 2026-12-07T02:10:03.632206+00:00 BEFOREcurrentnativewatch:healthy69707/latestexactpullfirst, onlyGSE3641andcorrectedCellBenchv2receipt/state/stdoutstderr/resultfilesizes(noarrayparse). Optionalown3641sstatresourcequery. Do notresubmitlivejobs.
+
+- 2026-12-07T02:11:50.099878+00:00 BEFORE fixedbenchmark_affine_native_gse220605 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:12:24.465640+00:00 BEFORE fixedbenchmark_affine_native_gse220605 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:12:53.829968+00:00 BEFORE fixedbenchmark_affine_native_gse220605 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:16:26.976524+00:00 BEFOREcurrentnativewatch:healthy69707/latestexactpullfirst, onlyGSE3641andcorrectedCellBenchv2receipt/state/stdoutstderr/resultfilesizes(noarrayparse). Optionalown3641sstatresourcequery. Do notresubmitlivejobs.
+
+- 2026-12-07T02:17:28.098991+00:00 BEFORE fixedbenchmark_affine_native_cellbench-v2 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:18:10.686431+00:00 BEFORE fixedbenchmark_affine_native_cellbench-v2 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:18:48.451609+00:00 BEFORE fixedbenchmark_affine_native_cellbench-v2 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:19:45.787384+00:00 BEFORE fixedbenchmark_affine_native_cellbench-v2 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:21:29.629297+00:00 BEFORE fixedbenchmark_affine_native_cellbench-v2 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:22:18.927344+00:00 BEFORE fixedbenchmark_affine_native_cellbench-v2 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:25:08.531433+00:00 BEFOREnativeconenumdiagnostic:7d6c15epublished/new3+18targetedtestsPASS/old145fullPASS. Healthy69707+latestexactpullfirst, single1CPU2GB10minSlurm readsSHA-lockedGSE3641completeandCell3640failedprefix traces only, no newfit/truthscore/thresholdchange/bench. Unique receipt no autoresubmit.
+
+- 2026-12-07T02:26:13.680643+00:00 BEFORE fixedbenchmark_affine_native_cellbench-v2 original-native-benchmark cone results fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:29:59.254076+00:00 BEFORE deconv read-only watch deconvolution-affine-numerical-diagnostic-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T02:31:53.768599+00:00 BEFORE frozen_affine_numerical_diagnostic frozen numerical failure diagnostic fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:44:41.264325+00:00 BEFORE2frozenpointrecertjobs:c52a7a7published/25targetedPASS/last145fullPASS, all732nativeparents+diagnosticSHAadopted. Healthy69707HTTPS+lockedexactpullfirst. Two1CPU8GB1hSlurmreplaycomplete8/6foldpoints/duals/sourcecounts, zero optimization/fitting, unchanged1e-6gate, oldavailablepredictionsmustreplay. Unique receipts, no data/newbench/labels/defaultchanges.
+
+- 2026-12-07T02:46:11.880790+00:00 BEFORE deconv read-only watch deconvolution-affine-recert-gse220605-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T02:47:40.111003+00:00 BEFORE affine_frozenpoint_recert_gse220605 same-point sharper certificate replay fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:49:03.071629+00:00 BEFORE deconv read-only watch deconvolution-affine-recert-cellbench-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T02:49:54.096352+00:00 BEFORE affine_frozenpoint_recert_cellbench same-point sharper certificate replay fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T02:57:46.450256+00:00 BEFOREaffineperiodclosure:all3639..3645terminalandall56files15845250BfullSHAadopted;3640expectedexit1allfailedprefixretained. Latestreport33b3794published. Healthy69707HTTPS+lockedlatestpullfirst, ownjobterminal/source/notqueued checks, thenexactCIM42464/start1796607919515/commandstoponlyownNholderand samegatedconnectionverify1080released. No otherjobs/connections/bench changes.
+
+- 2026-12-07T02:58:11.101257+00:00 CLOSED69707/PID42464afterexactCIMstart/commandguard; samegatedworkconnectionconfirmed1080released. All7ownjobs3639..3645terminal(expected3640exit1),all56files15845250B adopted/report33b3794public, no live taskjobs/download/proxy. Newruntimejournalslocalonly.
+
+- 2026-12-07T03:26:36.9502290+00:00 BEFORE coherent-v1 period: published5fc4df9/165tinyPASS, existing4bench only. FreshCIM verify no dedicated holder, then sole-N holder, ordinaryClearAllForwardings/strictknownhost, endtoendHTTPS+lockedexactpull first. Submit3uniqueSlurm jobs1CPU8GB biological2h/Cell6h/GSE2h; no newassets/bench/clone/networkcompute. SFTP fullartifactSHA adoption, close precise holder and confirm1080release at end.
+
+- 2026-12-07T03:27:15.0106329+00:00 Newtoolhelddedicatedsession9102 exactPID42080/creation1796614004183;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-07T03:27:22.342045+00:00 BEFOREcoherent-cone-3jobsubmission:165tinyPASS/publishedallowlist20files. Reuse9102solehealthyholder; HTTPS+lockedexactpull first, readonlyownfrozennativecachemetadata/sourceconfig/status checks, thenunique3receipts KangBaron20fits,CellBenchall8fold,GSEall6fold. 1CPU8GB, biological2h/native23h<=day. No newbench/data/assets/clone/RNAage/logincompute/sourceedits. No autoresubmit.
+
+- 2026-12-07T03:28:33.329087+00:00 BEFOREcoherent3646/47/48watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T03:29:58.279924+00:00 BEFOREcoherent3646/47/48watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T03:32:57.909843+00:00 BEFOREnativeconenumdiagnostic:805fd04published/40targetedtestsPASS/165fullPASS. Healthy9102+latestexactpullfirst, single1CPU2GB10minSlurm readsboundedcompleted3646/47/48fitprefix records withsource/config/prefixSHA only, no newfit/truthscore/thresholdchange/bench. Unique receipt no autoresubmit.
+
+- 2026-12-07T03:33:44.414254+00:00 BEFORE deconv read-only watch deconvolution-coherent-diagnostic-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T03:34:06.836938+00:00 BEFORE coherent_completed_prefix_diagnostic coherent scalar failure diagnostic fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:34:50.922253+00:00 BEFORE deconv read-only watch deconvolution-coherent-diagnostic-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T03:36:43.761667+00:00 BEFOREnativeconenumdiagnostic:b93bf8fpublished/8allocationcontracttestsPASS/40targeted/165fullPASS. Healthy9102+latestexactpullfirst, single1CPU2GB10minSlurm readsboundedcompleted3646/47/48fitprefix records withsource/config/prefixSHA only, no newfit/truthscore/thresholdchange/bench. Unique receipt no autoresubmit.
+
+- 2026-12-07T03:37:12.896261+00:00 BEFOREcoherent3646/47/48watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T03:37:52.884428+00:00 BEFORE coherent_completed_prefix_diagnostic coherent scalar failure diagnostic fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:41:00.977348+00:00 BEFOREcoherentnativev2:ca1b9bdoptionalfeasiblesourcestarts47testsPASS;3650scalartraceevidencebadinitializersnotbiofailure. Reuse9102healthyHTTPS+exactpullfirst; onlytwo uniqueCell/GSEsuccessorssameall8/6fold/data/calibration/family/gates. 1CPU8GBCell6h/GSE2h. Keepallv1jobs/results, no newbench/assets/FM/clone.
+
+- 2026-12-07T03:41:27.893861+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:42:14.573716+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:42:46.792487+00:00 BEFOREcoherent3651/52watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T03:42:49.513322+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:43:26.292055+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:45:01.539280+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:45:43.041265+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:46:18.629525+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:46:22.788088+00:00 BEFOREcoherent3651/52watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T03:46:50.381656+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:47:08.436903+00:00 BEFOREfailed3649opaqueSFTP: healthy9102 HTTPS+lockedexactpullfirst, exactsource805fd04/exit1/receipt; only4ownsmallstatus/receipt/out/err files, fullSHA thenrename, no data/compute/resubmit.
+
+- 2026-12-07T03:47:24.770437+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:47:58.707672+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:49:54.658817+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:50:46.227757+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:51:23.356722+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:51:33.006257+00:00 BEFOREcoherent3651/52watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T03:51:58.641721+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T03:54:17.148804+00:00 BEFOREcoherent3651/52watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T03:57:02.773774+00:00 BEFOREcoherent3651/52watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T04:08:21.507000+00:00 BEFOREcoherent3651/52watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T04:11:01.515056+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:11:45.457666+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:12:19.545200+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:12:52.794501+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:18:54.212358+00:00 BEFOREprogramwise-rna-3jobsubmission:188tinyPASS/publishedallowlist18files. Reuse9102solehealthyholder; HTTPS+lockedexactpull first, readonlyownfrozennativecachemetadata/sourceconfig/status checks, thenunique3receipts KangBaron120newmethodcalls,CellBenchall8fold,GSEall6fold. 1CPU8GB, biological2h/native23h<=day. No newbench/data/assets/clone/RNAage/logincompute/sourceedits. No autoresubmit.
+
+- 2026-12-07T04:20:02.715422+00:00 BEFOREcoherentprogramwise3jobwatch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T04:20:58.675085+00:00 BEFOREcoherent3651/52watch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T04:26:11.445201+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:26:52.952853+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:27:31.517060+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:28:37.998866+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:28:39.555329+00:00 BEFOREcoherentprogramwise3jobwatch: reuse9102healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T04:33:32.425861+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:34:17.540807+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:34:52.653076+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:37:33.978494+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:38:24.820232+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:39:07.621776+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:40:17.465380+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:40:56.727934+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:43:54.337540+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:44:45.509093+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:45:35.562780+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:46:20.503990+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:52:40.470227+00:00 BEFOREprogramwisefrozen-readout:publishedf59c888/194full+final6testsPASS. Reusehealthy9102, HTTPS+lockedexactpullfirst; singleunique1CPU8GB20minSlurm, exact3653all120fits/220rows/parentpins,100unchangedRNApoints. Zero newfits/params, oldinner+1e-6LLgateskept; boundsnotconfidence. No newbench/clone/resources.
+
+- 2026-12-07T04:53:28.884823+00:00 BEFOREsequentialresume coherentCellBenchadoption: prior76300/66469authoritativeexit1SSHbannerEOF, no jobfailure/no sourcechanges; consultlessons105/218. No activeadopter, preservealloldlogs/parts; uniqueinvocationtag20261207T045328 andsame9102holder. OrdinaryfreshHTTPS+exactpullfirst, bounded2MiB/checksumresume. Do notrestartproxyorSlurm.
+
+- 2026-12-07T04:53:29.030512+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:54:16.448538+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:55:10.013534+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:56:11.207217+00:00 BEFORE deconv read-only watch deconvolution-programwise-readout-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T04:57:56.015375+00:00 BEFOREsequentialresume programwiseCellBenchadoption: prior76300/66469authoritativeexit1SSHbannerEOF, no jobfailure/no sourcechanges; consultlessons105/218. No activeadopter, preservealloldlogs/parts; uniqueinvocationtag20261207T045756 andsame9102holder. OrdinaryfreshHTTPS+exactpullfirst, bounded2MiB/checksumresume. Do notrestartproxyorSlurm.
+
+- 2026-12-07T04:57:56.135913+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:58:45.178763+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T04:59:39.476662+00:00 BEFORE coherent_existing_cellbench existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T05:01:02.261144+00:00 BEFORE programwise_frozen_readout zero-refit physical RNA readout audit fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T05:18:31.384798+00:00 BEFOREprogramwiseperiodclosure:allnew64files47,081,600BfullSHAadopted/all3651..3656exit0, prior3646..3650adopted(expected3649exit1), report79021bbpublished. HTTPS+latestlockedpullfirst, onlyexactown11jobterminal/source/queuechecks, exactCIM42080/start1796614004183/commandclose9102then samegatedchannelverify1080released. No otherjobs/SSH killed, no scientificrecompute/loginload.
+
+- 2026-12-07T05:18:59.280182+00:00 CLOSEDsole9102/PID42080exactCIMstart/commandonly; samegatedchannelverified1080released. All11ownjobs3646..3656terminal(expected3649exit1), allcurrent64files47,081,600B fullSHAadopted/report79021bbpublic. No active taskjobs/download/SFTP/proxy. Goalstillactive; nextlocalbiologybudgetdesignthennewnetworkperiodwhenneeded.
+
+- 2026-12-07T05:41:12.647691+00:00 BEFOREnewprogram-budgetnetworkperiod: previous9102exactholderclosed/1080released; firstfreshlocalCIMdiagnostic dedicated-N-holder count, thenonesoleSSHholder. PurposeHTTPS+lockedexactlatestpull, readonlyoriginalparentchecks and uniqueSlurmbudgetjobs onoriginal4bench, witness/fit/scorecomputeSlurmonly; no newdata/clone/sourceedit/loginload.
+
+- 2026-12-07T05:42:10.6898630+00:00 Newtoolhelddedicatedsession11293 exactPID46008/creation1796622102583;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-07T05:42:56.928272+00:00 BEFOREprogram-budget-3jobsubmission:203uniquePASS/16fileallowlistpublished. Reuse11293solehealthyholder; HTTPS+lockedexactpull first, readonlyownfrozennativecachemetadata/sourceconfig/status checks, thenunique3receipts KangBaron120newmethodcallsandfrozenfullsupportwitnesses,CellBenchall8fold,GSEall6fold. 1CPU8GB, biological2h/native23h<=day. No newbench/data/assets/clone/RNAage/logincompute/sourceedits. No autoresubmit.
+
+- 2026-12-07T05:44:03.306054+00:00 BEFOREprogram-budget3jobwatch: reuse11293healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T05:47:18.053996+00:00 BEFOREprogram-budget3jobwatch: reuse11293healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T05:49:28.691316+00:00 BEFOREprogram-budget3jobwatch: reuse11293healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T05:50:47.740740+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T05:51:47.475796+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T05:52:43.786475+00:00 BEFOREprogram-budget3jobwatch: reuse11293healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T05:54:40.972654+00:00 RECOVERYevidence: firstGSEadopter46769terminatedafteroneTLS timeout, prefixesretained. Independentwatch68963subsequentlyHTTPS200+exactpull20beb90, localHTTP7897GitHub200. Existing11293holderhealthy, DO NOT restart. Newuniqueadoptionlogepoch, serialresumeverifiedprefixes; no resubmit/reparsematrix.
+
+- 2026-12-07T05:55:18.993398+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T05:56:20.800663+00:00 BEFORE coherent_existing_gse220605 existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T05:59:00.500625+00:00 BEFOREprogram-budget3jobwatch: reuse11293healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T06:00:13.163227+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T06:01:59.486976+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T06:07:38.323811+00:00 BEFOREbudgetdiagnostic:11targetedPASS/782cd4apublished; original3657/58/59exit0/source20beb90alreadyverified, firstHTTPS+lockedpull. Reuse11293healthyholder. Singleunique1CPU8GB20minSlurm onlyfrozen120fittraces/fullsupportwitnesses/posthocbudgetsummarize,0newfit/selection. Parent smallmanifest/statusSHA onloginallowed; allrealtraceparsingSlurm. No newbench/clone/resubmit.
+
+- 2026-12-07T06:08:42.273619+00:00 BEFORE coherent_existing_kang-baron existing deconvolution shared-contrast experiment fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T06:09:17.922571+00:00 BEFORE deconv read-only watch deconvolution-program-budget-diagnostics-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T06:11:07.896130+00:00 BEFOREstablechannelrecovery: oldKang85189terminatedTLS-timeout, watch95502subsequentHTTPS200/latest782cd4a and3660exit0. Keep11293healthyholder. Existingbounded2MiBreadv4prefix/fullSHA behavior kept; changeonlylocaladopter to reuseONEalreadygatedSSHconnection across sequentialSFTPchannels/chunks, reducingrepeatedVlabbanner/GitHubedgehandshakes. No blindproxyreset/no sourceedit/logincompute/no resubmit.
+
+- 2026-12-07T06:11:13.678802+00:00 BEFORE budget_stable_connection_kang-baron fixed benchmark budget mechanism fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T06:14:39.787879+00:00 BEFORE budget_stable_connection_cellbench fixed benchmark budget mechanism fullSFTPadoption: health+exactpullfirst, sourceproducer/status/receiptmatchingandexit0, smallmanifestonlyonlogin. AllgeneratedresultfilesopaqueSFTP<=2MiB/readv4/temporary/fullsizeSHA beforeformalrename; no actualinputmatrixlocaltransfer/parsing, no jobresubmit. SmallproducerJSONsummarymayformatlocally afterfulladoption.
+
+- 2026-12-07T06:16:20.179574+00:00 BEFOREremainingbudgetadoption: priorCell attemptterminalbannerEOFbeforegate/no bytes, priorKangstableconnectionfinished11files4,361,022B/fullSHA. Keep11293holder; existinghealthy782pullproof, no blindreset. Onefreshworkingconnection for BOTHCell3658anddiagnostic3660, initialHTTPS+exactpullfirst, sequentialSFTPchannels bounded2MiBreadv4, eachfiletemporary/size/fullSHA. OnfailurecaptureownedProxyCommandstderr/exitafterclose, no autoconnectretry/no recompute.
+
+- 2026-12-07T06:23:09.999344+00:00 BEFOREbudgetperiodclosure:all39filesfullyadopted/fullSHAandreportpublished; all3657/58/59/60exit0. Reuse11293soleholder/HTTPS+latestlockedpullfirst, exactown4status/source/queuecheck, exactCIM46008/start1796622102583/commandclose, samegatedchannelverify1080released. No otherjobs/sessionskilled/no numericcompute.
+
+- 2026-12-07T06:23:35.889792+00:00 CLOSEDexactown11293/PID46008/start+commandmatched; samegatedconnectionverified1080released/allfourbudgetjobsterminal/39filesadopted. No active ownjob/SFTP/proxy; goalstillactive, nextcount-supportedprogram hypothesis localfirst.
+
+- 2026-12-07T06:46:11.457632+00:00 BEFOREnewcount-supportednetworkperiod: old11293closed/1080released. FirstfreshlocalCIMconfirmnoexistingdedicated-Nholder; thenonesoleholder. PurposeHTTPS+lockedexactlatestpull, readonlyoriginalcache/parents anduniqueSlurm3jobs sourceindependentrepeatvalidation+countprograms thenunchangedbulk estimator onoriginal4bench.1CPU8GB/noGPU/no newassets/bench/clone/logincompute. Allsourcelearning/trace/scoringSlurm; no automaticjobresubmit.
+
+- 2026-12-07T06:47:14.3594776+00:00 Newtoolhelddedicatedsession93283 exactPID32856/creation1796626001424;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-07T06:47:21.351862+00:00 BEFOREcount-supported-programs-3jobsubmission:219uniquePASS/18fileallowlistpublished. ReuseNEWsolehealthyholder; HTTPS+lockedexactpull first, readonlyownfrozennativecachemetadata/sourceconfig/status checks, thenunique3receipts KangBaron40newcallsandindependentsourcecellvalidation,CellBenchall8fold,GSEall6fold. 1CPU8GB, biological2h/native23h<=day. No newbench/data/assets/clone/RNAage/logincompute/sourceedits. No autoresubmit.
+
+- 2026-12-07T06:49:38.963176+00:00 BEFOREcount-supported-programs3jobwatch: reuse93283healthy holder, HTTPS+lockedexactpullfirst; exactownedreceipts/durableexit/squeue/configsource/producersmallprogress/logtails only, no fits/matrix/traceanalysis/logincompute.
+
+- 2026-12-07T06:57:29.737766+00:00 BEFOREcountGSEv2:22targetedPASS/replaycompatfixpublished; keep93283healthysoleholder, firstHTTPS+lockedexactpull. Old3663exit1beforefits, preservefailure. OnlyuniqueGSEv2receipt/runid, originalv1protocol/genes/reference1e-14gate/countcriterion unchanged.3661finished/3662RUNNINGsource3a498alreadyverified, no PENDING source drift.1CPU8GB2h Slurm, no logincompute/sourcepatch/newassets/clone/autoresubmit.
+
+- 2026-12-07T06:59:35.325888+00:00 BEFOREcount-programadoption: reuse93283solehealthyholder, firstHTTPS+lockedlatestpull. ONEworkingconnection for owned3661/3662/GSEv2receipts terminalsuccesses and3663failureevidence. Onlysmallmanifest/status/receipt/config/log metadata onlogin; realoutputsopaqueSFTP2MiB/channel/readv4/temp/fullSHA, no trace/NPZlocalanalysis/scoring. Pending outputs explicitlyskip/notresubmit. Allfailurelogs/prefixesretained.
+
+- 2026-12-07T07:04:30.970745+00:00 BEFORE deconv read-only watch deconvolution-count-supported-programs-cellbench-v1-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T07:04:41.367850+00:00 BEFORE deconv read-only watch deconvolution-count-supported-programs-gse220605-v2-submission.json:healthycurrentholder/pullfirst, exact receipt jobdurableexit/squeue/smallstdout-stderr only, no resubmit ordata interpretation onlogin.
+
+- 2026-12-07T07:06:13.179285+00:00 BEFOREcountnetworkdiagnostic: adopter50037finishedbio12files4,993,564B, thenstoppedonverifiedCell3662exit1(notnetwork). SubsequenttwoonejobwatchersfailedbannerEOFbeforegate. Dedicated93283polledLIVE, no restartallowed. DiagnoseonlylocalHTTP7897GitHubandordinarySSH-vvlink/loopback/HTTPSbeforepullgate undernetworkexception; no results/jobreads/sourceedits/submission inthisdiagnostic. CaptureownedProxyCommandstderr, no globalSSHkill/no blindnewholder.
+
+- 2026-12-07T07:09:57.507408+00:00 BEFOREcountnativeverify: 59122SSH-vvdiagnosticexit0/loopback1080+endtoend200/localpublic200,93283holderLIVE, no restart. FirstHTTPS+lockedexactpullb91d, inspectownedCell3662andGSE3664durable/source/progress/log smallJSON. OnlyifCellfailedexactoriginal-reference-replayguard, singleuniqueCellv2samefrozenprotocol usingtestedb91dcompatfix. No autosubmitothererrors/no newbench/logincompute/sourceedits.
+
+- 2026-12-07T07:20:18.747286+00:00 Gate-recoverycheck: SSH-vvdiagnostic59122loopback+HTTPS200/localpublic200, sole93283LIVE; nextmanagement14805strict8secconnectgate timeout. Existinglessons reviewed; extendONLYprivategateHTTPS bounds8/15toAGENTS-example10/25, strictHTTP200+lockedexactpull unchanged, no proxyrestart/port/config/source change. Newoneworkconnection inspectCellerror/GSEv2, conditionalCellv2onlyspecificknownreplaybug.
+
+- 2026-12-07T07:20:28.921332+00:00 BEFOREcountnativeverify: 59122SSH-vvdiagnosticexit0/loopback1080+endtoend200/localpublic200,93283holderLIVE, no restart. FirstHTTPS+lockedexactpullb91d, inspectownedCell3662andGSE3664durable/source/progress/log smallJSON. OnlyifCellfailedexactoriginal-reference-replayguard, singleuniqueCellv2samefrozenprotocol usingtestedb91dcompatfix. No autosubmitothererrors/no newbench/logincompute/sourceedits.
+
+- 2026-12-07T07:45:35.639370+00:00 BEFOREcount-programadoption: reuse93283solehealthyholder, firstHTTPS+lockedlatestpull. ONEworkingconnection for owned3661/Cellv2/GSEv2terminalsuccesses and3662/3663smallfailuremetadata; fullfailedprefixesremainserver. Onlysmallmanifest/status/receipt/config/log metadata onlogin; realoutputsopaqueSFTP2MiB/channel/readv4/temp/fullSHA, no trace/NPZlocalanalysis/scoring. Pending outputs explicitlyskip/notresubmit. Allfailurelogs/prefixesretained.
+
+- 2026-12-07T08:16:10.485386+00:00 BEFOREcount-programperiodclosure:all37successfuloutput+12failuremetadata files49/29,697,715B fullSHAadopted, fullfailedprefixespreservedremote; reportfd6732apublished. HTTPS+lockedlatestpull first; exactown5jobs3661..3665status/source/queuechecks(expected3662/63exit1), exactCIM93283/PID32856/start1796626001424/commandclose andsamegatedchannel1080releaseverify. No otherjobs/SSHs touched/no numericcompute/loginload.
+
+- 2026-12-07T08:25:59.284247+00:00 BEFOREcount-programperiodclosure:all37successfuloutput+12failuremetadata files49/29,697,715B fullSHAadopted, fullfailedprefixespreservedremote; reportfd6732apublished. HTTPS+lockedlatestpull first; exactown5jobs3661..3665status/source/queuechecks(expected3662/63exit1), exactCIM93283/PID32856/start1796626001424/commandclose andsamegatedchannel1080releaseverify. No otherjobs/SSHs touched/no numericcompute/loginload.
+
+- 2026-12-07T08:26:37.620186+00:00 CLOSEDexactown93283/PID32856/start+commandmatched; samegatedconnectionverified1080released/all5ownjobsterminal.49files37success+12failuremetadataadopted/remoteoriginalfailedprefixesretained/reportfd6732apublic. No active ownjob/SFTP/proxy; fullgoalstillactive, nextindependent-unit hypothesis localtestfirst.
+
+- 2026-12-07T08:35:56.7722696+00:00 BEFORE new source-diagnostic period: prior93283exactclosed/1080released, freshCIMnoholder. StartONE dedicated original reverse SOCKS holder only; ordinaryworkClearAllForwardings. Purpose latestsourcepull and unique1CPU8GB20minSlurm zero-refit Cell3665 source trace diagnostic, parent/source/hashgate, no clone/newbench. Local7897CONNECT TLSfailed, directGitreadverified; verify directSOCKS endtoend beforeanypull, no config/globalproxyedit/restarthealthyholder.
+
+- 2026-12-07T08:36:26.0882082+00:00 Newtoolhelddedicatedsession60386 exactPID40800/creation1796632556809;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-07T08:37:17.176606+00:00 BEFOREsourcevalidationdiagnostic:18targetedPASS/a6b0939publishedviaverifieddirectGit after7897TLSfailure. Reuse60386soleholder; ordinarystrictSSH/ClearAllForwardings. EndtoendcurlpublicGitHTTPSsmartendpoint200 viaORIGINALSOCKS1080+lockedexactlatestpull beforetaskreads. ONEunique1CPU8GB20minSlurm frozenCell3665trace/0refits, parent/status/artifactfullSHA; metadataonlylogin. No newbench/clone/methodselection/sourcepatch/resubmit.
+
+- 2026-12-07T08:45:01.525464+00:00 BEFOREsource-diagnostic3666watch/adoption: reuse60386, directSOCKSHTTPS200+lockedlatestpullfirst. Exact ownreceipt/status/source/squeue/log smallmetadata only; ifexit0 opaqueSFTP allsixoutputs<=2MiB/channel/readv4/temp/fullSHA, producer smallscalarclassification formatting. No realtraceparse/logincompute/newfit/resubmit.
+
+- 2026-12-07T09:03:14.491345+00:00 BEFOREsource-unit3variants9jobs:231uniqueregressionPASS/21fileallowlistpublished. Reuse60386solehealthyholder, directSOCKSHTTPS200+lockedexactlatestpullfirst. Old3666exit0/adopted, nooldpendingjobs. SubmitONLYuniqueprimaryboth/unitonly/collapseonly x KangBaron/Cell/GSE on original4bench/allfolds.1CPU8GB each/bio2h Cell6h GSE2h; no newassets/bench/clone/sourcepatch/logincompute/resubmit. KeepHEADwhilePENDINGuntilactualsourceconfigsorcompletedsourceproof.
+
+- 2026-12-07T09:07:34.857188+00:00 BEFOREnetwork-onlyrecoverydiagnostic:1743managementchannel-exit-1/noobservablegate/submissionreceipt; doNOTassumeno jobs submitted.60386actualtoolterminalexit1 reset andfreshCIM40800absent, localdirectpublicGitHTTPS200. UnderAGENTSnetworkexception beforepull ONLY ordinarySSHloopback1080listenerdiagnostic, noexperiment/status/data/receipts/submit/source reads. Ifreleased markoldholderclosed thenfreshoneholder; nextsourcegate+uniqueallreceiptsdedup beforeanysubmit. No unknownSSHkill/globalproxyedit.
+
+- 2026-12-07T09:07:47.038240+00:00 OLD60386terminalreset/40800absent; ordinarynetwork-onlyconnection confirmed1080released. Markedclosed, noSSHprocesskilled.1743submissionstateunknownuntilpost-pullreceiptinspection; unique9receiptsmustdedup.
+
+- 2026-12-07T09:08:32.1638925+00:00 BEFORE new holder after verified60386terminalreset/CIM40800absent/remote1080released/localpublicGitHTTPS200. FreshCIMnoholder. StartONEdedicated-N holder; ordinaryconnectionsno forwards. Purpose directSOCKSHTTPS200+latestpull thenunique9receipt dedup/recover authorized original4bench source-unit experiments. No assumptionmissingstdoutmeansnot submitted; no unknownprocesskill/globalproxyconfig.
+
+- 2026-12-07T09:10:12.4275342+00:00 Newtoolhelddedicatedsession21387 exactPID36696/creation1796634512207;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-07T09:10:36.383930+00:00 BEFOREsource-unit3variants9jobs recovery:231uniqueregressionPASS/21fileallowlistpublished. Reuse21387soleholder after60386actualterminalreset/CIMabsent/1080released; directSOCKSHTTPS200+lockedexactlatestpullfirst. Old3666exit0/adopted. Prior1743receiptstateUNKNOWN; inspectEACHunique9receipt andskipifexists beforeanysubmit. SubmitONLYmissingprimaryboth/unitonly/collapseonly x KangBaron/Cell/GSE on original4bench/allfolds.1CPU8GB each/bio2h Cell6h GSE2h; no newassets/bench/clone/sourcepatch/logincompute/autoresubmit. KeepHEADwhilePENDINGuntilactualsourceconfigsorcompletedsourceproof.
+
+- 2026-12-07T09:12:21.561570+00:00 BEFOREsource-unit9jobwatch:actualunique3667..3675receipts source35670dc submitted; reuse21387healthyholder, HTTPS+lockedexactpullfirst. ONLY exact9ownreceipt/configsource/durableexit/squeue/producersmallsummary/progress/logtail; no trace/weightarray parsing/analysis onlogin, no submit/restart/newbench/clone.
+
+- 2026-12-07T09:16:32.854321+00:00 BEFOREsource-unitadoption: reuse21387soleholder/firstdirectSOCKSHTTPS200+lockedlatestpull. All9actualconfigsource35670dc previouslyconfirmed, bio3667/70/73exit0; nativefinalstatusesnotassumed. ONEworkconnection across9parents, onlyexactreceipt/status/producersmallmanifest onlogin; completeexit0 outputsopaqueSFTP<=2MiB/channel/readv4/temp/fullSHA. Realtrace/NPZ/weightstatsnotlocallyparsed. Pendingexplicitlyskip/failedpreserved/noresubmit/no newbench/clone.
+
+- 2026-12-07T09:24:02.197519+00:00 BEFOREsource-unit9jobwatch:actualunique3667..3675receipts source35670dc submitted; reuse21387healthyholder, HTTPS+lockedexactpullfirst. ONLY exact9ownreceipt/configsource/durableexit/squeue/producersmallsummary/progress/logtail; no trace/weightarray parsing/analysis onlogin, no submit/restart/newbench/clone.
+
+- 2026-12-07T09:27:23.462824+00:00 BEFOREsource-unit45metadataadoption: latestwatchall9terminalexit0/source35670dc/queueempty; modelsfailuresretained(Cellprimaryonly2/8folds). Reuse21387healthyholder, firstdirectSOCKSHTTPS200+lockedlatestpull. SeparatecompressedworkingSSH/SFTP forconfig/summary/completed/status/receipt ONLY, namespacesourcedistinctfromstilllivefulladopter65311. Originalfullscientificoutputsremainremote andfullSFTPcontinues; no falselyclaimfulladoption. MetadatafullSHA/temp beforeformal, no realtrace/weightarraysparse/rescore/newjobs.
+
+- 2026-12-07T09:30:57.549682+00:00 BEFOREsource-unitfulladoptionRESUME:65311terminalEOF(notlive);3667all12files22,522,348BfullSHA/3669sevenfiles+partpreserved. All9jobsnowexit0/source35670dc/queueempty;45metadataadoptionseparate. Reuse21387healthyholder/currentmetadataHTTPS200proof, no restart. ONEnewworkingSSH compress=True negotiation toreduceplainJSONwirebytes; exactoriginalfiles/size/SHA/2MiBchannel/readv4unchanged. FirstdirectSOCKSHTTPS200+lockedlatestpull. Fullscientificoutputsopaque; no trace/NPZ/weightstatistics parsedlocally/no recompute/resubmit/clone.
+
+- 2026-12-07T09:33:16.749621+00:00 BEFOREsource-unitoutcome-diagnostic:13targetedPASS/dec0856published, originalall9source35670dcterminalexit0/queueempty/45metadatafullSHAcomplete. Reuse21387healthyholder/latestHTTPS+lockedpullfirst. ONEunique1CPU8GB20minSlurm parents9exactsource/protocol/status/manifest/allartifacthash thenreadonlysourceaudit/validation/bulktraceclassification,0newfit/noqueryselection. FullSFTP53937independentnamespacecontinues, no newbench/sourceedit/resubmit/clone.
+
+- 2026-12-07T09:35:49.238847+00:00 BEFORE3676outcome-diagnosticwatch/adoption: reuse21387actualpolledLIVE, HTTPS+lockedlatestpullfirst. Exactunique3676source/status/producersmallmanifest, real9parenttraceparsingalreadySlurm. Ifexit0 fullSFTP5diagnosticfiles<=2MiB/compress/temp/fullSHA, scalarreasoncounts onlylocallyformat; no newfit/selection/resubmit. Fulladopter53937terminalEOF,2parentsfullyadopted/otherprefixesremote, notactivewaiting.
+
+- 2026-12-07T09:43:50.047070+00:00 BEFOREsource-unitperiodclosure:9experiment+3676diagnostic allterminal/metadata45fullSHA+diagnostic5fullSHA+2completeparents24files/fullremoteotherspreserved; report9903a2epublic.65311and53937SFTPactualEOFterminal, metadata71228/diagnostic34976success, no activetransfer. LatestHTTPS200+lockedexactpullfirst, exactown11jobs3666..3676statussourceexit/squeueabsentchecks. ThenonlyCIM21387/PID36696/start1796634512207/exactcommandclose, samegatedchannel1080releaseverify. No otherjobs/SSHtouched/no numericcompute/resubmit.
+
+- 2026-12-07T09:44:13.603540+00:00 CLOSEDexactown21387/PID36696/start+commandmatched; samegatedconnectionverified1080released, latestserver9903a2e andall11ownjobsterminal0/source. No activeownjob/SFTP/proxy.45metadata+5outcomediag+2fullparentscomplete, other7fullprefixesremote preserved afterterminalSFTPEOF; no biological/computationresubmit. Fullgoalactive/majoritynotachieved, nexttype-gain hypothesisunimplemented/localfirst.
+
+- 2026-12-07T10:15:14.8537105+00:00 BEFORE new type-gain-source period: prior21387exactclosed/1080released, freshCIMnoholder. StartONEdedicatedoriginalreverseSOCKS1080-N holder only. Purpose firstdirectSOCKSHTTPS200+lockedlatestpull, then3uniqueSlurm original4bench source-only gain mechanism onfrozen3661/65/64partitions/noqueryfits. OrdinaryClearAllForwardings/no globalproxyedit/no newbench/clone/sourcepatch; no restartshealthyholder, closeexactatperiodend.
+
+- 2026-12-07T10:16:26.1182048+00:00 Newtoolhelddedicatedsession12929 exactPID44540/creation1796638514875;onlyoneholder/no ordinarycommandsinholder. Purpose deconvolution management and Slurm source-integrity diagnostics; work HTTPS+pull first, no further bulk proxy downloads.
+
+- 2026-12-07T10:19:37.610606+00:00 BEFOREtype-gain-source3jobsubmit:25targetedPASS/15newfileallowlistpublished, originalsunchanged. Reuse12929soleholder/PID44540; localdirectGitTLS35but7897HTTPproxyGitHTTPS200verified, soordinarystrictSSH firstchainSOCKS1080->existing7897 HTTPS200+lockedexactlatestpull. SubmitONLYuniqueKangBaron20sourcecases,Cellall8originalsourcegeometries,GSEall6fold1geometry w/unverifiedalignment, onoriginalfrozen3661/65/64geneprograms.1CPU8GB2h each/noqueryfits/newassets/bench/clone/logincompute/sourcepatch. No autoresubmit/preservefailed/gainunavailability; keepHEADwhilependinguntilactualsourceproof.
+
+- 2026-12-07T10:24:39.023840+00:00 BEFOREtype-gain3jobwatch:actualunique3680/81/82source9d77fda, reuse12929healthyholder. FirstchainHTTPS200+lockedlatestpull; onlyexactownreceipt/configsource/status/queue/progress/producersmallsummary/ownerrorlogtail, no actualtraceparse/arraystats/loginfit/newsubmit/clone. No codepullnewHEADwhilependingunsupportedsource; sourceproofreadfirst.
+
+- 2026-12-07T10:37:42.517988+00:00 BEFOREtype-gain3jobwatch:actualunique3680/81/82source9d77fda, reuse12929healthyholder. FirstchainHTTPS200+lockedlatestpull; onlyexactownreceipt/configsource/status/queue/progress/producersmallsummary/ownerrorlogtail, no actualtraceparse/arraystats/loginfit/newsubmit/clone. No codepullnewHEADwhilependingunsupportedsource; sourceproofreadfirst.
+
+- 2026-12-07T10:53:27.253978+00:00 BEFOREtype-gain-sourcefulladoption:3680/81/82allactualsource9d77fda/exit0/queueempty verified; reuse12929healthyholder firstchainHTTPS200+lockedlatestpull. ONEcompressedSSH acrossall3outputs, smallmanifest/status/receipt onloginonly, opaquesource-traces fullSFTP<=2MiB/channel/readv4/temp/fullSHA. Actualtracearraysnotlocallyparsed; producersmallsummaryformatonly, allfailed/unavailablegainsremain. No resubmit/queryfit/newbench/clone.
+
+- 2026-12-07T13:22:13.172337+00:00 BEFOREnetwork-only recoverydiagnostic: previous soletoolholder12929 collectedterminalexit1 Vlabclosed; no inferencefromoldclosedflag. OrdinaryClearAllForwardings strictknownhostSSH, BEFOREpull onlyloopback1080 and endpointhealth, no code/results/jobreads or submissions. Fresh localCIM separately identifiesoldPID44540 andanysole taskholder. Need stableproxyforpublishedb432e65pull andoneoriginalCellBench8foldSlurmcalibrationdiagnostic.
+
+- 2026-12-07T13:22:39.0255061+00:00 BEFOREnetwork Vlabroute diagnostic: no live Guqq2 holder(CIM0), ordinaryGuqq2 SSH failed beforebanner/no remote commands executed. Inspect configured Vlab route and bounded BatchMode handshake; GitHTTP7897 endpoint health independently. No task data/submission/pull bypass, no newholder until route/listener status established.
+
+- 2026-12-07T13:23:40.225515+00:00 BEFOREnetwork-only recoverydiagnostic: previous soletoolholder12929 collectedterminalexit1 Vlabclosed; no inferencefromoldclosedflag. OrdinaryClearAllForwardings strictknownhostSSH, BEFOREpull onlyloopback1080 and endpointhealth, no code/results/jobreads or submissions. Fresh localCIM separately identifiesoldPID44540 andanysole taskholder. Need stableproxyforpublishedb432e65pull andoneoriginalCellBench8foldSlurmcalibrationdiagnostic.
+
+- 2026-12-07T13:27:19.2759863+00:00 BEFOREdedicatedholderstart:12929terminalexit1 collected, freshCIMGuqq2-N count0; ordinarynetwork-only diagnostic confirmedss1080emptyandcurlconnectionrefused. VlabindependentloginandWindows7897GitHTTPS200. Start exactlyone originalloopbackreverseSOCKSholderforb432e65sourcepull/Slurmknown-anchorstudy; no ordinarycommandsinholder. NewworkingconnectionmustHTTPS200+lockedpullbeforetaskreads.
+
+- 2026-12-07T13:27:52.2881127+00:00 BEFOREnetwork-only SSHconfiguredroute diagnosticafterfreshholderVlabclose: inspectssh-Gnonsecretconnectionfields, verboseordinaryClearAllForwardingsGuqq2 onlyssloopback; no taskreads/submit/pullbypass. Holderstartfailedbeforebind; noactiveholderassumed.
+
+- 2026-12-07T13:29:22.0325944+00:00 BEFOREboundednetwork-only diagnostic:verbose canonicalssh showedVlabhostkey/auth reachedbutdownstreambanner timedoutwith15s. Test45s handshakeonce; onlyss1080/no taskreads. Noholder restart beforeportandrouteconfirmed; local7897GitHTTPS200 alreadyverified. Failuredoesnotjustifynewcomputeorretries.
+
+- 2026-12-07T13:31:42.0359081+00:00 BEFOREsinglecanonicalholder:45s canonicalordinaryGuqq2 handshakeSUCCEEDED andss1080empty; newfreshCIMholdercount0. Startone ssh-N-T originalHostGuqq2withConnectTimeout45/ExitOnForwardFailure/keepalive, no ordinarycommandsinholder. Priorcustom-Nfailedbeforebind, no unknownprocesskill; subsequentworkstillrequiresHTTPSandlatestpull.
+
+- 2026-12-07T13:36:37.435952+00:00 BEFOREatomicrecovery/submit:45sordinarycanonicalSSHworkedand1080empty; standaloneholder95307terminalVlabreset/localCIM0. KeepONEordinarycompressed45sbanner connection beforepull onlyss1080; ifempty/freshCIM0 launchONEhidden-Nholder, recordexactidentity; SAMEordinaryconnectionverifyendtoendHTTPS+lockedlatestpull. ThenONLYuniqueoriginalCellBench8foldknown-anchorSlurmstudy1CPU8GB2h. No networkretry/otherjobs/query/newbench/sourcepatch. Failurebeforegate=nojoboperations.
+
+- 2026-12-07T13:36:52.268229+00:00 Atomicsoleholderidentity {"ProcessId": 40488, "transport": "hidden_dedicated_canonical_holder", "CommandLine": "ssh -N -T -o ConnectTimeout=45 -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796650611175, "closed": false}; sameordinaryconnectionnetworkreadiness thenHTTPS/pull; no ordinarycommandsinholder.
+
+- 2026-12-07T13:38:58.739117+00:00 BEFORE3683watch/adopt: reusehiddenPID40488/creation1796650611175soleholder, firstHTTPS200+lockedlatest51b3a6cpull. ReadONLYown3683status/config/progress/smallproducer summary/queue; ifexit0 adoptallsmalloutputs viaSFTPtemp/readv4/fullSHA. No localfoldtraceanalysis/newsource/newfit/bench/unknownjobs. No resubmit/holderrestart. ExistingCPUvenv/noenvmutation.
+
+- 2026-12-07T13:48:12.021157+00:00 BEFOREoriginalnativequerysubmit/watch/adopt: reusehealthyhidden40488/start1796650611175soleholder; oneordinarycompressedSSH45sbanner firstHTTPS200+lockedlatest76d865bpull. SubmituniqueCell8fold/GSE6fold receipt1CPU8GB2heach, sameoriginalcache/genes/source/labelbudget/targets. Noquerytruthformethodselection, originalbaselineRMSEreplaymandatory. WatchONLY2ownreceipts/status/queue, holdHEADuntilactualsourceproof. TerminalsuccesssmalloutputsopaqueSFTP<=2MiB/channel/temp/fullSHA; no localrealmatrix/tracestatistics. ExistingCPUvenv/noinstall/GPU/newbench/sourcepatch/otherjobs.
+- 2026-12-07T13:55:48.071340+00:00 BEFOREoriginalnativequerysubmit/watch/adopt: reusehealthyhidden40488/start1796650611175soleholder; oneordinarycompressedSSH45sbanner firstHTTPS200+lockedlatest015b5abpull. SubmitONLYuniqueGSE6foldv2 after3685interfacefailure; Cell3684completeandretained receipt1CPU8GB2heach, sameoriginalcache/genes/source/labelbudget/targets. Noquerytruthformethodselection, originalbaselineRMSEreplaymandatory. WatchONLYoneownreceipt/status/queue, holdHEADuntilactualsourceproof. TerminalsuccesssmalloutputsopaqueSFTP<=2MiB/channel/temp/fullSHA; no localrealmatrix/tracestatistics. ExistingCPUvenv/noinstall/GPU/newbench/sourcepatch/otherjobs.
+- 2026-12-07T14:07:53.456038+00:00 BEFOREGSEzero-refitdiagnostic: reuse40488soleholder, firstHTTPS200+lockedlatestpull.3686complete/exit0 all6fold butlinear4/6 power3/6eligible, rawbaselineexact. SubmitONLYnewunique1CPU2GB10minSlurmtracequalificationdiagnostic fullparentSHA/status/source/oldprotocolcheck; zero re-fit/thresholdchange/newbench. Sameconnectionwatch<=40sandopaqueSFTP allsmalloutputs/fullSHA; no localrealtraceparse, no otherjobs.
+
+- 2026-12-07T14:12:47.583243+00:00 BEFOREfinalperiodclosure: allresearch/diagnosticSFTPcomplete/47fullfiles1,230,949B SHAchecked; finalpublished6425d8c. Reuse40488solehealthyholder firstHTTPS200+lockedexactlatestpull, ONLYown3680..3687durable statuses/source/exit andexactjobqueue. Ifallterminal/nonequeued, closeONLYlocal40488 withCIMcreation1796650611175+exactcommandcheck; SAMEgatedordinaryconnectionverify1080released. No unknownSSH/otherjobstate/sourcepatch/newfit. Journalsremainlocalonly.
+
+- 2026-12-07T14:13:30.940987+00:00 Finalexact40488/start1796650611175/commandclosed; SAMEalreadyHTTPS+pullgatedordinarySSH verifiedGuqq2loopback1080released. All8ownjobs3680..3687terminal/exactsourcechecked,3685exit1preservedandothers0;ownqueueempty, noactivecompute/transfers/holder. NootherSSH/jobskilledorinspected.
+
+- 2026-12-07T17:03:55.767618+00:00 BEFOREexternalbaselinesinventoryconnection: userrequestsallnamedexternalmethods onoriginalfourbench/comparison. Last40488holderclosed+1080released. FreshCIM0 checkedbeforelaunch. ONEordinaryClearAllForwardings strictknownhostSSH45sbanner; beforepull onlyss1080. Ifempty startONEhidden originalGuqq2-Nholder+exactPID/startrecord, thenHTTPS200+lockedlatestpull onSAMEconnection. Onlylightdirectory/env/model/sourcearchive/jobreceiptmetadata+sinfo inventory aftergate; no actualcounts/modelparse/compile/fit/logincompute/clone-directionjobreads. Allsubsequent scienceSlurm; journalslocalonly.
+
+- 2026-12-07T17:04:04.382228+00:00 Soleexternalbaselineholder {"ProcessId": 9132, "transport": "external_baselines_hidden_holder", "CommandLine": "ssh -N -T -o ConnectTimeout=45 -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796663043205, "closed": false}; endpointhealth/pull follows, not assumedfromlistener.
+
+- 2026-12-07T17:19:00.760995+00:00 BEFOREexternalpreparation/sourcecacheconnection: reuse9132/start1796663043205soleholder, firstHTTPS200+lockedlatest9d42714pull. SFTP186364Bverifiedofficialcodebundletoindependentcachetemporary/fullSHA thenunpackonlycache; no trackedsource edit. SubmitONLYoriginal34folddataassemblySlurm1CPU12GB1h exactsource. Condaenvlist/privateRheader/package-dir inventory islightmanagement; nologinrealdata/modelarrayparse/compile. PendingjobHEADmuststayfixeduntilactualsourceproof. NoCIBERSORTdownload peruserno-license.
+
+- 2026-12-07T17:22:16.275433+00:00 BEFOREexternalenvsetup/inputwatch: reuse9132soleholder firstHTTPS200+latestpull(no new source since3688submission). ReadONLY3688config/status andenvironmentmetadata; createNEW.venv-external-py viaPython3.10 -mvenv --without-pip, thenonlybinaryfixeddepsinstall usingexistingprivateuv, explicitSOCKS/allproxy; no compile/fit/loginmatrix. Existingvenvsunchanged; pipfreeze/checkandcreationreceipt savedprivateenvironment. apt-cache metadata forRdependencieslightreadonly, noaptinstall. AnycompilelaterSlurm.
+
+- 2026-12-07T17:34:03.225702+00:00 BEFOREexternalcore6jobsubmit: reuse9132soleholder firstHTTPS200+lockedlatestea2cbccpull. Parent3688actualsource9d42714/exit0 alreadyverified. SubmitONLYuniqueall34fold original countreplay,EMixedRNA,DWLSpooled+meanCPM,EPICequal+MADvariants,1CPU12GBeach/24h. ExplicitoriginalinputmanifestSHA/status/source, pinuneditedauthorfunctions; samecalibration/target andallfailedfolds. RealfitsonlySlurm, no logincompute. KeepHEADwhilePENDINGuntilactualsourceconfigproof; oldruns/defaultsuntouched/noCIBERSORT.
+
+- 2026-12-07T17:35:14.475794+00:00 BEFOREexternalcore6jobsubmit: reuse9132soleholder firstHTTPS200+lockedlatestea2cbccpull. Parent3688actualsource9d42714/exit0 alreadyverified. SubmitONLYuniqueall34fold original countreplay,EMixedRNA,DWLSpooled+meanCPM,EPICequal+MADvariants,1CPU12GBeach/24h. ExplicitoriginalinputmanifestSHA/status/source, pinuneditedauthorfunctions; samecalibration/target andallfailedfolds. RealfitsonlySlurm, no logincompute. KeepHEADwhilePENDINGuntilactualsourceconfigproof; oldruns/defaultsuntouched/noCIBERSORT.
+
+- 2026-12-07T17:35:25.466308+00:00 Networkrecoveryevidence:old9132stderrVlabclosedandpriorHTTPSfailedconnectionrefused1080; currentordinarynetwork-onlyss1080emptyandfreshCIM0. StartONEhiddennewcanonicalholderonSAMEordinaryconnection thenendtoendHTTPS+pull; nojoboperationsbeforegate, no unknownprocesskill.
+
+- 2026-12-07T17:35:26.633961+00:00 Newsoleholderidentity {"ProcessId": 37672, "transport": "external_baselines_hidden_holder_v2", "CommandLine": "ssh -N -T -o ConnectTimeout=45 -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796664925470, "closed": false}
+
+- 2026-12-07T17:39:36.840572+00:00 BEFOREexternalcorewatch: reusecurrentsoleholder37672/start1796664925470, firstHTTPS200+lockedlatestpull. ReadONLYown3689..3694statuses/config/progress/smallsummary/errors andexactqueue. Requireactualsourceea2cbccproof beforelaterupdates; noresubmit/otherjobs/realtraceparse/loginfit. resourceenvmetadataworkindependent remainsauthorized.
+
+- 2026-12-07T17:47:22.448242+00:00 BEFOREexternal3resourcejobsubmit: reuse37672soleholder/firstHTTPS200+lockedlatestcc9ceebpull, sixcoreactualsourceea2cbccalreadyverified. SubmitONLYnewprivatepersistentPython,R,BuDDIruntimeSlurm4CPU8GB2h; compute-node networkhealth mandatory, noassumedloginloopback. Oldenvs/partialoldpyretained; packagevalidation/extraction/relocation/compilationonlySlurm. No otherjobs/newbench/algorithmthresholdchanges; keepHEADwhilependinguntilactualsourceproof.
+
+- 2026-12-07T17:50:44.927569+00:00 BEFOREexternalresourcewatch: reuse37672soleholder firstHTTPS200+latestpull, ONLYown3695/96/97config/status/networkhealth/installationexcerpt andcore3689..94smallsummary. Verifyactualcc9ceebsource beforelaterpublication. No refit/resubmit/localgenuinearrayparse/otherjobinspection. Packageerrorisnotmethodaccuracyfailure.
+
+- 2026-12-07T17:53:07.174243+00:00 BEFOREexternalresourcewatch: reuse37672soleholder firstHTTPS200+latestpull, ONLYown3695/96/97config/status/networkhealth/installationexcerpt andcore3689..94smallsummary. Verifyactualcc9ceebsource beforelaterpublication. No refit/resubmit/localgenuinearrayparse/otherjobinspection. Packageerrorisnotmethodaccuracyfailure.
+
+- 2026-12-07T17:53:07.195456+00:00 BEFORE external-resource and core-run status inspection: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T17:53:17.026852+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 42732, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796665995847, "closed": false, "stderr_path": "tmp\\external-holder-175315844965.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-07T18:02:36.316616+00:00 BEFORE submit terminal-failure recovery resource v2; no scientific refits; all installation Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:07:25.748265+00:00 BEFORE inspect only own resource v2 exact sources/status and scientific core summaries, lightweight: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:07:35.317709+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 44956, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796666854130, "closed": false, "stderr_path": "tmp\\external-holder-180734125634.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-07T18:08:50.098239+00:00 BEFORE SFTP adopt completed own core outputs and exact R vendor download snapshot; SHA before rename, 2MiB channels: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:12:49.741007+00:00 BEFORE retrieve only original r-v1 Ubuntu dependency metadata for local verified-download SFTP fallback: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:15:40.791698+00:00 BEFORE SFTP upload publisher-SHA verified python resources; unique partial/2MiB per channel/full hash then rename; no compilation or fits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:17:09.698615+00:00 BEFORE SFTP upload publisher-SHA verified r resources; unique partial/2MiB per channel/full hash then rename; no compilation or fits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:21:21.160938+00:00 BEFORE SFTP upload publisher-SHA verified python resources; unique partial/2MiB per channel/full hash then rename; no compilation or fits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:30:27.199412+00:00 BEFORE inspect own core3690/3691/3692 small producer summaries and current offline incoming resource sizes only: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:31:35.786433+00:00 BEFORE native OpenSSH SFTP resource route control after two Paramiko EOFs; inspect only partial metadata before transfer: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:31:57.567792+00:00 BEFORE bounded nativeOpenSSH SFTP resource connection: priorParamikoPythonEOF terminal; preserve/verifyincomingfullSHA beforepromotion. Same knownholder, nativeClearAllForwardings/explicitchildkeepalive, inlineHTTPS200/lockedlatestpull gate withstdoutreservedforSFTP. Native reput retains prefix, atmost180s/4096Kbit/s; no code changes, no model evaluation, no auto retries. New native control after reviewing persistentParamiko lessons165/224.
+
+- 2026-12-07T18:36:34.629770+00:00 BEFORE submit source-export smoke and four native frozen author-NNLS all4 GPU controls; one allocated 5090 at a time, immutable published source: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:38:49.112479+00:00 BEFORE SFTP upload publisher-SHA verified python resources; unique partial/2MiB per channel/full hash then rename; no compilation or fits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:39:03.810797+00:00 BEFORE SFTP upload publisher-SHA verified r resources; unique partial/2MiB per channel/full hash then rename; no compilation or fits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:40:48.173062+00:00 BEFORE lightweight installed distribution metadata census only; own source-smoke/GPU job statuses and offline prefixes, no imports/fits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:45:50.905744+00:00 BEFORE submit only allocated CUDA804 diagnosis, BLADE native compatibility preflight, and all4 MEAD documented point core; immutable sources: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:47:32.286695+00:00 BEFORE SFTP adopt only completed EMixed/DWLS producer metadata plus own CUDA/BLADE/MEAD statuses; no local scientific processing: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:49:14.475497+00:00 BEFORE short SFTP python window 1; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:49:29.915266+00:00 BEFORE short SFTP r window 1; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:50:20.493512+00:00 BEFORE short SFTP python window 2; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:50:55.875425+00:00 BEFORE short SFTP r window 2; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:51:13.061382+00:00 BEFORE submit full original-default BLADE all4 after exact native ExpF/SVR Slurm preflight success; existing GF CPU runtime reused without edits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:51:25.674118+00:00 BEFORE short SFTP python window 3; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:52:23.866837+00:00 BEFORE short SFTP r window 3; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:52:24.023572+00:00 BEFORE short SFTP python window 4; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:53:03.304555+00:00 BEFORE short SFTP r window 4; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:53:08.799806+00:00 BEFORE short SFTP python window 5; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:53:26.558620+00:00 BEFORE short SFTP r window 5; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:54:06.672539+00:00 BEFORE short SFTP python window 6; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:55:09.092439+00:00 BEFORE short SFTP python window 7; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:56:11.802586+00:00 BEFORE short SFTP python window 8; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:57:19.739160+00:00 BEFORE short SFTP python window 9; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:58:30.637067+00:00 BEFORE short SFTP python window 10; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:58:51.382470+00:00 BEFORE upload only SHA-verified small transfer inventories and submit bounded Slurm exact-range resource controls using long-lived healthy holder: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T18:59:31.153098+00:00 BEFORE short SFTP python window 11; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:00:36.646270+00:00 BEFORE short SFTP python window 12; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:01:51.523715+00:00 BEFORE short SFTP python window 13; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:02:52.045300+00:00 BEFORE short SFTP python window 14; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:02:58.647305+00:00 BEFORE observe only own3708/3709 full statistical methods and3710/3711 bounded resource controls; producer metadata only: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:03:48.488071+00:00 BEFORE short SFTP python window 15; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:04:52.614275+00:00 BEFORE short SFTP python window 16; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:05:36.419143+00:00 BEFORE short SFTP python window 17; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:06:33.960034+00:00 BEFORE short SFTP python window 18; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:07:05.589637+00:00 BEFORE short SFTP python window 19; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:08:03.649282+00:00 BEFORE short SFTP python window 20; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:08:20.372359+00:00 BEFORE short SFTP python window 21; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:09:27.026094+00:00 BEFORE short SFTP python window 22; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:10:25.788933+00:00 BEFORE short SFTP python window 23; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:10:36.232625+00:00 BEFORE after successful3710/3711 exact-range controls, submit bounded full resource recovery and offline installs; optional private native CUDA package validation only: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:11:29.897120+00:00 BEFORE short SFTP python window 24; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:12:30.372556+00:00 BEFORE short SFTP python window 25; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:13:37.660967+00:00 BEFORE short SFTP python window 26; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:13:38.673860+00:00 BEFORE short SFTP python window 27; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:13:57.527535+00:00 BEFORE short SFTP python window 28; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:16:09.922395+00:00 BEFORE SFTP adopt only completed EMixed/DWLS producer metadata plus own CUDA/BLADE/MEAD statuses; no local scientific processing: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T19:29:58.852889+00:00 BEFOREnetwork-only diagnostic: recent two remotechainHEADtimeouts and localAPI EOF; freshlocal direct/proxyGitHub andproxyPyPI all200. Reuseknown44956, no restart. Beforepull ONLYss1080 andendtoendGitHub/PyPISOCKS/directchain checks; noresults/jobs untilhealth+latestpull. Ifallfail preserveholderuntilpreciseownership/recoveryaudit, no unknownsshdkill.
+
+- 2026-12-07T19:38:01.966270+00:00 BEFORE replace only exact never-started dependent3713..3717 after3712 verified timeout; smaller range/new outputs, installers require own full-payload success: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:16:10.704238+00:00 BEFORE watch exact own external jobs3709/3718..3723 and submit source-only BLADE mass audit after latest gated pull; no login-node array computations: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:16:19.554484+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 32752, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796674578473, "closed": false, "stderr_path": "tmp\\external-holder-201618468538.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-07T20:18:43.308249+00:00 BEFORE resume verified finite resource ranges with retries2; private CUDA first, then Python/R; replace only exact never-started own dependency jobs3719/3721/3723, preserve failures: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:23:01.986480+00:00 BEFORE SFTP pinned R author dependency cache r-author-dependencies-v1.zip window 1 <=2MiB, single acknowledged32KiB writes, fullSHA before cache adoption; no tracked source edits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:23:10.924934+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 30280, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796674989870, "closed": false, "stderr_path": "tmp\\external-holder-202309866458.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-07T20:24:02.940190+00:00 BEFORE SFTP pinned R author dependency cache r-author-dependencies-v1.zip window 2 <=2MiB, single acknowledged32KiB writes, fullSHA before cache adoption; no tracked source edits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:24:36.139465+00:00 BEFORE SFTP pinned R author dependency cache vashr-source-v1.zip window 1 <=2MiB, single acknowledged32KiB writes, fullSHA before cache adoption; no tracked source edits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:24:56.887746+00:00 BEFORE verify/extract two complete SHA-pinned R author cache archives and submit private namespace installer after own R-ready job3730; no tracked source writes: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:28:47.894601+00:00 BEFORE queue original34-fold remaining statistical methods and four frozen controls after exact validated private dependencies; immutable source snapshots and one allocated GPU at a time: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:31:06.784943+00:00 BEFORE short SFTP python window 1; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:32:01.303688+00:00 BEFORE short SFTP python window 2; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:34:19.007086+00:00 BEFORE short SFTP python window 3; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:34:46.989574+00:00 BEFORE read exact own jobs3709/3724..3742 status, source-only RNA audit producer JSON and adopt only verified small metadata; no raw arrays/login compute: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-07T20:35:04.209579+00:00 BEFORE short SFTP python window 4; total SSH payload <=2MiB, acknowledge every32KiB, source/health gate first, full SHA before promotion: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+- 2026-12-08 BEFORE network-only Vlab diagnosis after three banner/EOF failures: local exact Guqq2 holder CIM identity/stderr and one verbose gateway diagnostic; no task results/jobs before Git gate, no healthy-holder restart, no unknown SSH termination.
+- 2026-12-08 BEFORE two independent network-only checks: Vlab gateway itself vs authorized same Guqq2 target direct route (ProxyCommand/Jump disabled), true command only; no repo/results/jobs before health+pull. Exact current task holder30280 already absent in fresh CIM and stderr target timeout, no processes killed.
+- 2026-12-08 BEFORE bounded final network-only reachability recheck after local source/doc completion: one Vlab true/ConnectTimeout10 attempt to determine whether prior gateway outage cleared; no holder start or task reads unless successful gateway and subsequent HTTPS/latest-pull gate. Existing30280 already locally exited, remote1080 release still unverified because target unreachable.
+
+- 2026-12-08T03:49:19.639828+00:00 BEFORE new goal AppendixB/main5.1: first fresh reachability/health+latestpull, then ONLY exact own3709/3724..3742 job states and small completion/resource JSON; no login numerical analysis: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T03:49:37.075800+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 19792, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796701776016, "closed": false, "stderr_path": "tmp\\external-holder-034936012171.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-08T03:51:26.754951+00:00 BEFORE new goal AppendixB/main5.1: first fresh reachability/health+latestpull, then ONLY exact own3709/3724..3742 job states and small completion/resource JSON; no login numerical analysis: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T03:53:33.832306+00:00 BEFORE AppendixB resource recovery: healthy existing1080; lockedlatestpull, submit one finite snapshot retrieval per python/r/cuda inventory, repair ONLY verified still-PENDING installers3728/3730/3726; no repeat of running BLADE or baseline fits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T03:59:22.825421+00:00 BEFORE watch exact resource3743..3745/install3726/3728/3730/3731 and original baselines3732..3742/BLADE3709 after recovery; small durable statuses/progress only: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T03:59:34.650928+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 37268, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796702373343, "closed": false, "stderr_path": "tmp\\external-holder-035933341111.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-08T04:01:25.325093+00:00 BEFORE finite SFTP python recovery after terminal3743 TLS56; check exact failed/pending writers, compare prefixSHA, pipeline <=1MiB then acknowledged size, full publisherSHA before finalrename, <=256MiB total; no fits/install outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:02:57.344105+00:00 BEFORE finite SFTP python recovery after terminal3743 TLS56; check exact failed/pending writers, compare prefixSHA, pipeline <=1MiB then acknowledged size, full publisherSHA before finalrename, <=256MiB total; no fits/install outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:06:10.575599+00:00 BEFORE submit capacity fixedgrid originalfourbench through immutable publishedsnapshot 0976cd0; threeM4replaypilots, each remainingpoint afterok ownM4; oneCPU8GB, fullparentpins/calibration, no newbench/defaultoverride, exact exclusive receipts: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:08:30.550947+00:00 BEFORE exact capacity3746..3760 lifecycle/progress and smallsummary/error only; aftersourcehealthpull no loginarraycompute, no auto restart: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:10:12.934869+00:00 BEFORE all33 Python SFTP files complete; recheckfull publisherSHA onserver then clear dependency ONLY neverstarted3728, link neverstartedRfetch3744 tosuccessfulPythoninstaller; no new fits/duplicateinstall: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:11:24.177628+00:00 BEFORE adopt only completed capacity3746..3760 metadata viaSFTP after exact receipt/status/source/controller+child fullartifactSHA; unfinishedskip, no localarrays/rescoring: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:12:15.414464+00:00 BEFORE watch exact resource3743..3745/install3726/3728/3730/3731 and original baselines3732..3742/BLADE3709 after recovery; small durable statuses/progress only: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:15:01.538541+00:00 BEFORE network-only diagnosis: one chainedGitHub timeout while localproxyGitHub200 and sameholder37268 task-owned stillunverifiedCIM due sandbox; no restart. OrdinaryClearAllForwardings; beforepull ONLY loopbacklisten and direct/chainedendtoendGitHub/PyPI checks, no jobs/results. OngoingSFTP40776 not presumedterminal.
+2026-12-08T04:16:01.5534588Z BEFORE local exact task-holder ownership check/termination if still present: network-only remote diagnostic confirms1080 absent/direct+chain refused; localGitHubproxy200. Match PID+creation+Guqq2-N before any stop. No unknown sessions touched; next helper must recheck listener and create at mostONE dedicated holder.
+
+- 2026-12-08T04:16:07.496230+00:00 BEFORE exact capacity3746..3760 lifecycle/progress and smallsummary/error only; aftersourcehealthpull no loginarraycompute, no auto restart: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:16:16.936548+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 35692, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796703375979, "closed": false, "stderr_path": "tmp\\external-holder-041615977944.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-08T04:17:54.196464+00:00 BEFORE watch exact resource3743..3745/install3726/3728/3730/3731 and original baselines3732..3742/BLADE3709 after recovery; small durable statuses/progress only: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:19:59.860969+00:00 BEFORE finite SFTP r recovery after exact range writer terminal; check same-cache failed/pending writers, compare prefixSHA, pipeline <=1MiB then acknowledged size, full publisherSHA before finalrename, <=256MiB total; no fits/install outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:21:17.617148+00:00 BEFORE adopt only completed capacity3746..3760 metadata viaSFTP after exact receipt/status/source/controller+child fullartifactSHA; unfinishedskip, no localarrays/rescoring: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:29:16.204621+00:00 BEFORE goal continuation fresh exact capacity3746..3760 and baseline3709/3732/resource status; reuse current healthyholder, latestpull; onlysmall producer JSON no arrays/refits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:32:41.939323+00:00 BEFORE finite SFTP r recovery after exact range writer terminal; check same-cache failed/pending writers, compare prefixSHA, pipeline <=1MiB then acknowledged size, full publisherSHA before finalrename, <=256MiB total; no fits/install outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:45:25.381203+00:00 BEFORE pin tiny original3688 input manifest/status viaSFTP and inspect installedMatplotlib version metadata only for pairedSlurm env; no arrays/fits/packagechanges: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:49:09.221934+00:00 BEFORE submit originalunit pairedSlurm source9f36bd0; readonlyparentpath/metadata check, create immutable runtime-layout metadata, inspectvenvmetadata without resolvingpython symlink; single1CPU8GB20minjob, no deconvolutionrefits/defaultchanges: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:50:25.209823+00:00 BEFORE finite SFTP r recovery after exact range writer terminal; check same-cache failed/pending writers, compare prefixSHA, pipeline <=1MiB then acknowledged size, full publisherSHA before finalrename, <=256MiB total; no fits/install outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:50:41.016526+00:00 BEFORE adopt only completed capacity3746..3760 metadata viaSFTP after exact receipt/status/source/controller+child fullartifactSHA; unfinishedskip, no localarrays/rescoring: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:51:31.185060+00:00 BEFORE observe exact paired3761 lifecycle, smallsummary/error, originalRNA-Sieve3732/BLADE3709 progress; sourcehealthpull beforetaskreads, no refits/restart: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:52:05.817144+00:00 BEFORE continue finite single-outstanding r SFTP after512KiB; prior sessions dropped before2MiB, shorten measured lifetime, reuse healthyholder/exactlatestpull/verifiedopaque partial: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:52:47.579031+00:00 BEFORE continue finite single-outstanding r SFTP after512KiB; prior sessions dropped before2MiB, shorten measured lifetime, reuse healthyholder/exactlatestpull/verifiedopaque partial: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:54:09.595696+00:00 BEFORE continue finite single-outstanding r SFTP after512KiB; prior sessions dropped before2MiB, shorten measured lifetime, reuse healthyholder/exactlatestpull/verifiedopaque partial: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:56:03.339021+00:00 BEFORE submit originalunit pairedSlurm source86fcfc0; readonlyparentpath/metadata check, create immutable runtime-layout metadata, inspectvenvmetadata without resolvingpython symlink; single1CPU8GB20minjob, no deconvolutionrefits/defaultchanges: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T04:58:41.613088+00:00 BEFORE observe exact paired3761 lifecycle, smallsummary/error, originalRNA-Sieve3732/BLADE3709 progress; sourcehealthpull beforetaskreads, no refits/restart: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:01:02.456157+00:00 BEFORE adopt successful paired3762 frozenprediction output: source/protocol/status/fullartifactSHA then opaqueSFTP allreports; no localscientificarrays/recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:11:44.897798+00:00 BEFORE CUDAresource is independent of failedRfetch3744: afterlatesthealthpull do exactpublisherHEAD only, then release ONLYneverstarted3745 ifpublisherpathhealthy; keepprivatevalidation3726andFMdependencies, no globaldriverchange: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:14:22.732560+00:00 BEFORE R oldHTTP3744+SFTP27314 confirmedterminal; newproxyhealthy, verify exactnextUbuntu publisherHEAD before ONEfrozenretry; repaironlypending3730 dependency; no sourcepatch/compile/loginfit: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:16:54.456468+00:00 BEFORE network-only diagnosis after sourceGateGitHubtimeout; lastrecorded taskholderPID35692 is not presumedhealthy/stopped. OrdinaryClearAllForwardings; beforepull ONLY loopbacklisten and direct/chainedGitHub/PyPI checks, no jobs/results. Do not restart healthyholder or assume resource3745 terminal from a failed observation.
+2026-12-08T05:18:59.6139484Z BEFORE exact knownholder cleanup: direct/chainedremoteGitHub/PyPI alltimeout, localproxyGitHub/PyPI both200. Match savedPID+creation+Guqq2-N; only thattaskprocess maystop. Next ordinaryconnection must verify1080 release beforeONEnewdedicatedholder; no unknownsshkill.
+
+- 2026-12-08T05:19:07.396067+00:00 BEFORE goal continuation fresh exact capacity3746..3760 and baseline3709/3732/resource status; reuse current healthyholder, latestpull; onlysmall producer JSON no arrays/refits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:21:22.658173+00:00 BEFORE network-only orphanforwardownershipinspection: exact knownlocal35692 stopped after3failedendtoendchecks/localproxy200; remote1080 stillLISTEN andsourcegatefails. Beforepull ONLY ss1080 ownerPID andcurrentUIDsshd startUTC, compare savedtaskholdercreationms; no results/jobs/kill yet. No unknownSSH sessions mayterminate.
+
+- 2026-12-08T05:24:58.921613+00:00 BEFORE network-only exact orphan release: local dedicated task holder35692 creation04:16:15.979UTC is verified closed; only old current-user sshd729214/ppid729167 started04:16:20UTC (4seconds after holder), other observed session is own diagnostic05:21:28UTC. Unhealthy1080 survived local close. Recheck exactuid/PID/PPID/start/listener then terminate only729214, verify1080absent; no other sessions/source/results/jobs before healthy pull.
+
+- 2026-12-08T05:25:29.729395+00:00 BEFORE network-only exact orphan release: local dedicated task holder35692 creation04:16:15.979UTC is verified closed; only old current-user sshd729214/ppid729167 started04:16:20UTC (4seconds after holder), other observed session is own diagnostic05:21:28UTC. Unhealthy1080 survived local close. Recheck exactuid/PID/PPID/start/listener then terminate only729214, verify1080absent; no other sessions/source/results/jobs before healthy pull.
+
+- 2026-12-08T05:25:53.810049+00:00 BEFORE goal continuation fresh exact capacity3746..3760 and baseline3709/3732/resource status; reuse current healthyholder, latestpull; onlysmall producer JSON no arrays/refits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:26:04.807583+00:00 KnownoldVlabholderterminal/portabsent+CIM0; ONEnewexplicit-child-keepaliveholder {"ProcessId": 17896, "transport": "external_explicit_child_keepalive_holder", "CommandLine": "ssh -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "creation_ms": 1796707562979, "closed": false, "stderr_path": "tmp\\external-holder-052602976177.stderr"}; nextHTTPS/pullrequired. Rootcause/cureunproved, no unknownsessionsstopped.
+
+- 2026-12-08T05:27:15.069324+00:00 BEFORE R oldHTTP3744+SFTP27314 confirmedterminal; newproxyhealthy, verify exactnextUbuntu publisherHEAD before ONEfrozenretry; repaironlypending3730 dependency; no sourcepatch/compile/loginfit: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:27:58.376706+00:00 BEFORE B7 program-evidence input layout: afterhealthy latestpull inspect original3661 submission/config metadata and raw gene headers, short privateenv packageavailability only; no scientificarrays/stats/logincompute: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:29:23.288784+00:00 BEFORE network-only diagnosis after sourceGateGitHubtimeout; lastrecorded taskholderPID17896 is not presumedhealthy/stopped. OrdinaryClearAllForwardings; beforepull ONLY loopbacklisten and direct/chainedGitHub/PyPI checks, no jobs/results. Do not restart healthyholder or assume resource3745 terminal from a failed observation.
+
+- 2026-12-08T05:41:23.169488+00:00 BEFORE network-only Vlab orphan audit: fresh CIM17896 absent; own saved stderr reports both target114 andvlab timeout; localGitHub/PyPI proxy200. This is upstreamSSHchainfailure, not publisher/model failure. Inspect only currentUIDsshdstarts/1080; no pre-pull result/job reads or unknownprocess termination.
+
+- 2026-12-08T05:42:45.402700+00:00 BEFORE network-only Vlab orphan audit: fresh CIM17896 absent; own saved stderr reports both target114 andvlab timeout; localGitHub/PyPI proxy200. This is upstreamSSHchainfailure, not publisher/model failure. Inspect only currentUIDsshdstarts/1080; no pre-pull result/job reads or unknownprocess termination.
+
+- 2026-12-08T05:44:00Z BEFORE dedicated foreground holder diagnostic: exact former17896 is absent; strict ordinary network-only audit shows1080absent and only current diagnosticsshd. LocalGitHub/PyPI200 and fresh Vlab ordinary authentication succeeds. Use ONE tool-owned foreground -N session (instead detached child) to test persistence, no ordinarycommands on holder; nextwork must endpointhealth+latestpull, no blind repeated replacement.
+
+- 2026-12-08T05:44:57.011165+00:00 BEFORE B7 program-evidence input layout: afterhealthy latestpull inspect original3661 submission/config metadata and raw gene headers, short privateenv packageavailability only; no scientificarrays/stats/logincompute: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:46:56.852297+00:00 BEFORE B7source9d89cfd latestpull then readonly .venv-gf versionprobe; SFTP2annotationfiles only toownedcache temporaryprefix/fullSHA/rename; frozenparentlayout metadata then ONE1CPU8GB30minSlurm, no sourcepatch/loginaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:49:03.926057+00:00 BEFORE observe originalB7Slurm3764 exactstatus/progress; also originalRNA3732/BLADE3709/R3763/CUDA3745 andpending dependencies, producerJSON only no statistics/refits or newjobs: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:51:50.324212+00:00 BEFORE adopt3764 exact exit0/source9d89/protocol/annotation and ALL parentartifactSHA; SFTP smallproducerreports+deterministic PDFsample temporary/fullSHA/rename. No local realarraystats, no parentmutation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:55:11.009180+00:00 BEFORE adopt3764 exact exit0/source9d89/protocol/annotation and ALL parentartifactSHA; SFTP smallproducerreports+deterministic PDFsample temporary/fullSHA/rename. No local realarraystats, no parentmutation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:57:22.344320+00:00 BEFORE submit ONEoriginal3764-layoutrepair/descriptivereport Slurm only, source87b20e8; successfulparent8c8fullSHAalreadyadopted; sameverifiedvenv/no statisticalrefit, separatederivedoutput; receiptpreventsduplicates: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T05:59:26.940015+00:00 BEFORE observe3765 successfulparentfixed replot, verifyALLartifactSHA thenSFTPproducerdescriptives+ALL68PDFs temporary/fullSHA/rename; no localbiologicalreaggregation. Also observeRNA3732terminalonly afterlatestpull: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T06:02:22.838619+00:00 BEFORE RNA-Sieve3732 nowdurableexit0 observed; verify pinnedb0source/input/protocol/fullALLartifactSHA and34originalfolds, SFTPonly5producerreports. No localrawpredictions/stats or sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T06:12:34.364797+00:00 BEFORE end-of-stage dedicatedproxy cleanup: own toolsession33250/PID41852 creation1796708608676; allSFTPadoptionscomplete, scientific3764/3765/RNA3732terminal; R3763/CUDA3745failedprefixespreserved andnoactiveinternetjob. Close onlythis dedicated-N holder, then ordinaryClearAllForwardings network-onlyss1080 releasecheck; no jobs/results/sourceoperations beforepull. UnknownSSHsessionsmustremain.
+
+- 2026-12-08T06:13:18.894285+00:00 BEFORE network-only closedholder check: CtrlC ended ownedtool33250; freshCIM proves exact41852/creation no longer alive. Onlyss1080 beforepull, no results/jobs/unknownPIDkill.
+
+- 2026-12-08T06:14:49.114938+00:00 AFTER stagecleanupPASS：toolsession33250/PID41852精确结束，CIM无原创建进程，普通ClearAllForwardings网络-only检查确认Guqq2回环1080已释放，未结束任何未知会话；本阶段无待运行联网下载被主动中断，失败R/CUDA前缀保留。
+
+- 2026-12-08T06:23:30.216559+00:00 BEFORE B2 network-only start: previousforeground41852/33250 explicitlyclosedand1080released; freshCIMcheck foranyGuqq2-N thenordinaryClearAllForwardingsss1080 onlybeforepull; do not restart/killanyunknownholder. No result/jobreads yet.
+
+- 2026-12-08T06:26:46.4371675+00:00 BEFORE B2 dedicated foreground -N: fresh remote1080absent andCIM0 verified incheck_mechanism_port_before_work; startONEtoolsession, no ordinarycommands onholder; allwork must endpointhealth+latestpull.
+
+- 2026-12-08T06:31:19.607499+00:00 BEFORE B2 latestsourcepull, freshBLADE3709/R3763/CUDA3745 andpendinginstaller states; exactRNA3732receipt/environment andresourceprefixmetadata only, no fits/statistics or resubmission: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T06:33:08.623918+00:00 BEFORE B2 latestsourcepull, freshBLADE3709/R3763/CUDA3745 andpendinginstaller states; exactRNA3732receipt/environment andresourceprefixmetadata only, no fits/statistics or resubmission: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T06:37:15.967498+00:00 BEFORE B2 foregroundtoolholder11596/1630 healthy aftersinglebannerrecovery;3763verifiedfailed, preservepartialspublisherHEADbeforeONE R resourcev6; repaironlypending3730, no logincompile/sourcepatch: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T06:43:05.394796+00:00 BEFORE B2 reuse one ordinary connection after intermittent newconnectionbannerEOF; keepseparatefore-N1630 unchanged. Beforefirsttaskhealth/latestpull, then allpayloadfiles locallyauthored; no logincompute or serversourcepatch: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T06:46:06.168974+00:00 BEFORE persistentordinary request resources_and_env file=tmp/fixed-rna-resource-and-env-body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T06:56:24.400111+00:00 BEFORE persistentordinary request submit_fixed_rna_pilot file=tmp/fixed-rna-submit-pilot-body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T06:59:20.823866+00:00 BEFORE persistentordinary request watch_fixed_rna_pilot file=tmp/fixed-rna-pilot-resource-watch-body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:09:33.520591+00:00 BEFORE persistentordinary request submit_fixed_rna_pilot_v2 file=tmp/fixed-rna-submit-pilot-v2-body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:11:50.500118+00:00 BEFORE persistentordinary request submit_paired_rnasieve file=tmp/submit_paired_rnasieve_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:12:59.714778+00:00 BEFORE persistentordinary request watch_fixed_rna_v2 file=tmp/watch_fixed_rna_v2_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:15:12.114593+00:00 BEFORE persistentordinary request native_chain_r_proof file=tmp/native_chain_r_proof_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:16:28.173091+00:00 BEFORE persistentordinary request watch_mechanism_and_native file=tmp/watch_mechanism_and_native_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:16:56.254013+00:00 BEFORE adopt successful paired3769 RNAextension+plots frozenprediction output; preserveold12bitidentity: source/protocol/status/fullartifactSHA then opaqueSFTP allreports; no localscientificarrays/recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T07:18:23.284867+00:00 BEFORE network-onlylocaldiagnostic: ordinaryRPChealth timedout1080 nativecurl; keepforeground11596 aliveuntilproof. Check exactPIDcreationandlocalhost7897publicHEAD, allowednetworkdiagnosticonly; no resultread/jobs untilhealthy+pull.
+
+- 2026-12-08T07:18:46.102322+00:00 Confirmedtwo independentnativeGithealthtimeouts+local7897Git200, sameexact11596creation1796711206516 owns1630. Authorizedreplaceprovenunhealthyownholderonly: precisePIDcreationguardthenstop; nextnetwork-onlyss1080free beforeONEforegroundholder; no unknownsshdkills.
+
+- 2026-12-08T07:19:19.708565+00:00 BEFORE B2 network-only start: ownforeground11596/1630 naturallyexitedduringguard, identityguardrefusedkill; nextCIM0andss1080free required; freshCIMcheck foranyGuqq2-N thenordinaryClearAllForwardingsss1080 onlybeforepull; do not restart/killanyunknownholder. No result/jobreads yet.
+
+- 2026-12-08T07:20:23.472242+00:00 BEFORE orphan-network-onlydiagnostic:11596/1630 actualterminal timeout, localCIM0 butremote1080stilllistening; inspectonlyss-listener/PIDandcurrentuserSSHstarttimes/connectivity, no kill/taskresults/jobs beforegate.
+
+- 2026-12-08T07:21:38.600787+00:00 BEFORE exactorphanrecovery: networkdiag lists unique currentuser-N sshd758625(ppid758559) startedremote14:26:55=06:26:55UTC, matchingown11596created06:26:46.516Zwithin9s; otherordinarysessions14:43/15:20mustremain. No local-Nleft. Recheckuid/ppid/args/procstart±30s beforeTERM758625only, thenss1080; no taskreads.
+
+- 2026-12-08T07:26:53.847227+00:00 NewONLYforeground80640 record {"closed": false, "creation_ms": 1796714759785, "ProcessId": 13172, "CommandLine": "\"C:\\WINDOWS\\System32\\OpenSSH\\ssh.exe\" -F tmp/guqq2-baseline-holder.conf -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 Guqq2", "exec_session": 80640, "transport": "tool_owned_foreground_dedicated_session"}; exactoldorphanreleaseproven first. Priorlocalrecordparsefailed(emptyfile) beforeplannedappend; correctednow, existingbeforeorphanrecoveryauthorizationretained. Nextendtoendhealth/latestpull beforetask; do not treatnewlistenerashealth.
+
+- 2026-12-08T07:26:59.736919+00:00 BEFORE persistentordinary request watch_after_proven_recovery file=tmp/watch_mechanism_and_native_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:27:52.915043+00:00 BEFORE persistentordinary request submit_capacity_evidence file=tmp/submit_capacity_evidence_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:28:01.151851+00:00 BEFORE adopt successful paired3769 RNAextension+plots frozenprediction output; preserveold12bitidentity: source/protocol/status/fullartifactSHA then opaqueSFTP allreports; no localscientificarrays/recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T07:29:13.329322+00:00 BEFORE persistentordinary request submit_fixed_rna_remaining file=tmp/submit_fixed_rna_remaining_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:30:08.337268+00:00 BEFORE finite SFTP r recovery after exact range writer terminal; check same-cache failed/pending writers, compare prefixSHA, one outstanding32KiB write, boundedoneconnection thenfullpublisherSHA, full publisherSHA before finalrename, <=256MiB total; no fits/install outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T07:30:50.963332+00:00 BEFORE persistentordinary request watch_full_mechanism_capacity file=tmp/watch_full_mechanism_capacity_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:31:59.101880+00:00 BEFORE adopt successful capacity3771 readonly grid output: source/protocol/status/fullartifactSHA then opaqueSFTP allreports; no localscientificarrays/recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T07:41:29.277134+00:00 BEFORE persistentordinary request final_biology_donor_observation file=tmp/final_biology_donor_observation.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T07:42:37.694967+00:00 Endworkcleanup BEFORE closure: all8B2offlineSlurm stillrunning(nointernetdependency), lastprogress64/21/18/26/23/24/20/27of100each; R/CUDAresourcedownloadwritersalreadyterminal, SFTPuploaderterminal. CloseownordinaryRPC21694, then toolownedforeground80640(13172creation1796714759785) gracefully viaCtrlC, verify1080release throughnetwork-onlyClearAllForwardingsdiagnostic. Nojobcancel orotherSSHtermination.
+
+- 2026-12-08T07:46:11.791343+00:00 BEFORE endstage network-only cleanupcheck: ownordinary21694closedandforeground13172/80640gracefullyCtrlCterminal, verifyCIM0andss1080releaseonly; freshCIMcheck foranyGuqq2-N thenordinaryClearAllForwardingsss1080 onlybeforepull; do not restart/killanyunknownholder. No result/jobreads yet.
+
+- 2026-12-08T07:46:53.719431+00:00 Correctiontostartuprecorddiagnosis: earlier parentheticalemptyfile wasunverifiedandincorrect; subsequentGetItemprovedoldholderrecord376bytesnonempty. ReadUTF8withBOMexplicitly(utf-8-sig); keepnew13172recordidentity. No evidenceofrecordtruncation/sourcechange.
+
+- 2026-12-08T07:47:14.458695+00:00 END cleanupPASS:ordinary21694closed, holder13172/80640gracefulCtrlCexit, network-only24971verifiedlocalGuqq2-N0 andremote1080absent;alltaskconnectionsclosed. OfflineB2eightdonors/BLADEstilllive,nojobcancel.
+
+- 2026-12-08T07:55:30.666726+00:00 BEFORE nextB5/B1 continuationnetwork: lastown13172/80640gracefulclosed+1080release; freshCIM0andss1080 checkbeforeONEnewholder, nojob/resultreadprepull; freshCIMcheck foranyGuqq2-N thenordinaryClearAllForwardingsss1080 onlybeforepull; do not restart/killanyunknownholder. No result/jobreads yet.
+
+- 2026-12-08T07:59:36.469306+00:00 BEFORE ONEforeground-N forB5/B1continuation:8314freshCIM0andremote1080absent verified; startdedicatedonly, thenordinaryClearAllForwardings Git200/latestpull beforedonor/resourceobserve. Keephealthyholderthroughwholeinterval; no sourcechangesremote.
+
+- 2026-12-08T08:01:36.573773+00:00 BEFORE B5/B1 continuation reuse one ordinaryClearAllForwardings; unique taskforeground49104/49044 held separately; Git200/latestpull beforeeachmanagement body. Observe sameexisting B2/BLADE, no logincompute/sourcepatch: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:05:04.052083+00:00 BEFORE persistentordinary request b5_fresh_donor_observation file=tmp/final_biology_donor_observation.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T08:10:39.831302+00:00 BEFORE bounded4MiB singleordinarySFTPproof:ownRPC61479closed; priorpreparedtmpfailedPythonindentationbeforeconnection, correcteduniqueanchoredbeforepromotion andASTcompiled. Previousuploadfailedwithconcurrentordinaryadoption; testconcurrencyhypothesisonly, nostabilityclaim. Sole49044holderhealthyreused; strictpublisherSHA/sourceprefix/4MiBbudget, no otherordinary connection untilterminal.
+
+- 2026-12-08T08:10:46.029108+00:00 BEFORE finite SFTP r recovery after exact range writer terminal; check same-cache failed/pending writers, compare prefixSHA, one outstanding32KiB write, boundedoneconnection thenfullpublisherSHA, full publisherSHA before finalrename, <=256MiB total; no fits/install outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:14:17.181838+00:00 BEFORE B5/B1 continuation reuse one ordinaryClearAllForwardings; unique taskforeground49104/49044 held separately; Git200/latestpull beforeeachmanagement body. Observe sameexisting B2/BLADE, no logincompute/sourcepatch: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:19:52.601268+00:00 BEFORE persistentordinary request b5_donor_mirror_observation file=tmp/b5_donor_and_mirror_watch.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T08:21:09.230896+00:00 BEFORE persistentordinary request b5_donor_mirror_observation_after_source_advance file=tmp/b5_donor_and_mirror_watch.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T08:22:52.056524+00:00 BEFORE persistentordinary request submit_independent_response_evidence file=tmp/submit_response_evidence_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T08:23:59.494622+00:00 BEFORE persistentordinary request submit_r_verified_mirror_range_proof file=tmp/submit_r_mirror_proof_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T08:25:40.164428+00:00 BEFORE persistentordinary request watch_response_and_mirror_exact file=tmp/watch_response_and_mirror_jobs_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T08:30:20.377500+00:00 BEFORE persistentordinary request resume_full_verified_mirror_R file=tmp/submit_full_r_mirror_body.txt; reuse sameClearAllForwardings connection, latesthealthpull beforetask; localpayloadfile only, no sourcepatch/loginheavycompute.
+
+- 2026-12-08T08:30:29.543408+00:00 BEFORE adopt successful independentmatchedresponse3779 output: source/protocol/status/fullartifactSHA then opaqueSFTP allreports; no localscientificarrays/recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:37:48.042609+00:00 BEFORE read-only exact fullR receipt and all8 B2/BLADE durable status after persistentRPC silent; no duplicate submission, no loginfits; freshGit200/pull: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:38:05.453754+00:00 BEFORE read-only exact fullR receipt and all8 B2/BLADE durable status after persistentRPC silent; no duplicate submission, no loginfits; freshGit200/pull: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:39:26.284153+00:00 BEFORE all8 original B2 donor jobs verifiedexit0; submitonce fullSHA pinned complete summary onlySlurm; read exactfailed3781 resourceerror, no blind retry; current0cdfpull: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:50:42.440687+00:00 BEFORE adopt exact complete8donor3782 fullartifactSHA/status/source and opaqueSFTP; read R3781 node evidence only; no local scientificstatistics: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:54:55.628843+00:00 BEFORE resume fullR uniquev2 after3781terminalprefetchhealthtimeout andlaterGit200; publishedoptional3attemptbudget, samepublisherSHA/prefixes, onlySlurm; repair3730pendingdependency; exactBLADEwatch: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T08:57:01.781302+00:00 BEFORE adopt8completeB2parent manifest/status/config/summary/inputaudit/failure files viaopaqueSFTP and exactSHA; readonlyR3783progress; no livefits oraggregationlogin/local: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T09:00:38.696396+00:00 BEFORE network-only diagnosticexemption:77553prepullGithealthCONNECTtimeout; no parentfile/Rjobreads permitteduntilnewhealth+pull. Inspectown49104/49044identity/localHTTP7897/publicHTTPS andremote1080/currentuserSSHstarttimes/endtoendonly; no unknownsessionkill/newholder yet.
+
+- 2026-12-08T09:01:40.648987+00:00 BEFORE gracefulownholderclose: networkonly22202 verifiedexact49104creation1796716782715+onlyoneN, localdirectHTTPS200andHTTP7897HTTPS200, remote1080presentbutfreshchainedCONNECTtimeout after77553samefailure. Currentholderunhealthyconfirmed, notchangingahealthyholder. Closeonlytoolowned49044viaCtrlC, thenfreshCIM0/remote1080releasebeforeONEreplacement. Nojobread/cancel/sourcepatch.
+
+- 2026-12-08T09:03:37.958501+00:00 BEFORE networkonlyoldholderreleaseverify: exact49104/49044CtrlCterminal; freshCIM0andss1080/currentuserSSHonly. No newholder/result/jobreads until portreleased+newhealth/pull.
+
+- 2026-12-08T09:04:55.935304+00:00 BEFORE ONEnewforegrounddedicatedproxy:93019networkonly verifiedold49104gone(CIM0)and1080released; localdirect+7897HTTPS200. Startonlytask-N, retainforRwork; ordinaryhealth/latestpull beforeadoptionorjobread. No unknownPIDterminated.
+
+- 2026-12-08T09:05:46.964312+00:00 BEFORE adopt8completeB2parent manifest/status/config/summary/inputaudit/failure files viaopaqueSFTP and exactSHA; readonlyR3783progress; no livefits oraggregationlogin/local: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T09:08:28.229838+00:00 BEFORE fresh24360dedicatedproxy afteroldconfirmedunhealthy+released; verifyR3783durable/progress, resumeonlyterminalnetworkfailureoncev3 withsamepublisherpins, nootherresourcewriter; exactBLADEstatus: ordinaryClearAllForwardings/explicitVlabkeepalive45sbanner; currentproxyendtoendhealth+lockedlatestpull beforetaskoperations. Ifknownfailedholder1080absent, onlynetworkss+freshCIM0 precedeONEnewtaskprivate-Nholder. No unknownprocesskill/sourcepatch/logincompute.
+
+- 2026-12-08T09:15:40.304967+00:00 BEFORE localnetworkdiagnosis: fresh24360/25734alreadyterminalTimeoutserver+Vlab. StopblindNreconnect, compareVlabdirectTCPandHTTP7897CONNECTSSHbannerandlocaldirectvsHTTPGOexact1KiB. No Guqq2results/jobs/sourceoperation, no forward/unknownkill.
+
+- 2026-12-08T09:25:49.628290+00:00 BEFORE network-onlycleanup afterfresh24360/25734nativeTimeoutserverandVlab; directVlabSSHbannerhealthy+bothGO1KiBexactroutesverified,butno cureclaimed. VerifyCIM0/ss1080andcurrentuserSSHtimesonly. Ifportreleasedrecordclosed; ifnot,no unknownkill/newholder orjob/resultsbeforepull.
+
+- 2026-12-08T09:26:28.739407+00:00 BEFORE ONEdedicatedholder fornewnativeSFTPboundedproofstage:latest24360terminal+freshCIM0and1080releaseverified5529c9; localVlabdirectSSHbanner2.28s+GOdirectexactrangescompleted32MB, HTTP7897pathtruncated. NewstagewillfreshGit200/pull,currentRwriterstatus,thenboundednativeOpenSSH SFTPprobe (notrepeatParamikolargewriter); exactSHA/tempadoption, no scientificlogincompute. Do notrestartiffreshpathunhealthyagain.
+
+- 2026-12-08T09:28:09.665911+00:00 BEFORE nativeSFTPproofordinarygate:only91028dedicatednewN; directSOCKS1080GitHubcheck first (currentlocaldirectHTTPSworks), explicitSOCKSgitpull latest before exactR3784/BLADEread andcreateownedincomingdir. No scientificcompute/sourcepatch. Nativefileprobe independentofRwriter, <=4MiB+90s, fullSHA/tempbeforeadopt.
+
+- 2026-12-08T09:29:26.551149+00:00 BEFORE nativeOpenSSH SFTPisolated3,459,460Bproof:72076directSOCKSGit200+latestpull eef3c18,3784terminalexit1noresourcewriter. reputonlyownhashnamedincomingtemporary;90sbound, mandatoryfullSHAadoptionseparate. No sourceedit/scientificcompute.
+
+- 2026-12-08T09:31:14.404907+00:00 BEFORE nativeOpenSSH SFTPisolated3,459,460Bproof:72076directSOCKSGit200+latestpull eef3c18,3784terminalexit1noresourcewriter. reputonlyownhashnamedincomingtemporary;90sbound, mandatoryfullSHAadoptionseparate. No sourceedit/scientificcompute.
+
+- 2026-12-08T09:33:40.111958+00:00 BEFORE localproofprocessinspection:72407nativeSFTP90sdeadlinepassedwithoutattemptrecord, likelychildpipekeepscommunicateopenafterownedparentterminate. Inspectonlyrun_native_sftp_proof.py/sftpandmatchingSSHprocesspid/ppid/start/args; no broadtermination, protectdedicated41784. No newserverconnection/resultreads.
+
+- 2026-12-08T09:34:13.610512+00:00 BEFORE exactownednativeSFTPcleanup:2838e3CIM provedPython43388run_native_sftp_proof, nowdeadownSFTP48796childSSH45960creation1796722274443ppid48796exact-sGuqq2sftp, childVlab19984creation1796722274472ppid45960. Endonly19984then45960ifstillmatching, preserve41784/16652dedicatedN. ParentPopenkillleftchildoutputpipeopen; keepfailedattempt/prefix.
+
+- 2026-12-08T09:35:30.097195+00:00 BEFORE verify boundednativeSFTP48796terminal/childcleanup andownedincomingprefix/fullSHAonly; no new transfer retry orjobsubmission: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T09:39:19.890431+00:00 BEFORE submitONEdirectSOCKS64KiBcompute proof afternativeSFTPprefix720896Bnotfullandchain3784terminal; exactfrozenmirrorinventory/publisherSHA, no duplicatewriter orfullresumebeforeproof: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T09:46:06.120651+00:00 BEFORE verifyactual3788directSOCKS64KiBproof; ifcomplete submitGOrawacquire+prepareonlySlurm thenserializefullRbehindGO withsamepublisherpins; repairpending3730only; no login/scientificcompute: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T09:48:58.847158+00:00 BEFORE networkonlyroute diagnostic:41784/91028terminalremoteVlabclosed(notmanualrefresh), GO3789/R3790submittedbutnoresultobservationyet. CompareboundedTCPSSHbanner tosameauthorizedGuqq2114.214.215.42:22direct andVlab22 (routingonly,noauth/newforward/tasks). Userhost/key/accessunchanged, noglobalSSHconfigedit.
+
+- 2026-12-08T09:50:58.639453+00:00 BEFORE endstage networkonlycleanup: own41784/91028terminalremoteVlabclosed09:47; nativeproof48796andpreciseSSH45960/19984closed, allordinaryclientsfinallyclosed. VerifyCIM0andremote1080release/currentuserSSHonly, no results/jobs/pullbypass/newforward. SubmittedGO3789/R3790statusesnotyetadopted; no automaticresubmit.
+
+- 2026-12-08T09:55:25.944957+00:00 BEFORE endstage networkonlycleanup: own41784/91028terminalremoteVlabclosed09:47; nativeproof48796andpreciseSSH45960/19984closed, allordinaryclientsfinallyclosed. VerifyCIM0andremote1080release/currentuserSSHonly, no results/jobs/pullbypass/newforward. SubmittedGO3789/R3790statusesnotyetadopted; no automaticresubmit.
+
+- 2026-12-08T09:58:48.526618+00:00 BEFORE ONEnewdedicatedNworkinterval:cleanup_terminal_holder26412/currentagain verifiedCIM0andremote1080absent, last41784alreadyremoteclosed. Newintervalforobserveexact3789/3790/BLADE afterdirectSOCKSGit200/latestpull; no repeatedjobsubmissionorofflinefitbypass. Holdthroughnetworkresourcework, cleanafterend.
+
+- 2026-12-08T09:59:57.218774+00:00 BEFORE observeexistingGO3789/R3790/installer3730/authors3731/BLADE3709 afterpreviousproxyterminal; exactstatus/progress only, no repeatedsubmit orlogincompute: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:03:46.006856+00:00 BEFORE 3789/3790durablefailuresprovedoldproxygone; new22644health/pullverified. ResumeonlyR uniquev2 pinned6f83fe4,64KiBranges90s withalloriginalpublisherSHA; fullGOwillusesmalleroptionalchunkslater. Preserveallfailure/prefix, repaironlypending3730: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:18:40.841220+00:00 BEFORE readonlyexactR3791/BLADE3709/3730/3731progress whileindependentB4code/tests; no reruns/sourcepatch/scientificlogincompute: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:31:13.191466+00:00 BEFORE submit two original-all-ones donor bootstrap replay Slurm gates after published ca69f0b; no pilot before exact replay: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:31:43.205393+00:00 BEFORE network-only diagnostic: replay submission stopped at GitHub SOCKS health timeout before pull/body; inspect exact22644 holder, loopback1080/current-user SSH start metadata and endpoint HEAD only; no results/job operations before latest pull.
+
+- 2026-12-08T10:32:45.930386+00:00 BEFORE stale1080 identity diagnostic: local22644 absent, recorded start 2026-12-08T09:58:53.589000+00:00 and session86581 terminal timeout; read only current-user sshd PID/start/parent and listener, no kill until exact correlation.
+
+- 2026-12-08T10:33:15.761472+00:00 BEFORE precise stale-holder cleanup: local PID22644 confirmed absent; session86581 terminal; sole current-user non-diagnostic sshd910894 parent910829 started17:59:02 CST, matching dedicated holder09:58:53.589 UTC plus handshake; end only910894 after exact user/start/command check and inspect1080 release.
+
+- 2026-12-08T10:33:48.918444+00:00 BEFORE corrected literal Paramiko network-only cleanup: prior Windows SSH quoting rejected Python before execution; verify exact910894 user/parent/start/args then TERM only that already-ended local22644 holder counterpart. Listener check only, no task operations.
+
+- 2026-12-08T10:34:14.891129+00:00 BEFORE one fresh dedicated reverse SOCKS holder after verified local22644 exit and exactremote910894 TERM;1080 listener verified released. Ordinary clients will verify end-to-end GitHub and latest pull before replay submission and R/BLADE state checks.
+
+- 2026-12-08T10:34:41.510829+00:00 BEFORE submit two original-all-ones donor bootstrap replay Slurm gates after published ca69f0b; no pilot before exact replay: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:35:29.196290+00:00 BEFORE readonly exact3792/3793 all-ones replay and3791/3730/3731/3709 durable state after verified proxy recovery; no duplicate submissions: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:36:46.248195+00:00 BEFORE submit exact200 global original-donor bootstrap draws percohort in four50-draw Slurm chunks only after actual3792/3793 complete exactallones; immutableca69source: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:37:20.583348+00:00 BEFORE 3791durablefailureand71completefiles; old22644verifiedgone/910894cleaned; new13032Git200/latestpull; ResumeonlyR uniquev3 pinned6f83fe4,64KiBranges90s withalloriginalpublisherSHA; fullGOwillusesmalleroptionalchunkslater. Preserveallfailure/prefix, repaironlypending3730: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:42:26.359353+00:00 BEFORE network-only diagnosis after dedicated17910 explicitly timedout bothGuqq2/Vlab; local13032 identity/start 1796726054901 willbechecked, then current-user SSH/listener and publicHEAD only. No blindrestart, no task reads/pull bypass.
+
+- 2026-12-08T10:43:10.672209+00:00 BEFORE corrected literal Paramiko network-only cleanup: network-only diagnostic matched sole old holder start18:34:21CST to local10:34:14.901UTC plushandshake; verify exact917653 user/parent/start/args then TERM only that already-ended local13032 holder counterpart. Listener check only, no task operations.
+
+- 2026-12-08T10:44:46.892089+00:00 BEFORE dedicated network interval for completed-pilot collection/B3submission:13032session17910 terminalGuqq2+Vlab; localPIDabsent; exactremote917653start18:34:21/parent917585 verifiedandTERM;1080released; localGitHubHEAD200. Startoneholder thenend-to-end+latest5b588b6pull beforetask. No blind loop.
+
+- 2026-12-08T10:45:47.531259+00:00 BEFORE latest5b588b6 before B3four original-panel Slurm diagnostics and exactcomplete B4pilot collection; inspect exactR3802/BLADE state, no successful-subset scoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:46:55.403045+00:00 BEFORE latest5b588b6 before exactcomplete B4pilot collection and read-only existing task Rpackage metadata; no new reference jobs; inspect exactR3802/BLADE state, no successful-subset scoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:49:06.159322+00:00 BEFORE adopt exact3807/3808 complete200 refitting pilots with fullsource/status/artifactSHA and opaqueSFTP; no local scores or successful-subset quantiles: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:52:43.777231+00:00 BEFORE verify four B3 original reference diagnostics3803..3806 exactstatus/fullartifactSHA and SFTP selected complete scalarcurves/audits/plots; no local scientific scoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:54:52.386118+00:00 BEFORE 3802durablefailure,71ready; inspectedlessonsrepeatedVlabtimeout; localexact16KiB206fast. One512KiBSlurm16KiBrangeproof onexistinghealthy74589, no installersreleasedonpartialstore pinned6f83fe4,64KiBranges90s withalloriginalpublisherSHA; fullGOwillusesmalleroptionalchunkslater. Preserveallfailure/prefix, repaironlypending3730: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:55:59.572010+00:00 BEFORE readonly exact3803..3806 robustness/3809finite16kresourceproof/3709BLADE after latestc67report pull; no reruns or partial adoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:57:30.319752+00:00 BEFORE verify four B3 original reference diagnostics3803..3806 exactstatus/fullartifactSHA and SFTP selected complete scalarcurves/audits/plots; no local scientific scoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T10:58:35.554341+00:00 BEFORE network-only diagnosis after B3SFTP gate GitHubtimeout: current74589 holder not presumeddead; inspect exactlocalPID/start and loopback/current-userSSHmetadata plus end-to-endHEAD only. No result reads or job actions before fresh health+latestpull.
+
+- 2026-12-08T11:00:07.953045+00:00 BEFORE confirmed-unhealthy-holder shutdown: two ordinaryconnectionSOCKSGitHubconnecttimeouts, listeneralonehealthyfalse, dedicated74589stilllocal35296matchingexactcommand/start1796726686903. Readcurrent-userSSHstart metadata then stoponlymatchedlocal35296; network-onlydiagnosis untilportreleased/end-to-endlatestpull. No taskreadbypass.
+
+- 2026-12-08T11:00:59.562294+00:00 BEFORE corrected literal Paramiko network-only cleanup: twoHTTPhealthfails and holderterminal; localCIMalreadyabsent atprecisestop; matchedsole oldsshd18:44:56CST to10:44:46.903UTC plushandshake; verify exact941196 user/parent/start/args then TERM only that already-ended local35296 holder counterpart. Listener check only, no task operations.
+
+- 2026-12-08T11:01:43.353772+00:00 BEFORE one shortSFTPadoptionnetworkinterval:74589terminal/local35296absent/exactremote941196matchedandTERM/1080released. StartoneN onlyforfreshGitHubhealth+latestc67pull, adopt completed3803..3806; do notresubmitcompletedsciencejobs. Closeholderandverifyportatintervalend.
+
+- 2026-12-08T11:02:09.331985+00:00 BEFORE verify four B3 original reference diagnostics3803..3806 exactstatus/fullartifactSHA and SFTP selected complete scalarcurves/audits/plots; no local scientific scoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:06:09.917416+00:00 BEFORE queue distinct complete34fold BayesPrism fullRNA readout after existing3731authorenv, preservelegacy3735; inspect exact3809finiteproof and currenttask SSHidentity for intervalcleanup: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:09:55.004184+00:00 BEFORE submit one read-only padded replot from exactfourfullSHAadopted originalB3producers; no refits/scorechanges, preserveoldfigures: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:12:36.515543+00:00 BEFORE submit one read-only padded replot from exactfourfullSHAadopted originalB3producers; no refits/scorechanges, preserveoldfigures: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:18:02.505554+00:00 BEFORE final latest2b88f96 pull and network-interval closure: no live resourcewriter after3809terminal; end only exactdedicated35432 counterpart954443/954394/start19:01:49, leaveordinary/userSSH andSlurmjobs untouched; verify1080release: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:18:24.424254+00:00 Networkintervalended: latest2b88f96pulled; stoppedonlymatched954443user/start/parent counterpartto35432;1080listenerreleased; allordinaryclienthandlesclosed. NoSlurmcancel/userSSHkill.
+
+- 2026-12-08T11:20:52.708913+00:00 BEFORE TCP-only diagnostic to authorizedGuqq2 114.214.215.42:22: check whether existingVlabroute is actuallyrequired;5sectimeout/no SSHauthentication/no taskoperations. If directunreachable retainoriginalroute; do not modifyuserSSHconfig.
+
+- 2026-12-08T11:35:45.340481+00:00 BEFORE new single dedicatednetworkholder forsource81cbb4f/latestpull, exact3709/3730/3731/3810statuses, Linux9syntheticchecksSlurm and opaque16.5MBderivedassetSFTP. Previous35432/954443closed/1080releasedverifiedlastturn; localdedicatedholdercount0now. No taskoperationbeforeordinaryGitHub200/latestpull; networkpathfailuredoesnotrestartjobs.
+
+- 2026-12-08T11:38:32.991430+00:00 BEFORE exactbaseline3709/3810statuses+Linux9syntheticchecksSlurm then finiteopaqueassetSFTP, controlled256KiBpipelining/actualack prefix andfullSHA; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:40:07.666855+00:00 BEFORE readonlyexact3813Linux9assetchecks and currentderivedassetprefix sizes; no restartedtransfer/baseline, Linuxpassrequired beforeGPUproof: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:41:40.526134+00:00 BEFORE continue finiteexistingderivedassetSFTPafter1MiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:42:40.551746+00:00 BEFORE correct only tinyLinux unitlauncher after3813observedKeyErrorbeforetests; newv2receipt/uniquePINtoken, samepublished81csource/testsuite, preserveactiveSFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:44:44.134276+00:00 BEFORE readonlyexact3814Linux9assetchecks and currentderivedassetprefix sizes; no restartedtransfer/baseline, Linuxpassrequired beforeGPUproof: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:46:02.001749+00:00 PriorSFTPworker1210authoritativelyexit1 atSTATtimeout aftertargetclose, notobservationtimeout.3smallfilesfullSHA adopted;libcuda lastlocalACK262144B. RetainunknownlastchunkandverifyexactremoteprefixSHA beforeappend; uniquecontinuationuses64KiBchunks/256KiBconnectionrenewal ratherthanfailed256KiBblock/1MiBrenewal. ExistingN39919mustpassendtoend/latestpull, no newholder/autorestart. Linuxv2receipt3814preserved; no resubmitfromupload.
+
+- 2026-12-08T11:46:02.235551+00:00 BEFORE exactbaseline3709/3810statuses+Linux9syntheticchecksSlurm then finiteopaqueassetSFTP, controlled64KiBpipelining/actualack prefix andfullSHA; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:47:51.686363+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:48:53.849024+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:50:04.794494+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T11:51:49.889717+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:02:57.971522+00:00 BEFORE exactbaseline3709/3810statuses+Linux9syntheticchecksSlurm then finiteopaqueassetSFTP, controlled64KiBpipelining/actualack prefix andfullSHA; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:04:29.254721+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:05:28.088607+00:00 BEFORE readonlyexactoriginalM4learned/randomanchors3815..3817 anddependent75task3818array; nopartialscoreadoption/no repeatedsubmissions, SFTP73804continues: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:06:03.493284+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:07:14.162535+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:08:18.310583+00:00 BEFORE readonly exactofficialCUDAwholepackage currentfinal/partial byte sizes tocompare remainingroutecost with derivedassets; no conflictingwriter, source/sample untouched; originalR/BLADE/array onlymetadata: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:08:27.055294+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:09:26.000061+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:10:33.334086+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:11:28.605552+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:12:43.007154+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:13:40.158400+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:14:50.237520+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:16:23.412546+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:17:48.615126+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:19:03.215316+00:00 BEFORE continue finiteexistingderivedassetSFTPafter256KiBacknowledged; preserveprefix/source andreusehealthyholder, no restartedresources/sciencejobs; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:24:23.228878+00:00 BEFORE submit optional expanded paired profile on 11 frozen producers; all28 comparisons/23complete/5EPICfailures, retain original16 exactly; then observe same3815..3818 jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:27:59.402417+00:00 BEFORE actual3860terminal/fullSHA adoption and exactold16effectreplay; finite KEGG209631B+manifest SFTP, then optional20case jointBH Slurm on unchanged evidence code: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:37:07.297034+00:00 BEFORE finite remaining compresseddriver SFTP proof:256KiB pipelinedhandle,1MiBconnection cap, fullactualprefixSHA; previous3MiBprogress retained, no jobresubmission; derivedassetsexact81csourceandparentSHA, no globaldriver/sourceedits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:39:09.941634+00:00 BEFORE observe exact3818original75controllers and3866KEGG; only iffullycomplete constructpinnedmetadata layouts/submitreadonlySlurm collectors; no partialscientificadoption/nofitresubmission, preserveactiveassetwriter: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:43:24.239274+00:00 BEFORE new finite nativeOpenSSH SFTP1MiBproof afterParamiko256KiBSTATtimeout; useexistingpartial, exactfullprefixSHA, explicitbothhopkeepalive; no finaladoption/driverinstall/jobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:43:47.193242+00:00 BEFORE nativeOpenSSH ordinarySFTP (forwardingdisabled/bothhopkeepalives), original93c5latestpull200 justcompleted. Exactserverprefix 5439488SHA matchedbefore bounded1MiBreput; budget60s, logsretained, terminateonlyfreshownedPopenchildrenifdeadline.
+
+- 2026-12-08T12:45:07.223911+00:00 BEFORE adopt exact3866/3870 jointReactomeKEGG successful parents/fullartifactSHA andunchangedoriginalresponse tables; SFTPonlysummary/coverage/recurrence/20newenrichmentPDF, reuseold48unchangedheatmaps; no localstatistics: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:46:23.081883+00:00 NativeOpenSSH finiteproof: actual prefix5439488->6160384 (+720896B wholeprefixSHA), own60sdeadline interrupted transfer, not evidence ofdeadSSH. Preciseowneddescendant7768terminated, holder40852untouched. New boundedwindow policy: <=20 x512KiB/90s windows, eachfreshordinary200/latestpull+actualwholeprefixSHA; continueonlyafterverifiedpositivebyteprogress, stoponzero progress/healthfail, full16MB SHA+manifestlast beforeGPUproof. No scientific jobs retried.
+
+- 2026-12-08T12:46:34.234253+00:00 BEFORE new finite nativeOpenSSH SFTP1MiBproof afterParamiko256KiBSTATtimeout; useexistingpartial, exactfullprefixSHA, explicitbothhopkeepalive; no finaladoption/driverinstall/jobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:46:57.801647+00:00 BEFORE nativeOpenSSH ordinarySFTP (forwardingdisabled/bothhopkeepalives), original93c5latestpull200 justcompleted. Exactserverprefix 6160384SHA matchedbefore bounded1MiBreput; budget60s, logsretained, terminateonlyfreshownedPopenchildrenifdeadline.
+
+- 2026-12-08T12:48:30.627580+00:00 BEFORE new finite nativeOpenSSH SFTP1MiBproof afterParamiko256KiBSTATtimeout; useexistingpartial, exactfullprefixSHA, explicitbothhopkeepalive; no finaladoption/driverinstall/jobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:49:05.462227+00:00 BEFORE nativeOpenSSH ordinarySFTP (forwardingdisabled/bothhopkeepalives), original93c5latestpull200 justcompleted. Exactserverprefix 6553600SHA matchedbefore bounded1MiBreput; budget60s, logsretained, terminateonlyfreshownedPopenchildrenifdeadline.
+
+- 2026-12-08T12:50:17.077581+00:00 BEFORE new finite nativeOpenSSH SFTP1MiBproof afterParamiko256KiBSTATtimeout; useexistingpartial, exactfullprefixSHA, explicitbothhopkeepalive; no finaladoption/driverinstall/jobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:50:43.960094+00:00 BEFORE nativeOpenSSH ordinarySFTP (forwardingdisabled/bothhopkeepalives), original93c5latestpull200 justcompleted. Exactserverprefix 6619136SHA matchedbefore bounded1MiBreput; budget60s, logsretained, terminateonlyfreshownedPopenchildrenifdeadline.
+
+- 2026-12-08T12:52:08.161527+00:00 BEFORE new finite nativeOpenSSH SFTP1MiBproof afterParamiko256KiBSTATtimeout; useexistingpartial, exactfullprefixSHA, explicitbothhopkeepalive; no finaladoption/driverinstall/jobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:52:29.665110+00:00 BEFORE nativeOpenSSH ordinarySFTP (forwardingdisabled/bothhopkeepalives), original93c5latestpull200 justcompleted. Exactserverprefix 6684672SHA matchedbefore bounded1MiBreput; budget60s, logsretained, terminateonlyfreshownedPopenchildrenifdeadline.
+
+- 2026-12-08T12:52:46.353445+00:00 BEFORE stoponlyownnativewindowworker5248creation1796733994.0473711 (sourcegatescurrent93c) to publishpassedlayoutfixwithoutsourcegate race. Preservelatestverified6619136Bprefix andanylateractualbytes. Do notstophealthy-Nholder40852; no scientificSlurmjobstopped. ResumeonlyafterfreshactualprefixSHA andnewsourcepull.
+
+- 2026-12-08T12:54:03.189353+00:00 BEFORE observe exact3818original75controllers and3866KEGG; only iffullycomplete constructpinnedmetadata layouts/submitreadonlySlurm collectors; no partialscientificadoption/nofitresubmission, preserveactiveassetwriter: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:55:29.363716+00:00 BEFORE adopt exact3866/3892 jointReactomeKEGG successful parents/fullartifactSHA andunchangedoriginalresponse tables; SFTPonlysummary/coverage/recurrence/20newenrichmentPDF, reuseold48unchangedheatmaps; no localstatistics: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T12:58:50.778087+00:00 BEFORE observe exact3818original75controllers and3866KEGG; only iffullycomplete constructpinnedmetadata layouts/submitreadonlySlurm collectors; no partialscientificadoption/nofitresubmission, preserveactiveassetwriter: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T13:01:09.077665+00:00 BEFORE adopt exact3897 complete75producer/100setting randomseed summary withall78uniform34finferenceparents verified; fullstatus/source/artifactSHA then SFTP allplots/records; no partialranges/localstatistics: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T13:13:57.249581+00:00 BEFORE finalpublished780researchsync/status3892+3897/BLADE3709/Rdeps andactualremainingopaqueCUDAprefix; identifyown1080holderbeforeclosingexactlocal40852 andconfirmreleased; no sourceedits/fits/newjobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T13:16:40.027382+00:00 BEFORE networkcleanup identityfollowup only: ssuserlistenerPIDhidden, firstsafecheckrefusedbeforeanykill. InspectcurrentuserSSHstarts matchingown40852epoch, closepreciselocalNthenonlymatchedorphanifneeded, confirm1080released. No experiments/jobs/sourcechanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T13:17:03.823659+00:00 BEFORE preciseNclose: ssdoesnotexposePID; onlyonecurrent-userSSHsessionstartswithin45sof40852/1796729745351, verifiedPID/startticks/uid/args record locally. Closeknownlocaldedicated-Nfirst; rootlistenercleanupviaonlythisunchangedtasksshdifstilllisteningafterdisconnect. NoothersSH/jobs touched.
+
+- 2026-12-08T13:18:26.269072+00:00 Intervalfinalized:published780serverlatestpullverified; scientific3892/3897exit0; exactCUDApartial6750208BSHA2edaad35..verified againstlocalprefix; own-N40852closed and1080releasednaturally (no remotePIDterminated), normalclientclosed. Researchcode/reportspublic, allagentslogsremainlocal. Thisturnsubstantiveprogress, no blockedturnauditincrement; goalnotcomplete, nextremainingB1/B6/GO/perturbations/formalCI.
+
+- 2026-12-08T13:19:51.297585+00:00 BEFORE network-onlyordinaryClearAllForwardingsprecheck of1080 afterlast40852closed. Allowedpre-pull exemption: onlyssloopbacklisten/current-userSSH/healthdiagnostics, noresults/jobs. Ifreleased,startone dedicated-Nsessionwithbothhopkeepalive thennormalGitHub200/latestpullgates.
+
+- 2026-12-08T13:23:54.606107+00:00 BEFORE startONEdedicated-Nholder after38613network-onlycheck confirmed1080released; last40852closed. Reuseexplicitbothhopkeepaliveconfig, noordinarycommandsinholder. Nextnormalworkrequires200/latestpull.
+
+- 2026-12-08T13:27:14.894617+00:00 BEFORE newturn actualBLADE3709/resource/cuda statuses then ONEboundedallocatedGPUexistingdriverinventory to checkfullcanonicalrawSHA beforefurtherlargeSFTP; no codeedits/biologicalfits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T13:30:24.930756+00:00 BEFORE observe sameallocateddriverinventory3898 terminalandboundedcanonicalSHA matches, no duplicatejob; nativeassets optionalrouteaudit, no scientificscoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T13:52:30.557630+00:00 BEFORE submit actualoriginal20case sourceonlybiologicalFMinfrastructureprep after24checks/published5bc; readonlyexisting11.5MBofficialDebprefixfullSHA anddpkgdecoderavailability to testnew zero-upload recoveryhypothesis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:03:50.865349+00:00 BEFORE observe same3899 original20case biological FM preparation durable status and input audit; same3709 BLADE progress only, no new jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:05:44.228408+00:00 BEFORE submit pinnedLinuxprefix+asset21tests with0skipsrequired, then onlyafterok actualcanonicaldriverreconstruction fromexisting11.5MBprefix, no newupload/biologycompute outsideSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:06:47.362367+00:00 BEFORE observe same3900 Linux21checks and3901 completecanonicalprefixreconstruction; readexactdurableexit/audit only, no repeatjobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:08:06.851164+00:00 BEFORE afteractual3900all21LinuxPASSand3901exactfullraw/gzipSHA: SFTPsmalloriginalassetmanifest temporary+wholeSHA+rename, recheck4completepayloads, submitoneallocatedGPUproof only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:09:36.872290+00:00 BEFORE observe exact3902 GPUproof and pin completed3899 biologicalinputmanifest/status fullSHA forimmutable nativebaselineprotocol; no model fit locally: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:18:44.276231+00:00 BEFORE submit original4nativefamilies strongfrozenkernel biologicalfull20case controls serialoneGPU, usingactualvalidated3902private580runtime andpublishedtestedoptionaladapter; no newbench orweakerreadout: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:19:53.005064+00:00 BEFORE observe exactoriginal4strongnative frozen biologicaljobs3903-3906 durableexit/progress/nativegates andcompletedmanifestSHAs; no subsetadoption orduplicatejobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:22:56.287074+00:00 BEFORE observe exactoriginal4strongnative frozen biologicaljobs3903-3906 durableexit/progress/nativegates andcompletedmanifestSHAs; no subsetadoption orduplicatejobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:35:33.598866+00:00 BEFORE submit two whole20-case originalState100/600 reruns with explicitoptionalmeasured-panel-v1 after19checks/publishedsource; defaults3905/3906failedretained, no successfulsubsetadoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:36:26.294445+00:00 BEFORE observe exactoptionalStatepanelreruns fromdurablereceipts, collectwholefourmodelproducerpins onlyafter20casecomplete; checksameBLADE3709; no repeatfits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:37:36.1939755+00:00 BEFORE network-only pre-pull recovery diagnostic: holder89680 exited1 ConnectionReset, exact6724absent andalltaskholdersabsent; workhealthcurl7/1080refused. Only remote ss loopback1080release check; no results/jobs before healthy proxy andlatestpull.
+
+- 2026-12-08T14:38:41.4734866+00:00 BEFORE sole dedicated reverseSOCKS holder recovery: exact6724absent/89680exit1 andnetwork-only1080releaseconfirmed. Startone baselineholder same loopback1080 with explicitVlabkeepalive. Purpose completeStatepanel390x reruns/readonly4modelscoring; ordinaryworkClearAllForwardings, health200+latestpull beforetask; no restarthealthyholder.
+
+- 2026-12-08T14:39:25.342897+00:00 BEFORE submit two whole20-case originalState100/600 reruns with explicitoptionalmeasured-panel-v1 after19checks/publishedsource; defaults3905/3906failedretained, no successfulsubsetadoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:40:14.739429+00:00 BEFORE observe exactoptionalStatepanelreruns fromdurablereceipts, collectwholefourmodelproducerpins onlyafter20casecomplete; checksameBLADE3709; no repeatfits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:42:06.835667+00:00 BEFORE observe exactoptionalStatepanelreruns fromdurablereceipts, collectwholefourmodelproducerpins onlyafter20casecomplete; checksameBLADE3709; no repeatfits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:43:55.146210+00:00 BEFORE submit separate readonlyall4originalnativefrozen biologicalscore afterall80casepredictionscomplete/nativeandcheckpointgates; publishedexactproducers, no newfit/HPO/benchmark: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:44:58.731641+00:00 BEFORE observe exactreadonlyfourmodelbiologicalscore fromdurablereceipt; ifexit0 SFTP5smallscore/statusfiles viaindependenttemporary fullSHAthenrename, no localrescoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:47:46.478577+00:00 BEFORE submit separate readonlyall4originalnativefrozen biologicalscore afterall80casepredictionscomplete/nativeandcheckpointgates; publishedexactproducers, no newfit/HPO/benchmark: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:49:02.477635+00:00 BEFOREnetwork-onlyfreshholder14380TLS35diagnosis, pre-pullexception: localpublicGitHub/PyPIHEAD andordinaryClearAllForwardings remotelistener/currentuserSSH/proxied2endpoints only. No source/results/jobs; no blindfreshproxyrestart. Current50954heldliveuntilactualidentityclose.
+
+- 2026-12-08T14:49:56.745541+00:00 BEFORE submit separate readonlyall4originalnativefrozen biologicalscore afterall80casepredictionscomplete/nativeandcheckpointgates; publishedexactproducers, no newfit/HPO/benchmark: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:50:51.775759+00:00 BEFORE observe exactreadonlyfourmodelbiologicalscore fromdurablereceipt; ifexit0 SFTP5smallscore/statusfiles viaindependenttemporary fullSHAthenrename, no localrescoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:52:34.965738+00:00 BEFORE finishSFTPonlymissing164B3910status viaabsoluterepositorypath; 4scorefilesalreadyfullSHAverified, samejob no scientificrescoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T14:57:39.915189+00:00 BEFOREnetwork-onlyintervalcleanup: soleknown14380/50954/creation1796740721606; allnewscientificjobs3900-3910terminal exceptolderBLADE3709not touched. OrdinaryClearAllForwardings connection restrictedtoloopbacklistener/currentuserSSHidentity, preciseownNclose andonlyprovedorphanifneeded; no experiment/source/jobops beforepull. Need1080releasedproof.
+
+- 2026-12-08T14:59:14.245062+00:00 Intervalclosed: exact14380/50954Nholder+onlyverifiedlocalchildstopped; ordinarynetwork-onlyconnectionconfirmed1080released naturally, remote1005506notkilled. No upload/liveGPUfromthisinterval. Public824ac36/paperv0.14; goalactive/substantiveprogress; nextsamebenchoriginalLoRA/pseudo,10missingbiocells. Privatejournalspreservedlocal.
+
+- 2026-12-08T15:12:12.4734231+00:00 BEFORE newinterval network-onlypre-pulldiagnostic: previous14380/50954closed and1080releaseverified; alltaskholdersabsent. Checkonlyssloopback1080free; no results/jobs/sourceops beforehealthyproxy/latestpull. Purpose originalLoRA2case diagnostics/full20case runs andsameBLADE/Rstatus.
+
+- 2026-12-08T15:12:22.4534718+00:00 BEFORE sole hidden dedicated originalreverseSOCKS1080holder; network-onlylistenerreleasepassed. Samebaselineconfig/explicitVlabkeepalive/noordinarycommands; requireendtoendhealth andlatestpull onordinaryClearAllForwardings work.
+
+- 2026-12-08T15:13:56.410862+00:00 BEFORE publishedoriginalLoRA29checks; submitserialoneGPU firstKang+Baron/model diagnostics all37checkpoints/nativefrozen/validationcheckpointreplay/zeroquerypredictions; readonlysameBLADE3709 andRdependency statuses: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:16:27.191037+00:00 BEFORE observe exactStateLoRA diagnostics3911/3912 durableexit/37candidatefinitevalidation/nativecheckpoint/frozenbase proof andzeroquerypredictions, captureparentsforfullruns; no repeatedjobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:19:34.859509+00:00 BEFORE submit actualall20case originalState100LoRA after3911 two-case native/validationcheckpoint/frozenbase37candidate gatesPASS; dependencyafterany3912 ensuresoneGPU; unchanged source-onlyselection/budget, no outerscoresseen: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:21:54.541563+00:00 BEFORE observe exactStateLoRA diagnostics3911/3912 durableexit/37candidatefinitevalidation/nativecheckpoint/frozenbase proof andzeroquerypredictions, captureparentsforfullruns; no repeatedjobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:26:50.430680+00:00 BEFORE queue remainingoriginalall20case State600LoRA andtwoGF1024pseudoMLP controls aftervalidated29/23tests andreal3911/12diagnostics; chainafterexistingfull1003913 foroneGPU, alloriginalbudgets/parents/zero labels; no newbenchmark: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:32:13.979383+00:00 BEFORE verify samefulloriginal biologicaladaptations3913-3916 liveliness/complete20nativecheckpoint/no-querytruth statuses; no queryscores/no repeatjobs, keeponeGPUchain: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:36:55.104597+00:00 BEFORE while singleGPU3913-16 runs, readonly Rresourceinventory/pending3730 graph audit andsamefull100 status; no downloads/compilation/login scientificprocessing, no restartwriters: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:40:14.372382+00:00 BEFORE bounded HEAD tests fororiginalpinnedRmatrix package viaarchive/USTC/TUNA mirrors; samepublisherleafSHA no source/data changes, no download/compile, healthyholderreuse: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:49:54.379224+00:00 BEFORE submitONEallocatedCPU/node42 USTC mirror recovery ofsame114 Rfiles/sizes/versions/SHA, officialarchiveTLS28 vsUSTC/TUNAHEAD200; no liveRwriter, keepallprefixes; repaironlypending3730 afteroknewfull-hashjob: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:54:14.197214+00:00 BEFORE verify samefulloriginal biologicaladaptations3913-3916 liveliness/complete20nativecheckpoint/no-querytruth statuses; no queryscores/no repeatjobs, keeponeGPUchain: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T15:55:25.571067+00:00 BEFORE observe same R mirror3917/installer3730/author3731 and BLADE3709; inspect exact frozen GO raw-cache completeness and prior GO durable job receipts only; no repeat submission: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:01:03.242630+00:00 BEFORE afteractual3917curl16 and retainedMASS/matrixprefix submit distinct explicitHTTP1 256KiB CPU-recovery plus serialGO versionmatched acquisition; previouswriters terminal, samepublisherpins; repaironlypending3730; no restarthealthy45192: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:02:37.049702+00:00 BEFORE network-only diagnosis: current45192 exactcreation1796742742468 stillalive butGitHub35TLS-EOf atnewsourcepullgate. No task/results/jobops untilhealth+pull. Diagnose loopbacklistener/currentuserSSHidentity+GitHubhealth only; compare localpublichealth. No newproxy/blindrestart.
+
+- 2026-12-08T16:03:20.678774+00:00 BEFORE afteractual3917curl16 and retainedMASS/matrixprefix submit distinct explicitHTTP1 256KiB CPU-recovery plus serialGO versionmatched acquisition; previouswriters terminal, samepublisherpins; repaironlypending3730; no restarthealthy45192: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:11:30.963815+00:00 BEFORE submitoptional6originalKangBaron querydepth/randommarkerpanel-loss CPUsettings frompublished21checkunit; actualretainedRNAtruth onlygeneration/scoring, Baronmarkerpilot gatesremaining5; no newbench or mainreplacement; observe same3914-3919: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:12:27.049874+00:00 BEFOREnetworkrecovery: ordinaryworkhealthcurl7 confirmed1080connectionrefused (notlistenerhealthy); no tasksread/submittedatfailedgate. Retireonlyown45192 exactcreation/args andcapturedlocalchildtreeifstillalive, no remoteunknownSSH; newsole-Nholder permittedafterportrelease. Resource3918/19 mayhaveinterrupted; inspectsamehandlesonlyafterfreshhealth/latestpull.
+
+- 2026-12-08T16:12:47.726075+00:00 BEFORE submitoptional6originalKangBaron querydepth/randommarkerpanel-loss CPUsettings frompublished21checkunit; actualretainedRNAtruth onlygeneration/scoring, Baronmarkerpilot gatesremaining5; no newbench or mainreplacement; observe same3914-3919: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:14:20.545042+00:00 BEFORE fresh48432 network-onlyTLSdiagnosis: onefreshN alsoGitHub35EOF; stoprestartloop. InspectexactlocalVlabchild/publicGitHub andremote1080/curlverbose/directversusnativechain endtoend only; no result/job/source ops beforehealthy+pull.
+
+- 2026-12-08T16:16:06.157187+00:00 BEFORE submitoptional6originalKangBaron querydepth/randommarkerpanel-loss CPUsettings frompublished21checkunit; actualretainedRNAtruth onlygeneration/scoring, Baronmarkerpilot gatesremaining5; no newbench or mainreplacement; observe same3914-3919: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:18:23.487015+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:21:31.782826+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:23:35.723078+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:24:25.125948+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:25:05.792875+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:25:49.260004+00:00 BEFORE 3920failedbeforedataread missingpandas inminimal.venv; reuseexactprevious3803validatedscientificenvironment, import/versionconfigurationproof; cancelonlyown5PENDINGwrongenvjobs andresubmitidentical6scientificsettingsv2/source4f, preserveoldreceipts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:26:21.005525+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:27:12.029949+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:29:22.573249+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:29:57.810714+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:30:37.441221+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:31:12.839148+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:31:49.474615+00:00 BEFORE originalGO HTTP acquisition3919terminal1/zeroGO networkbytes; SFTPexistingexactlocalGAF/OBO withSSHcompression, bounded512KiBwindows/120secondinterval, retainedtemporary/fullsourceandtargetSHA beforeadopt; originalversions unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:32:40.928883+00:00 BEFORE adoptall6originalmeasurementv2runs onlyafterexactterminal0/source4f/allartifactSHAs/fulloriginaldonorqueryseeddenominators/actualretainedRNA target proofs; SFTPsmallcurves/auditsummaries/6PDFSVG, no localscientificscores: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:33:09.354638+00:00 BEFORE alloriginalGOrawfiles SFTPfullSHA gate thenONEofflineSlurm versionmatchedGOgraph/preparedGMT; no networkacquisition/replacement, original20programs/ReactomeKEGG analyses unchanged: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:34:33.030954+00:00 BEFORE adoptall6originalmeasurementv2runs onlyafterexactterminal0/source4f/allartifactSHAs/fulloriginaldonorqueryseeddenominators/actualretainedRNA target proofs; SFTPsmallcurves/auditsummaries/6PDFSVG, no localscientificscores: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:35:31.509045+00:00 BEFORE observeexact3932offlineversionmatchedGO preparation; fullmanifest/status/artifactSHA and original4rawpins, SFTPsmallpreparedannotationmanifest ifsuccess; no enrichmentsubset or changedresources: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:38:58.040425+00:00 BEFORE submitONEoriginal20case GO_BP/Reactome/KEGG jointBH/matched1000 analysis usingactual3932fullSHA frozenmanifest; alloriginalprograms/parentinputs unchanged, originalone/twodatabases retained: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:39:27.001174+00:00 BEFORE SFTPmissingoriginal114Rpublisherpinnedartifacts fromexistinglocalcache; HTTP3918terminal1 retainedmatrixprefix3.4MB; only2MiBperconnection/512KiBackwindows, no newdownload/versionchanges; finalfullSHAeachfile andSlurmall114gatebeforemanifest/installer: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:43:15.737879+00:00 BEFORE SFTPmissingoriginal114Rpublisherpinnedartifacts fromexistinglocalcache; HTTP3918terminal1 retainedmatrixprefix3.4MB; only2MiBperconnection/512KiBackwindows, no newdownload/versionchanges; finalfullSHAeachfile andSlurmall114gatebeforemanifest/installer: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:43:43.791786+00:00 BEFORE SFTPmissingoriginal114Rpublisherpinnedartifacts fromexistinglocalcache; HTTP3918terminal1 retainedmatrixprefix3.4MB; only2MiBperconnection/512KiBackwindows, no newdownload/versionchanges; finalfullSHAeachfile andSlurmall114gatebeforemanifest/installer: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:48:09.506703+00:00 BEFORE SFTPmissingoriginal114Rpublisherpinnedartifacts fromexistinglocalcache; HTTP3918terminal1 retainedmatrixprefix3.4MB; only2MiBperconnection/512KiBackwindows, no newdownload/versionchanges; finalfullSHAeachfile andSlurmall114gatebeforemanifest/installer: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:48:40.567016+00:00 BEFORE SFTPmissingoriginal114Rpublisherpinnedartifacts fromexistinglocalcache; HTTP3918terminal1 retainedmatrixprefix3.4MB; only2MiBperconnection/512KiBackwindows, no newdownload/versionchanges; finalfullSHAeachfile andSlurmall114gatebeforemanifest/installer: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:49:10.183383+00:00 BEFORE SFTPmissingoriginal114Rpublisherpinnedartifacts fromexistinglocalcache; HTTP3918terminal1 retainedmatrixprefix3.4MB; only2MiBperconnection/512KiBackwindows, no newdownload/versionchanges; finalfullSHAeachfile andSlurmall114gatebeforemanifest/installer: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:49:17.453531+00:00 BEFORE observeexact3933fulloriginal20caseGO3databaseanalysis; onlyifcomplete0/allartifactSHA/unchangedresponse tables thenONEreadonlysummaryandformatted20functionalplots Slurm; no re-fit/re-enrichment/oldanalysisoverwrite: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T16:52:52.804039+00:00 BEFORE adoptactual3933/3934 full20case3databaseGOReactomeKEGG parent/childSHA; oldresponse tablesbyteidentical, no refit or freshpvalue; SFTPsummary/coverage/recurrence/20functionalPDF andexactstatus records: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:04:30.904019+00:00 BEFORE finalexactsameadaptations3913-3916/BLADE3709/R3730/3731/3810 statuses andRcachemetadata; inspect existingRinstaller requiredpackages/dependencycode fornextsafephase; confirm no live ownednetworkacquisition beforeintervalcleanup; no sourceedit or newmetrics: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:07:07.673801+00:00 BEFORE finishbiologicalevidenceonlineinterval:onlyowned48432creation1796746347128/Nchildtreecleanup afternoLIVEresourcejobproof; offline3915/3916andBLADEcontinue; healthy/latestpull beforeidentitychecks, verify1080release, neverunknownSSH: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:07:23.373089+00:00 Closedonlyown48432andverifiedchildtree;1080released; remoteidentity {"pid": 1024785, "start_ticks": 735571943, "uid": 1010, "epoch": 1796746352.1553276, "args": "sshd: xmz            "}; offlineBLADE/GFjobsuntouched, no live resource acquisition. Latestpublicb369124pulledbeforecleanup.
+
+- 2026-12-08T17:21:51.581273+00:00 BEFOREnewintervalnetworkrestore: prior48432explicitclosed/1080released, goalnewuser addsmechanism/uncertainty/efficiency afterbaselines. ThisordinaryClearAllForwardings connection mayonlyverify1080absence beforeONEnew-N; no experiments/pullbeforeproxyhealth. Thenlatestpullrequiredbeforeoriginal3915/3916/Rtaskops.
+
+- 2026-12-08T17:22:18.992922+00:00 BEFORE verify samefulloriginal biologicaladaptations3913-3916 liveliness/complete20nativecheckpoint/no-querytruth statuses; no queryscores/no repeatjobs, keeponeGPUchain: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:26:58.545786+00:00 BEFORE SFTPmissingoriginal114Rpublisherpinnedartifacts fromexistinglocalcache; HTTP3918terminal1 retainedmatrixprefix3.4MB; only2MiBperconnection/512KiBackwindows, no newdownload/versionchanges; finalfullSHAeachfile andSlurmall114gatebeforemanifest/installer: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:28:33.915233+00:00 BEFORE finish original114R resources with explicit64KiB HTTP1 TUNA ranges after256KiBtimeout; no concurrent SFTPwriter, sameversions/all114SHA; newcomputehealth then repaironlypending3730: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:35:47.840068+00:00 BEFORE submit newlypublishedoptional reference_uncertainty alloriginalKang/Baron donors fullcohortdeletion refits after24tests; sameparents/sourceprogram/nativeEMixedbudgets, allonesfirst; observeexisting3935/3916/3709 no repeat: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:37:51.769758+00:00 BEFORE readonly existing3916/3935/3936/3937/3709 andauthorchain terminal/progress; no newfit/download orduplicatejobs, source gate first: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:43:34.504863+00:00 BEFORE submit full8originaldonor independentcellstate-mixture25querieseach6methods onlyafter20tests/publishedsource; firstfull donor gate then remaining7 unchanged completegrid, newoutput no originaloverwrite: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:44:21.535897+00:00 BEFOREnetwork-only restore diagnostics: ordinarygatefailed1080connectionrefused; owned44488absentandstderrVlabremoteclosed. Beforepull onlychecklistener/ownSSH diagnostics, no task/results/jobs. Ifempty permitonefreshhidden-N thenendtoend/latestpull.
+
+- 2026-12-08T17:44:59.6737374+00:00 BEFORE one hidden fresh-N holder: exact44488absent andremote1080empty proved; reusebaselineconfig, loopbackonly; no ordinarycommandsonholder. Endtoend200andlatestpullnext.
+
+- 2026-12-08T17:45:05.072916+00:00 BEFORE submit full8originaldonor independentcellstate-mixture25querieseach6methods onlyafter20tests/publishedsource; firstfull donor gate then remaining7 unchanged completegrid, newoutput no originaloverwrite: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:46:12.696377+00:00 BEFORE submit full8originaldonor independentcellstate-mixture25querieseach6methods onlyafter20tests/publishedsource; firstfull donor gate then remaining7 unchanged completegrid, newoutput no originaloverwrite: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:47:44.552910+00:00 BEFORE readonly existing3916/3935/3936/3937/3709 andauthorchain terminal/progress; no newfit/download orduplicatejobs, source gate first: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:51:15.956946+00:00 BEFORE afterexact3935proxy-loss andrestored45848health, resume same114R64KiB TUNA residual resources notversionchange; after3938missingcvxpy use actualsuccessful3768mechanismenv, cancelonlypending3939-45 and submit completev2grid: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:53:54.511610+00:00 BEFORE adopt actual3936/3937 alloriginal20anchor+124fullqueryrefits all12deletions; allparent/status/source/artifactSHA+noCI/failuregates, SFTPsmallcompletequeryeffects/drift/tables notlocalrescoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T17:58:58.639216+00:00 BEFORE submit publishedreadonlyuncertainty12tests actual2pinnedproducers Slurmfigure; observe sameGPU3916/R3946/state3947-54/installchain, norepeat fits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:03:33.100337+00:00 BEFORE submit publishedreadonlyuncertainty12tests actual2pinnedproducers Slurmfigure; observe sameGPU3916/R3946/state3947-54/installchain, norepeat fits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:05:31.307162+00:00 BEFORE adopt existing3956readonly uncertaintybothestimands all12actualsource refits/alloriginal20query fixed; fullSHA/native/status/information gates, SFTP2PDFSVG/allsmalltables thenlocalPopplervisual: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:20:53.139484+00:00 BEFORE afteractual3946all114SHA/runtime3730success and3731truncnormformatfailure; exactfailed-source/unmarkedinstalledpathaudit thenquarantineonlytasktruncnorm, submit3separatefixed-authorgroups andrepaironlypendingfullbaseline dependencies; no trackedserveredits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:24:40.931728+00:00 BEFORE afteractual3946all114SHA/runtime3730success and3731truncnormformatfailure; exactfailed-source/unmarkedinstalledpathaudit thenquarantineonlytasktruncnorm, submit3separatefixed-authorgroups andrepaironlypendingfullbaseline dependencies; no trackedserveredits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:26:30.964718+00:00 BEFORE verify samefulloriginal biologicaladaptations3913-3916 liveliness/complete20nativecheckpoint/no-querytruth statuses; no queryscores/no repeatjobs, keeponeGPUchain: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:29:06.428534+00:00 BEFOREnetwork-onlydiagnostic: lastordinarySSHbannerEOF beforeanytask/pull, owned45848stillalive/noerror. Thisconnectiononlyloopbackss+explicitendtoendGitHubHEAD; noexperiment/job/resultreadbeforelatestpull. Reuseholderifhealthy, norestart.
+
+- 2026-12-08T18:30:15.983801+00:00 BEFORE verify samefulloriginal biologicaladaptations3913-3916 liveliness/complete20nativecheckpoint/no-querytruth statuses; no queryscores/no repeatjobs, keeponeGPUchain: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:33:58.994690+00:00 BEFORE submit all4pinnedcomplete adapted20-case sourceblindread-onlyscore; environmentonlyfullSHA ELFvsoriginaldeb verification andperjobprivateRMakevars for3958linkmissingblas/lapack, thenSlurmfixedsourceclosure; no system/globalR/managedsource edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:36:03.999379+00:00 BEFORE observe exactreadonlyfourmodelbiologicalscore fromdurablereceipt; ifexit0 SFTP5smallscore/statusfiles viaindependenttemporary fullSHAthenrename, no localrescoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:37:32.211817+00:00 BEFORE observe exactreadonlyfourmodelbiologicalscore fromdurablereceipt; ifexit0 SFTP5smallscore/statusfiles viaindependenttemporary fullSHAthenrename, no localrescoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T18:53:33.857223+00:00 BEFORE adopt actualfull34DCQpositive onlyafterallSHA/source/target/labels/originalinputproof; audit allfailednativeDCQandBLEND errors notscoreasmethodloss; observeexistingBayes/Rlinker/mechanism8/BLADE finalstate withoutduplicates: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:09:04.251269+00:00 BEFORE freeze all8actualstate-mixtureparents exactterminal/source/manifest/status beforefullSlurmsummary; same34BLEND runtime sourceCpp linkerfailures nowper-runMakevars/TMPDIR recovery exactoldcode/budgets; BLADEcomplete3709zero-refitfullRNAreadout withsourceaudit3724; no newbench/sourcepatches: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:24:16.590481+00:00 BEFORE observe exact existing full eight-donor mechanism summary, BLADE RNA readout and original strong baseline jobs; adopt only terminal0 full-manifest verified artifacts via SFTP, no new fits or subset scoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:24:36.616148+00:00 BEFORE observe exact existing full eight-donor mechanism summary, BLADE RNA readout and original strong baseline jobs; adopt only terminal0 full-manifest verified artifacts via SFTP, no new fits or subset scoring: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:40:41.943069+00:00 BEFORE freeze complete original baseline/native/primary producer pins and first Kang/Baron folds for same-allocation fullbudget efficiency diagnostic; oneGPU12CPU Slurm only, no change to original accuracies, no full repetition until actual prediction/selection replay observed: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:44:47.150020+00:00 BEFORE observe existing3967 fullbudget timing diagnostic and originalBayes/BLENDEMMAP withoutresubmission; inspect exact BLADE technical worker deserialization stack to distinguish dependency infrastructure from method failure: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:47:06.479185+00:00 BEFORE read only exact timing3967 Slurm resource request/node availability and actual BLADE runtime warnings, latest source gate first; no cancel/reconfigure other tasks: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:49:54.420911+00:00 BEFORE verifyexactowned3967stillpending/nooutputs thenreplaceonlythisrequestbyuniform48GiB budget beforeanymeasurements; freezefullparents/firstfolds andsubmit same12CPU1GPU originalbudgetdiagnostic v2, no otherjobcancellation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:54:48.590501+00:00 BEFORE submit readonly original-unit paired statistics for all4newcompletebaselineproducers with12valid/4failed effects retained, Slurm1CPU3G; observeexisting3968 actualefficiencyreplay and exact original statistical Python interpreters, no duplicated fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:56:16.234610+00:00 BEFORE submit readonly original-unit paired statistics for all4newcompletebaselineproducers with12valid/4failed effects retained, Slurm1CPU3G; observeexisting3968 actualefficiencyreplay and exact original statistical Python interpreters, no duplicated fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T19:57:37.200502+00:00 BEFORE read exact successful State3913/3914/frozen3907/3908 and GF3915/3916 source-export interpreter metadata for environment-only timing recovery; observe existing3968/3969 terminal withoutduplicates: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:03:16.990929+00:00 BEFORE freeze proven original per-family/per-method interpreter/Rscript metadata for same48GiB12CPU1GPU warm-query diagnostic afterany3968; no cancel or overwrite old failures; adopt actual3969 full16paired effects/allartifactsSHA and SFTP before scientific report: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:08:51.776902+00:00 BEFORE compact final-stage observation of existing fullbudget diagnostic3968/originalenvwarm3970 and Bayes/BLEND jobs after latestpull; no duplicate jobs, no subset scientific aggregation, only existing durable outputs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:12:01.823126+00:00 BEFORE read unchanged pinned BLADE author random-initialization and Parallel dispatch definitions to investigate strict timing replay mismatch, without relaxing tolerance or modifying source; observe existing offline diagnostics only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:17:33.052456+00:00 BEFORE verify actual pinnedBLADE_job calls Optimize random initializer before adopting optional stochastic profiling contract; code-only AST inspection, no scientific fit or relaxed numerical tolerance: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:28:45.711778+00:00 BEFORE queue standalone original BLADE stochastic/source-RNA warm diagnostic after3970, then all20mainpipeline formal fivecold/fivewarm comparison behind complete diagnostic gate; same48GiB12CPU1GPU/originalenvironments/source/HPO, preservefailures no mandatory gate bypass, offline Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:31:02.384120+00:00 BEFORE diagnose actual State first fullbudget timing block duration via owned Slurm3970 process list/logtails/GPU metadata only; no inference or kill, no speculative resource/budget changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:34:22.876106+00:00 BEFORE stop only exactownedfatalAF_UNIX3970 profile and its confirmedpending3971/3972 dependents after source/name/status/logevidence, preservealllogs/results; no other experiments or SSH processes touched: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:38:47.465034+00:00 BEFORE network-only recovery diagnostics: owned45848CIMabsent, stderr Timeoutserver114.214.215.42notresponding; ordinaryVlab202.38.75.226banner45timeout. No cancellation3970/71/72executed (handshakefailedbeforegate). Onlylocal publicHEAD andTCP/SSHbanner toconfiguredVlab/Guqq2, no serverexperimentreadbeforehealthyproxy+latestpull, no replacementholder before1080proof.
+
+- 2026-12-08T20:46:48.579181+00:00 BEFORE network-only recovery diagnostics: owned45848CIMabsent, stderr Timeoutserver114.214.215.42notresponding; ordinaryVlab202.38.75.226banner45timeout. No cancellation3970/71/72executed (handshakefailedbeforegate). Onlylocal publicHEAD andTCP/SSHbanner toconfiguredVlab/Guqq2, no serverexperimentreadbeforehealthyproxy+latestpull, no replacementholder before1080proof.
+
+- 2026-12-08T20:48:54.048189+00:00 BEFORE network-only recovery connection: VlabSSHbannerrecovered20:46:48aftertwoTCPchecks; directGuqq2unreachablebutconfiguredVlabroute nowtest. Local45848andchildrenconfirmedabsent. BeforepullONLY1080loopback/ownsshdstartidentity/explicitproxyGitHubHEAD diagnostics, no jobs/results/taskread. No newholder untilportproof, no unknownSSHDtermination.
+
+- 2026-12-08T20:50:20.4187808+00:00 BEFORE start one hidden replacement dedicated holder: old45848andchildrenabsent, recoveredconfiguredVlabSSH route, remote1080empty+no oldsshdcandidate proved; retainoldrecord, no ordinarycommands onholder. New holder must pass end-to-endGitHubHEAD beforelatestpull/taskactions.
+
+- 2026-12-08T20:51:08.987369+00:00 BEFORE recover only exact obsolete fatal3970/3971/3972 timing chain after longTMPDIR proof; sameoriginalsource/budgets withshortIPC probe thenall20warm andcomplete-gated240formal blocks, durableonce-onlyreceipts, nevermodifyservertrackedsource: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T20:53:27.916307+00:00 BEFORE verify actual3973shortIPCsoftwareprobe then3974fullmain20warm and3975gatedformal progression; read existing Bayes/BLEND full34 status only, no duplicate jobs or numerical tolerance changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:11:12.514914+00:00 BEFORE queue exactoriginalState tokenizer/native-readout warm diagnostics for all4Statepipelines x2originalfolds, retain3974nonStatefamily fullwarm proof; cancelonlyownedpending3975 guaranteedblockedbyStatevalidation thennewcomplete-gated240formal requests, same12CPU48GiB1GPU/budgets/tolerances: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:17:41.145025+00:00 BEFORE observe complete3974nonState/3976allState warm diagnostic coverage and gated3977formal progression; original Bayes3810/3735 and BLEND3964 full34 only, no new fits/submissions or successful-subset adoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:21:15.687286+00:00 BEFORE observe complete3974nonState/3976allState warm diagnostic coverage and gated3977formal progression; original Bayes3810/3735 and BLEND3964 full34 only, no new fits/submissions or successful-subset adoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:23:22.011508+00:00 BEFORE diagnose actual in-progress3974currenttrial only using bounded stage/stdout/stderr and owned process metadata after unchanged24of40 status; inspect full34 currentfold progress without fits or cancellation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:27:19.555699+00:00 BEFORE queue offline readonlySlurmcollector after exactexisting3977formal success, preserving completepriorgate/fivecold/fivewarm/source/job and inputpins; no new estimators or duplicate requests; observeoriginalbaseline/fullwarmprogress: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:30:36.985314+00:00 BEFORE read exactoriginal3709BLADE request/environment and firstoriginaltechnicalfold failure metadata to plan one Slurm trace diagnostic, no login-node fit/no altered benchmark/no cancellation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:31:53.926825+00:00 BEFORE finishbiologicalevidenceonlineinterval:onlyowned52728creation1796763020447/Nchildtreecleanup afternoLIVEresourcejobproof; offline3915/3916andBLADEcontinue; healthy/latestpull beforeidentitychecks, verify1080release, neverunknownSSH: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:32:09.228091+00:00 Closedonlyown52728andverifiedchildtree;1080released; remoteidentity {"pid": 1142058, "start_ticks": 737239199, "uid": 1010, "epoch": 1796763024.7179322, "args": "sshd: xmz            "}; offlineBLADE/GFjobsuntouched, no live resource acquisition. Latestpublicd04dc2fpulledbeforecleanup.
+
+- 2026-12-08T21:34:38.285001+00:00 BEFORE observe complete3974nonState/3976allState warm diagnostic coverage and gated3977formal progression; original Bayes3810/3735 and BLEND3964 full34 only, no new fits/submissions or successful-subset adoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:35:11.8647755+00:00 BEFORE start one hidden continuation holder: exact previous52728andchildrenabsent, remote1080releaseconfirmedlastinterval; new stage observesexistingjobs only, no duplicates. Ordinary connections ClearAllForwardings, end-to-endGitHub200 andlatestpull before task operations; newholdernotforordinarycommands.
+
+- 2026-12-08T21:35:16.939614+00:00 BEFORE observe complete3974nonState/3976allState warm diagnostic coverage and gated3977formal progression; original Bayes3810/3735 and BLEND3964 full34 only, no new fits/submissions or successful-subset adoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:38:07.393900+00:00 BEFORE observe exactliveoriginalBayes3735/3810 andBLEND3964 plusmain20efficiency3974/3976/3977/3978; compactterminal/progress/currentworker evidenceonly, no reruns/no subsetaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:40:14.278975+00:00 BEFORE observe exactliveoriginalBayes3735/3810 andBLEND3964 plusmain20efficiency3974/3976/3977/3978; compactterminal/progress/currentworker evidenceonly, no reruns/no subsetaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:41:54.693476+00:00 BEFORE network-only recovery connection: dedicated22788stderrVlabclosedbyremote; exactCIM22788andchildrenabsentproved; localGitHubHEAD200. A previousordinaryHEAD200wasfollowedbygitproxyclosed, no taskread. DiagnoseconfiguredVlabSSHroute andremoteoldlistener only. BeforepullONLY1080loopback/ownsshdstartidentity/explicitproxyGitHubHEAD diagnostics, no jobs/results/taskread. No newholder untilportproof, no unknownSSHDtermination.
+
+- 2026-12-08T21:42:44.5644255+00:00 BEFORE start one hidden continuation holder: exact previous22788andchildrenabsent, remote1080releaseconfirmedlastinterval; new stage observesexistingjobs only, no duplicates. Ordinary connections ClearAllForwardings, end-to-endGitHub200 andlatestpull before task operations; newholdernotforordinarycommands.
+
+- 2026-12-08T21:42:50.009340+00:00 BEFORE observe exactliveoriginalBayes3735/3810 andBLEND3964 plusmain20efficiency3974/3976/3977/3978; compactterminal/progress/currentworker evidenceonly, no reruns/no subsetaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:46:24.754316+00:00 BEFORE observe exactliveoriginalBayes3735/3810 andBLEND3964 plusmain20efficiency3974/3976/3977/3978; compactterminal/progress/currentworker evidenceonly, no reruns/no subsetaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:48:21.722149+00:00 BEFORE observe exactliveoriginalBayes3735/3810 andBLEND3964 plusmain20efficiency3974/3976/3977/3978; compactterminal/progress/currentworker evidenceonly, no reruns/no subsetaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T21:53:43.472172+00:00 BEFORE diagnose exact3976StateLoRAcold-vs-original discrepancy without changingstrict tolerance: bounded originalauthor random/dropout source and small existing readout/selection arrays; no model fit/checkpointload/logincompute, retain full8diagnostic: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:02:09.898729+00:00 BEFORE queue one exactoriginalState100mfirstcase twofresh37candidate GPU replay probe afterexisting3976; proveandcancelonlyownpending3977/3978guaranteedblockedby4LoRAoriginalreplayfailures, retainallrecords/no othercancellation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:03:35.563015+00:00 BEFORE queue one exactoriginalState100mfirstcase twofresh37candidate GPU replay probe afterexisting3976; proveandcancelonlyownpending3977/3978guaranteedblockedby4LoRAoriginalreplayfailures, retainallrecords/no othercancellation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:05:15.303117+00:00 BEFORE observe exact3981two-fresh-original-firstcase LoRAprobe and existingBayes3810/3735+BLEND3964; no changed fitting/budgets/cancellation; readsmallstatus/summary and bounded native source context only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:07:59.552494+00:00 BEFORE observe exact3981two-fresh-original-firstcase LoRAprobe and existingBayes3810/3735+BLEND3964; no changed fitting/budgets/cancellation; readsmallstatus/summary and bounded native source context only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:11:48.161549+00:00 BEFORE queue one exactoriginalState600mfirstcase twofresh37candidate GPU replay probe afterexisting3976; proveandcancelonlyownpending3977/3978guaranteedblockedby4LoRAoriginalreplayfailures, retainallrecords/no othercancellation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:14:17.482032+00:00 BEFORE observe exactoriginalLoRAprobes3981State100m/3982State600m and comparetheirsmallrecordedCPU-CUDARNG/input/initialA fingerprints only; readexisting baseline full34 progress, no nativefit or heavyartifactchecks onlogin: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:17:38.578612+00:00 BEFORE observe exactoriginalLoRAprobes3981State100m/3982State600m and comparetheirsmallrecordedCPU-CUDARNG/input/initialA fingerprints only; readexisting baseline full34 progress, no nativefit or heavyartifactchecks onlogin: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:30:08.198306+00:00 BEFORE resume fulloriginal20pipeline efficiency using empiricalmodel-specificStateLoRArefitcontract; Slurmfirstauditsallprobe artifacts, newall4LoRAwarmdiagnostic+32nonStateand4frozenpriorproofs gate240formal thenreadonlysummary; defernewtwo-baselinechainuntilfull34andmaincomplete, no reusedinvalid3977/78: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:33:33.877370+00:00 BEFORE observe exactliveoriginalBayes3735/3810 andBLEND3964 plusmain20efficiency3974/3976/3977/3978; compactterminal/progress/currentworker evidenceonly, no reruns/no subsetaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:35:23.504472+00:00 BEFORE observe exactly3983LoRArefitwarm/3984fullformal/3985readonly/3986deferredstrong2 andoriginalfull34baselines; inspect actualcompleted blocks/replay errors only, no changedbudgets or duplicatejobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:37:16.419868+00:00 BEFORE observe exactly3983LoRArefitwarm/3984fullformal/3985readonly/3986deferredstrong2 andoriginalfull34baselines; inspect actualcompleted blocks/replay errors only, no changedbudgets or duplicatejobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:41:27.617335+00:00 BEFORE adopt completed3981/3982originalLoRArefit probes and3983all4warm diagnostic evidence only: bounded small-file SHAverification, exactterminal/source/probe pins, SFTPresume+temporary/fullSHA; no login fitting/no formalmedian claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:51:22.698969+00:00 BEFORE observe exactly3983LoRArefitwarm/3984fullformal/3985readonly/3986deferredstrong2 andoriginalfull34baselines; inspect actualcompleted blocks/replay errors only, no changedbudgets or duplicatejobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T22:54:20.625863+00:00 BEFORE bounded readonly diagnostic of the already running3984 current schedule slot, elapsed stage and actual Slurm time limit; no fits, retries or new jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:00:33.569794+00:00 BEFORE submit one readonly original-unit paired-analysis job afterok original3810:3964, complete34-fold and artifact validation before unchanged2000-weight sensitivity; Slurm1CPU8GiB30min, no new deconvolution fits or duplicate existing jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:02:03.276840+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:03:07.191234+00:00 BEFORE end completed documentation-and-statistics-preparation online interval; exactowned36464creation1796766164605 childtreecleanup after no LIVE networkjob proof, preserve offline3810/3735/3964/3984 and dependent3985/3986/3987; healthy/latestpull before identity checks, verify1080release, neverunknownSSH: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:03:20.987974+00:00 Closedonlyown36464andverifiedchildtree;1080released; remoteidentity {"pid": 1159308, "start_ticks": 737553630, "uid": 1010, "epoch": 1796766169.0298884, "args": "sshd: xmz            "}; offline3810/3735/3964/3984anddependent3985/3986/3987untouched, no live resource acquisition. Latestpublicb7c654epulledbeforecleanup.
+
+- 2026-12-08T23:05:53.686174+00:00 BEFORE next continuous observation interval network-only precheck: previous36464 closed with1080-release proof; direct ordinary ClearAllForwardings checks only fresh loopback listener before a single new dedicated hidden proxy. No results/jobs read before new proxy GitHub200 and latestpull.
+
+- 2026-12-08T23:06:12.8954282+00:00 BEFORE start one hidden continuation holder: exact previous36464andchildrenabsent, remote1080releaseconfirmedlastinterval; new stage observesexistingjobs only, no duplicates. Ordinary connections ClearAllForwardings, end-to-endGitHub200 andlatestpull before task operations; newholdernotforordinarycommands.
+
+- 2026-12-08T23:06:24.220697+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:08:57.513979+00:00 BEFORE audit original AppendixB6 pending316M resource availability by bounded path/size/job metadata only, no tensor loading or full weight hash on login, preserve all original partials/user files and active efficiency allocation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:13:42.843045+00:00 BEFORE submit original AppendixB6 exact316M resource download/hash in Slurm1CPU4GiB4h with explicit compute-node directSOCKS health, own persistent target, oldpartials preserved; no GPU or model fitting, no duplicate prior live resource job: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:18:44.382099+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:22:52.029224+00:00 BEFORE submit optional original316 full20 biological native frozen control only after complete resource3988 AND original formal efficiency3984; 1GPU/2CPU32GiB8h, same3899 source roles/HPO/noquerytruth and publisher/native/checkpoint gates, no oldmodel or budget replacement: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:24:23.915079+00:00 BEFORE queue original316 author-loader integration, full encoding and original8/6-fold frozen readouts using existing verified V2 technical token caches; all new GPU work after3989 and original3984, same original native budgets/weights/views, Slurm only, durable per-step receipts prevent duplicates: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:26:48.201190+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:28:29.164794+00:00 BEFORE adjust only exact PENDING original316 resource3988 host-memory request4GiB to2GiB after bounded-block source audit, CPU available but node3835MB scheduler headroom; validate originalreceipt/source/name/state, retain immutable original request and record amendment; no scientific budget or runningjob changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:30:17.679681+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:31:26.419590+00:00 BEFORE network-only recovery connection: dedicated18044stderrConnectionreset/Unknownerror; exactCIM18044andchildrenabsentproved; localpublicGitHubhealthbeingcheckedseparately. Lasthealthy200+pull5f9a057wasfollowedby1080connectionrefused before anynewjobread. DiagnoseconfiguredVlabSSHroute andremoteoldlistener only. BeforepullONLY1080loopback/ownsshdstartidentity/explicitproxyGitHubHEAD diagnostics, no jobs/results/taskread. No newholder untilportproof, no unknownSSHDtermination.
+
+- 2026-12-08T23:32:15.4370288+00:00 BEFORE start one hidden continuation holder: exact previous18044andchildrenabsent, remote1080releaseconfirmedlastinterval; new stage observesexistingjobs only, no duplicates. Ordinary connections ClearAllForwardings, end-to-endGitHub200 andlatestpull before task operations; newholdernotforordinarycommands.
+
+- 2026-12-08T23:32:21.682263+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:35:35.676870+00:00 BEFORE prepare SFTP fallback for exactoriginal316 after actual3988HF-TLSfailure; verify terminalfail, ownedcache/model paths and no priorwriter; transfer only small manifest/config by temporary+SHA, keep fullopaqueweight for nativeSFTP; no login modelhash/tensors: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:35:56.011773+00:00 BEFORE native SFTP fallback singlewriter: smallconfig/manifest SHA verified, exact cachepart absent, local publisher source metadata unchanged. New ordinary nativeSFTP explicitly ClearAllForwardings with existingmanaged gate health/pull before file transfer; reuse only dedicated41864. Bounded request window64*262144B, retain opaque temporary on failure. No server login fullweight hash or source modification.
+
+- 2026-12-08T23:37:25.678742+00:00 BEFORE corrected nativeSFTP attempt: exact44840 terminal255 before SFTP start because managed gate is not executable. Retain firstrequest/process/output; use existing gate through /bin/bash rather than chmod/edit server source. Same sole41864, ClearAllForwardings/health/pull guard, original immutable source and independent temporary destination, no weight validation bypass.
+
+- 2026-12-08T23:38:34.425509+00:00 BEFORE resolve nativeSFTP reput initial missing-file precondition after exactterminal1/no data: create only absent empty owned tasktemporary part, check zerolen bySFTP; retain earlierfailed attempts, unchangedpublisher source andmanaged bashgate, no source edits or scientific fits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:38:48.642299+00:00 BEFORE nativeSFTP attempt3 after exact49036terminal1/no data: ordinary health200/latestpull and zero-length owned temporary initialized, no truncation; prior histories retained. Use same source, existingmanaged /bin/bash gate, ClearAllForwardings and 41864holder. Full publisher adoption remains separate Slurm-only.
+
+- 2026-12-08T23:39:26.748555+00:00 BEFORE first actualdata nativeSFTP v3: reviewed lessons81/249/289; same verifiedemptytemporary, change proposed-R64 to-R1 in unused v3request to follow known durability setting, B262144 binary/reput and samemanaged bashgate. No activev3process exists, earlierfailuresretained. Scientific/resourceadoptioncriteria unchanged.
+
+- 2026-12-08T23:42:01.318991+00:00 BEFORE bounded acknowledged ParamikoSFTP control after native48928transportreset: never repeat native command blindly or restarthealthy41864. Reviewlessons249/165, same source/persistenttemporary, requireempty-prefix or stop; max8MiB/60s, writes synchronous no pipeline, sourceprefix hash+exact remote readback each1MiB. No scientificfit or large loginSHA; completefile still Slurm publisherhash/adoption mandatory.
+
+- 2026-12-08T23:42:01.318991+00:00 BEFORE bounded8MiB acknowledged/nonpipelined SFTP control for exactopaque316M resource after nativeclientreset; freshhealth/pull, no proxyrestart, preserve all oldtransferfailures/parts; require zeroprefix, compare each sourceblock with targetreadback: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:43:22.008209+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:46:15.341899+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:49:35.391750+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:51:40.335440+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:52:29.926526+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:52:52.893393+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:53:21.649265+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:54:07.418611+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:54:15.440567+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:55:13.022604+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:56:05.483714+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-08T23:57:00.796002+00:00 BEFORE single bounded2MiB synchronousSFTP continuation of actual7.68MB nativeprefix after its terminalreset; inspect exactownedsize, compare complete small<=128MiB prefixSHA with localopaque source beforewrite, readbacknewblock; no proxyrestart, no truncation or complete-model claim: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:08:25.570924+00:00 BEFORE upload immutable604part2MiB sourcechecksum plan, inspect frozen oldprefix metadata only and submit oneSlurm512MiB canonicalprefixsplit; exact previouswriter18588/52740absent, sourcepreserved, no model load or server source edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:11:17.400658+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:15:12.676096+00:00 BEFORE canonical independentpart upload batch first16: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T00:15:12.677262+00:00 BEFORE canonical original316 first16 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:15:59.468399+00:00 BEFORE canonical original316 first16 step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:16:53.808193+00:00 BEFORE canonical original316 first16 step2 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:17:52.366456+00:00 BEFORE canonical original316 first16 step3 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:32:06.820424+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:34:59.099382+00:00 BEFORE canonical independentpart upload batch targetsha604: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T00:34:59.099382+00:00 BEFORE canonical original316 targetsha604 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:35:31.567218+00:00 BEFORE canonical original316 targetsha604 step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:36:27.267426+00:00 BEFORE canonical original316 targetsha604 step2 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:37:30.152272+00:00 BEFORE canonical independentpart upload batch targetsha604_postpublish: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T00:37:30.154277+00:00 BEFORE canonical original316 targetsha604_postpublish step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:38:11.716126+00:00 BEFORE canonical original316 targetsha604_postpublish step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:41:06.836111+00:00 BEFORE remaining original slowbaseline worker CPU/wait observation and bounded HF HEAD/network probe after observed upload EOF; no scientific processing, no source edits or new proxy holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:44:08.645128+00:00 BEFORE queue separately declared original316 efficiency preparer after unchanged3989 full native producer; SFTP immutable runtime request with source-targetSHA, then one bounded1MiB exactpublisher range probe following newly observed HF302→200 HEAD, no blind retry or newholder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:46:37.537908+00:00 BEFORE canonical independentpart upload batch bounded_pipeline_control4: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T00:46:37.537908+00:00 BEFORE canonical original316 bounded_pipeline_control4 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:47:40.927602+00:00 BEFORE network-only diagnostic exemption: ordinary explicitSOCKS GitHub failedcurl7/refused1080 beforepull. FreshCIM exact41864/children absent and ownstderr Vlab remoteclosed/brokenpipe. This diagnostic only local publicHTTPS and remote1080listener/current-userSSH if occupied; no repository/results/job read before restored health+pull.
+
+- 2026-12-09T00:48:31.0664701+00:00 BEFORE one replacement dedicated holder: exact41864/children absent, localGitHub200, freshremote1080empty and closedproof preserved. Prior ongoing holder disconnected onVlab/brokenpipe; no unknownsessionkill. New holder onlyreverseSOCKS; next ordinaryconnection health200+latestpull required before any task read. Purpose remainingbaseline/efficiency observation and boundedSFTPcontrol.
+
+- 2026-12-09T00:48:49.221069+00:00 BEFORE canonical independentpart upload batch bounded_pipeline_control4_restored: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T00:48:49.222100+00:00 BEFORE canonical original316 bounded_pipeline_control4_restored step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:49:02.876411+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:49:13.232960+00:00 BEFORE canonical original316 bounded_pipeline_control4_restored step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:49:50.523567+00:00 BEFORE canonical original316 bounded_pipeline_control4_restored step2 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:50:26.967381+00:00 BEFORE canonical original316 bounded_pipeline_control4_restored step3 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:52:01.329799+00:00 BEFORE canonical independentpart upload batch bounded_pipeline_remaining_v1: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T00:52:01.330862+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:52:35.571768+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:53:10.569512+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step2 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:53:46.864450+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step3 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:53:59.039693+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:54:22.136313+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step4 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:54:55.624517+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step5 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:55:28.667981+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step6 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:56:02.799537+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step7 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:56:38.152796+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step8 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:58:05.357632+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step9 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:58:41.401843+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step10 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T00:59:15.778431+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step11 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:00:00.306214+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step12 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:00:36.770542+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v1 step13 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:01:11.479602+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:02:47.624580+00:00 BEFORE canonical independentpart upload batch bounded_fullpart_control4: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T01:02:47.624580+00:00 BEFORE canonical original316 bounded_fullpart_control4 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:03:20.562882+00:00 BEFORE canonical original316 bounded_fullpart_control4 step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:03:50.657406+00:00 BEFORE canonical original316 bounded_fullpart_control4 step2 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:05:44.500475+00:00 BEFORE canonical independentpart upload batch bounded_pipeline_remaining_v2: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T01:05:44.501567+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v2 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:06:21.672234+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v2 step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:07:01.841756+00:00 BEFORE canonical original316 bounded_pipeline_remaining_v2 step2 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:07:34.904917+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:09:40.340727+00:00 BEFORE canonical independentpart upload batch outer_qos_none_control8: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T01:09:40.341748+00:00 BEFORE canonical original316 outer_qos_none_control8 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; optionalouterIPQoSnone=True; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:10:04.339881+00:00 BEFORE canonical original316 outer_qos_none_control8 step1 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; optionalouterIPQoSnone=True; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:10:42.293017+00:00 BEFORE canonical original316 outer_qos_none_control8 step2 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; optionalouterIPQoSnone=True; no source/model changes or repeated fullmodelprefixhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:13:47.068029+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:18:28.701660+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:25:17.426208+00:00 BEFORE submitoptionalBLADE nativeparallelsoftwareprobe usingexactoriginal3709literalinterpreter,2CPU2GiB/noGPU/no biologicaldata/noFrameworkfits, samepinnedauthorsource; preserveoriginaltechnicalfailures/no duplicatejob: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:26:31.763259+00:00 BEFORE submitoptionalBLADE nativeparallelsoftwareprobe usingexactoriginal3709literalinterpreter,2CPU2GiB/noGPU/no biologicaldata/noFrameworkfits, samepinnedauthorsource; preserveoriginaltechnicalfailures/no duplicatejob: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:27:46.708240+00:00 BEFORE submitoptionalBLADE nativeparallelsoftwareprobe usingexactoriginal3709literalinterpreter,2CPU2GiB/noGPU/no biologicaldata/noFrameworkfits, samepinnedauthorsource; preserveoriginaltechnicalfailures/no duplicatejob: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:31:04.612944+00:00 BEFORE observeactual3998BLADE softwareprobe andterminal3964BLEND-EMMAP; smallJSON SHA/SFTPmetadata only, nofullnative artifacthashing/fits/scoring onlogin. Full3964audit willrun inSlurm beforeadoptingaccuracy: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:36:26.539966+00:00 BEFORE submitreadonlySlurm complete3964BLENDEMMAP artifactaudit andoriginal4dataset pairedsensitivity viaunchangedengine/seed/2000weights; original3987two-methodcontinuationretained, no duplicatedmodel fits or newbenchmark: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:42:34.477531+00:00 BEFORE clonepreciseoriginal3709full34BLADE request withunchangedscientificbranch/CPU/memory/time/loader/HPO/seed/roles, newUTF8errorchainflag andrunidonly; after3985toavoidnewheavyloadduringformalmainmeasurement. Preserveallold failures; no duplicate replayjob: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:45:05.743667+00:00 BEFORE adopt3964BLENDEMMAP onlyafter3999readonlySlurm all-parentartifactaudit/full34score replay and4originalpairedcomparisons; verifyallsmallcollectorfiles andSFTPtemporarySHA, no fits/statistics onlogin/local: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T01:56:51.510419+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:04:05.137526+00:00 BEFORE adoptactualmain20formal3984andcompleteaudit3985 after240scheduled/234valid/39of40groups; verifyboundedcollectorartifactsandSFTPtemporarySHA only, fullworker/checkpointaudits alreadyperformedinSlurm; no localaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:11:41.915439+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:18:21.080357+00:00 BEFORE canonical independentpart upload batch paramiko_outer_control8: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T02:18:21.082475+00:00 BEFORE canonical original316 paramiko_outer_control8 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; optionalouterIPQoSnone=False; no source/model changes or repeated fullmodelprefixhash: optionalpureParamikoouterVlabSSH/direct-tcpip/innerconfiguredGuqq2, existingstrictknownhosts/identities,bothkeepalive20, no remote forwards or newholder. Existinghealthy1080usedonlyforGitHub200+latestlockedpullbeforetask; finitecontrolnotrootcauseclaim.
+
+- 2026-12-09T02:19:04.006227+00:00 BEFORE canonical independentpart upload batch paramiko_configured_vlab_control8: previous wholeprefixwriter dead, original3996 successfulfullprefixSHA/materialization required, one owner and one2MiBpart per ordinaryconnection. Every partialprefix checked against source slice, synchronous128KiBACK/no pipeline and fullpart readback; no growing-prefix loophole. Existingwholeprefix retained; full604part+publisherSHA adoption inSlurm only. UTF8stdout/stderr explicit, failures recorded and stop without autoresubmission.
+
+- 2026-12-09T02:19:04.007261+00:00 BEFORE canonical original316 paramiko_configured_vlab_control8 step0 one independently verified<=2MiB resourcepart, original3996/manifest proof before selection; optionalouterIPQoSnone=False; no source/model changes or repeated fullmodelprefixhash: optionalpureParamikoouterVlabSSH/direct-tcpip/innerconfiguredGuqq2, existingstrictknownhosts/identities,bothkeepalive20, no remote forwards or newholder. Existinghealthy1080usedonlyforGitHub200+latestlockedpullbeforetask; finitecontrolnotrootcauseclaim.
+
+- 2026-12-09T02:21:05.155790+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:23:18.221581+00:00 BEFORE finite nativeSFTPcontrol part0: native sftp -o ClearAllForwardings=yes -B32768 -R1/reput afterordinaryhealth+latestpull+partialsourceSHA gate. ExistingGuqq2configuredVlabProxyJump, no newforward; onlytaskcanonicaltemporarypart/source2MiBfragment, timeout180s/stopfirstfailure/exactownedprocesscleanup. Differentwholeclientstackhypothesis, notclaimedrootcauseorfix; no localmodels/GBhash.
+
+- 2026-12-09T02:23:18.221581+00:00 BEFORE finite nativeOpenSSH SFTP control step0 sourceprefixSHA and latestpull gate beforeseparateSFTPsubsystem; no scientific work: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:27:19.812241+00:00 BEFORE final bounded originalBayes/BLADE progress observation afterpublishedfull20efficiency; noresubmit. Closeonlypreciselyownedhealthy51188dedicatedholder afterallfiniteSFTPterminal andverifyremote1080released throughthisalreadygatedordinaryconnection: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:28:28.300635+00:00 BEFORE final bounded originalBayes/BLADE progress observation afterpublishedfull20efficiency; noresubmit. Closeonlypreciselyownedhealthy51188dedicatedholder afterallfiniteSFTPterminal andverifyremote1080released throughthisalreadygatedordinaryconnection: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:28:55.799569+00:00 AFTER networkreportingstage:allresourcewriters/controls terminal; exactholder51188creation_ms1796777311094anditsobservedSSHchildclosedonly, existinggatedordinaryconnectionssconfirmed1080released. OriginalSlurmjobscontinuewithoutnetwork/no cancels; no modeladoption/new3989dependency. Nextnetworkstagecheckclosedmetadata+portbeforeonefreshdedicatedholder.
+
+- 2026-12-09T02:32:47.1866035+00:00 BEFORE new continuous Bayes/BLADE observation stage: prior51188 preciselyclosed andremote1080released; noexistingdedicatedholderfound. StartonehiddenreverseSOCKSonly. EveryordinaryconnectionClearAllForwardings/health200/latestpull beforetasks. Observeoriginal3810/3735/4000anddependentchains; noresourceupload retry or duplicatebaselinefit.
+
+- 2026-12-09T02:32:58.013280+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:37:34.502861+00:00 BEFORE submitonezero-refitBLADEreadoutafteroriginal4000full34traceproducer usingnewpublishedcomplete-parentgate; inheritexactold3966originalinput/audit/calibration/CPU/memory/env, newrunidonly. AllparentdataauditandRNAevaluationinSlurm, no duplicate nativefit: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:38:52.665706+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:42:24.201638+00:00 BEFORE proxyhealthdiagnostic afteractualGitHubSSLtimeout28: allowedpre-pullscope onlyremote1080/currentuserSSHsessions/endtoendhealth; no experimentread/jobsubmit. Inspectexactcurrentholder andlocalGitHub inparallelindependently; neverrestartfromlisteneralone.
+
+- 2026-12-09T02:43:41.365894+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:46:35.899947+00:00 BEFORE submitoneSlurmreadonlyrecollectorofexact3984/3985full20method240blocks forserial5callqueryrateandreadablepointIDs; nofit/remeasure/newworkload. Alloldlatency/memory/accuracyfieldswillbecomparedexactlyagainst3985beforeadoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:47:51.894242+00:00 BEFORE compact observation of original3810/3735/3964 full baselines, formal3984 and dependent3985/3986/3987; inspect only bounded current metadata, no repeated submissions or scientific fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:49:20.361807+00:00 BEFORE adoptactual4002readonlyfull240blockserialrateandfixedpointlabels afterterminal0 andfullformalSlurmaudit; boundedcollectorfilesonly, source/formal/input pins required, no rereadrawGBworkers onlogin or localrealdataanalysis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T02:55:17.315801+00:00 BEFORE boundedactualBLADE4000technicalphaseprogress/logtail/tracepresence andoriginalBayes3810/3735; afterlatestsourc901pull, no nativefitrestart or partialscore, no newtransportretry: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:03:44.900425+00:00 BEFORE submitoriginal8donor200queryfullmechanism withall6oldmethods+bothnativeBLENDsettings usingpublishedoptionalplan; inheritold3947-54perdonorbudgets/inputs andproven3964Rscript/Makevars loaderonly. Newindependentoutputs/fullgrid/nooriginaloverwrites; no localorloginfits/compiles: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:07:39.076406+00:00 BEFORE endcurrentpublishedv0.27/serialrate/strongBLENDmechanismextensionstage withboundedactualoriginaljob+new8Slurmstatus check; closeonlyexactowned52396holdertree andconfirm1080release throughalreadygatedconnection, nocancel/restartfits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:09:08.717593+00:00 BEFORE proxyhealthdiagnostic afteractualGitHubSSLtimeout28: allowedpre-pullscope onlyremote1080/currentuserSSHsessions/endtoendhealth; no experimentread/jobsubmit. Inspectexactcurrentholder andlocalGitHub inparallelindependently; neverrestartfromlisteneralone.
+
+- 2026-12-09T03:10:30.762842+00:00 BEFORE endcurrentpublishedv0.27/serialrate/strongBLENDmechanismextensionstage withboundedactualoriginaljob+new8Slurmstatus check; closeonlyexactowned52396holdertree andconfirm1080release throughalreadygatedconnection, nocancel/restartfits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:10:50.753827+00:00 AFTER stage complete: exact52396/creationandcurrentownedSSH+conhostidentitiesverifiedbeforeclose; existinggatedworkconnectionconfirmed1080released. OriginalBayes/BLADE/4001and8strongBLENDmechanismjobsnotcancelled, offlinecachedsources. No model/SFTPwriter remains; newnetworkstagecheckclosedmetadatafirst.
+
+- 2026-12-09T03:15:06.2307397+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Observe existing baseline and 8 mechanism jobs, no resource-upload retries or duplicate fits.
+
+- 2026-12-09T03:15:35.088522+00:00 BEFORE observe exact originalBayes/BLADE/4001 andalreadyqueued4003-4010full8donor strongBLEND mechanism, dependency/terminal/progress only; no duplicatefits/newbench/resource retries: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:18:37.155779+00:00 BEFORE boundedactualBLADE4000technicalphaseprogress/logtail/tracepresence andoriginalBayes3810/3735; afterlatestsourc901pull, no nativefitrestart or partialscore, no newtransportretry: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:35:33.205622+00:00 BEFORE preserveboundedactual4000firstfailedcellbench_20completeexceptionchain/config snapshot viaSFTPfullSHA; source55/job4000/input3688fixed, explicitlyprovisionaldiagnosticonly notfullproducer/accuracyscore: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:37:52.190927+00:00 BEFORE submitonefullrealcellbench_20nativeSVRin-memorytransportdiagnostic afteractual5219BtraceSHA85be70; samealloriginalqueries/13514genes/Nus3/Njob12 andoldliteral.venv-gf, 12CPU11GiB2h componentonlyfitscurrentheadroom. NoFrame/HPO/accuracyclaimandnooldjobcancel: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:50:59.871589+00:00 BEFORE observe exact originalBayes/BLADE/4001 andalreadyqueued4003-4010full8donor strongBLEND mechanism, dependency/terminal/progress only; no duplicatefits/newbench/resource retries: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:57:15.527706+00:00 BEFORE submit one afterok-all8 original200query strongBLEND mechanism summary continuation: exactqueued4003-4010 roster/source/receipt, old3963layout pin, published36tests0skip; originalsummary1CPU6GiB20min, no fits or source edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:59:29.860184+00:00 BEFORE final bounded actual Bayes/BLADE/SVR/strongBLEND4012 status and SVR logtails, then close only exact owned44836+creation/SSH/conhost and confirm1080release if no newlycomplete producer requiresadoption; no cancel/refit/retry: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T03:59:52.662004+00:00 AFTER exact44836/creation1796786106261 and actual ownSSH/conhost closed, alreadygated ordinaryconnection confirmed1080released. All original Slurm producers and4011/4012 continue offline, no jobs cancelled or local resource writers.
+
+- 2026-12-09T04:01:42.2641853+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Observe existing baseline and 8 mechanism jobs, no resource-upload retries or duplicate fits.
+
+- 2026-12-09T04:01:57.880056+00:00 BEFORE observe exact originalBayes/BLADE/4001 andalreadyqueued4003-4010full8donor strongBLEND mechanism, dependency/terminal/progress only; no duplicatefits/newbench/resource retries: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:11:52.836123+00:00 BEFORE submit two original8/4donor reference-deletion strongBLEND studies with38tests/publishedoptional35be87f, sameoriginalcasepanel/all144completedM4context reference-hash replay,288nativeBLENDfits/all-sourceanchors. Inheritproven3964/3965nativeCPU/R/Python/resources andprivateMakevars, no newbench/oldoverwrite/loginfits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:13:21.680726+00:00 BEFORE observe exact originalBayes/BLADE/4001 andalreadyqueued4003-4010full8donor strongBLEND mechanism, dependency/terminal/progress only; no duplicatefits/newbench/resource retries: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:15:58.378235+00:00 BEFORE final bounded actual Bayes/BLADE/SVR/strongBLEND4012 status and SVR logtails, then close only exact owned8464+creation/SSH/conhost and confirm1080release if no newlycomplete producer requiresadoption; no cancel/refit/retry: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:16:23.228870+00:00 AFTER exact8464/creation1796788902322 and actual ownSSH/conhost closed, alreadygated ordinaryconnection confirmed1080released. All original Slurm producers and4011/4012 continue offline, no jobs cancelled or local resource writers.
+
+- 2026-12-09T04:24:59.6437120+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Observe existing baseline and 8 mechanism jobs, no resource-upload retries or duplicate fits.
+
+- 2026-12-09T04:25:05.681839+00:00 BEFORE submit tested30checks readonly strong-reference fullartifact/all-query score-weight replay+both-estimand twoPDF collector afterexact4013/4014; no new fits or native changes, then actualoldjob status inspection: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:26:30.466768+00:00 BEFORE final bounded actual Bayes/BLADE/SVR/strongBLEND4012 status and SVR logtails, then close only exact owned40084+creation/SSH/conhost and confirm1080release if no newlycomplete producer requiresadoption; no cancel/refit/retry: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:26:50.531332+00:00 AFTER exact40084/creation1796790299685 and actual ownSSH/conhost closed, alreadygated ordinaryconnection confirmed1080released. All original Slurm producers and4011/4012 continue offline, no jobs cancelled or local resource writers.
+
+- 2026-12-09T04:29:06.4820407+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Observe existing baseline and 8 mechanism jobs, no resource-upload retries or duplicate fits.
+
+- 2026-12-09T04:29:14.841425+00:00 BEFORE boundedread-only45second watch exact original3810/3735/4000/4011 and alreadyqueued4001/4003-4015; same live handles no resubmit/cancel/science computation. One ordinaryconnection latestpull beforefirsttask; actualterminal evidence endswatch foradoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:30:26.759754+00:00 BEFORE readbounded second actual4000technical failure trace andsmallmetadata afterobserved22folds20qualified, compareobservedfailure layer only; no datafit/cancel/newsource/newbenchmark, existing45secondwatch remainslive: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:31:29.103222+00:00 Diagnostic plan: through ordinary logged latestpull-gated connection read only exact4000last64KiBstderr/last4KiBstdout and two small error-chain metadata; no source/native modifications, no OOM inference from generic message. Existing watcher/holder retained.
+
+- 2026-12-09T04:31:34.030412+00:00 BEFORE boundedexact4000worker stderr aftersecondactualHPO-stage EXIT1, firstSVRcause insufficient; inspect64KiBstderr/4KiBstdout only. No newjob/nativefit/cancel/partialscore; same live45secondwatch: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:34:23.774678+00:00 BEFORE preserveactualsecond4000HPOworker failure trace and boundedstdoutstartup snapshot viaSFTPfullSHA; no fullproducer/accuracyadoption. Fullnative4011SVR running, no new transport knobs or native sourcechanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:41:07.425902+00:00 BEFORE queue existingrequired original34BLADE testedoptionalinmemory fullFramework afterokexact4011full87success, identical4000nativebudget/HPO+newidentity/transportonly; complete-parent originalRNAreadout afternewfulljob. Neither consumesprobepredictions norreplacesoriginalruns; no cancels/newbench/partialaccuracy: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:47:57.628268+00:00 BEFORE adopt actualterminal4011full87nativeSVR component only afterexactsource/status/config/diagnosis/allsmallartifactsSFTPfullSHA; no truth/HPO/baselineaccuracyclaim, no repeated fit. Existingwatchandholderretained: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:51:11.240418+00:00 BEFORE retireonlyownedobsolete4000diagnostic/4001pendingreadout afteractual4011full87verified andsamefull34replacement4016/4017queued; preciseUID/name/state/receipt/config guarded, saveallmetadata andretainallfiles. No original3709/3966 or newjobs modification; releaseoldfailedpath compute allocation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:56:28.166463+00:00 BEFORE observe exact remaining originalBayes3810/3735, runningstrongBLENDmechanism4003-4010/reference4013-14 andcollectors4012/4015/fullBLADE4016-17.4011successfullyadopted;obsolete4000/4001retired. No newfits/resubmission/sourcechange; latestpublishedsource first: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T04:59:24.202718+00:00 BEFORE boundedread-only45second watch exact remaining3810/3735/4003-4010/4012/4013/4015/4016/4017; knownterminal4011adopted,4000/1retired,4014complete excludedfromstop; same live handles no resubmit/cancel/science computation. One ordinaryconnection latestpull beforefirsttask; actualterminal evidence endswatch foradoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:07:34.227731+00:00 BEFORE adoptexactcompleted4014Baronstrong-reference rawproducer/all4deletionrecords/allartifactsSFTPfullSHA, preserveallsigns/failures. No combinedKang/Baronanalysis, fitting, scoringorrealplots;4015full2cohortreplaystillrequired and46709watchremainslive: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:19:27.589482+00:00 BEFORE boundedread-only45second watch exact remaining3810/3735/4003-4010/4012/4013/4015/4016/4017; knownterminal4011adopted,4000/1retired,4014complete excludedfromstop; first4003actualterminal0 excluded fromstop; same remaining live handles no resubmit/cancel/science computation. One ordinaryconnection latestpull beforefirsttask; actualterminal evidence endswatch foradoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:31:46.726864+00:00 BEFORE adopt actual completed strong-reference 4013/4014/4015 only; exact source/status/full original 8/4 donor grids, all small artifacts SHA256/SFTP temporary rename; no new refits or local score aggregation; both original estimands/all negative ranges preserved; 4015 real PDFs require separate complete visual QA: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:41:28.925810+00:00 BEFORE boundedread-only45second watch exact remaining3810/3735/4003-4010/4012/4013/4015/4016/4017; knownterminal4011adopted,4000/1retired,4014complete excludedfromstop; first4003actualterminal0 andallreference4013/14/15completeadopted excluded; individualmechanismdonorsrecordedwithoutendingwatch, all8collector4012mustcomplete; same remaining live handles no resubmit/cancel/science computation. One ordinaryconnection latestpull beforefirsttask; actualterminal evidence endswatch foradoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:42:27.321244+00:00 BEFORE boundedread-only45second watch exact remaining3810/3735/4003-4010/4012/4013/4015/4016/4017; knownterminal4011adopted,4000/1retired,4014complete excludedfromstop; legacy3735actualterminal0 selectednativepanel retained;first4003actualterminal0 andallreference4013/14/15completeadopted excluded; individualmechanismdonorsrecordedwithoutendingwatch, all8collector4012mustcomplete; same remaining live handles no resubmit/cancel/science computation. One ordinaryconnection latestpull beforefirsttask; actualterminal evidence endswatch foradoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:44:15.412460+00:00 BEFORE finite different WinSCP client control, select at most four owned canonical partial fragments; source-prefix SHA only <=2MiB per file, no model loading/GBhash/Slurm submission. All previous failed transports retained; no new dedicated proxy holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:44:36.910883+00:00 BEFORE one finite officialWinSCP6.7.1 SFTPclient control: nativeVlabProxyCommand ClearAllForwardings, exact verifiedknownhostkey, protectedtaskkeycopy, firstremotecommand health200/latestlockedpull beforeownedcanonicaltemporarypartwrites. Atmostfour2MiBfragments, sourceprefixfullSHA gate; binaryresume/reconnect20s/overall180s. No unknownprocesscleanup, no modeladoption/assembly/scientificcompute, no newholder.
+
+- 2026-12-09T05:46:10.941430+00:00 BEFORE finite different WinSCP client control, select at most four owned canonical partial fragments; source-prefix SHA only <=2MiB per file, no model loading/GBhash/Slurm submission. All previous failed transports retained; no new dedicated proxy holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:46:33.957510+00:00 BEFORE one finite officialWinSCP6.7.1 SFTPclient control: nativeVlabProxyCommand ClearAllForwardings, exact verifiedknownhostkey, protectedtaskkeycopy, firstremotecommand health200/latestlockedpull beforeownedcanonicaltemporarypartwrites. Atmostfour2MiBfragments, sourceprefixfullSHA gate; binaryresume/reconnect20s/overall180s. No unknownprocesscleanup, no modeladoption/assembly/scientificcompute, no newholder.
+
+- 2026-12-09T05:48:43.748782+00:00 BEFORE adopt complete BayesPrism original3810 fullRNA only after3987 exact source/status/Slurm all-parent-artifact audit and all34 score replay/eight pairedcomparisons; EMMAP duplicate must equal3999 and countonce; SFTP only small complete reports, no local scientific aggregation/refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:50:22.740832+00:00 BEFORE read exact already-submitted3986 strong2-efficiency child identities and statuses aftercomplete3810; also fullmechanism4012/fullBLADE4016/17 boundedmetadata/error tails only; no newsubmit/refits/cleanup: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:54:04.137467+00:00 BEFORE recover actual failed3986 planner only aftertested3858b78 scratch-contract fix/latestpull; verify old terminal1/exactreceipt/no childchain, submit new literalrun withsame originalrequest/budget/parents; all scientific audits and measurements stay Slurm; no cancel or duplicate of old live work: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T05:54:31.170324+00:00 Actualstrong2efficiency workspacecontractrecovery preparer4018 source3858b78ec9193d9f008c57b528796259db500d5f afteroriginal3985/3810/3964. Old3986terminal1/nochildreceipt/nooutputverified; same exactrequest/roles/48GiB/12CPU/4warmdiagnostics/24formalblocks; onlysharedscratchdefaultfix/source/runidentity. Alloriginalfailureevidence retained; submission is not completed diagnostics or timing evidence.
+
+- 2026-12-09T05:58:39.337420+00:00 BEFORE read exact already-submitted3986 strong2-efficiency child identities and statuses aftercomplete3810; also fullmechanism4012/fullBLADE4016/17 boundedmetadata/error tails only; no newsubmit/refits/cleanup: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:08:06.307973+00:00 BEFORE adopt actual4012 complete8donor strong mechanism summary and continuation input proof; all200query arrays/old1200scientificrows replay before1600row fullcurves; all source/status/smallartifactSHA/SFTP, no partialgrid/newrefit/localscientificaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:09:52.968579+00:00 BEFORE adopt actual4012 complete8donor strong mechanism summary and continuation input proof; all200query arrays/old1200scientificrows replay before1600row fullcurves; all source/status/smallartifactSHA/SFTP, no partialgrid/newrefit/localscientificaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:10:52.943772+00:00 BEFORE bounded read-only finalstatisticalfollowups4016/4017/4019/4020/4021 afteractualpublishedBayes/strongreference; fullmechanism4012alreadycomplete in separateSFTPadoption, do notstoponknownterminaljobs; samehealthyholder,45secondobservation/no resubmit/cancel/scientificcompute: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:11:48.076108+00:00 BEFORE networkrecoverydiagnostics aftertwoactualhealthtimeouts(59848/25159exit1) andrecorded48760holderstderrinner+Vlabtimeouts. LocalpublicGitHub200; nextordinaryconnectionPREPULL exception restrictedtolocal1080listener/current-userSSH/endtoendSOCKS diagnostic only, NO resultreads/jobs/taskoperations. Do notkillunknownSSH/restarthealthyholder; proveexactholderdeath andremoteportrelease first. Actual4012experiment0notadopted, allscienceSlurmjobsuntouched.
+
+- 2026-12-09T06:12:39.795487+00:00 BEFORE expired48760recoverydiagnostic underexplicitPREPULLexception: exactlocalholderabsent,inner+Vlabtimeoutstderr,twoendtoendhealthtimeouts,localpublicGitHub200. Onlyremote1080listener/current-userSSHprocessstartup/endtoendproxyhealth, no resultreads/jobs/source/taskoperations. No termination/restart unless exactdeadholder and remoteportrelease established.
+
+- 2026-12-09T06:13:52.593791+00:00 BEFORE exactexpiredproxy-sessionrelease PREPULLnetworkexception: local48760absent/04:29:06.501UTC creation+inner/Vlabtimeoutlogs;remoteonlyoldcurrent-userSSH1250233 plain sshd:xmz started04:29:13UTC, matchingdedicated-Nsevensecondhandshake, othercurrentworksshd@nottycreated06:12UTC;1080stillloopbacklisten/endtoendtimeout. ReverifyexactPID/UID/argv/starttime andonlySSHsessionwithstartupwithin30s ofownedholder, then SIGTERM1250233only and check1080release. No unknownPID/userSSH/source/results/jobs touched.
+
+- 2026-12-09T06:14:30.2782990+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Observe existing baseline and 8 mechanism jobs, no resource-upload retries or duplicate fits.
+
+- 2026-12-09T06:14:40.237008+00:00 BEFORE adopt actual4012 complete8donor strong mechanism summary and continuation input proof; all200query arrays/old1200scientificrows replay before1600row fullcurves; all source/status/smallartifactSHA/SFTP, no partialgrid/newrefit/localscientificaggregation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:15:12.251491+00:00 BEFORE bounded read-only finalstatisticalfollowups4016/4017/4019/4020/4021 afteractualpublishedBayes/strongreference; fullmechanism4012alreadycomplete in separateSFTPadoption, do notstoponknownterminaljobs; samehealthyholder,45secondobservation/no resubmit/cancel/scientificcompute: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:22:00.996478+00:00 BEFORE bounded read-only finalstatisticalfollowups4016/4017/4019/4020/4021 afteractualpublishedBayes/strongreference; fullmechanism4012completeandadopted/public2c45293,warm4019actual0/4of4knownterminalexcluded;donotstoponoldterminaljobs; samehealthyholder,45secondobservation/no resubmit/cancel/scientificcompute: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:26:43.511180+00:00 BEFORE finite different WinSCP client control, select at most four owned canonical partial fragments; source-prefix SHA only <=2MiB per file, no model loading/GBhash/Slurm submission. All previous failed transports retained; no new dedicated proxy holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:27:07.208404+00:00 BEFORE one finite officialWinSCP6.7.1 SFTPclient control: nativeVlabProxyCommand ClearAllForwardings, exact verifiedknownhostkey, protectedtaskkeycopy, firstremotecommand health200/latestlockedpull beforeownedcanonicaltemporarypartwrites. Atmostfour2MiBfragments, sourceprefixfullSHA gate; binaryresume/reconnect20s/overall180s. No unknownprocesscleanup, no modeladoption/assembly/scientificcompute, no newholder.
+
+- 2026-12-09T06:28:05.691695+00:00 BEFORE finite different WinSCP client control, select at most four owned canonical partial fragments; source-prefix SHA only <=2MiB per file, no model loading/GBhash/Slurm submission. All previous failed transports retained; no new dedicated proxy holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:28:31.414460+00:00 BEFORE one finite officialWinSCP6.7.1 SFTPclient control: nativeVlabProxyCommand ClearAllForwardings, exact verifiedknownhostkey, protectedtaskkeycopy, firstremotecommand health200/latestlockedpull beforeownedcanonicaltemporarypartwrites. Atmostfour2MiBfragments, sourceprefixfullSHA gate; binaryresume/reconnect20s/overall180s. No unknownprocesscleanup, no modeladoption/assembly/scientificcompute, no newholder.
+
+- 2026-12-09T06:34:28.256191+00:00 BEFORE finite different WinSCP client control, select at most four owned canonical partial fragments; source-prefix SHA only <=2MiB per file, no model loading/GBhash/Slurm submission. All previous failed transports retained; no new dedicated proxy holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:34:55.344072+00:00 BEFORE one finite officialWinSCP6.7.1 SFTPclient control: nativeVlabProxyCommand ClearAllForwardings, exact verifiedknownhostkey, protectedtaskkeycopy, firstremotecommand health200/latestlockedpull beforeownedcanonicaltemporarypartwrites. Atmostfour2MiBfragments, sourceprefixfullSHA gate; binaryresume/reconnect20s/overall300s. No unknownprocesscleanup, no modeladoption/assembly/scientificcompute, no newholder.
+
+- 2026-12-09T06:41:48.919036+00:00 BEFORE after actual finiteWinSCPv4/v5 terminal/0of4 success, inspect ownedcanonicalpart40-43metadata/<=2MiBprefixSHA and existing4016/4020/4021 job/progress/sstat/nextscheduledblock only; no transportretry/fit/submission/modeladoption: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:46:02.979574+00:00 BEFORE adopt actual completed4020all24accepted and4021fourgroup strong2efficiency summary; exactsource/protocol/originalinput/prior4diagnostics/completeSlurmaudit/resource/cost gates; SFTP onlysmallmetadata/allcollectorfiles, no rerun/newstatistics/localorloginheavyhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T06:56:05.713778+00:00 BEFORE adopt actual completed4020all24accepted and4021fourgroup strong2efficiency summary; exactsource/protocol/originalinput/prior4diagnostics/completeSlurmaudit/resource/cost gates; SFTP onlysmallmetadata/allcollectorfiles, no rerun/newstatistics/localorloginheavyhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T07:18:44.770504+00:00 BEFORE adopt actual completed4020all24accepted and4021fourgroup strong2efficiency summary; exactsource/protocol/originalinput/prior4diagnostics/completeSlurmaudit/resource/cost gates; SFTP onlysmallmetadata/allcollectorfiles, no rerun/newstatistics/localorloginheavyhash: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T07:22:54.747472+00:00 BEFORE expired40796recoverydiagnostic underexplicitPREPULLexception: exactlocalholderabsent,localholderabsent+Connectionresetstderr,actualordinaryhealthconnectionrefused1080. Onlyremote1080listener/current-userSSHprocessstartup/endtoendproxyhealth, no resultreads/jobs/source/taskoperations. No termination/restart unless exactdeadholder and remoteportrelease established.
+
+- 2026-12-09T07:23:23.1877204+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Only user-approved17-file completed-result transfer and cleanup while goal PAUSED; no jobs, resource upload, analysis or publication.
+
+- 2026-12-09T07:24:29.235021+00:00 BEFORE only explicitly approved17 remaining completed4020/4021 small artifacts; exact saved transfer manifest, bounded temporary SFTP and fullSHA; automatic research PAUSED, no fits/jobs/analysis/publication: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T07:28:30.869745+00:00 BEFORE only explicitly approved17 remaining completed4020/4021 small artifacts; exact saved transfer manifest, bounded temporary SFTP and fullSHA; automatic research PAUSED, no fits/jobs/analysis/publication: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T07:29:36.485349+00:00 BEFORE only explicitly approved17 remaining completed4020/4021 small artifacts; exact saved transfer manifest, bounded temporary SFTP and fullSHA; automatic research PAUSED, no fits/jobs/analysis/publication: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T07:30:35.448655+00:00 BEFORE only explicitly approved17 remaining completed4020/4021 small artifacts; exact saved transfer manifest, bounded temporary SFTP and fullSHA; automatic research PAUSED, no fits/jobs/analysis/publication: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T07:31:48.871085+00:00 BEFORE cleanup after approved17-file transfer complete: latesthealth/pull, terminate only exact task48188 dedicated holder and proven children, verify remote1080 released; research remains PAUSED; no jobs touched: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T07:33:05.585648+00:00 COMPLETE limited explicit17-file transfer while goalPAUSED: initial90958proxyrefused, expired40796absent/remote1080emptydiagnostic0; sole48188 started.30993fetched6fullSHA thenREADtimeout1; reviewedlessons, bounded batches57011/54886/77173 actual0 fetched4+4+3. All17new+8existing=25 exactsavedmanifest/fullSHA, both4020/4021status0/source/manifest/statusreceiptpins independentlyPASS, no .sftp-partial remains. Closure33851 actual0: exactowned48188/tree ended, remote1080emptyverified. No experiment/source/publicpaper/table/Slurmjob changes. All4PDF visual/publicationreview stillincomplete; fullgoal remainsPAUSED.
+
+- 2026-12-09T15:46:40.5317768+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Only explicit new shared-amplitude direct structure check: latestpull, Slurm submission/observation and SFTP completed artifacts; no unrelated weight retries or baseline jobs.
+
+- 2026-12-09T15:47:30.281832+00:00 BEFORE explicit direct shared-amplitude structural test; only pinned parent metadata and one1CPU8GiB30min Slurm job, frozen8donors/programs/rawcellhalves/499conditionalreplicates; no other fits or resource retries: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T15:48:40.765679+00:00 BEFORE observe only exact directstructure Slurm4022 progress/status; no refits or other job observations: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T15:49:51.069920+00:00 BEFORE SFTP complete4022directstructuralstatistics/actualPNG; 4files per bounded connection, allsize/fullSHA, no refits or new analysis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T15:51:08.796051+00:00 BEFORE SFTP complete4022directstructuralstatistics/actualPNG; 4files per bounded connection, allsize/fullSHA, no refits or new analysis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T15:51:58.698326+00:00 BEFORE SFTP complete4022directstructuralstatistics/actualPNG; 4files per bounded connection, allsize/fullSHA, no refits or new analysis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T15:52:58.064277+00:00 BEFORE SFTP complete4022directstructuralstatistics/actualPNG; 4files per bounded connection, allsize/fullSHA, no refits or new analysis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T15:54:37.031237+00:00 BEFORE SFTP complete4022directstructuralstatistics/actualPNG; 4files per bounded connection, allsize/fullSHA, no refits or new analysis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T15:56:51.204538+00:00 BEFORE SFTP complete4022directstructuralstatistics/actualPNG; 4files per bounded connection, allsize/fullSHA, no refits or new analysis: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:08:57.497630+00:00 BEFORE expired22232recoverydiagnostic underexplicitPREPULLexception: exactlocalholderabsent,exacttaskholderabsentandall22resultfilesalreadyverified;finalnetworkcleanup. Onlyremote1080listener/current-userSSHprocessstartup/endtoendproxyhealth, no resultreads/jobs/source/taskoperations. No termination/restart unless exactdeadholder and remoteportrelease established.
+
+- 2026-12-09T16:13:00.051307+00:00 FINALdirectstructureintervalclosed:all22artifacts verified beforecleanup, exactlocal22232absent; network-onlyPREPULLdiagnostic verifiedGuqq21080empty actual0. No processkill/newholder/otherSSH/Slurm action. No more serverconnectionneeded forresultdocs.
+
+- 2026-12-09T16:25:37.0715401+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Only new user-requested MDPI English manuscript: environment and adopted result inspection, Slurm figure production/LaTeX build, SHA-verified SFTP. No estimator reruns, weights or new benchmarks.
+
+- 2026-12-09T16:26:36.030013+00:00 BEFORE manuscript environment and existing artifact inspection; no computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:28:26.467382+00:00 BEFORE provision isolated prebuilt manuscript TeX environment; downloads/config only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:29:43.896043+00:00 BEFORE provision isolated prebuilt manuscript TeX environment; downloads/config only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:36:07.241836+00:00 BEFORE manuscript prebuilt TeX minimal archive and table schema inspection: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:36:56.154772+00:00 BEFORE manuscript network-only PREPULL diagnosis: prior44732Vlab holder log reports remote closure, local exactPID absent and ordinaryhealthconnectionrefused1080. Inspect only remote1080/current-userSSH/health. No task reads or jobs before latestpull.
+
+- 2026-12-09T16:37:15.1945336+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Only new user-requested MDPI English manuscript: environment and adopted result inspection, Slurm figure production/LaTeX build, SHA-verified SFTP. No estimator reruns, weights or new benchmarks.
+
+- 2026-12-09T16:37:16.109324+00:00 BEFORE manuscript prebuilt TeX minimal archive and table schema inspection: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:40:02.058807+00:00 BEFORE manuscript prebuilt TeX minimal archive and table schema inspection: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:41:51.631620+00:00 BEFORE install isolated manuscript TeX packages, suppress format/font execution: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:46:22.131665+00:00 BEFORE install isolated manuscript TeX packages, suppress format/font execution: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:51:42.556548+00:00 BEFORE manuscript network-only PREPULL diagnosis: prior53492Vlab holder log reports remote closure, local exactPID absent and ordinaryhealthconnectionrefused1080. Inspect only remote1080/current-userSSH/health. No task reads or jobs before latestpull.
+
+- 2026-12-09T16:53:12.0727153+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Only new user-requested MDPI English manuscript: environment and adopted result inspection, Slurm figure production/LaTeX build, SHA-verified SFTP. No estimator reruns, weights or new benchmarks.
+
+- 2026-12-09T16:53:12.999500+00:00 BEFORE submit immutable two-style manuscript figures via Slurm; no estimator refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:53:32.167649+00:00 BEFORE install isolated manuscript TeX packages, suppress format/font execution: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:54:49.983460+00:00 BEFORE observe manuscript figure Slurm4023 and isolated TeX install log: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:56:06.095513+00:00 BEFORE observe manuscript figure Slurm4023 and isolated TeX install log: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:57:36.277256+00:00 BEFORE SFTP adopt completed Slurm4023 vector galleries and inspect isolated installer state: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T16:58:57.551443+00:00 BEFORE SFTP adopt completed Slurm4023 vector galleries and inspect isolated installer state: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:00:44.146396+00:00 BEFORE PREPULL network-only diagnosis: exact54348/creation1796835192105 holder and exactchild44372 stilllive, stderronlyWelcomeVlab, localGitHub200, ordinaryproxyheadtimeout. Check loopback/current-userSSH/endtoendGitHub+CTAN only; no result/installer/job reads, no restart or termination of live holder presumed.
+
+- 2026-12-09T17:02:36.6227487+00:00 BEFORE precise unresponsive-holder cleanup: live exact54348/ctime1796835192105 and ownchild44372; two remote endtoend GitHub+CTAN timeouts, localGitHub200, no task reads during PREPULL. Close only exactowned root and still-correlated ownchild, then verifyremote1080. No unknown or user SSH session termination.
+
+- 2026-12-09T17:02:37.503853+00:00 BEFORE PREPULLnetwork-only releasecheck: exactunresponsive54348+correlated44372 closed after two-endpoint timeout/localpublic200. Verifyloopbackrelease only. If orphanlistener persists, only exactcurrent-user1467248/00:53:15/sshd:xmz matches owned54348/00:53:12 may be ended; no otherPID. No task/source/jobs access.
+
+- 2026-12-09T17:03:20.4956720+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Only new user-requested MDPI English manuscript: environment and adopted result inspection, Slurm figure production/LaTeX build, SHA-verified SFTP. No estimator reruns, weights or new benchmarks.
+
+- 2026-12-09T17:03:21.290343+00:00 BEFORE SFTP adopt completed Slurm4023 vector galleries and inspect isolated installer state: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:12:48.156858+00:00 BEFORE SFTP official TeX archive chunk 0 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:14:13.478093+00:00 BEFORE SFTP official TeX archive chunk 1 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:14:27.367142+00:00 BEFORE submit immutable two-style manuscript figures via Slurm; no estimator refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:14:39.290461+00:00 BEFORE SFTP official TeX archive chunk 2 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:15:10.644367+00:00 BEFORE SFTP official TeX archive chunk 3 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:15:35.821443+00:00 BEFORE SFTP official TeX archive chunk 4 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:16:02.151375+00:00 BEFORE SFTP official TeX archive chunk 5 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:16:24.690790+00:00 BEFORE SFTP official TeX archive chunk 6 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:16:48.950749+00:00 BEFORE SFTP official TeX archive chunk 7 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:17:13.222874+00:00 BEFORE SFTP official TeX archive chunk 8 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:17:34.436328+00:00 BEFORE SFTP adopt revised Slurm4024 vector galleries after actual job completion: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:17:35.224399+00:00 BEFORE SFTP official TeX archive chunk 9 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:18:00.818929+00:00 BEFORE SFTP official TeX archive chunk 10 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:18:24.186759+00:00 BEFORE SFTP official TeX archive chunk 11 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:18:48.583097+00:00 BEFORE SFTP official TeX archive chunk 12 of 52; fullsize/SHA thenrename; no science computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:22:33.120535+00:00 BEFORE bounded TeX archive SFTP channels; exactrepoHTTPS200/latestpull once per ordinary connection; reuse healthyholder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:24:06.625168+00:00 BEFORE bounded TeX archive SFTP channels; exactrepoHTTPS200/latestpull once per ordinary connection; reuse healthyholder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:26:05.332066+00:00 BEFORE submit immutable two-style manuscript figures via Slurm; no estimator refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:28:36.648894+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 15; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:29:12.037580+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 16; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:29:45.622117+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 17; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:30:21.620907+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 18; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:30:57.149697+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 19; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:34:27.204315+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 19; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:35:04.223494+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 20; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:35:37.325557+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 21; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:36:11.777704+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 22; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:36:44.703837+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 23; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:37:17.997592+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 24; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:37:51.918861+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 25; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:38:25.295364+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 26; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:38:59.384314+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 27; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:39:34.323766+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 28; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:40:08.745125+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 29; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:40:46.963710+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 30; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:41:21.836624+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 31; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:41:54.862478+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 32; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:42:30.839624+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 33; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:43:05.135520+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 34; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:43:38.173422+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 35; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:44:12.392420+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 36; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:44:45.888945+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 37; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:45:23.541091+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 38; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:45:39.520987+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 38; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:46:17.109785+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 39; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:46:50.943789+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 40; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:47:25.703542+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 41; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:48:01.417031+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 42; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:48:36.377820+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 43; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:49:11.447096+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 44; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:49:44.508844+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 45; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:50:16.658107+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 46; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:50:52.886421+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 47; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:51:25.364774+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 48; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:51:59.046064+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 49; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:52:31.420120+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 50; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:53:03.802598+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 51; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:57:15.652941+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 0; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:57:52.270059+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 1; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:58:27.268124+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 2; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:59:02.641484+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 3; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T17:59:38.634437+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 4; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:00:13.466914+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 4; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:00:50.378759+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 5; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:01:16.083892+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 5; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:01:51.545900+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 6; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:02:23.185876+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 6; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:03:01.602808+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 7; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:03:36.501661+00:00 BEFORE SEQUENTIAL single ordinary SFTP TeXchunk 8; reuse solehealthyholder; ClearAllForwardings and exactrepo200/latestpull: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:08:53.594314+00:00 BEFORE adopt all52officialTeXchunks and smallMDPIextras; submit Slurm fullSHA/unpack/offlinepackage provision: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:09:48.542190+00:00 BEFORE observe Slurm4026 offline TeX provision and adopt final4025 galleries with producer/evidence/fullSHA checks: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:10:56.591928+00:00 BEFORE observe Slurm4026 offline TeX provision and adopt final4025 galleries with producer/evidence/fullSHA checks: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:11:40.872438+00:00 BEFORE adopt all52officialTeXchunks and smallMDPIextras; submit Slurm fullSHA/unpack/offlinepackage provision: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:13:20.626152+00:00 BEFORE submit immutable two-style manuscript figures via Slurm; no estimator refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:13:52.923323+00:00 BEFORE observe Slurm4027 offline TeX provision and adopt final4028 galleries with producer/evidence/fullSHA checks: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:14:56.242301+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:15:41.948940+00:00 BEFORE observe manuscript Slurm4029 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:17:32.834791+00:00 BEFORE SFTP three missing official TeX dependencies with fullSHA and submit offline installation through Slurm after actual4029 dependency error: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:18:12.865321+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:18:48.210801+00:00 BEFORE observe manuscript Slurm4031 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:20:39.023053+00:00 BEFORE SFTP three missing official TeX dependencies with fullSHA and submit offline installation through Slurm after actual4029 dependency error: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:21:27.398660+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:22:05.033998+00:00 BEFORE observe manuscript Slurm4033 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:23:04.306399+00:00 BEFORE SFTP three missing official TeX dependencies with fullSHA and submit offline installation through Slurm after actual4029 dependency error: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:23:34.228011+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:24:03.145357+00:00 BEFORE observe manuscript Slurm4035 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:24:42.513701+00:00 BEFORE SFTP three missing official TeX dependencies with fullSHA and submit offline installation through Slurm after actual4029 dependency error: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:26:14.443578+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:26:46.786749+00:00 BEFORE observe manuscript Slurm4037 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:28:21.254445+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:28:51.039319+00:00 BEFORE observe manuscript Slurm4038 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:29:43.089284+00:00 BEFORE observe manuscript Slurm4038 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:33:50.234358+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:34:30.200180+00:00 BEFORE observe manuscript Slurm4039 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:37:54.492305+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:39:17.800734+00:00 BEFORE observe manuscript Slurm4040 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:43:18.191529+00:00 BEFORE verify offline TeX terminal success and submit immutable English manuscript/SI compilation through Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:45:21.936503+00:00 BEFORE observe manuscript Slurm4041 durable status and build logs; adopt completed PDFs with fullSHA SFTP: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:50:49.051675+00:00 BEFORE final manuscript work complete; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:52:00.934554+00:00 BEFORE final manuscript work complete; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-09T18:52:16.291380+00:00 Exact soleholder identity/ctime and currentuser remote1080 SSHlistener start match verified. Close only33300 and its recorded descendants; retain ordinarywork transport solely for release check. If orphan remains, only captured exact listenerPID and same start/args may be terminated.
+
+- 2026-12-10T00:33:49.3356983+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Only new ICLR-format conversion: verify existing task TeX environment and figure identities, Slurm compilation of unpacked editable source, SHA-verified SFTP PDFs/assets. No estimator reruns or new benchmarks.
+
+- 2026-12-10T00:37:20.483726+00:00 BEFORE ICLR-only read-only task TeX dependency check after latestpull; no compilation/login compute: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T00:39:38.103433+00:00 BEFORE compile additional editable ICLR paper via Slurm; verify exact figure inputs and self-contained source; no scientific refit: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T00:41:20.050546+00:00 BEFORE observe ICLRSlurm4042 actual status/log/pagecount; SHA-SFTP adopt completed PDF/source inputs or failed-layout preview only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T00:47:16.036042+00:00 BEFORE compile additional editable ICLR paper via Slurm; verify exact figure inputs and self-contained source; no scientific refit: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T00:48:45.870871+00:00 BEFORE observe ICLRSlurm4043 actual status/log/pagecount; SHA-SFTP adopt completed PDF/source inputs or failed-layout preview only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T00:54:10.437198+00:00 BEFORE compile additional editable ICLR paper via Slurm; verify exact figure inputs and self-contained source; no scientific refit: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T00:55:31.592989+00:00 BEFORE observe ICLRSlurm4044 actual status/log/pagecount; SHA-SFTP adopt completed PDF/source inputs or failed-layout preview only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T01:02:40.143736+00:00 BEFORE compile additional editable ICLR paper via Slurm; verify exact figure inputs and self-contained source; no scientific refit: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T01:03:29.072735+00:00 BEFORE observe ICLRSlurm4045 actual status/log/pagecount; SHA-SFTP adopt completed PDF/source inputs or failed-layout preview only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T01:13:17.372907+00:00 BEFORE compile additional editable ICLR paper via Slurm; verify exact figure inputs and self-contained source; no scientific refit: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T01:13:55.166341+00:00 BEFORE observe ICLRSlurm4046 actual status/log/pagecount; SHA-SFTP adopt completed PDF/source inputs or failed-layout preview only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T01:17:33.743436+00:00 BEFORE ICLR editable manuscript work complete; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T01:17:51.142437+00:00 Exact soleholder identity/ctime and currentuser remote1080 SSHlistener start match verified. Close only28264 and its recorded descendants; retain ordinarywork transport solely for release check. If orphan remains, only captured exact listenerPID and same start/args may be terminated.
+
+- 2026-12-10T13:24:04.3746813+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Figure-layout task only: Slurm render existing fixed evidence in aligned Nature/ICML layouts, compile ICLR with new vectors and SHA-SFTP adopt figures/PDF/source. No estimator, random-seed or new benchmark jobs.
+
+- 2026-12-10T13:29:32.972775+00:00 BEFORE render approved aligned five-figure layout in both styles through Slurm, existing frozen evidence only; no repeat experiments: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T13:32:21.132994+00:00 BEFORE observe aligned figure Slurm4047 and checksum-SFTP adopt two galleries plus ten PDF/SVG pairs only; no scientific jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T13:34:20.739060+00:00 BEFORE observe aligned figure Slurm4047 and checksum-SFTP adopt two galleries plus ten PDF/SVG pairs only; no scientific jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T13:46:53.038553+00:00 BEFORE render approved aligned five-figure layout in both styles through Slurm, existing frozen evidence only; no repeat experiments: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T13:48:45.588716+00:00 BEFORE observe aligned figure Slurm4048 and checksum-SFTP adopt two galleries plus ten PDF/SVG pairs only; no scientific jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:09:19.222758+00:00 BEFORE render approved aligned five-figure layout in both styles through Slurm, existing frozen evidence only; no repeat experiments: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:10:26.560062+00:00 BEFORE network-only diagnostic exception: lastordinarygateproved127.0.0.1:1080 connectionrefused, latestpullnotpossible. Checkonlyloopbacklistener; noresults/jobs/source taskreads. Localexactholder8792/ctime pinned.
+
+- 2026-12-10T14:10:55.6103698+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Figure-layout task only: Slurm render existing fixed evidence in aligned Nature/ICML layouts, compile ICLR with new vectors and SHA-SFTP adopt figures/PDF/source. No estimator, random-seed or new benchmark jobs.
+
+- 2026-12-10T14:10:56.480782+00:00 BEFORE render approved aligned five-figure layout in both styles through Slurm, existing frozen evidence only; no repeat experiments: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:12:07.095729+00:00 Recoveryevidence: old8792absent,network-onlyremote1080empty; noremotePIDkill. Startedonly24516 withrecordedctime; reuseafterend-to-endhealth, no newholder churn. Final render submission pendingactualresponse.
+
+- 2026-12-10T14:12:35.079908+00:00 BEFORE observe aligned figure Slurm4049 and checksum-SFTP adopt two galleries plus ten PDF/SVG pairs only; no scientific jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:15:13.092364+00:00 BEFORE network-only TLSdiagnostic: fresh24516SOCKSHEAD200 butgitpullGnuTLShandshakeinterrupted. Inspectlocalholder exactPID, Vlabtransport andpublicGitHTTP endpoints only. Noresults/jobs/sourcefiles readbeforelatestpull; noholder restart.
+
+- 2026-12-10T14:17:07.983724+00:00 BEFORE observe aligned figure Slurm4049 and checksum-SFTP adopt two galleries plus ten PDF/SVG pairs only; no scientific jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:22:45.806896+00:00 BEFORE render final compact diagrams with separated RNA equations; unchanged numerical evidence and Method; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:24:28.427520+00:00 BEFORE observe aligned figure Slurm4050 and checksum-SFTP adopt two galleries plus ten PDF/SVG pairs only; no scientific jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:29:12.278710+00:00 BEFORE compile unified-template Method with approved compact vectors; exacteditableinputs and unchangedresults; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:32:31.354161+00:00 BEFORE observe final template-method ICLRSlurm4051 and SHA-SFTP adopt exactPDF/source: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:40:08.099903+00:00 BEFORE Aligned figures and unified template-method manuscript work complete; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T14:40:14.071918+00:00 Exact soleholder identity/ctime and currentuser remote1080 SSHlistener start match verified. Close only24516 and its recorded descendants; retain ordinarywork transport solely for release check. If orphan remains, only captured exact listenerPID and same start/args may be terminated.
+
+- 2026-12-10T15:02:22.0342087+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Explicit MDPI synchronization follow-up only: Slurm compile both MDPI article styles and supporting information from existing pinned aligned-v4 vectors; SHA-SFTP adopt PDFs/source. No scientific rendering or experiment reruns. No estimator, random-seed or new benchmark jobs.
+
+- 2026-12-10T15:02:37.033335+00:00 BEFORE compile MDPI Nature and ICML article plus supporting information with approved compact vectors/equivalent Method; exacteditableinputs, no scientific reruns; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T15:04:04.688930+00:00 BEFORE network-only TLSdiagnostic: fresh36636SOCKSHEAD200 butgitpullGnuTLShandshakeinterrupted. Inspectlocalholder exactPID, Vlabtransport andpublicGitHTTP endpoints only. No MDPI task reads/jobs before latestpull; inspect network path only; noholder restart.
+
+- 2026-12-10T15:06:35.096056+00:00 BEFORE network-only restoration exception: exact36636 fresh dynamicSOCKS produced HEAD200 then smartGitHTTP timeout and lsremoteTLS128; localdirectGitHub timeout but existing local7897 HTTP200 and SOCKS5h200 verified. No latestpull possible. Retire only exact36636/ctime+ownedchildren, observe loopback1080 release through same ordinary transport; no taskfiles/results/jobs beforepull. Next use ONE task-only SSH holder forwarding remote loopback1080 to the verified existing localSOCKS7897, keeping socks5h protocol and no public bind/globalconfigchanges.
+
+- 2026-12-10T15:06:41.3242361+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Explicit MDPI synchronization follow-up only: Slurm compile both MDPI article styles and supporting information from existing pinned aligned-v4 vectors; SHA-SFTP adopt PDFs/source. No scientific rendering or experiment reruns. No estimator, random-seed or new benchmark jobs.
+
+- 2026-12-10T15:06:57.234714+00:00 BEFORE compile MDPI Nature and ICML article plus supporting information with approved compact vectors/equivalent Method; exacteditableinputs, no scientific reruns; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T15:07:29.707905+00:00 Actual restore success: localdirectGithub000 but localHTTP7897/SOCKS7897 both200; exactfailed36636 closed and1080released before ONE1772/recordedctime task-onlyforward fromremote127.0.0.1:1080 tolocal127.0.0.1:7897. Endpoint remains socks5h, no publiclisten/globalSSH/serviceconfiguration change. Freshwork health200+latestpull46ddde2 PASS then Slurm4052 mdpi-aligned-template-v1 submitted; no taskoperations before successfulpull.
+
+- 2026-12-10T15:07:48.485769+00:00 BEFORE observe actual MDPI build 4052 and full-SHA SFTP threePDFs and standalone source only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T15:10:10.212603+00:00 BEFORE compile MDPI Nature and ICML article plus supporting information with approved compact vectors/equivalent Method; exacteditableinputs, no scientific reruns; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T15:11:14.163776+00:00 BEFORE observe actual MDPI build 4053 and full-SHA SFTP threePDFs and standalone source only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T15:16:51.158227+00:00 BEFORE MDPI compact figures and equivalent template-method synchronization complete; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T15:16:56.151247+00:00 Exact soleholder identity/ctime and currentuser remote1080 SSHlistener start match verified. Close only1772 and its recorded descendants; retain ordinarywork transport solely for release check. If orphan remains, only captured exact listenerPID and same start/args may be terminated.
+
+- 2026-12-10T16:59:37.8044605+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. Program-guided intro/framing goal only: Slurm compile MDPI bothstyles/supporting and ICLR from existing verified vectors; SHA-SFTP exact source/PDF adoption. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No estimator, random-seed or new benchmark jobs.
+
+- 2026-12-10T17:00:20.050825+00:00 BEFORE compile MDPI Nature and ICML article plus supporting information with approved compact vectors/equivalent Method; exacteditableinputs, no scientific reruns; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T17:00:26.429963+00:00 BEFORE compile unified-template Method with approved compact vectors; exacteditableinputs and unchangedresults; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T17:01:40.737940+00:00 BEFORE observe actual MDPI build 4054 and full-SHA SFTP threePDFs and standalone source only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T17:02:10.217873+00:00 BEFORE observe actual program-guided framing ICLRSlurm4055 and SHA-SFTP adopt exactPDF/source: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T17:12:03.547669+00:00 BEFORE Program-guided introduction and academic contribution framing complete; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-10T17:12:11.299035+00:00 Exact soleholder identity/ctime and currentuser remote1080 SSHlistener start match verified. Close only39452 and its recorded descendants; retain ordinarywork transport solely for release check. If orphan remains, only captured exact listenerPID and same start/args may be terminated.
+
+- 2026-12-11T01:03:37.7446783+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. GPGA rename only: Slurm render samecompactevidence withGPGA labels thencompileMDPI bothstyles/support andICLR; fullSHA-SFTP exactsource/assets/PDFadoption. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No estimator, random-seed or new benchmark jobs.
+
+- 2026-12-11T01:03:44.869903+00:00 BEFORE render existing compact scientific figures with GPGA display name only; unchanged numerical evidence/algorithm; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T01:11:49.464705+00:00 BEFORE observe aligned figure Slurm4056 and checksum-SFTP adopt two galleries plus ten PDF/SVG pairs only; no scientific jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T01:15:02.220781+00:00 BEFORE compile MDPI Nature and ICML article plus supporting information with approved compact vectors/equivalent Method; exacteditableinputs, no scientific reruns; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T01:15:07.691954+00:00 BEFORE compile unified-template Method with approved compact vectors; exacteditableinputs and unchangedresults; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T01:16:14.768284+00:00 BEFORE observe actual MDPI build 4057 and full-SHA SFTP threePDFs and standalone source only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T01:16:40.011054+00:00 BEFORE observe actual program-guided framing ICLRSlurm4058 and SHA-SFTP adopt exactPDF/source: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T01:28:20.746326+00:00 BEFORE GPGA visible naming and manuscript/figure/source delivery complete; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T01:28:25.703048+00:00 Exact soleholder identity/ctime and currentuser remote1080 SSHlistener start match verified. Close only33496 and its recorded descendants; retain ordinarywork transport solely for release check. If orphan remains, only captured exact listenerPID and same start/args may be terminated.
+
+- 2026-12-11T03:23:12.1084118+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. GPGA downstream: audit existing blood phenotype/reference cache and acquire public MuSiC pancreatic bulk/reference resources into task data; all processing/fits via Slurm, fullSHA-SFTP smallresults only. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No scientific computation on login; new real biological application protocols will be tested and published before Slurm execution.
+
+- 2026-12-11T03:24:04.924537+00:00 BEFORE downstream application resource audit: existing blood input/source/metadata paths, R runtime, cluster availability; lightweight file metadata only; no real data processing: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:25:28.481595+00:00 BEFORE download public MuSiC bulk and independent healthy islet reference RDS into task data only; preserve partials, no scientific processing; report original clinical metadata location: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:29:51.014704+00:00 BEFORE resume only verified incomplete public healthy-islet RDS, preserve prefix/history; then submit immutable Slurm-only input audit, no real processing on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:33:46.464761+00:00 BEFORE observe exact public-reference transfer after ordinary-channel observation timeout; file size/acquisition record and current-user process status only, no restart: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:35:08.433909+00:00 BEFORE boundednetworkdiagnostic: ordinaryhealthtimedoutafter180secchannelobservation; existing38312holder not restarted. OnlycurrentuserSSH/loopback1080/explicitendtoendhealth permittedbeforepull; no resultread/transferinspection/jobs untilhealthy/latestpull. Verifylocal7897route first.
+
+- 2026-12-11T03:37:44.385585+00:00 BEFORE observe exact public-reference transfer after ordinary-channel observation timeout; file size/acquisition record and current-user process status only, no restart: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:39:26.654995+00:00 BEFORE both public RDS transfers actually complete; verify no duplicate audit/run, submit tested immutable biological input audit through Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:41:01.925410+00:00 BEFORE observe exactSlurm4059 biological input audit; verify fullSHA SFTP only small audit/receipt records, not expression matrices; no model jobs yet: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:45:48.020784+00:00 BEFORE submit GPGA bloodfull and isletcore6/full14 applications on fixed3gene panels; actualaudit4059 must succeed; all fitsSlurm-only, existing environments, no duplicate or benchmark replacement: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:48:10.465755+00:00 BEFORE observe exact downstreamfitSlurm4060/4061/4062; terminal status/progress and small fullSHA SFTP fit summaries only; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:51:20.736532+00:00 BEFORE submit independentendpoint statistics after primaryfit4060/4061 and distinctfull14v2 failure-retaining sensitivity; preserve4062failedrun, fixedsizes/endpoints/paired uncertainty, all actualcomputethroughSlurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:52:43.425549+00:00 BEFORE observe exactSlurm4063-4066 independentendpoint jobs and full14sensitivity; SHA-SFTP small finalrecords only, preserve failed/ineligible outcomes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T03:54:01.143721+00:00 BEFORE boundeddiagnostic after independentendpointobservationHEAD unexpectedTLS EOF: same38312holder retained, nojob orresultinspectedwithoutpull. Checklocal7897 andremote1080endtoendonly; no freshholder/restart. Existingstudyjobs survive observationfailure unlessactualSlurmstate saysotherwise.
+
+- 2026-12-11T03:54:56.862410+00:00 Actualdiagnostic127.0.0.1:1080refusedandss empty; local7897health200. Exactowned38312ctime/args validated thenclosed (orprovenabsent), no remoteSSHprocesskilled. Permitone newhiddenholder usingpreviouslyverifiedtaskconfig thenendtoendhealth/latestpull beforeresults.
+
+- 2026-12-11T03:54:58.2191210+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. GPGA downstream: audit existing blood phenotype/reference cache and acquire public MuSiC pancreatic bulk/reference resources into task data; all processing/fits via Slurm, fullSHA-SFTP smallresults only. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No scientific computation on login; new real biological application protocols will be tested and published before Slurm execution.
+
+- 2026-12-11T03:55:03.397490+00:00 BEFORE observe exactSlurm4063-4066 independentendpoint jobs and full14sensitivity; SHA-SFTP small finalrecords only, preserve failed/ineligible outcomes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:01:26.696898+00:00 BEFORE submit prespecified1000gene completecohort refit-head subjectbootstrap and common77subject pairedisletcorrelation comparison; all primary/sensitivity parentruns actuallycomplete; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:02:52.182256+00:00 BEFORE observe exactSlurm4067 refit-head subject-bootstrap and pairedislet effect comparison; SHA-SFTP small finalrecords only, preserve failed/ineligible outcomes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:06:57.701807+00:00 BEFORE render four compact downstream application PDF/SVG figures from complete verified endpoint/refit producers; all positive and negative sensitivities retained; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:10:15.387471+00:00 BEFORE observe exactSlurm4068 applicationfigure render and fullSHA-SFTP fourPDF/fourSVG only; fixedpositive/negative endpoints; no statistical rerun: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:13:18.780686+00:00 BEFORE render four compact downstream application PDF/SVG figures from complete verified endpoint/refit producers; all positive and negative sensitivities retained; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:14:22.274374+00:00 BEFORE observe exactSlurm4069 applicationfigure render and fullSHA-SFTP fourPDF/fourSVG only; fixedpositive/negative endpoints; no statistical rerun: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:20:27.094303+00:00 BEFORE GPGA two biological downstream application studies complete; capture all exact Slurm receipts before owned proxy closure; latest-source sync then capture exact owned1080 listener, close sole recorded local holder and verify loopback release; no other SSH/job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:21:00.856846+00:00 Exact soleholder identity/ctime and currentuser remote1080 SSHlistener start match verified. Close only38496 and its recorded descendants; retain ordinarywork transport solely for release check. If orphan remains, only captured exact listenerPID and same start/args may be terminated.
+
+- 2026-12-11T04:47:16.1186071+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. BLEND downstream comparison: reuse exact frozen GPGA cases, existing native defaultmixSQP/EMMAP author source and R environment; source edit local and all fits/statistics Slurm; smallresults fullSHA-SFTP only. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No scientific computation on login; new real biological application protocols will be tested and published before Slurm execution.
+
+- 2026-12-11T04:47:23.784713+00:00 BEFORE read only existing BLEND R/source-cache file metadata and package wrapper paths after latestpull; no new install or real fit: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:53:49.934988+00:00 BEFORE submit3frozen downstream nativeBLEND extensions plus3unchangedendpoint analyses andrefitbootstrap; existingR/sourceonly, allactualfit/compileSlurm, sameGPGAarrays: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:55:37.015705+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:57:02.973422+00:00 BEFORE read only pinnedBLEND source return/type-order contracts for14-label sensitivity; no data/fits/changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T04:58:55.503473+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:01:26.111178+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:05:39.225679+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:10:34.822354+00:00 BEFORE independently scheduleofficialBLENDdefault comparison withoutwaitingfornativeEMMAP; original4070-76continueunchanged, exactsameinputs/provider/seeds andoldpredictionreplay: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:13:08.072263+00:00 BEFORE observe exactindependentlyschedulednativeBLENDdefaultjobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:14:42.619517+00:00 BEFORE read only completedofficialBLENDdefault primaryendpoint/refit JSON fields while fullsmallrecordSFTP continues; no statistics computed onlogin: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:17:04.417639+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:20:08.555284+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:24:24.806743+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:27:33.008983+00:00 BEFORE lightweight watch exact running BLEND4070/4074 and dependent4071/4075/4076 status/progress only; keep healthy task proxy; no restart or scientific login-node computation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:38:10.727410+00:00 BEFORE one read-only Slurm CPU/RSS and completed-per-panel native timing check for activeBLEND4070/4074; distinguish slow author inference from idle/hung job, no model/statistics run on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T05:55:08.422678+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T06:15:40.687870+00:00 BEFORE observe exactBLENDdownstream4070-4076 jobs; retrieve small status/summary/endpoint/bootstrap/nativeauthorrecords only withfullSHA; no restarts: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T06:21:33.581240+00:00 BEFORE GPGA/native BLEND comparison complete: latestpull then exact4070-4083 source/exit receipts and no owned jobs active; close only recorded39992/ctime task proxy and verify remote1080 release; no unrelated SSH or job changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T06:21:56.899808+00:00 All14 exact comparison receipts0/source validated, no owned Slurm jobactive. Close only39992/1796964436183 and its recorded descendants after currentuser loopback listener identity audit; keep ordinary transport for1080releasecheck.
+
+- 2026-12-11T10:09:13.2170163+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. GPGA application presentation: render optional biological utility figure from frozen predictions, retain all original comparison figures in supplement, compile both editable editions throughSlurm and fullSHA-SFTP adopt; no estimator reruns. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No estimator, random-seed or new benchmark jobs.
+
+- 2026-12-11T10:10:23.004703+00:00 BEFORE GPGA application presentation: latestpull, lightweight existingvenv/TeX checks, submit frozen-evidence vector render and dependent twoedition compilations; no refits, all heavywork Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:11:43.687204+00:00 BEFORE GPGA application presentation: latestpull, lightweight existingvenv/TeX checks, submit frozen-evidence vector render and dependent twoedition compilations; no refits, all heavywork Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:13:47.062920+00:00 BEFORE GPGA application presentation: latestpull, lightweight existingvenv/TeX checks, submit frozen-evidence vector render and dependent twoedition compilations; no refits, all heavywork Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:17:31.844316+00:00 BEFORE observe exact applicationpresentation jobs and retrieve completeverified vectors/PDFs/sourcearchives/receipts bytemporarySFTP/fullSHA; diagnose onlyownedfailedbuildlogs, no modelorjobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:23:55.700225+00:00 BEFORE retry only both application manuscript builds after localTeXtablefix; reusecompleteSHAverified4084figures, then dependentSlurmfullPDFreview; no rerender/modelrefits/oldresultchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:26:08.604892+00:00 BEFORE observe exact applicationpresentation jobs and retrieve completeverified vectors/PDFs/sourcearchives/receipts bytemporarySFTP/fullSHA; diagnose onlyownedfailedbuildlogs, no modelorjobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:31:12.487261+00:00 BEFORE run corrected source-derivedbibliography/full-pagePDFQA only; retain successful4087/4088manuscripts and4084figures unchanged; latestpull/Slurm: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:32:22.194856+00:00 BEFORE observe exact applicationpresentation jobs and retrieve completeverified vectors/PDFs/sourcearchives/receipts bytemporarySFTP/fullSHA; diagnose onlyownedfailedbuildlogs, no modelorjobchanges: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:47:17.711750+00:00 BEFORE Application presentation complete: latest pull, exact 4084-4090 receipt audit including retained failed builds, owned queue check, close only recorded local 41532/ctime and owned descendants, verify loopback1080 release: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-11T10:47:23.833506+00:00 Seven exact 4084-4090 receipts/source/SHA validated, three historical failures retained; no owned jobs active. Close only 41532/1796983753259 and audited owned children; retain ordinary channel to verify1080 release.
+
+- 2026-12-13T02:47:25.2185427+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. DSSC technical comparison: original3688 input bundle, source diagnostics and unmodified authorcore; all real processing Slurm, small result fullSHA-SFTP only. No manuscript edits. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No scientific computation on login; new real biological application protocols will be tested and published before Slurm execution.
+
+- 2026-12-13T02:47:47.618018+00:00 BEFORE DSSC initial lightweight cluster/env/input-bundle metadata preflight; no real-data fitting on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T02:47:47.737567+00:00 BEFORE DSSC initial lightweight cluster/env/input-bundle metadata preflight; no real-data fitting on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T02:48:01.690694+00:00 BEFORE DSSC initial lightweight cluster/env/input-bundle metadata preflight; no real-data fitting on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T02:56:57.287953+00:00 BEFORE DSSC provision pinned tiny author cache via SFTP/fullSHA and submit Slurm-only original technical diagnostics and two predesignated pilots; no paper edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T02:58:37.586619+00:00 BEFORE DSSC exact owned job progress and SHA/SFTP adoption of completed small evidence only; no restarts, scientific login work or manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:03:33.191812+00:00 BEFORE DSSC v2 optional detected-marker original14fold Slurm comparison and dependent full SHA/prediction replay aggregation; fixed settings before successful scores, no manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:05:34.547960+00:00 BEFORE DSSC exact owned job progress and SHA/SFTP adoption of completed small evidence only; no restarts, scientific login work or manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:10:06.239161+00:00 BEFORE DSSC prioritize completed aggregate and exact owned Slurm receipts for results display; SFTP/fullSHA, no recomputation or manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:11:49.315414+00:00 Stop only locally owned sequential SFTP observer21488/1797131134.4104085 and its ordinary-Wchild26488/1797131134.9107373 toprioritize completedaggregate before300smallfiles. Itisprogressing~1min/fold, notdeclaredhung; firstsevenrecords complete/partialretained. SeparateprioritythirdconnectionVlabclosedbeforebanner; donotresethealthy33456reverseholder. No remotejob/serverSSHlistener/source/resultmutation. Afterexactobserverclose, useoneordinaryworkconnection.
+
+- 2026-12-13T03:11:53.796956+00:00 BEFORE DSSC prioritize completed aggregate and exact owned Slurm receipts for results display; SFTP/fullSHA, no recomputation or manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:15:09.036380+00:00 BEFORE DSSC additional positive-structure sensitivity on original14folds; source-PCC-only selection, v2primary retained and no manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:17:09.481050+00:00 BEFORE DSSC prioritize completed aggregate and exact owned Slurm receipts for results display; SFTP/fullSHA, no recomputation or manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:23:08.219004+00:00 BEFORE DSSC comparison complete: latestpull, exact35owned receipts andqueue check; close only local33456/ctime holder with recorded descendants and confirm remote1080 release; no userjobs or manuscript changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T03:23:24.316644+00:00 All35DSSCexactsource/exitreceiptsverified; no ownedjobs active. Closeonly33456/1797130045285 andcapturedchildren35208/14632 afterlisteneridentity/startcapture. Scientificoutcomesremainv2qualified14,v3capped14,v1pilotfailures2. No unknownSSH/serverprocess/job changes.
+
+- 2026-12-13T04:15:52.3123360+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. DSSC technical comparison: original3688 input bundle, source diagnostics and unmodified authorcore; all real processing Slurm, small result fullSHA-SFTP only. No manuscript edits. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No scientific computation on login; new real biological application protocols will be tested and published before Slurm execution.
+
+- 2026-12-13T04:16:18.193296+00:00 BEFORE DSSC fourdataset lightweight exact original input index and cluster/environment preflight; no matrix loading or fitting on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T04:22:19.705761+00:00 BEFORE DSSC allfour original34folds quickCV plus separatepositive-structure sensitivity; source-only32biologyanchors, originalqueryscoring only; Slurm-only, no manuscript edits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T04:26:31.460928+00:00 BEFORE DSSC fourdataset exact owned progress/receipts and completed aggregates via compact SFTP/fullSHA; metadata only on login, no scientific recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T04:27:45.266194+00:00 BEFORE DSSC fourdataset exact owned progress/receipts and completed aggregates via compact SFTP/fullSHA; metadata only on login, no scientific recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T04:29:10.687605+00:00 BEFORE DSSC fourdataset exact owned progress/receipts and completed aggregates via compact SFTP/fullSHA; metadata only on login, no scientific recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T04:34:23.264654+00:00 BEFORE DSSC fourdataset complete: latestpull, exact71owned receipts/queue; close only34808/ctime with verifieddescendants and confirm1080release; no manuscript or otherjobs modified: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T04:34:40.221218+00:00 All71fourdatasetDSSCexactsource/exitreceiptsverified; no ownedjobsactive. Closeonly34808/1797135352333 andcapturedchildren28080/25204 afterlisteneridentity/startcapture. Scientificoutcomesv4qualified34,v5capped34,previousfailuresretained. No unknownSSH/serverprocess/job changes.
+
+- 2026-12-13T07:11:30.5230496+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. DSSC technical comparison: original3688 input bundle, source diagnostics and unmodified authorcore; all real processing Slurm, small result fullSHA-SFTP only. No manuscript edits. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No scientific computation on login; new real biological application protocols will be tested and published before Slurm execution.
+
+- 2026-12-13T07:27:15.376174+00:00 BEFORE DSSC major preflight: verify healthy existing holder/latest source; read Slurm capacity and task input/source metadata; no numerical work on login node: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T07:28:24.288094+00:00 BEFORE DSSC major preflight: verify healthy existing holder/latest source; read Slurm capacity and task input/source metadata; no numerical work on login node: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T07:28:57.794717+00:00 BEFORE Submit immutable DSSC major main34 preparation, full paper+code fivefold grid, quick same-panel control, three final initializations and sealed collector via Slurm; one management batch, source-only selection: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T07:29:57.776993+00:00 BEFORE Observe only owned DSSC main Slurm statuses and task metadata; locate frozen state/downstream producer directories from original receipts; no data processing: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T07:34:45.995029+00:00 BEFORE Pin exact existing state8 and main3 manifests plus completed-status metadata for DSSC paired/clinical/efficiency integration; no array loading on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T07:40:44.945507+00:00 BEFORE Submit independent DSSC major state8, frozen clinical3, unchanged clinical endpoints, paired original errors and matched12CPU48G efficiency through Slurm; source1b057f6, no paper changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T07:57:02.542930+00:00 BEFORE Observe only owned DSSC main Slurm statuses and task metadata; locate frozen state/downstream producer directories from original receipts; no data processing: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T07:58:10.188088+00:00 BEFORE network recovery diagnostic only, pull-gate exception: owned holder2964 stderr confirms Vlab remote closed, exact local process absent and no Guqq2-N holder found, previous direct curl1080 refused. This connection may inspect loopback1080 and curl only; no experimental results or submissions until new healthy proxy/latestpull.
+
+- 2026-12-13T07:58:25.450972+00:00 BEFORE network recovery diagnostic only, pull-gate exception: owned holder2964 stderr confirms Vlab remote closed, exact local process absent and no Guqq2-N holder found, previous direct curl1080 refused. This connection may inspect loopback1080 and curl only; no experimental results or submissions until new healthy proxy/latestpull.
+
+- 2026-12-13T07:58:46.6732509+00:00 BEFORE one new verified-observation holder: prior metadata says exact holder closed/remote1080released, exact old process absent and no other dedicated Guqq2 holder found. Start one hidden reverseSOCKS only; ordinary ClearAllForwardings/health200/latestpull before actual task read. DSSC technical comparison: original3688 input bundle, source diagnostics and unmodified authorcore; all real processing Slurm, small result fullSHA-SFTP only. No manuscript edits. Existing local7897SOCKS path verified200; one loopback-only remote1080 forward, no globalconfig or experiment changes. No scientific computation on login; new real biological application protocols will be tested and published before Slurm execution.
+
+- 2026-12-13T07:58:47.502211+00:00 BEFORE Observe only owned DSSC main Slurm statuses and task metadata; locate frozen state/downstream producer directories from original receipts; no data processing: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:00:31.977087+00:00 BEFORE Submit complete eight-donor DSSC state collector with immutable original8method replay; exact adopted4012 SHA, no new queries or scientific processing on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:01:32.306149+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:02:33.994355+00:00 BEFORE Slurm-only early GPGA matched-efficiency replay validation on first original fold of each4datasets; source reconstruction/partition/raw-init/native outputs, no timing claims from diagnostic: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:03:35.158683+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:10:30.821503+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:17:45.760255+00:00 BEFORE Replace only exact owned pending4520 timing job after source/library pilot failure; verify JobName/user/state/batch source first. Submit corrected GSE replay pilot, all-readout audit and new immutable matched-cost job; preserve all other jobs/results: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:19:02.774585+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:22:06.686392+00:00 BEFORE bounded network diagnosis only, pull-gate exception: ordinary health TLS timed out once; owned34784stilllive/ctime unchanged/no disconnect stderr, local SOCKS7897 GitHub200. Keep existing holder. Inspect loopback1080 and one direct end-to-end HEAD to isolate Vlab forwarding, no experimental reads/submissions.
+
+- 2026-12-13T08:22:32.137806+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:33:29.782120+00:00 BEFORE Submit exploratory original-state real-query-count control8donors after observed native-cohort DSSC advantage; fixed reference-only panel/anchors/hyperparams, all3initializations and exact200queries, no newbench or replacement of primary; Slurm only: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:35:17.255157+00:00 BEFORE Recover only source-guard-failed exploratory jobs after localHEAD==origin/main verified and latest remote pull; require gitcat-file exactsource, preserve failed receipts, resubmit only absent output directories; replace exact dependency-blocked owned summary: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:36:21.148886+00:00 BEFORE Recover only source-guard-failed exploratory jobs after localHEAD==origin/main verified and latest remote pull; require gitcat-file exactsource, preserve failed receipts, resubmit only absent output directories; replace exact dependency-blocked owned summary: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:38:02.074245+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:42:20.889094+00:00 BEFORE Read owned clinical progress metadata and matrix line counts to assess actual native-CV workload; no array loading, model work, or numerical evaluation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:44:18.243612+00:00 BEFORE Read R/BLAS linkage and available task/system BLAS file metadata to audit matched-efficiency backend; light configuration only, no matrix multiplication or installations: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T08:55:18.630343+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:11:08.682271+00:00 BEFORE Submit deterministic fixed-signature NNLS explanation on same main34 and state200queries, exact frozen panels/signatures/RNAreadout; verify publishedsource and exactlauncher before Slurm; no newbench/algorithm changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:30:46.819456+00:00 BEFORE Submit optional exact-PCC main34 audit first, then certified clinical3 and same-endpoint analyses plus byte/parameter/prediction equivalence checks; source82a34a3verifiedpublished, fulloriginalruns untouched until equivalence success: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:32:36.434996+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:36:43.721237+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:39:43.494928+00:00 BEFORE Diagnose only cached certified-search score rows and directory progress of owned14typeclinical; no phenotype/prediction analysis or new numerical fits on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:46:55.509936+00:00 BEFORE Submit unchanged original paired readout-refit/bootstrap and pancreatic correlation-difference analysis for DSSC after certified clinical equivalence; exact primary1000genes/156blood/77islet, no phenotype in deconvolution and no modelrefit claims: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:55:43.100068+00:00 BEFORE Queue matched12CPU48G exclusive certified-exact selection timing after clinical equivalence/endpoints/readout-refit; same native solver/defaultargmax/mainpredictions,3cold5warm, realCVcount recorded. Original full timing remains pending until explicit proof-based supersession.: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T09:59:35.454768+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:00:52.586408+00:00 BEFORE All three clinical primary scopes completed and Slurm4555 exact equivalence proof adopted: byte-identical prepared matrices, exact parameters and zero prediction differences on all old completed panels. Verify ownership, name, source and full batch argv before cancelling only obsolete4517/4518/4528; preserve partial exhaustive RMSE sensitivity, release node for certified exact-selector matched timing4557.: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:02:35.530026+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:03:28.792464+00:00 BEFORE Completion task inspect existing owned4557 efficiency and full14 clinical status, current Slurm capacity and completed-source metadata only; avoid duplicate jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:04:17.709930+00:00 BEFORE Read only4557matched-timing incremental scalar telemetry and queue, after allclinical/equivalence/readout-refit science completed; no scientific processing or sourcechanges.: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:06:08.382974+00:00 BEFORE Read only4557matched-timing incremental scalar telemetry and queue, after allclinical/equivalence/readout-refit science completed; no scientific processing or sourcechanges.: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:07:11.295973+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:07:56.576326+00:00 BEFORE Read only4557matched-timing incremental scalar telemetry and queue, after allclinical/equivalence/readout-refit science completed; no scientific processing or sourcechanges.: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:09:25.522362+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:10:25.001445+00:00 BEFORE Read only4557matched-timing incremental scalar telemetry and queue, after allclinical/equivalence/readout-refit science completed; no scientific processing or sourcechanges.: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:10:52.110582+00:00 BEFORE DSSC major owned job observation and completed compact result/receipt SFTP adoption; full SHA temporary-to-final, no numerical recomputation on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:14:17.124921+00:00 BEFORE Completion reference-deletion pilot submission: pinned4141b5b native unchanged/source-only PCC and3initializations, separate outputroot, no duplicate existing clinical/cost tasks: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:16:57.432053+00:00 BEFORE Completion own reference-deletion status/receipts and tiny summary inspection only, no login fitting or batch processing: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:17:16.328935+00:00 BEFORE Completion reference-deletion remaining submission: pinned4141b5b native unchanged/source-only PCC and3initializations, separate outputroot, no duplicate existing clinical/cost tasks: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:19:39.864673+00:00 BEFORE Completion figure-data source metadata discovery only: frozen layouts, saved prediction field names and table headers, no score computation or fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:19:45.182238+00:00 BEFORE Completion reference-deletion collect submission: pinned4141b5b native unchanged/source-only PCC and3initializations, separate outputroot, no duplicate existing clinical/cost tasks: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:21:04.599839+00:00 BEFORE Completion figure-data source metadata discovery only: frozen layouts, saved prediction field names and table headers, no score computation or fitting: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:21:09.918447+00:00 BEFORE Completion own reference-deletion status/receipts and tiny summary inspection only, no login fitting or batch processing: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:27:47.888071+00:00 BEFORE Completion adopt completed reference12+aggregate: exact successful source receipts, sealed artifacts and full SHA temporary SFTP, no model/score operations on login: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:31:34.387980+00:00 BEFORE Completion stage exact-hash compact data copies viaSFTP and submit saved-prediction/export/vector-render Slurm only; no new estimator fits or duplicated cost jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:32:19.961446+00:00 BEFORE Completion display job exact owned status/error inspection only; no login scientific recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:34:11.093457+00:00 BEFORE Completion stage exact-hash compact data copies viaSFTP and submit saved-prediction/export/vector-render Slurm only; no new estimator fits or duplicated cost jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:34:51.585981+00:00 BEFORE Completion display job exact owned status/error inspection only; no login scientific recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:35:57.887104+00:00 BEFORE Completion stage exact-hash compact data copies viaSFTP and submit saved-prediction/export/vector-render Slurm only; no new estimator fits or duplicated cost jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:36:55.699646+00:00 BEFORE Completion stage exact-hash compact data copies viaSFTP and submit saved-prediction/export/vector-render Slurm only; no new estimator fits or duplicated cost jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:37:48.874363+00:00 BEFORE Completion display job exact owned status/error inspection only; no login scientific recomputation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:38:21.657787+00:00 BEFORE Completion adopt successful44score-replayed vector/table package; compare exact source/status/producer seals and every fullSHA via temporarySFTP; no login scientific calculation: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:48:44.540971+00:00 BEFORE Completion final READ ONLY own terminal statuses, exact sources and loopback active-stream census after proxy-cleanup approval rejection; no process termination or listener changes: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T10:49:42.857545+00:00 BEFORE Completion final own-job terminal/source proof and handed-off exact34784/creation-time proxy retirement; pull before task, ordinary client kept for loopback release verification only, no unknown sessions touched: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T18:50:59+08:00 CLOSED completionwork: automaticreviewinitiallyrejectedsharedholdercleanup; newreadonlyproof+explicitownerhandoff thenreviewacceptedexact34784ctime1797148726746(+1msWindowsrounding)/28096/32912retirement.16ownedterminal/0active/0streams;remote1080empty verifiedsameordinaryconnection afterretirement;allhandlesclosed. No unknownsessions touched.
+
+- 2026-12-13T11:02:40.2413811+00:00 BEFORE new barfigure work holder: previous exact34784 closed and1080releaseverified; no other dedicatedGuqq2holder now. Start one hidden knownworking reverseSOCKS configuration, ordinary ClearAllForwardings and endtoend200/pull gate beforetask. Authorized scope: Slurm rerender exactsealed4573data only; no fitting/scoring or data changes. This new holder belongs solely to barfigure revision and will be retired at completion.
+
+- 2026-12-13T11:03:49.009137+00:00 BEFORE Barfigure network verification only after directGit reset and alternate-proxy approval rejection: prescribed remote1080 endtoendGitHub200 and existing-main pull gate, no jobs or result reads: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:05:56.032533+00:00 BEFORE Barfigure submit: only immutable Slurm rerender of complete4573data/receipt/fullSHA and SFTP; no new predictions or scoring, dedicated current-task holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:06:57.057233+00:00 BEFORE Barfigure observe: only immutable Slurm rerender of complete4573data/receipt/fullSHA and SFTP; no new predictions or scoring, dedicated current-task holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:07:18.568460+00:00 BEFORE Barfigure fetch: only immutable Slurm rerender of complete4573data/receipt/fullSHA and SFTP; no new predictions or scoring, dedicated current-task holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:11:20.916049+00:00 BEFORE Barfigure final exact4574terminal and sole current-task5328 holder retirement; verify no otherworkSSH or established1080stream, close only recordednewownholder/children then verifyrelease: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T19:11:57+08:00 CLOSED barfigure work period:4574complete0/data/figuresadopted;healthysole5328 ownedonlybythisturn retired usingexactPID/creationtime/cmdline/capturedchildrenandnootherworkSSH/proxystreams;server1080empty verified sameordinaryconnection,allhandlesclosed. No unknownsessions/SSHD touched.
+
+- 2026-12-13T11:36:46.3312585+00:00 BEFORE new noNLL work holder: previous holder closed and1080releaseverified; no other dedicatedGuqq2holder now. Start one hidden knownworking reverseSOCKS configuration, ordinary ClearAllForwardings and endtoend200/pull gate beforetask. Authorized scope: Slurm rerender exactsealed4574data only; no fitting/scoring or data changes. This new holder belongs solely to noNLL presentation revision and will be retired at completion.
+
+- 2026-12-13T11:36:47.013812+00:00 BEFORE NLL removal initial networkhealth only: newsoleholder, prescribedremote1080GitHub200/pull existingmain before anytask; no scientificresult reads/jobs: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:38:13.635011+00:00 BEFORE NLL display removal submit: only immutable Slurm rerender of complete4574data/receipt/fullSHA and SFTP; no new predictions or scoring, dedicated current-task holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:39:23.937259+00:00 BEFORE NLL display removal fetch: only immutable Slurm rerender of complete4574data/receipt/fullSHA and SFTP; no new predictions or scoring, dedicated current-task holder: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:44:01.465971+00:00 BEFORE NoNLL final exact task terminal and current task-owned holder retirement; verify no otherworkSSH or established1080stream, close only recordednewownholder/children then verifyrelease: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:45:21.752173+00:00 BEFORE NoNLL final read-only cleanup guard diagnosis after managementexit1: exact4575receipt,squeue returncode and loopback1080streams only; do not terminate anyprocess: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T11:46:21.723010+00:00 BEFORE NoNLL final exact task terminal and current task-owned holder retirement; verify no otherworkSSH or established1080stream, close only recordednewownholder/children then verifyrelease: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T19:47:49+08:00 CLOSED noNLLworkperiod:4575complete0/adopted/reviewed,currentreport19289e6pulled. Finishedjob agedoutfromsqueue-j (diagnosedInvalidjobid);activecurrent-userqueuefilteranddurableexactstatussourceverified. Own6676+capturedchildrenretired onlywith0otherSSH/proxyconsumers;1080emptyverified,allordinaryhandlesclosed. No unknownSSHD/session touched.
+
+- 2026-12-13T12:25:53.2671711+00:00 BEFORE new full manuscript work holder: previous holder closed and1080releaseverified; no other dedicatedGuqq2holder now. Start one hidden knownworking reverseSOCKS configuration, ordinary ClearAllForwardings and endtoend200/pull gate beforetask. Authorized scope: Slurm publication rendering from sealed4575data and compilation of new ICLR/NC drafts; no fitting/scoring or data changes. This new holder belongs solely to full manuscript presentation revision and will be retired at completion.
+
+- 2026-12-13T12:26:57.984727+00:00 BEFORE Full ICLR/NC manuscript preflight: Slurm environment and immutable figure package existence; no experiments: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
