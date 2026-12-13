@@ -13,7 +13,7 @@ def main():
     for name in ['input', 'input-status', 'source-cache', 'rscript', 'output']:
         parser.add_argument('--' + name, required=True, type=Path)
     parser.add_argument('--protocol', type=Path, default=Path('configs/dssc-comparison-v1.json'))
-    parser.add_argument('--dataset', choices=['all', 'cellbench', 'gse220605'], default='all')
+    parser.add_argument('--dataset', choices=['all', 'kang', 'baron', 'cellbench', 'gse220605'], default='all')
     parser.add_argument('--fold', help='Exact original fold directory, for independent per-fold jobs')
     parser.add_argument('--diagnose-only', action='store_true')
     args = parser.parse_args()
@@ -26,6 +26,7 @@ def main():
     from emfm.evaluation.external_baselines.study import calibrated_prediction, summarize
     from emfm.models.deconvolution_baselines import fraction_mse
     from emfm.evaluation.dssc_baseline.adapter import fit, preprocess, verified_author
+    from emfm.evaluation.dssc_baseline.anchors import inference_batch
 
     protocol = json.loads(args.protocol.read_text(encoding='utf-8'))
     method = protocol.get('method_name', 'dssc-quickcv-source-markers-full-rna')
@@ -47,7 +48,7 @@ def main():
                 (args.dataset == 'all' or r['dataset'] == args.dataset) and
                 (args.fold is None or r['directory'] == args.fold)]
     if not selected:
-        raise ValueError('Requested original technical folds must exist')
+        raise ValueError('Requested original folds must exist')
     rows = []
     for item in selected:
         folder = args.input / item['directory']
@@ -56,15 +57,23 @@ def main():
         try:
             with np.load(folder / 'input.npz', allow_pickle=False) as z:
                 x, types, labels = z['queries'], z['source_types'], z['calibration_labels']
+                source_groups = z['source_groups']
             source = sparse.load_npz(folder / 'source-counts.npz')
             k = len(item['components'])
+            seed = int.from_bytes(hashlib.sha256((str(protocol['seed']) + '|' + item['dataset'] + '|' + item['fold']).encode()).digest()[:4], 'big')
+            batch, batch_detail = inference_batch(item['dataset'], x, source, types, source_groups, k,
+                seed, protocol, item.get('original_case_audit'))
+            row['input_adaptation'] = batch_detail
             if args.diagnose_only:
-                _, _, genes, _, detail = preprocess(x, source, types, k, protocol['preprocessing'])
+                _, _, genes, _, detail = preprocess(batch, source, types, k, protocol['preprocessing'])
                 row.update(diagnostic=detail, diagnostic_ok=True)
             else:
-                seed = int.from_bytes(hashlib.sha256((str(protocol['seed']) + '|' + item['dataset'] + '|' + item['fold']).encode()).digest()[:4], 'big')
-                predictions, qualified, detail = fit(x, source, types, k, protocol, author,
+                predictions, qualified, detail = fit(batch, source, types, k, protocol, author,
                                                      args.rscript, args.output / item['directory'], seed)
+                if batch_detail['enabled']:
+                    np.savez_compressed(args.output / (item['directory'] + '-derived-anchor-predictions.npz'),
+                                        **{name: values[len(x):] for name, values in predictions.items()})
+                    predictions = {name: values[:len(x)] for name, values in predictions.items()}
                 # Native fit, CV and reference-only alignment have finished.
                 # Only now apply the existing permitted training calibration.
                 cal_groups = [json.dumps(a.tolist(), separators=(',', ':')) for a in labels]

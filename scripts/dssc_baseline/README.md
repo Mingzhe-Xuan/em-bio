@@ -64,3 +64,15 @@ This adds four native CV fits per fold and an independent final fit. It does
 not replace v2, whose unconstrained quick CV selected zero structural penalties
 on every fold. Both results must remain visible; neither is the full default
 216-candidate search.
+
+The v4/v5 four-dataset protocols retain the respective v2/v3 technical settings.
+For each biological singleton fold only, 32 deterministic expected-expression
+mixtures are derived from its already allowed complete training donor/type
+reference profiles using a fixed Dirichlet(1) RNA-weight design. They provide
+reference-derived bulk-like columns for the unchanged DSSC core. Their design
+weights are provenance only, not native fitting labels. The original query
+donor must be absent, and its original query remains the only evaluation row.
+The runner removes all anchor predictions before calibration and scoring.
+This is a separately declared reference-augmented task adaptation, not native
+inference from an observed biological bulk cohort. No new benchmark or extra
+query-label budget is introduced. All 16+4+8+6 original folds are retained.

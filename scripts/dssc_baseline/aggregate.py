@@ -41,9 +41,24 @@ def main():
         if len(records) != 1 or records[0]['directory'] != item['directory']:
             raise ValueError('One exact original fold per producer required')
         row = records[0]
+        anchor_settings = protocol.get('biological_reference_anchors', {})
+        if item['dataset'] in anchor_settings.get('datasets', []):
+            adaptation = row.get('input_adaptation', {})
+            audit = item['original_case_audit']
+            if (not adaptation.get('enabled') or adaptation['derived_anchor_rows'] != anchor_settings['count']
+                    or adaptation['additional_evaluation_units'] != 0 or adaptation['original_query_rows'] != 1
+                    or adaptation['heldout_donor'] != audit['donor']
+                    or audit['donor'] in adaptation['complete_reference_donors']
+                    or not set(adaptation['complete_reference_donors']).issubset(audit['source_donors'])):
+                raise ValueError('Exact reference-only biological anchor provenance required')
         if 'readouts' in row:
             with np.load(folder / (item['directory'] + '-predictions.npz'), allow_pickle=False) as z:
+                with np.load(args.input / item['directory'] / 'evaluation.npz', allow_pickle=False) as original:
+                    if not np.array_equal(z['truth'], original['truth']) or not np.array_equal(z['groups'], original['groups']):
+                        raise ValueError('Original evaluation rows and labels must remain unchanged')
                 for readout in ['full-rna', 'author-p', 'selected-rna']:
+                    if len(z['raw_' + readout]) != len(item['query_ids']):
+                        raise ValueError('Derived anchors must not become evaluation or calibration rows')
                     error = fraction_mse(z['calibrated_' + readout], z['truth'], z['groups'])
                     if abs(error - row['readouts'][readout]['calibrated_MSE']) > 1e-12:
                         raise ValueError('Stored prediction does not replay its exact score')

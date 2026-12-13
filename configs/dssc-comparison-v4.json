@@ -1,0 +1,78 @@
+{
+  "schema_version": 4,
+  "scope": "Four original datasets, optional reference-derived anchor adaptation for singleton biological queries; papers unchanged",
+  "datasets": {
+    "kang": 16,
+    "baron": 4,
+    "cellbench": 8,
+    "gse220605": 6
+  },
+  "input": {
+    "job_id": "3688",
+    "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+    "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+    "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e"
+  },
+  "author_manifest": "configs/structured-baseline-audit-v1.json",
+  "author_revision": "d34e1a2972c3911cc9860798fffca9b0e5be1788",
+  "seed": 20261213,
+  "preprocessing": {
+    "reference": "Equal-weight mean CPM of actual positive-library pure references within each type",
+    "marker_selection": "Among genes detected in every permitted bulk column, within each type select top100 source log2FC markers with the original thresholds; no query composition labels",
+    "markers_per_type": 100,
+    "minimum_log2fc": 1.0,
+    "minimum_cpm": 1.0,
+    "minimum_genes": 12,
+    "constant_query_genes": "Remove selected genes with zero variance in the permitted bulk expression batch; no composition labels",
+    "even_gene_count": "If necessary remove the final selected gene, so the unchanged two-fold entry-mask implementation has an exact matrix size",
+    "normalization": "CPM on the retained marker panel for bulk and reference, as in the author preprocessing",
+    "require_query_detection_in_all_samples": true
+  },
+  "cv": {
+    "setting": "Author published quick-CV example, explicitly budget-limited rather than the default 216-candidate search",
+    "folds": 2,
+    "lambda1": [
+      0,
+      0.001
+    ],
+    "lambda2": [
+      0,
+      0.001
+    ],
+    "lambdaC": [
+      1000,
+      0
+    ],
+    "max_iter": 1500,
+    "tolerance": 1e-08,
+    "selection": "Maximum author PCC.C against the available source reference; first candidate on ties; no mixture truth"
+  },
+  "final_fit": {
+    "max_iter": 3000,
+    "tolerance": 1e-08
+  },
+  "label_alignment": "Reference-profile-only maximum-total Pearson assignment; exhaustive permutation for K<=6, avoiding the audited tied-maximum auxiliary bug; native DSSC updates unchanged",
+  "primary_readout": "Reconstructed selected-panel RNA mass C-column-sum times P; divide by source retained-panel RNA share, then normalize; original training-only calibration",
+  "additional_readouts": [
+    "author-normalized P with original calibration",
+    "selected-panel reconstructed RNA with original calibration"
+  ],
+  "readout_assumption": "Type-specific retained source RNA fractions transfer to the query; report as an explicit task readout, not native cell fractions",
+  "convergence": "Final native iteration count below cap; capped outputs retained as incomplete, not silently accepted",
+  "failure_policy": "All original16+4+8+6 outcomes retained; complete dataset RMSE requires all folds qualified",
+  "runtime": "Slurm only, 2 CPUs per fold, BLAS threads=1; CV and final fit times recorded separately",
+  "paper_updates": false,
+  "method_name": "dssc-four-reference-augmented-quickcv",
+  "supersedes_for_primary_run": "Does not replace previous protocols; technical settings identical to v2, biology has separately declared derived-input adaptation",
+  "biological_reference_anchors": {
+    "datasets": [
+      "kang",
+      "baron"
+    ],
+    "count": 32,
+    "minimum_complete_donors": 2,
+    "design": "Fixed-seed Dirichlet(1) RNA weights, cycle through complete actual allowed training donors, mean-CPM donor/type profiles",
+    "evaluation": "Only original query prefix; no anchor evaluated or used as calibration labels",
+    "information_budget": "No held-out donor cells, no other biological query, no extra observed bulk, no evaluation fractions"
+  }
+}
