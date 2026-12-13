@@ -32,6 +32,11 @@ Entry points:
   fix the panel/reference/parameters across one-real-query and 25-real-query
   batches with those same anchors. Retain three initializations and all
   original queries; this does not replace the primary native-cohort setting.
+- `fixed_signature.py`: deterministic, non-adaptive NNLS with DSSC's exact
+  source signature on the original full panel or frozen marker panel. Reuse
+  original calibration and retained-RNA correction on the main tasks and
+  state controls. This diagnoses input selection and adaptation; it is not a
+  replacement for the native DSSC method or a new benchmark.
 - `paired.py`: join original GPGA and new DSSC predictions, replay macro MSE,
   preserve reused-library/donor clusters, and report type-level errors.
 - `state_summary.py`: add all eight DSSC donor cohorts to the original eight

@@ -20,6 +20,11 @@ the exact original GPGA reference from actual source groups and replays its
 partition before comparing fresh-process timing. No external phenotype or
 composition target is passed to either model.
 
+`fixed_signature.py` supplies a deterministic NNLS control. Its readout uses
+reconstructed RNA mass and the frozen source retained-panel fraction, rather
+than treating unscaled coefficients as original-panel RNA. Signature-column
+rescaling leaves the final RNA contribution unchanged.
+
 The original external GSE input bundle labels individual pure libraries, while
 native GPGA groups them by source. Rebuild these groups using the frozen
 program audit's exact type/group/source-library IDs, with full one-to-one
