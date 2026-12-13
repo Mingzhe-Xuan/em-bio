@@ -124,8 +124,6 @@ Baron retains activated stellate, alpha, beta, delta, ductal and gamma cells, ea
 \subsection*{Physical Mixtures and Calibration}
 GSE220605 uses Jurkat, THP1, BT474, MCF7, T47D and hMSC. The 18 pure libraries supply the original references. Each outer fold reserves the three libraries of one physical composition and uses the other 15 mixture libraries for the original training and calibration roles. A group-balanced log-ratio yield calibration maps RNA estimates to nominal cell-number fractions using only those training compositions. The held-out composition is absent from calibration.
 
-CellBench uses H1975, H2228 and HCC827 on CEL-seq2 and SORT-seq, at 3.75, 7.5, 15 and 30 pg. Holding out one amount per platform gives eight folds. Pure mixtures 3--5 at the remaining amounts supply references; balanced mixtures 1 and 2 supply calibration. Evaluation uses skewed mixtures 6--8 at the held amount with the original permutations of nominal RNA fractions $(0.68,0.16,0.16)$. There are 248 evaluated library rows across the folds. Libraries remain nested under their physical mixture compositions.
-
 Technical references preserve the original actual source groups. A total per-gene pseudocount of 0.5 per type is divided across that type's actual groups, preserving the pooled reference. The source learner always uses unsmoothed counts. The array representation can pad a smaller type block with exact duplicate columns; the final readout aggregates equivalent coordinates. The ordered gene lists, source identities and smoothing allocations are part of the recorded input audit.
 
 

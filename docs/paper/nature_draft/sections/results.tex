@@ -38,7 +38,7 @@ GPGA starts with lower error than native DSSC at strength zero. DSSC has lower m
 
 Relative to the one-program model and the size-matched random four-program control, GPGA reduces integrated MSE from 0.019626 and 0.021923 to 0.016622. The one-program model nevertheless has smaller integrated drift than GPGA, 0.445448 versus 0.499139. Accuracy and drift answer different questions: drift measures movement from a method's own starting prediction, which may already contain error. The full absolute error and drift curves are reported together.
 
-Exploratory controls further characterize DSSC's behavior. Fixing its source-derived panel and parameters gives integrated MSE near 0.0190 for the 25-query version and 0.0128 for a singleton version. A fixed-signature marker-panel NNLS control reaches 0.012588. These controls retain the original native DSSC result and show that its advantage in this challenge is compatible with the chosen input representation as well as joint adaptation. The measured endpoints contain type-specific responses, providing a demanding test of GPGA's shared program amplitudes.
+Exploratory controls further characterize DSSC's behavior. Fixing its source-derived panel and parameters gives integrated MSE near 0.0190 for the 25-query version and 0.0128 for a singleton version. A fixed-signature marker-panel NNLS control reaches 0.012588. These controls retain the original native DSSC result and show that the marker representation and the way the joint objective is fitted materially affect this challenge. The measured endpoints contain type-specific responses, providing a demanding test of GPGA's shared program amplitudes.
 
 \subsection*{Programs Organize Reference Variation and Function}
 \begin{figure}[t]

@@ -82,7 +82,7 @@ def write(data,folder,source):
             body.append([NAMES[d] if m==1 else '',str(m),fmt(r['RMSE_x100']),fmt(med),f'[{fmt(min(ok))}, {fmt(max(ok))}]' if ok else '--',str(sum(r.get('qualified_units',0)==r.get('units',-1) for r in rs))+'/5'])
     s=''
     for j in range(2):
-        s+=table(r'Capacity and random grouping, part '+str(j+1)+'. Absolute RMSE $\times100$. Random values use all five partition seeds; the qualification column counts complete settings. Unavailable aggregates remain missing.','tab:ablation-'+str(j),['Dataset','M','Count','Random median','Random range','Complete'],body[j*10:(j+1)*10])
+        s+=table(r'Capacity and random grouping, part '+str(j+1)+r'. Absolute RMSE $\times100$. Random values use all five partition seeds; the qualification column counts complete settings. Unavailable aggregates remain missing.','tab:ablation-'+str(j),['Dataset','M','Count','Random median','Random range','Complete'],body[j*10:(j+1)*10])
         s+=('\nGSE220605 and Baron prefer different capacities under the same fitting rule. GSE220605 benefits from eight groups, whereas the lowest tested Baron error occurs at four. The random median and range retain all five size-matched partitions at each capacity.\n' if j==0 else '\nKang improves strongly from one to two programs and then varies over the larger capacities. CellBench retains complete count-model results through four programs. The qualification column also preserves its incomplete random eight- and sixteen-program settings.\n')
     small=[[NAMES[d]]+[fmt(next(r['RMSE_x100'] for r in group if r['dataset']==d and r['grouping']==g)) for g in ['common-log','type-log']] for d in ['gse220605','baron','kang','cellbench']]
     s+=table(r'Log-based grouping controls at four programs. Absolute RMSE $\times100$ under the same query estimator.','tab:grouping',['Dataset','Common log','Type-specific log'],small);put('ablation',s)
@@ -169,7 +169,7 @@ def panels(folder,meta,data):
     'cellbench':'The CellBench task mixes three lung cancer lines at known RNA masses across two platforms and four input amounts. Replicate libraries are nested within physical mixtures. Both platform and amount shifts contribute to the evaluated transfer, with all eight folds retained.'}
     for d in meta['diagnostic_datasets']:
         s+=r'\subsection{'+NAMES[d]+': type errors and predictions}\n'+types[d]+'\n'
-        s+=fig('type-'+d,NAMES[d]+' absolute type-specific RMSE $\times100$. Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.','fig:type-'+d)
+        s+=fig('type-'+d,NAMES[d]+r' absolute type-specific RMSE $\times100$. Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.','fig:type-'+d)
         own=[r for r in td if r['dataset']==d and r['method']=='shared_count4'];lo=min(own,key=lambda r:float(r['RMSE']));hi=max(own,key=lambda r:float(r['RMSE']))
         typename=lambda r:esc(components.get((d,r['type']),r['type'].replace('_',' ')))
         s+='\nGPGA\'s type-specific RMSE $\\times100$ ranges from '+fmt(lo['RMSE_x100'])+' for '+typename(lo)+' to '+fmt(hi['RMSE_x100'])+' for '+typename(hi)+'. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.\n'

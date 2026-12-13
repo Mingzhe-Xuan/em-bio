@@ -39,6 +39,10 @@ def main():
         shutil.copytree(rendered,dest/'figure',dirs_exist_ok=True)
         for name in asset_manifest:shutil.copy2(a.assets/name,dest/'figure'/name)
         write(data,dest/'tables',root);panels(dest/'sections',meta,data)
+        for texfile in dest.rglob('*.tex'):
+            text=texfile.read_text(encoding='utf-8')
+            if any(ord(c)<32 and c not in '\n\r' for c in text):
+                raise ValueError('Unexpected control character in TeX: '+str(texfile))
         with zipfile.ZipFile(dest/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
             for f in data.iterdir():
                 if f.suffix in ['.tsv','.json'] and 'source-NLL' not in f.name:z.write(f,f.name)
@@ -49,6 +53,7 @@ def main():
             'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'build_job':os.environ['SLURM_JOB_ID'],
             'models_refitted':False,'scores_recomputed':False,'imagegen_assets':asset_manifest,
             'clinical_parent_sha256':meta['clinical_parent_sha256'],
+            'figure_parent':{'path':str(a.figures_from),'manifest_sha256':digest(a.figures_from/'completed.json')} if a.figures_from else None,
             'style_reference':'https://arxiv.org/html/2510.24105v1 (organization only; independently written prose)',
             'inputs':{n:v for n,v in parent['artifacts'].items() if n.startswith('data/') and 'source-NLL' not in n}}
         (dest/'evidence-manifest.json').write_text(json.dumps(manifest,indent=2))

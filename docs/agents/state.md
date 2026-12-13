@@ -1152,3 +1152,5 @@ ACTIVE complete, publication-style English ICLR and Nature Communications drafts
 - 2026-12-13T21:04:25+08:00 TRANSITION4577render/tableoutputcomplete,TeXdependency failure diagnosedandremoved. No experimentchanged. Continuev3compileandvisualreview.
 
 - 2026-12-13T21:37:28+08:00 TRANSITION allmainpages visuallyreviewed; v4 sourcefixes supplementpreamble,contextfloatplacement,canonicaltechnicalcell-line labels,bothreferenceestimands andNCtailblank. Functionalexample nowshowsonejointlysupportedtermperavailableprogramwithfullwidthsource/recurrencepanels. No empiricalresultchanged, no estimatorrefit. Nextcompileall3PDFs andinspectfullsupplement/revisedpages.
+
+- 2026-12-13T21:54:34+08:00 TRANSITION finalcandidate4579compilecomplete; downloadingfullpackageandreviewingsupplement. v5willfixcaptionmultiplicationcharactersandNCtailbalance,withvectorsunchanged. No newmodelruns/metricselection.

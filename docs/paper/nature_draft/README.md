@@ -13,3 +13,8 @@ takes priority over a submission word limit, as requested.
 
 Author identity, funding and final data/code release identifiers remain clearly
 marked for the authors; experimental results are filled from completed records.
+
+```text
+python compile.py --tex-bin PATH_TO_TEX_BIN --entry draft
+python compile.py --tex-bin PATH_TO_TEX_BIN --entry supplement
+```

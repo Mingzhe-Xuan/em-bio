@@ -17,6 +17,7 @@ def main():
         assert not re.search(r'\bTODO\b|\bTBD\b',text)
         assert text.count(r'\begin{equation}')==text.count(r'\end{equation}')
         assert text.count(r'\begin{figure}')==text.count(r'\end{figure}')
+        assert all(ord(c)>=32 or c in '\n\r' for c in text),'Control character in manuscript source'
         assert (folder/'compile.py').is_file()
         print(style,len(cited),'cited keys',len(text.split()),'source words')
     protected=json.loads((root/'tmp/manuscript-complete/protected.json').read_text())
