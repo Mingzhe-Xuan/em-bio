@@ -153,7 +153,9 @@ def write(data,folder,source):
     put('clinical-paired',s)
 
 def panels(folder,meta,data):
-    def fig(name,caption,label):return r'\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{'+name+r'.pdf}\caption{'+caption+r'}\label{'+label+r'}\end{figure}'+'\n'
+    def fig(name,caption,label):
+        width=r'.90\linewidth' if folder.parent.name=='nature_draft' and name.startswith('scatter-') else r'\linewidth'
+        return r'\begin{figure}[!htb]\centering\includegraphics[width='+width+']{'+name+r'.pdf}\caption{'+caption+r'}\label{'+label+r'}\end{figure}'+'\n'
     (folder/'state-donors.tex').write_text(fig('state-donors','Donor-specific absolute state-challenge error. Each point averages five original noise seeds for that donor and strength. Eight donors supply the independent replication; GPGA is teal and DSSC orange.','fig:state-donors')+'\nDonor curves expose heterogeneous state responses that are obscured by a mean curve. The same fixed type-level RNA truth applies at each strength. Every donor contributes five state levels and five noise seeds; changing expression therefore tests robustness of the estimator at a fixed mixture target.\n')
     s=''
     for d,scope,name in meta['reference_panels']:
@@ -172,10 +174,9 @@ def panels(folder,meta,data):
         s+=fig('type-'+d,NAMES[d]+r' absolute type-specific RMSE $\times100$. Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.','fig:type-'+d)
         own=[r for r in td if r['dataset']==d and r['method']=='shared_count4'];lo=min(own,key=lambda r:float(r['RMSE']));hi=max(own,key=lambda r:float(r['RMSE']))
         typename=lambda r:esc(components.get((d,r['type']),r['type'].replace('_',' ')))
-        s+='\nGPGA\'s type-specific RMSE $\\times100$ ranges from '+fmt(lo['RMSE_x100'])+' for '+typename(lo)+' to '+fmt(hi['RMSE_x100'])+' for '+typename(hi)+'. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.\n'
+        s+='\n'+r'\figref{fig:type-'+d+'} shows GPGA\'s type-specific RMSE $\\times100$ ranging from '+fmt(lo['RMSE_x100'])+' for '+typename(lo)+' to '+fmt(hi['RMSE_x100'])+' for '+typename(hi)+'. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.\n'
         for part in [1,2]:
             s+=fig(f'scatter-{d}-{part}',NAMES[d]+' predicted-versus-true contributions, methods '+('1--6' if part==1 else '7--11')+'. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.','fig:scatter-'+d+str(part))
             score=next(r['RMSE_x100'] for r in main if r['dataset']==d and r['method']=='GPGA')
-            s+=('\nThe first group compares GPGA, EMixed-RNA, both DWLS references, RNA-Sieve and BLEND default. GPGA\'s macro RMSE $\\times100$ is '+fmt(score)+'. Point density reflects the original query--type records, while the score retains composition and fold weights.\n' if part==1 else '\nThe second group adds BLEND EM-MAP, BayesPrism, DSSC and the frozen encoders on the same '+NAMES[d]+' targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.\n')
-        s+=r'\FloatBarrier'+'\n'
+            s+=('\n'+r'\figref{fig:scatter-'+d+'1} compares GPGA, EMixed-RNA, both DWLS references, RNA-Sieve and BLEND default. GPGA\'s macro RMSE $\\times100$ is '+fmt(score)+'. Point density reflects the original query--type records, while the score retains composition and fold weights.\n' if part==1 else '\n'+r'\figref{fig:scatter-'+d+'2} adds BLEND EM-MAP, BayesPrism, DSSC and the frozen encoders on the same '+NAMES[d]+' targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.\n')
     (folder/'diagnostic-panels.tex').write_text(s)
