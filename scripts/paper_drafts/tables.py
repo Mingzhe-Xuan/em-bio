@@ -1,5 +1,5 @@
 """Editable TeX tables preserving saved estimands and numerical precision."""
-import json,re
+import json,re,math
 from pathlib import Path
 from collections import defaultdict
 from figures import rows,LABELS,NAMES,component_labels
@@ -28,6 +28,31 @@ def table(caption,label,heads,body,widths=None):
     s+=r'\begin{'+env+'}'+arg+'{'+spec+'}'+r'\toprule'+'\n'+' & '.join(heads)+r'\\\midrule'+'\n'
     s+='\n'.join(' & '.join(str(x) for x in row)+r'\\' for row in body)
     return s+'\n'+r'\bottomrule\end{'+env+'}'+r'\end{table}'+'\n'
+
+def main_comparison(records):
+    """ICLR main comparison with an equal-dataset mean before display rounding."""
+    datasets=['gse220605','baron','kang']
+    methods=list(dict.fromkeys(r['method'] for r in records if r['dataset'] in datasets))
+    values={}
+    for method in methods:
+        scores=[100*float(next(r['RMSE'] for r in records if r['method']==method and r['dataset']==dataset)) for dataset in datasets]
+        values[method]=scores+[math.fsum(scores)/len(datasets)]
+    ranks=[sorted(set(values[m][column] for m in methods))[:2] for column in range(4)]
+    body=[]
+    for method in methods:
+        cells=[]
+        for column,value in enumerate(values[method]):
+            text=fmt(value)
+            if value==ranks[column][0]:text=r'\textbf{'+text+'}'
+            elif len(ranks[column])>1 and value==ranks[column][1]:text=r'\underline{'+text+'}'
+            cells.append(text)
+        body.append([esc(method),*cells])
+    caption=(r'Main benchmark comparison. Absolute RMSE $\times100$; smaller is better. '
+             r'Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. '
+             r'Bold and underline mark the best and second-best estimates in each column. '
+             r'GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions.')
+    return table(caption,'tab:main',['Method',*[NAMES[d] for d in datasets],'Avg.'],body)
+
 
 def write(data,folder,source):
     folder.mkdir(exist_ok=True)

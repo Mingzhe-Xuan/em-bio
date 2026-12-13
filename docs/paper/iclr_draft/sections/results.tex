@@ -5,7 +5,7 @@ We evaluate GSE220605 physical mixtures, Baron pancreatic donors and Kang immune
 
 \subsection{Composition Estimation across Three Main Benchmarks}
 \input{tables/main}
-GPGA has the lowest reported error on GSE220605 and Baron (\tabref{tab:main}). On the physical mixtures, its RMSE $\times100$ is 1.62, followed by BayesPrism at 1.73 and DSSC at 1.77. On pancreatic donor transfer, GPGA reaches 2.12, compared with 2.57 for BLEND EM-MAP and 2.92 for EMixed-RNA. These results cover both a nominal target calibrated on training mixtures and a directly observed held-out RNA target.
+GPGA has the lowest reported error on GSE220605 and Baron (\tabref{tab:main}). Its average error across the three datasets is also lowest at 2.49, followed by RNA-Sieve at 3.46. On the physical mixtures, its RMSE $\times100$ is 1.62, followed by BayesPrism at 1.73 and DSSC at 1.77. On pancreatic donor transfer, GPGA reaches 2.12, compared with 2.57 for BLEND EM-MAP and 2.92 for EMixed-RNA. These results cover both a nominal target calibrated on training mixtures and a directly observed held-out RNA target.
 
 Kang gives a different ordering. RNA-Sieve reaches 3.57 and GPGA 3.73, followed by pooled-reference DWLS at 4.65. GPGA improves substantially over its one-program configuration on this task, but the lowest error belongs to a model with a different treatment of reference uncertainty. The comparison therefore motivates examining the partition and state assumptions separately from overall benchmark ranking.
 

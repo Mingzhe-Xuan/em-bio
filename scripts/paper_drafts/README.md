@@ -34,3 +34,9 @@ existing Slurm allocation. It uses a Git archive of the exact published source,
 records the full `allocation.step` identifier and writes a separate editorial
 receipt. It never overwrites the allocation's experiment/source-export receipts.
 The caller must verify ownership, free allocated CPU/memory and separate outputs.
+
+The ICLR revision derives Table 1 with `tables.main_comparison` from the retained
+33 adopted scores. `Avg.` is the equal-weight arithmetic mean of the three
+unrounded RMSE values; each column marks the best estimate in bold and the
+second-best with an underline. The checker independently uses Decimal arithmetic
+for every displayed score/average and verifies the four frozen ranking pairs.

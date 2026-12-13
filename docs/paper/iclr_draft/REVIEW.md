@@ -11,7 +11,8 @@ The compiled article has 34 pages, six main figures and one main table
 | Ablation | Figure 3 contains Baron grouping and capacity side by side. Figure 7 contains the other benchmarks in Appendix D. All random bars use five-seed means and sample standard deviations, without seed dots. |
 | Perturbation | Appendix E contains the state construction, aggregate results, all variants and donor curves. |
 | Appendix pointers | References display only the appendix number. All twelve PDF GoTo targets resolve to the corresponding headings. |
-| Main DSSC row | Three point estimates with the original complete-fold aggregation; no standard deviations or additional caption note. |
+| Main comparison summary | Avg. is the unweighted mean of the three unrounded dataset errors. Every numeric column marks the best value in bold and the second-best with an underline. |
+| Main DSSC row | Dataset point estimates retain the original complete-fold aggregation; no standard deviations or additional caption note. |
 | Functional figure | Figure 4 retains source allocation and term recurrence. The example-term panel is removed; the functional conclusions remain in Section 4.4. |
 | Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |
 | Conclusion | Section 6 contains one paragraph summarizing the formulation and core results. |

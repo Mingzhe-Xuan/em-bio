@@ -1313,3 +1313,7 @@
 - 2026-12-14T02:11:43.457343+08:00 ICLR appendix-reference final source follows user correction: Appendix B only, without title/colon/parentheses, while retaining the same target hyperlinks. Existing checks and source documentation updated.
 
 - 2026-12-14T02:22:11.635071+08:00 ICLR appendix-reference delivered per user clarification: Appendix B only, no bracket/title/colon, clickable links retained throughout text and captions. New34page PDF and source/build/review notes adopted fromSlurm4639/source4c98729. Full source/data/PDF/link/visual checks pass; earlier figurefooter crops and scientific content retained.
+
+- 2026-12-14T02:26:14.021591+08:00 START ICLR main-table average/ranking formatting with immutable original scores; no estimator refits.
+
+- 2026-12-14T02:29:20.765715+08:00 ICLR main-table average implemented:5-column table,11means,4best+4second markers; concise caption and one results sentence added. Source/data validation passes; original33scores and DSSC draw unchanged.

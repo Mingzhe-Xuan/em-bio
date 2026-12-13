@@ -8,11 +8,43 @@ from pathlib import Path
 import re
 import statistics
 import zipfile
+from decimal import Decimal
 
 
 def expand(folder, filename='draft.tex'):
     text=(folder/filename).read_text(encoding='utf-8')
     return re.sub(r'\\input\{([^}]+)\}',lambda match:expand(folder,match[1]+'.tex'),text)
+
+
+def check_main_comparison(folder, records):
+    table=(folder/'tables/main.tex').read_text(encoding='utf-8')
+    assert r'\begin{tabular}{lrrrr}' in table and ' & Avg.' in table
+    assert 'computed before rounding' in table and 'second-best' in table
+    displayed={}
+    for line in table.splitlines():
+        if ' & ' not in line or not line.rstrip().endswith(r'\\'):continue
+        method,*cells=line.strip()[:-2].split(' & ')
+        assert len(cells)==4 and method not in displayed
+        parsed=[]
+        for cell in cells:
+            match=re.fullmatch(r'(?:(\\textbf|\\underline)\{(\d+\.\d{2})\}|(\d+\.\d{2}))',cell)
+            assert match,(method,cell)
+            parsed.append((match.group(2) or match.group(3),match.group(1)))
+        displayed[method]=parsed
+    methods={r['method'] for r in records if r['dataset'] in ['gse220605','baron','kang']}
+    assert set(displayed)==methods and len(methods)==11
+    for method,cells in displayed.items():
+        scores=[Decimal(next(r['RMSE'] for r in records if r['method']==method and r['dataset']==dataset))*100 for dataset in ['gse220605','baron','kang']]
+        expected=scores+[sum(scores)/Decimal(3)]
+        assert [cell[0] for cell in cells]==[format(value,'.2f') for value in expected],method
+    expected_pairs=[('GPGA','BayesPrism'),('GPGA','BLEND EM-MAP'),('RNA-Sieve','GPGA'),('GPGA','RNA-Sieve')]
+    for column,(first,second) in enumerate(expected_pairs):
+        assert {m for m,cells in displayed.items() if cells[column][1]==r'\textbf'}=={first}
+        assert {m for m,cells in displayed.items() if cells[column][1]==r'\underline'}=={second}
+    assert displayed['GPGA'][3][0]=='2.49' and displayed['RNA-Sieve'][3][0]=='3.46'
+    results=(folder/'sections/results.tex').read_text(encoding='utf-8')
+    assert 'average error' in results and '2.49' in results and '3.46' in results
+    print('MAIN_TABLE_33_SCORES_11_DECIMAL_MEANS_AND_4_COLUMN_RANKS_PASS')
 
 
 def check_sources(folder, figures_required=True):
@@ -38,6 +70,10 @@ def check_sources(folder, figures_required=True):
     table=(folder/'tables/main.tex').read_text()
     assert not re.search(r'\\pm|standard deviation|initialization|three final|random',table,re.I)
     assert 'DSSC & 1.77 & 3.78 & 6.22' in table
+    if (folder/'source-data.zip').is_file():
+        with zipfile.ZipFile(folder/'source-data.zip') as archive:
+            records=list(csv.DictReader(io.StringIO(archive.read('main-results.tsv').decode()),delimiter='\t'))
+        check_main_comparison(folder,records)
     functional=results.split('\\subsection{Programs',1)[1].split('\\subsection{Computation',1)[0]
     assert '(b) Recurrence' in functional and '(c)' not in functional
     assert 'Fourteen cases' in functional and 'four Baron cases' in functional

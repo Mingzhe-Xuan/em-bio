@@ -229,6 +229,8 @@ def main():
     with zipfile.ZipFile(parent_archive) as archive:
         chart_audit=render(archive,figures)
         lineage,exported=export_data(archive,destination/'source-data.zip',selection)
+    from tables import main_comparison
+    (destination/'tables/main.tex').write_text(main_comparison(tsv(exported['main-results.tsv'])),encoding='utf-8')
     manifest={'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'build_job':build_id,
               'parent_manifest_sha256':PARENT_MANIFEST_SHA,'parent_build_job':'4580',
               'parent_archive_sha256':sha(parent_archive),'models_refitted':False,
