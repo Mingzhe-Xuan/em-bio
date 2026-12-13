@@ -10,7 +10,7 @@ The compiled article has 34 pages, six main figures and one main table
 | Islet application | Section 5.1 and Appendix J.1 report GPGA associations and panel/reference sensitivity only. |
 | Ablation | Figure 3 contains Baron grouping and capacity side by side. Figure 7 contains the other benchmarks in Appendix D. All random bars use five-seed means and sample standard deviations, without seed dots. |
 | Perturbation | Appendix E contains the state construction, aggregate results, all variants and donor curves. |
-| Appendix pointers | Twelve targets display their appendix number and section title. Actual PDF GoTo actions resolve to the corresponding headings. |
+| Appendix pointers | References display only the appendix number. All twelve PDF GoTo targets resolve to the corresponding headings. |
 | Main DSSC row | Three point estimates with the original complete-fold aggregation; no standard deviations or additional caption note. |
 | Functional figure | Figure 4 retains source allocation and term recurrence. The example-term panel is removed; the functional conclusions remain in Section 4.4. |
 | Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |

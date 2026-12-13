@@ -1305,3 +1305,9 @@
 - 2026-12-14T01:51:02.348039+08:00 ICLR footer crop implemented with native includegraphics trim/clip in introduction.tex and method.tex; original illustration assets and numerical evidence unchanged. Static source check passes; publish and Slurm compile next.
 
 - 2026-12-14T01:59:46.186707+08:00 ICLR footer crop delivered: native includegraphics clipping removes both standalone schematic footer labels. PDF remains34pages; Figures1/2 and affectedpages2-4 visually checked, no content cut or layoutdefects. Source and build/review metadata updated, fullSHA SFTP adoption complete; originalimages/Nature/scientificresults preserved.
+
+- 2026-12-14T02:09:07.286784+08:00 START ICLR appendix-reference punctuation-only revision; retain numbered titled links and compile/visual checks.
+
+- 2026-12-14T02:09:18.481936+08:00 ICLR appendix-reference macro and existing format assertion updated; punctuation only, title/number/hyperlink retained. Static source check passes.
+
+- 2026-12-14T02:11:43.457343+08:00 ICLR appendix-reference final source follows user correction: Appendix B only, without title/colon/parentheses, while retaining the same target hyperlinks. Existing checks and source documentation updated.

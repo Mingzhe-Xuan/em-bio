@@ -1,5 +1,7 @@
 # Current status
 
+ACTIVE 2026-12-14T02:09:07.286784+08:00 ICLR appendix-reference style: USER CLARIFIED: display only Appendix number, without title or parentheses; retain direct PDF hyperlink. Recompile and check number-only references and page layout.
+
 COMPLETE 2026-12-14T01:59:46.186707+08:00 ICLR Figure1/2 footer crop: bottom schematic labels omitted through82bp/44bp native trim/clip; full diagram frames/content and original PNG SHA hashes retained. Slurm4638/source0943e50 exit0,34pages,146artifactSHAs,12PDFappendixlinks and allpagevisualreview PASS (pages2/3/4 rechecked;31renders unchanged). FinalPDF adopted to draft folder and output copy; Nature114files unchanged. No remaining crop jobs or transfers.
 
 COMPLETE 2026-12-14 ICLR-only nine-item editorial revision: final draft34pages, 6main/22total figures and21tables; all9requested changes implemented. Slurm4589.1/source45e9d92 exit0;145artifactfullSHA, original-number checks,42citations,12actualPDFappendixlinks and all34pagevisualreview PASS. PDF/source/figures/data installed in docs/paper/iclr_draft and output/pdf/gpga-drafts/manuscript-iclr.pdf. Nature114files plus2deliveryPDFs unchanged; no model refits or ongoing MuSiC2 experiment/holder changes.
@@ -7,6 +9,8 @@ COMPLETE 2026-12-14 ICLR-only nine-item editorial revision: final draft34pages, 
 COMPLETE Nature Communications article15pages plus standalone supplement23pages from the earlier full manuscript task, retained unchanged during the ICLR revision. Latest ICLR status and verification are recorded above; authorship/funding/declarations remain explicit author fields.
 
 # Current plan
+
+ICLR appendix-reference plan: change shared appref macro to Appendix number only; update existing format assertion, preserve direct GoTo checks and cropped Figures1/2; publish source, Slurm compile, SHA-verified SFTP and visual review. Preserve Nature and independent experiments.
 
 ICLR figure-footer crop: COMPLETE. Native TeX clipping is verified in rendered Figures1/2; updated34-page PDF, BUILD/REVIEW notes and source adopted. No remaining work; preserve independent MuSiC2 jobs and its existing proxy.
 
@@ -1180,3 +1184,7 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T01:49:50.099887+08:00 ICLR figure-footer crop started. User requests removing the bottom schematic illustration/workflow words in Figures1/2. Next inspect image boundaries and implement native TeX clipping.
 
 - 2026-12-14T01:59:46.186707+08:00 ICLR footer crop COMPLETE:34page PDF adopted fromSlurm4638/source0943e50; both requested bottom labels absent, enclosing frames and all contents intact. All3changedpages2/3/4 inspected;31page renders identical to previousfullyreviewed version.146artifactsize/SHA checks and12actualappendixGoTo links pass. PNGhashes unchanged; Nature114files unchanged. FinalPDF SHA cc84653cc3ff8ef50a03e0da496e44075ab09bf6f6869dc31e5fdc71650b7705; no own activejobs/transfers.
+
+- 2026-12-14T02:09:07.286784+08:00 ICLR appendix-reference style started; user requests no parentheses. Keep explicit titles and links, change punctuation only.
+
+- 2026-12-14T02:11:04.481383+08:00 ICLR appendix-reference plan corrected by user: number only, e.g. Appendix B; no title or parentheses. Shared macro now omits nameref while preserving the exact appendix target link. The earlier colon/title interpretation is superseded before publication.

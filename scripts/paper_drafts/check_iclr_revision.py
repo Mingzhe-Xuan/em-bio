@@ -44,7 +44,7 @@ def check_sources(folder, figures_required=True):
     conclusion=(folder/'sections/discussion.tex').read_text().strip()
     assert conclusion.startswith('\\section{Conclusion}\n')
     assert len([p for p in conclusion.split('\n\n') if p.strip()])==1
-    assert '\\newcommand{\\appref}[1]{\\hyperref[#1]{Appendix~\\ref*{#1} (\\nameref*{#1})}}' in text
+    assert '\\newcommand{\\appref}[1]{\\hyperref[#1]{Appendix~\\ref*{#1}}}' in text
     assert not re.search(r'in the appendix|are supplementary|see appendix',sources,re.I)
     labels=re.findall(r'\\label\{([^}]+)\}',text)
     assert len(labels)==len(set(labels)), 'Duplicate labels'
@@ -131,6 +131,7 @@ def check_pdf(folder):
                       'links':len(page.get_links()),'images':len(page.get_images())})
     assert 'cellbench' not in all_text.lower()
     assert not re.search(r'Appendix\s+\?\?|Evaluation Design|Jointly supported terms in the example',all_text)
+    assert not re.search(r'Appendix\s+[A-Z](?:\.\d+)?\s*(?:\(|:)',all_text)
     # Inspect actual PDF GoTo annotations, not just TeX's successful reference pass.
     target_names=set()
     for xref in range(1,pdf.xref_length()):

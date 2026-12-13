@@ -14,6 +14,6 @@
 | Blood application | sections/applications.tex; Appendix J.2 | applications.pdf; blood tables and paired bootstrap |
 | Conclusion | sections/discussion.tex | one paragraph |
 
-All appendix pointers include the numbered section title and a direct PDF link.
+All appendix pointers display only the appendix number and retain a direct PDF link.
 The isolated revision producer is scripts/paper_drafts/revise_iclr.py. The Nature
 draft and immutable original experiment packages are preserved separately.
