@@ -1,19 +1,15 @@
-# Validated draft
+# Compiled ICLR revision
 
-- PDF: [draft.pdf](draft.pdf), 39 pages including references and appendices.
-- Seven main figures and one main comparison table; 25 figures and 27 tables
-  across the complete article and appendix.
-- [Source data](source-data.zip): 38 unchanged numerical producer files plus
-  the 77-donor islet plotting values and nine technical component labels.
-- Exact provenance: [evidence-manifest.json](evidence-manifest.json).
-- Successful build: Slurm 4580, source
-  `a703f915249a750153be0155bb02a3e5a8c046c7`.
+- [Article](draft.pdf): 34 pages including references and appendices.
+- Six main figures and one main comparison table; 22 figures and 21 tables in total.
+- Build: Slurm 4589.1; source `45e9d92aeda8b75f27a863e96ffc44f103803a9b`.
+- Four pdfLaTeX passes and one BibTeX pass succeeded. No overfull boxes,
+  unresolved references/citations or missing glyphs. Twelve named appendix
+  targets were verified against actual PDF GoTo actions and target headings.
+- Numerical exports were compared with their sealed original records.
+  All page previews were rendered for visual review.
+- [Evidence and data hashes](evidence-manifest.json); [source data](source-data.zip).
 
-Four pdfLaTeX passes and one BibTeX pass succeeded. No overfull boxes,
-undefined references/citations or missing glyphs remain. Every page was rendered
-with Poppler and visually inspected; diagrams, empirical figures and numerical
-tables were checked at their printed sizes. The last appendix page ends naturally
-with evidence provenance. No figure/table-only page remains.
-
-Authors and institutional declarations must be completed by the authors before
-submission. The draft intentionally prioritizes completeness over a page cap.
+The immutable publication parent is Slurm 4580. This revision changes
+presentation and dataset/application scope without refitting estimators.
+Final visual-review evidence is recorded separately after inspection.

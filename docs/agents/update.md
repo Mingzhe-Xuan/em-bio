@@ -1297,3 +1297,5 @@
 - 2026-12-14T01:30:42.423705+08:00 ICLR revision build complete at Slurm4589.0/sourceb0c1a15; draft34pages, source/data/PDF text/log/12link checks pass. Separate editorial step exited0; parentMuSiC2 batch continues unchanged. Fetch and visual adoption next.
 
 - 2026-12-14T01:37:24.866663+08:00 ICLR revision final typography adjustment: add capacity-curve headroom after visual inspection; generate accurate BUILD metadata. Next short immutable Slurm step and SHA-cached SFTP; compare every page against reviewedv2 and inspect changed pages.
+
+- 2026-12-14T01:45:14.475499+08:00 ICLR revision DELIVERED: docs/paper/iclr_draft/draft.pdf34pages and complete editable sources/figures/tables/filtered source data adopted fromSlurm4589.1/source45e9d92. Nine edits verified including Baron-only main ablation, SD bars without seed dots, appendix state challenge, GPGA-only islet results, point-estimate DSSC row, two-panel functional plot, brief Results setups, explicit appendix headings and single-paragraph conclusion. BUILD/REVIEW notes updated; original data/Nature/otherwork preserved.

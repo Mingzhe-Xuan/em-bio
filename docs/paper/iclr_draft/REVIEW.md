@@ -1,0 +1,30 @@
+# Final editorial review
+
+The compiled article has 34 pages, six main figures and one main table
+(22 figures and 21 tables including appendices). Build: Slurm `4589.1`, source
+`45e9d92aeda8b75f27a863e96ffc44f103803a9b`.
+
+| Requested change | Verified final placement |
+|---|---|
+| Dataset scope | Three benchmarks throughout text, protocol, comparisons and diagnostics; the excluded dataset and its citation are absent from the compiled article. |
+| Islet application | Section 5.1 and Appendix J.1 report GPGA associations and panel/reference sensitivity only. |
+| Ablation | Figure 3 contains Baron grouping and capacity side by side. Figure 7 contains the other benchmarks in Appendix D. All random bars use five-seed means and sample standard deviations, without seed dots. |
+| Perturbation | Appendix E contains the state construction, aggregate results, all variants and donor curves. |
+| Appendix pointers | Twelve targets display their appendix number and section title. Actual PDF GoTo actions resolve to the corresponding headings. |
+| Main DSSC row | Three point estimates with the original complete-fold aggregation; no standard deviations or additional caption note. |
+| Functional figure | Figure 4 retains source allocation and term recurrence. The example-term panel is removed; the functional conclusions remain in Section 4.4. |
+| Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |
+| Conclusion | Section 6 contains one paragraph summarizing the formulation and core results. |
+
+All 34 pages were visually checked. After the final axis-margin adjustment,
+32 page renders were byte-identical to the inspected version; pages 7 and 20
+were checked again. The changed figures were also checked at 180 dpi.
+No clipped labels, overlapping elements, figure-only pages or large float gaps
+remain. Four pdfLaTeX passes and one BibTeX pass succeeded, with no overfull
+boxes, unresolved references/citations or missing glyphs.
+
+The producer verified numerical exports against their original sealed records.
+No estimators were refitted. The Nature manuscript's 114 protected files retain
+their original hashes. [Build details](BUILD.md),
+[provenance](evidence-manifest.json) and [source data](source-data.zip) accompany
+the [article](draft.pdf).
