@@ -56,3 +56,11 @@ This is transductive expression preprocessing, not source-only eligibility or
 composition supervision. The marker ranking remains source based. Original
 v1 behavior is preserved when the option is absent. The R wrapper records
 the exact native random-mask support and checks finite graph inputs before CV.
+
+The separate v3 structural sensitivity retains identical v2 inputs, seed and
+readouts. It restricts the same quick grid to positive sample/gene penalties
+(.001 each) and selects reference penalty 1000 or 0 using only source PCC.C.
+This adds four native CV fits per fold and an independent final fit. It does
+not replace v2, whose unconstrained quick CV selected zero structural penalties
+on every fold. Both results must remain visible; neither is the full default
+216-candidate search.
