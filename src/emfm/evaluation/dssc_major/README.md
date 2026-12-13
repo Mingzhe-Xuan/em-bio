@@ -25,6 +25,13 @@ reconstructed RNA mass and the frozen source retained-panel fraction, rather
 than treating unscaled coefficients as original-panel RNA. Signature-column
 rescaling leaves the final RNA contribution unchanged.
 
+`certified.py` is an optional exact search optimization for the author's
+rounded source-Pearson criterion. An exact score of1 in the first zero-graph
+block proves that later candidates cannot beat the earliest maximum. Preserve
+each original reference-grid order; use the complete original search when no
+ceiling is reached. This changes neither the selected parameters nor DSSC's
+updates. Exhaustive benchmark results are retained; it is not a new model.
+
 The original external GSE input bundle labels individual pure libraries, while
 native GPGA groups them by source. Rebuild these groups using the frozen
 program audit's exact type/group/source-library IDs, with full one-to-one

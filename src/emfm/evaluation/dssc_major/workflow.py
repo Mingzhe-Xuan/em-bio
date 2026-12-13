@@ -61,11 +61,18 @@ def full_search(prepared, author, output, seed, plan, rscript, *, workers=6, pap
     return rows,detail
 
 
-def cohort_fits(prepared, author, output, seed, plan, rscript, *, workers=6):
+def cohort_fits(prepared, author, output, seed, plan, rscript, *, workers=6,search_mode='full'):
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
-    rows,search=full_search(prepared,author,output/'search',seed,plan,rscript,workers=workers)
+    if search_mode=='full':
+        rows,search=full_search(prepared,author,output/'search',seed,plan,rscript,workers=workers)
+        selectors=['paper-pcc','code-pcc','paper-rmse']
+    elif search_mode=='certified-pcc':
+        from .certified import certified_pcc_search
+        selectors=['paper-pcc','code-pcc']
+        rows,search=certified_pcc_search(prepared,author,output/'search',seed,plan,rscript,selectors=selectors,workers=workers)
+    else:raise ValueError('Explicit full-grid or exact certified-PCC search required')
     results={};cache={}
-    for selector in ['paper-pcc','code-pcc','paper-rmse']:
+    for selector in selectors:
         params,score=select_parameters(rows,selector,plan);key=tuple(params.values())
         if key not in cache:
             cache[key]=fit_prepared(prepared,author,output/('fit-'+str(len(cache))),seed,params,

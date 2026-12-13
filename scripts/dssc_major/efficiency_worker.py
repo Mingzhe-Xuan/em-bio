@@ -12,6 +12,7 @@ def main():
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--case',required=True);p.add_argument('--method',choices=['GPGA','DSSC'],required=True)
     p.add_argument('--mode',choices=['cold-full','fixed-query'],required=True)
+    p.add_argument('--search-mode',choices=['full','certified-pcc'],default='full')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):
         p.error('Actual timing workload requires immutable Slurm execution')
@@ -53,7 +54,11 @@ def main():
                 prepared=a.output/'prepared'
                 prepare_arrays(batch,source,data['source_types'],len(item['components']),base['preprocessing'],author,prepared,seed,a.rscript)
             with recorder.stage('query_dependent_paper_grid_cv'):
-                rows,search=full_search(prepared,author,a.output/'search',seed,plan,a.rscript,paper_only=True)
+                if a.search_mode=='full':
+                    rows,search=full_search(prepared,author,a.output/'search',seed,plan,a.rscript,paper_only=True)
+                else:
+                    from emfm.evaluation.dssc_major.certified import certified_pcc_search
+                    rows,search=certified_pcc_search(prepared,author,a.output/'search',seed,plan,a.rscript,selectors=('paper-pcc',))
                 params,chosen=select_parameters(rows,'paper-pcc',plan)
         else:
             prepared=a.prepared/a.case
@@ -68,13 +73,15 @@ def main():
                 q=values['full-rna'][:len(data['queries'])];valid=np.ones(len(q),bool)
             calls.append({'label':label,'stationary':stationary,'native_budget_output_valid':True,
                           'answer_cache_used':False,'query_rows':len(q),'parameters':params,'iterations':native['iterations']})
-        write(a.output/'cv-budget.json',{'search':search,'scope':'Paper grid only, not the extra code endpoint or quick sensitivity'})
+        write(a.output/'cv-budget.json',{'search':search,'search_mode':a.search_mode,
+            'scope':'Paper-grid criterion only; full grid or exact source-score ceiling certificate, no code extra endpoint/quick sensitivity'})
     with recorder.stage('original_calibration'):
         prediction,gain=calibrated_prediction(item['dataset'],q,data['calibration_labels'],
             [json.dumps(row.tolist()) for row in data['calibration_labels']])
     np.savez_compressed(a.output/'predictions.npz',prediction=prediction,raw_prediction=q,valid=valid,
                         query_ids=np.asarray(item['query_ids']))
     write(a.output/'timing.json',{'dataset':item['dataset'],'case':a.case,'method':a.method,'mode':a.mode,
+        'search_mode':a.search_mode,'cv_budget':search if a.method=='DSSC' else None,
         'stages':recorder.records,'calls':calls,'all_original_query_rows':len(q),'query_truth_loaded':False,
         'fixed_query_scope':'Repeated fresh fits at fixed input, source structure and hyperparameters; CV excluded and reported separately',
         'R_process_startup_charged':a.method=='DSSC','reference_program_learning_charged':a.mode=='cold-full',

@@ -57,6 +57,21 @@ Entry points:
   explicitly conditional on those fitted objects. No query answer is reused.
 - `efficiency_worker.py`: one owned child process used by the timing controller.
 
+Optional `--search-mode certified-pcc` on clinical/timing entries preserves the
+author's exact rounded source-PCC criterion and first-maximum rule. The zero-
+graph block comes first; once its score is exactly 1, the Pearson upper bound
+certifies the same argmax without evaluating later ties. A merely near-one
+score does not certify; the unchanged full grid is the fallback. The code and
+paper reference grids retain their distinct endpoint order. This option does
+not evaluate the reconstruction-RMSE alternative. Full-grid mode remains the
+default, and the main34 exhaustive outputs remain unchanged.
+
+`certified_audit.py` checks the source criterion/parameters on all completed
+main folds; `clinical_equivalence.py` compares available completed original
+clinical panels to the certified path, requiring identical matrices, exact
+parameters and prediction differences at most1e-10 before any superseding run
+is adopted. Optional timing records actual CV work and certificate status.
+
 "Strict" and the internal `stationarity_qualified` field mean that the native
 relative squared iterate-change criterion was met before the cap. They are
 not KKT or global-optimality certificates. Complete finite budget outputs are

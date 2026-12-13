@@ -16,6 +16,7 @@ def main():
     p.add_argument('--input',type=Path)
     p.add_argument('--donor')
     p.add_argument('--workers',type=int,default=6)
+    p.add_argument('--search-mode',choices=['full','certified-pcc'],default='full')
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):
         p.error('Real cohort fitting and analyses require immutable Slurm execution')
@@ -40,6 +41,7 @@ def main():
     record={'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'job_id':os.environ['SLURM_JOB_ID'],
             'kind':a.kind,'plan_sha256':digest(plan_path),'parent_manifest_sha256':a.parent_sha256,
             'parent_job':done['job_id'],'parent_source':done['source_commit'],'paper_updated':False,
+            'search_mode':a.search_mode,
             'native_budget_outputs_and_stationarity_separated':True,
             'query_policy':'Actual permitted unlabelled cohort jointly fitted; no synthetic anchors and no phenotype inputs'}
     write(a.output/'config.json',record)
@@ -73,7 +75,7 @@ def main():
             source,labels,groups=native_reference(geom['reference'],widths)
             out=a.output/stem;out.mkdir()
             meta=prepare_arrays(y,source,labels,len(types),base['preprocessing'],author,out/'prepared',done['plan']['seed'],a.rscript)
-            fits,search=cohort_fits(out/'prepared',author,out/'native',done['plan']['seed'],plan,a.rscript,workers=a.workers)
+            fits,search=cohort_fits(out/'prepared',author,out/'native',done['plan']['seed'],plan,a.rscript,workers=a.workers,search_mode=a.search_mode)
             additions={};details={}
             for selector,r in fits.items():
                 name='DSSC-'+selector;valid=np.ones(len(y),bool)
@@ -115,7 +117,7 @@ def main():
         if y.shape[1]!=item['genes']:raise ValueError('Exact original gene axis required')
         seed=int.from_bytes(hashlib.sha256((str(base['seed'])+'|state|'+a.donor).encode()).digest()[:4],'big')
         meta=prepare_arrays(y,source,labels,len(item['components']),base['preprocessing'],author,a.output/'prepared',seed,a.rscript)
-        fits,search=cohort_fits(a.output/'prepared',author,a.output/'native',seed,plan,a.rscript,workers=a.workers)
+        fits,search=cohort_fits(a.output/'prepared',author,a.output/'native',seed,plan,a.rscript,workers=a.workers,search_mode=a.search_mode)
         rows=[]
         for selector,r in fits.items():
             for original,q in zip(generation,r['prediction']):

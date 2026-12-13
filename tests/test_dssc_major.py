@@ -13,6 +13,7 @@ from scipy.optimize import linear_sum_assignment
 
 from emfm.evaluation.dssc_major.core import prepare_arrays,rscript_call,csv_rows,select_parameters,validate_candidates
 from emfm.evaluation.dssc_baseline.adapter import verified_author
+from emfm.evaluation.dssc_major.certified import certified_pcc_search
 
 
 def rscript():
@@ -89,6 +90,13 @@ class MajorNativeTests(unittest.TestCase):
             for a,b in zip(sorted(native,key=key),sorted(chunked,key=key)):
                 self.assertEqual(a.keys(),b.keys())
                 for name in a:np.testing.assert_allclose(a[name],b[name],equal_nan=True,atol=1e-12)
+            small=json.loads(Path('configs/dssc-major-v1.json').read_text())
+            small.update(lambda_graph=[0,.001],lambdaC_paper=[0,1000],lambdaC_code=[0,1000],
+                         lambdaC_union=[0,1000],cv_max_iter=20,cv_tolerance=1e-5)
+            bounded,proof=certified_pcc_search(prepared,author,folder/'certified',17,small,executable,workers=2)
+            full=[{**r,'folds':5} for r in native]
+            for name in ['paper-pcc','code-pcc']:
+                self.assertEqual(select_parameters(bounded,name,small),select_parameters(full,name,small))
             rscript_call('fit',author,folder/'fit',17,[prepared.resolve(),20,1e-5,.001,.001,1000],executable)
             rscript_call('trace',author,folder/'trace',17,[prepared.resolve(),20,1e-5,.001,.001,1000,'5,20'],executable)
             for name in ['C.tsv','P.tsv']:
