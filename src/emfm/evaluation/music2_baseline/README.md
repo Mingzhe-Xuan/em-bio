@@ -18,3 +18,8 @@ not establish target cell counts or recover unknown state-specific RNA yields.
 Actual fits and metrics run in immutable Slurm snapshots. See
 [scripts](../../../../scripts/music2_baseline/README.md) and
 [config](../../../../configs/music2-baseline-v1.json).
+
+`recovery.py` supports only the known null-list post-fit export error, under an
+explicit collection flag. It verifies and reads the completed native result
+without refitting, preserves the original failed export, and never recovers an
+unrelated fitting error or substitutes a successful query subset.

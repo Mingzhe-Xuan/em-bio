@@ -5,8 +5,15 @@ from emfm.evaluation.music2_baseline.contracts import validate_reference,state_r
 from emfm.evaluation.music2_baseline.native import verify_author
 from emfm.evaluation.music2_baseline.study import actual_auxiliary
 from scipy import sparse
+from emfm.evaluation.music2_baseline.recovery import known_export_failure
 
 class Music2Contracts(unittest.TestCase):
+    def test_only_known_completed_fit_export_error_is_recoverable(self):
+        known='RuntimeError: Native music2 failed: Error in writeLines(result$DE.genes, file.path(folder, "removed-genes.txt")) :\n can only write character objects'
+        self.assertTrue(known_export_failure(known))
+        for other in ['nnls failed','can only write character objects','Error in writeLines: removed-genes.txt',
+                      'Error in writeLines(result$DE.genes, file.path(folder, "removed-genes.txt")) : permission denied']:
+            self.assertFalse(known_export_failure(other))
     def test_actual_donors_and_whole_exclusion(self):
         self.assertTrue(validate_reference([0,0,1,1],['a','b','a','b'],2,'q'))
         with self.assertRaises(ValueError):validate_reference([0,0,1,1],['a','q','a','q'],2,'q')

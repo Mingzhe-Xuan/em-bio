@@ -51,3 +51,12 @@ files must have identical SHA-256 hashes, output IDs and convergence/iteration/D
 fields must match, and the full native return plus cell fractions must agree
 within 1e-12. Run this check under Slurm before replacing any pending run with
 an alternative storage representation; preserve all original evidence.
+
+`collect.py --recover-native-export` optionally repairs the early wrapper's
+post-fit `writeLines(NULL)` export error. `recover_native_export.R` reads the
+already saved native RDS and verifies it against the complete written matrix,
+IDs and source yields; it never calls an estimator. The Python recovery module
+also checks the original producer seals, exact 25 original count vectors and
+whole-donor exclusion. Original failures and native convergence remain visible;
+new files use a separate collection directory. Missing native DE/timing/warning
+fields are reported as unavailable, rather than inferred from empty exports.
