@@ -1,8 +1,8 @@
 # Final editorial review
 
 The compiled article has 34 pages, six main figures and one main table
-(22 figures and 21 tables including appendices). Build: Slurm `4639`, source
-`4c987293dffa110d8739439d78fb61c06417a641`.
+(22 figures and 21 tables including appendices). Build: Slurm `4642`, source
+`4d03af72fc357587cc1eb74ec4fa5325a3706b15`.
 
 | Requested change | Verified final placement |
 |---|---|
@@ -17,11 +17,14 @@ The compiled article has 34 pages, six main figures and one main table
 | Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |
 | Conclusion | Section 6 contains one paragraph summarizing the formulation and core results. |
 
-All 34 pages were visually checked after switching to number-only appendix
-references. Inline pointers display forms such as Appendix B and Appendix J.1,
-with no section title, colon or parentheses. All twelve target links were
-verified against actual PDF GoTo actions and their destination headings.
-Figures 1 and 2 retain their footer-label crops and unchanged original PNGs.
+All 34 pages were visually checked. After adding Avg. and the top-two markers,
+page 6 was inspected again at its printed size; the remaining 33 page renders
+are byte-identical to the previously reviewed version. All 33 original scores
+and 11 means were independently checked with Decimal arithmetic before rounding.
+The four best/second-best ranking pairs and their rendered emphasis were verified.
+The table fits the text width, and its caption and one Results sentence explain
+the equal-dataset mean and ranking marks. All twelve appendix links retain their
+number-only display. Figures 1 and 2 retain their footer-label crops.
 No clipped labels, overlapping elements, figure-only pages or large float gaps
 remain. Four pdfLaTeX passes and one BibTeX pass succeeded, with no overfull
 boxes, unresolved references/citations or missing glyphs.
