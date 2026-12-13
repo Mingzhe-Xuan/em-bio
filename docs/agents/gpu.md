@@ -5016,3 +5016,5 @@
 - 2026-12-13T14:33:44.913622+00:00 BEFORE Complete ICLR and NC manuscripts submit v5: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
 
 - 2026-12-13T14:36:01.692466+00:00 BEFORE Complete ICLR and NC manuscripts fetch v5: Slurm saved-result rendering/TeX only and verified SFTP, no model refits: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.
+
+- 2026-12-13T14:54:54.204102+00:00 BEFORE Complete manuscript final exact task terminal and current task-owned holder retirement; verify no otherworkSSH or established1080stream, close only recordednewownholder/children then verifyrelease: ordinaryClearAllForwardings/explicitVlabkeepalive; directSOCKS1080GitHub200+latestlockedpull beforetask, no newholder autorestart.

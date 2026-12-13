@@ -4,7 +4,7 @@ COMPLETE full English ICLR draft39pages and Nature Communications article15pages
 
 # Current plan
 
-Deliver39/15/23pagePDFs andeditablelocalfolders. Publishcuratedtext/tables/buildnotes only toexplicitlyauthorizedorigin; generatedfigures,dataZIP/PDFsremainignored. Closeexactown36440proxyafterlatestpull/terminal/streamchecksandverify1080released. No furtherexperimentsorbuildsscheduled.
+COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/data archives are in the requested local folders. Finalsource/tables/buildnotes published as07ead2a to user-authorizedorigin. Exactown36440holderandverifiedchildrenclosedafterterminal/source/streamchecks;1080releasedandallordinaryclientsclosed. No remaining jobs, approvals or scientific work in this task. Author identity/funding/declarations remainforauthors.
 
 # 变更记录
 
@@ -1156,3 +1156,5 @@ Deliver39/15/23pagePDFs andeditablelocalfolders. Publishcuratedtext/tables/build
 - 2026-12-13T21:54:34+08:00 TRANSITION finalcandidate4579compilecomplete; downloadingfullpackageandreviewingsupplement. v5willfixcaptionmultiplicationcharactersandNCtailbalance,withvectorsunchanged. No newmodelruns/metricselection.
 
 - 2026-12-13T22:52:47+08:00 COMPLETE manuscriptadoption/visualacceptance:265fullSHA-artifacts/3PDFs/77pages; allinputsand38numericalZIPmembers exactlyreplayproducerhashes,2extra plotting/labeltablesvalid. Bothrequestedsourcefoldersselfcontainedfordirectcompile. No source-heldoutNLLorrelativeerrorpresentation;methodsretainlikelihooddefinitions. CuratedgeneratedTeXtables/panelsareversionedmanuscriptsource,rawgeneratedfilesignored.
+
+- 2026-12-13T22:58:06+08:00 COMPLETE closure: latest07ead2apulled,4580sourcea703f91terminal0/noactiveownedjob/zero1080streams;exact36440PID/create/cmd/childrenguards andnootherconsumerpassed. Soleholderretired,1080released,ordinaryhandlesclosed. Final77pages/all265artifact/datahash/link/sourcechecks pass.

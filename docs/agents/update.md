@@ -1277,3 +1277,5 @@
 - 2026-12-13T21:37:28+08:00 Firstcomplete mainPDFs reviewed:ICLR38pages,NC17pages. Maintext/figures/formulaslegible,nooverfull. Publicationpolish fixesheading/floatcontext, removesrepeatedappendixnotes, addsmissingchanging-cohortfiguresfromexistingdata, andeliminatesNCnearlyemptytailpage. Newlicensedfloat-controldependencybundledforself-containedbuild.
 
 - 2026-12-13T22:52:47+08:00 Delivered complete editable ICLR and Nature manuscripts:ICLR39pages,NCmain15+supp23;main3datasets/allCellBenchsupplement;mechanism/workflowimagegenassets+saved-resultvectors/27fullICLRtables;absoluteRMSE100/barplots/noNLL. Mathprofiling/RNAreadout/baselinebudgets/primary+adverseanalyses/clinicalsupervision documented. All77pages visuallyaccepted and265artifactSHAsverified; source-dataarchive38rawfilesunchanged,authors/declarations explicit.
+
+- 2026-12-13T22:58:06+08:00 Work complete: allmanuscriptassets/PDFs deliveredlocally,source/tables/BUILDnotes published07ead2a. No newexperiments. Ownproxyandallworkconnectionsclosed,1080releaseconfirmed. Remainingidentity/funding/conflict/data-releasefieldsareexplicitlyreservedforauthors.
