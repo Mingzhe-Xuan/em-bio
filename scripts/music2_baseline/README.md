@@ -44,3 +44,10 @@ representation is used. The original triplet path remains available.
 selected-gene reference matrices. It is mutually exclusive with compressed
 storage and must pass the same exact-count/native-basis/prediction checks.
 Representation is an implementation choice, never selected by test error.
+
+`full_storage_check.R` additionally compares complete native MuSiC2 returns
+against the original triplet run at the same RNG seed. All six prepared input
+files must have identical SHA-256 hashes, output IDs and convergence/iteration/DE
+fields must match, and the full native return plus cell fractions must agree
+within 1e-12. Run this check under Slurm before replacing any pending run with
+an alternative storage representation; preserve all original evidence.
