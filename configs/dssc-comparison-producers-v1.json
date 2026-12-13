@@ -1,0 +1,222 @@
+{
+  "scope": "Research comparison provenance; manuscript adoption pending user review",
+  "author_revision": "d34e1a2972c3911cc9860798fffca9b0e5be1788",
+  "input": {
+    "job_id": "3688",
+    "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+    "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+    "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e"
+  },
+  "aggregates": {
+    "v2": {
+      "job_id": "4109",
+      "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+      "manifest_sha256": "dc55eba9464307fdd847bf851a6c9c4c4083de2593246a9a99354c557005aad0",
+      "parents": [
+        {
+          "job_id": "4095",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_20",
+          "manifest_sha256": "e48b14461d3625c3c82f2277c57fc4fe2f3f2eadd3bf3593f2edce51927dd11e",
+          "status_sha256": "879a3952d94b99bea8e972a96c4a4b9f0f0fcf412ec23e1ea94158bd4b035c5a"
+        },
+        {
+          "job_id": "4096",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_21",
+          "manifest_sha256": "f9153e6ee4e18f473d198eea05e6ac3e773b06c25a4d5272be4179c2589fe73e",
+          "status_sha256": "c84a4eab09c611a141dde890ee4724521a59abe763dfd4738c7a4e918e5bd1e3"
+        },
+        {
+          "job_id": "4097",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_22",
+          "manifest_sha256": "a6472f2b9c024b182b3f6abbb73a7f68399febe178567052f2c580d0eb28b265",
+          "status_sha256": "df3ee9c76771ddbae24181700e42e4840136bc08ac1f2e7a8917f80f7cfda3b7"
+        },
+        {
+          "job_id": "4098",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_23",
+          "manifest_sha256": "14ed459e2ca5e3e0c6d62f4632c63bb78f264cfaaa8bac504f729dc705633ebc",
+          "status_sha256": "c0dacd290096d12f44a59b99ed3395da976ec9d9175e08e934008e2b53cfb838"
+        },
+        {
+          "job_id": "4099",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_24",
+          "manifest_sha256": "f9708e24ad6ae59d895665d37b20958012e8787f75b563bb1fcef56670eb947d",
+          "status_sha256": "c691a6537a093c65bed4203562b37b561432a43735424519cbdf15d3777b53e4"
+        },
+        {
+          "job_id": "4100",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_25",
+          "manifest_sha256": "a267fd20f1222870f7a1e2c4603409c223231c37b3653ea5cef69bba29aed797",
+          "status_sha256": "0a5aa1b62ef4d586d2c97e5024bd10f2fab4218f71e27635f9fc2acd7886d29f"
+        },
+        {
+          "job_id": "4101",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_26",
+          "manifest_sha256": "9377b0250abd1c3775b06e92e2df459ea5f0a3517fcc88d23906957d1324b8af",
+          "status_sha256": "8c7ffae8b4e850156dc08ecc20111ff6cc88245a071164dcf39fd0eedeb2c0ac"
+        },
+        {
+          "job_id": "4102",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "cellbench_27",
+          "manifest_sha256": "c35a35d47f1c05f8d27351754856225cb10c6dd3a0a1a7b2dff750745fb6705a",
+          "status_sha256": "33415a6c6df9b25f1960be598b31846af6a5a7ecf49325bdd9e096cf0cf58bcc"
+        },
+        {
+          "job_id": "4103",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "gse220605_28",
+          "manifest_sha256": "8f80607bd311f5f4904cbb4a5948121b861568d3017e566c774fedda87a2c6c2",
+          "status_sha256": "40ff67c4122c840fa5513fe0f4608dca46eb0d522d7374e3a012ab3724f00f37"
+        },
+        {
+          "job_id": "4104",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "gse220605_29",
+          "manifest_sha256": "9bbfcd9e5e2fe0323aa576049bd5bde727d559342d18fd2ff7445d9c472e25d5",
+          "status_sha256": "ea69f30442f59d7313a5e95b45d934d8e73d32f30b117c9b74238d319dc01aed"
+        },
+        {
+          "job_id": "4105",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "gse220605_30",
+          "manifest_sha256": "7d39e027b98d7ebefa5a5592f76a170f52cb815dc234a8d088e505607008f1c4",
+          "status_sha256": "12d7626fcb2885bf6f5d1b2310c2ca002e4cdd946544f152f09f683a781cf0b5"
+        },
+        {
+          "job_id": "4106",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "gse220605_31",
+          "manifest_sha256": "1b64e30f7b7119395377ec0f757a1a4239b0d038843a8c5922c0e3bedfe3a749",
+          "status_sha256": "4e0527b29601085a66a921739b306048caf4a5f6badf35a54b97ed0c9a64dde1"
+        },
+        {
+          "job_id": "4107",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "gse220605_32",
+          "manifest_sha256": "59d260f5cd5e423d5dc87776e18f7df68b3d8a85c459bb2b00844a3560df7fe9",
+          "status_sha256": "c1d9772e1276df07fa970cb2d2b4bda1d219b6b694c0977610f0b006a15d47cc"
+        },
+        {
+          "job_id": "4108",
+          "source_commit": "ca0287182306808b4dad2fc28f69fdefd853e999",
+          "directory": "gse220605_33",
+          "manifest_sha256": "2fc207c6881dd5fb7d31c0a2d2d2600606980ee9fb390816a19acb8723be0f22",
+          "status_sha256": "5be2f9b92cf859e5092428108369927b04545301ebc5cb83b6cc59c31235643a"
+        }
+      ]
+    },
+    "v3": {
+      "job_id": "4125",
+      "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+      "manifest_sha256": "1a15ca6c81c5c8d5fde1a07887f2a44227e15231098f10e1d49bb66a1400e372",
+      "parents": [
+        {
+          "job_id": "4111",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_20",
+          "manifest_sha256": "63dc51d5a38d6892640659531d042f2a02697a9141e0c8ba2baae8c17e224496",
+          "status_sha256": "3b986fcb1e60068504a5c326c77376cb56acc0c69207962aa5a48db88528ad7a"
+        },
+        {
+          "job_id": "4112",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_21",
+          "manifest_sha256": "01415f4a2aa8c3523588a24f5a753b405beabb5b40bfce644e7f974490e33596",
+          "status_sha256": "d51bb0e0c226cbbd982148b52dfccf90a6a012b993e27e76b3d060cd2c27587c"
+        },
+        {
+          "job_id": "4113",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_22",
+          "manifest_sha256": "d24886e93518b55479521c006145420afd4dfc271d3afed2415d9bfee0bdaec9",
+          "status_sha256": "943e264ce60674a5933523cd7e4fda02de9eda79f543eea85cd404bec7c8f753"
+        },
+        {
+          "job_id": "4114",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_23",
+          "manifest_sha256": "546083fa888e2ace12df54fd17345067af1257c1c4dd40fd24a3588b54fb0bda",
+          "status_sha256": "873e6caeca4e6bf71772eb9fb4dc3060a1077dddabc33d3f171c3b9cac6010e7"
+        },
+        {
+          "job_id": "4115",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_24",
+          "manifest_sha256": "dcf8d69b528c8d6257d884fdb37cb10a224c736175d0cf72ffdf3294952596c1",
+          "status_sha256": "80a80f81b755ba4f5fc9cebb9ac02896bea2cceee153609da350fc6b82e63a3d"
+        },
+        {
+          "job_id": "4116",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_25",
+          "manifest_sha256": "24d5ff23c14370063634fe2905ee940977535066552340f5e172c993e60e1cb1",
+          "status_sha256": "3fcf4aaeaf7ab50f91d20dd50f0a7227cb3c035e3a5b8afe955701cd4c248f63"
+        },
+        {
+          "job_id": "4117",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_26",
+          "manifest_sha256": "23428ff9e709baf9bb1389c452522646c883506b83ed0907da37dfd1ccafcf24",
+          "status_sha256": "c669289939a51fdd5951171bdbad5821957ccb92fbc58dc9735cfb39c0ebc627"
+        },
+        {
+          "job_id": "4118",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "cellbench_27",
+          "manifest_sha256": "7bd4b977e3dd573cde9c1f24facd68db58ce1b7925ccbdf70aa2973dd6ba082c",
+          "status_sha256": "16762dd80d78a490db925601d85bcb0fba7376d34cc3134997540429f00e464a"
+        },
+        {
+          "job_id": "4119",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "gse220605_28",
+          "manifest_sha256": "d953e869842c9ddc0efe7f711e2e08139bde300522de804b237f75c707be8909",
+          "status_sha256": "fc2bf1aecfe3b4a6b69666e6bc5f4720b9fd3b6737faf464355ff74fb0954314"
+        },
+        {
+          "job_id": "4120",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "gse220605_29",
+          "manifest_sha256": "d3fd83b1f37343d4503fc7d716d0c1970203aaef335bf6936c497f35b48e59af",
+          "status_sha256": "a52095ee87483dbdb4f02d964eae549c259c8fda601b4b3ccbf60e70cb9f751a"
+        },
+        {
+          "job_id": "4121",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "gse220605_30",
+          "manifest_sha256": "507a3295b92b917a51e95acb89c4cf08abbbdf85e3eeabdc1d55ae38f16c8bf7",
+          "status_sha256": "3c9e1c81acb142dd0d8f97b5e299d3312f6e946352c367f32b74bda2aeeecd73"
+        },
+        {
+          "job_id": "4122",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "gse220605_31",
+          "manifest_sha256": "af0e2cfd681a9e617059303cc0f112bdbb23be6745a042f00ad911916bd64775",
+          "status_sha256": "b518a528873601984d5940567d6b52e010721ccdd32e6516d0aa8bc51a352faf"
+        },
+        {
+          "job_id": "4123",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "gse220605_32",
+          "manifest_sha256": "dd7c3580b70a24e9d1e63f126a3affca3af81a5dcf222a7c3c11d23a13845481",
+          "status_sha256": "17d411f33de9b58f5e031812a89bea3130376d8ba04fef3796ad019437a192c9"
+        },
+        {
+          "job_id": "4124",
+          "source_commit": "e2491a06cd3c0f0b545a476b45157c70c517c338",
+          "directory": "gse220605_33",
+          "manifest_sha256": "ce04be6db8a2b75d5e0e3bfcb3488503db5db2120f4a46300d93bbb527f4a093",
+          "status_sha256": "92d55536293cc23beca39256215789f8f4427c47ef595455299a9a896a894350"
+        }
+      ]
+    }
+  }
+}
