@@ -1,9 +1,16 @@
 import unittest
 import numpy as np
-from emfm.evaluation.dssc_completion.display import absolute_errors,canonical_sample_ids
+from emfm.evaluation.dssc_completion.display import absolute_errors,canonical_sample_ids,absolute_reference_rows
 
 
 class AbsoluteDisplayTests(unittest.TestCase):
+    def test_both_saved_reference_design_schemas(self):
+        data={'x':{'effects':{'m':{'fixed_original_queries':[{'omitted_reference_donor':'d1','method_MSE':{'m':.04}}],
+                                 'whole_cohort_deletion':[{'omitted':'d1','method_MSE':{'m':.09}}]}}}}
+        rows=absolute_reference_rows(data)
+        self.assertEqual([r['omitted'] for r in rows],['d1','d1'])
+        self.assertEqual([r['RMSE'] for r in rows],[.2,.3])
+
     def test_exact_platform_namespace_preserves_identity_and_order(self):
         self.assertEqual(canonical_sample_ids(['celseq2:K2','celseq2:K1'],['K1','K2'],'cellbench','celseq2_heldpg_15p0'),['K2','K1'])
         self.assertEqual(canonical_sample_ids(['K2','K1'],['K1','K2'],'cellbench','celseq2_heldpg_15p0'),['K2','K1'])

@@ -21,7 +21,7 @@ def main():
     import numpy as np
     from emfm.evaluation.external_baselines.io import validated_bundle,validated_method_run
     from emfm.evaluation.paired_analysis.io import canonical_folds,original_main,external_predictions,aligned_prediction
-    from emfm.evaluation.dssc_completion.display import absolute_errors,canonical_sample_ids
+    from emfm.evaluation.dssc_completion.display import absolute_errors,canonical_sample_ids,absolute_reference_rows
     from emfm.evaluation.paired_analysis.study import write_rows
     if digest(a.plan)!=a.plan_sha256:raise ValueError('Exact display source plan required')
     plan=json.loads(a.plan.read_text());root=Path(plan['root'])
@@ -115,16 +115,8 @@ def main():
     if digest(biological/'completed.json')!=plan['GO_parent_sha256']:raise ValueError('Current three-database family required')
     for name in ['enrichment_all.tsv','source_response.tsv']:
         shutil.copyfile(biological/name,data/name)
-    reference=[]
     old=json.loads((data/'BLEND-reference.json').read_text())
-    for dataset,block in old['datasets'].items():
-        for method,scopes in block['effects'].items():
-            for scope,rows in scopes.items():
-                if scope not in ['fixed_original_queries','whole_cohort_deletion']:continue
-                for row in rows:
-                    for name,mse in row['method_MSE'].items():
-                        r={'dataset':dataset,'method':name,'scope':scope,'omitted':row['omitted_reference_donor'],'RMSE':None if mse is None else np.sqrt(mse)}
-                        if r not in reference:reference.append(r)
+    reference=absolute_reference_rows(old['datasets'])
     with (data/'EMixed-reference.tsv').open() as f:
         for row in csv.DictReader(f,delimiter='\t'):
             for method,mse in ast.literal_eval(row['method_MSE']).items():

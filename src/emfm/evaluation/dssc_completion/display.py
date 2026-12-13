@@ -15,6 +15,22 @@ def canonical_sample_ids(ids, original, dataset, fold):
     raise ValueError('Saved sample namespace is not the original complete query set')
 
 
+def absolute_reference_rows(datasets):
+    result=[]
+    for dataset,block in datasets.items():
+        for scopes in block['effects'].values():
+            for scope,rows in scopes.items():
+                key={'fixed_original_queries':'omitted_reference_donor','whole_cohort_deletion':'omitted'}.get(scope)
+                if key is None:continue
+                for row in rows:
+                    for method,mse in row['method_MSE'].items():
+                        if mse is not None and (not np.isfinite(mse) or mse<0):
+                            raise ValueError('Finite nonnegative absolute MSE required')
+                        result.append({'dataset':dataset,'method':method,'scope':scope,'omitted':row[key],
+                                       'RMSE':None if mse is None else float(np.sqrt(mse))})
+    return result
+
+
 def absolute_errors(canonical, predictions, expected_rmse, tolerance=5.1e-7):
     if set(predictions) != set(canonical):
         raise ValueError('All original folds, including failures, are required')
