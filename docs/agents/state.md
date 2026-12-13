@@ -1150,3 +1150,5 @@ ACTIVE complete, publication-style English ICLR and Nature Communications drafts
 - 2026-12-13T21:00:17+08:00 TRANSITION4576 retainedexit1diagnostic; noestimator rerun. OriginalJSON-onlyclinical formatting fix andexplicitNCMethods pass localchecks. Submitfreshimmutablev2; reusehealthy36248proxy, neverrestart.
 
 - 2026-12-13T21:04:25+08:00 TRANSITION4577render/tableoutputcomplete,TeXdependency failure diagnosedandremoved. No experimentchanged. Continuev3compileandvisualreview.
+
+- 2026-12-13T21:37:28+08:00 TRANSITION allmainpages visuallyreviewed; v4 sourcefixes supplementpreamble,contextfloatplacement,canonicaltechnicalcell-line labels,bothreferenceestimands andNCtailblank. Functionalexample nowshowsonejointlysupportedtermperavailableprogramwithfullwidthsource/recurrencepanels. No empiricalresultchanged, no estimatorrefit. Nextcompileall3PDFs andinspectfullsupplement/revisedpages.

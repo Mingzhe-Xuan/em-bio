@@ -92,4 +92,6 @@ Z_c=\sum_m\hat a_mB_{mc},\qquad
 \end{equation}
 The factor $Z_c$ converts a baseline template coordinate into adapted RNA mass. All contributions are nonnegative, and $\sum_k\hat q_k=\sum_m\hat a_mh_m=1$. Summing $u$ alone would omit the expression change being modeled. A program with no query counts has $\hat a_m=0$.
 
+The same result can be viewed as a normalized adapted dictionary. Template $c$ has profile $\widetilde\phi_{gc}=\hat a_{\hat z_g}\phi_{gc}/Z_c$ and contribution $v_c=\hat u_cZ_c$. Each adapted profile sums to one, and the fitted bulk profile is $p_g=\sum_cv_c\widetilde\phi_{gc}$. This gives the usual mixture interpretation after adaptation and explains why the reported weights differ from the baseline coordinates.
+
 At $M=1$, $F_1=h_1=1$ and GPGA reduces to ordinary fixed-profile multinomial mixture fitting. Increasing $M$ allows more expression change while conditioning away more aggregate information. Useful capacity therefore depends on how much type information remains within the groups. We evaluate this tradeoff directly rather than selecting $M$ using query truth. The implementation uses analytic gradients and three-start constrained optimization; convergence and boundary handling are detailed in the appendix.

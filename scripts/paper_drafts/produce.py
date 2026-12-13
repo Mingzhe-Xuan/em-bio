@@ -23,7 +23,7 @@ def main():
     a.output.mkdir(parents=True,exist_ok=False)
     data=a.evidence/'data';asset_manifest=json.loads((a.assets/'manifest.json').read_text())
     for name,sha in asset_manifest.items():assert digest(a.assets/name)==sha
-    from figures import render
+    from figures import render,component_labels
     from tables import write,panels
     rendered=a.output/'figures'
     if a.figures_from:
@@ -38,12 +38,13 @@ def main():
         shutil.copytree(root/'docs/paper'/style,dest,ignore=shutil.ignore_patterns('build','*.pdf','*.png','*.svg','*.zip','source-data','evidence-manifest.json'))
         shutil.copytree(rendered,dest/'figure',dirs_exist_ok=True)
         for name in asset_manifest:shutil.copy2(a.assets/name,dest/'figure'/name)
-        write(data,dest/'tables',root);panels(dest/'sections',meta)
+        write(data,dest/'tables',root);panels(dest/'sections',meta,data)
         with zipfile.ZipFile(dest/'source-data.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
             for f in data.iterdir():
                 if f.suffix in ['.tsv','.json'] and 'source-NLL' not in f.name:z.write(f,f.name)
             scatter='HbA1c\tbeta_RNA\n'+''.join(str(r['HbA1c'])+'\t'+str(r['beta_RNA'])+'\n' for r in meta['islet_scatter'])
             z.writestr('islet-primary-scatter.tsv',scatter)
+            z.writestr('component-labels.tsv','dataset\toriginal_component_index\tcell_line\n'+''.join(d+'\t'+i+'\t'+name+'\n' for (d,i),name in component_labels().items()))
         manifest={'evidence_manifest_sha256':a.evidence_sha256,'producer':parent['source_commit'],'producer_job':parent['job_id'],
             'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'build_job':os.environ['SLURM_JOB_ID'],
             'models_refitted':False,'scores_recomputed':False,'imagegen_assets':asset_manifest,

@@ -2,7 +2,7 @@
 import json,re
 from pathlib import Path
 from collections import defaultdict
-from figures import rows,LABELS,NAMES
+from figures import rows,LABELS,NAMES,component_labels
 
 def esc(x):
     s=str(x)
@@ -83,7 +83,7 @@ def write(data,folder,source):
     s=''
     for j in range(2):
         s+=table(r'Capacity and random grouping, part '+str(j+1)+'. Absolute RMSE $\times100$. Random values use all five partition seeds; the qualification column counts complete settings. Unavailable aggregates remain missing.','tab:ablation-'+str(j),['Dataset','M','Count','Random median','Random range','Complete'],body[j*10:(j+1)*10])
-        s+='\nThe capacity setting changes the number of program amplitudes while preserving the query objective, gene panel and original target. Random partitions match the learned group sizes. Their range concerns the partition seed on the same evaluation units; it is distinct from donor uncertainty.\n'
+        s+=('\nGSE220605 and Baron prefer different capacities under the same fitting rule. GSE220605 benefits from eight groups, whereas the lowest tested Baron error occurs at four. The random median and range retain all five size-matched partitions at each capacity.\n' if j==0 else '\nKang improves strongly from one to two programs and then varies over the larger capacities. CellBench retains complete count-model results through four programs. The qualification column also preserves its incomplete random eight- and sixteen-program settings.\n')
     small=[[NAMES[d]]+[fmt(next(r['RMSE_x100'] for r in group if r['dataset']==d and r['grouping']==g)) for g in ['common-log','type-log']] for d in ['gse220605','baron','kang','cellbench']]
     s+=table(r'Log-based grouping controls at four programs. Absolute RMSE $\times100$ under the same query estimator.','tab:grouping',['Dataset','Common log','Type-specific log'],small);put('ablation',s)
     areas=json.loads((data/'state-full-range-areas.json').read_text())
@@ -95,7 +95,7 @@ def write(data,folder,source):
     s=''
     for j in range(2):
         s+=table(r'Functional summary by reference case, part '+str(j+1)+r'. Hit counts sum term--program entries across GO, Reactome and KEGG. Both requires ordinary and matched $q\leq.05$.','tab:function-'+str(j),['Case','Program sizes','Ordinary','Both'],body[j*10:(j+1)*10])
-        s+='\nEach case learns a new partition from its retained sources. Program sizes refer to all panel genes, while annotation backgrounds contain the supported genes for each database. The complete term table retains nonsignificant tests and annotation coverage, so absence of matched hits remains visible.\n'
+        s+=('\nThe Kang exclusions can produce strongly unequal program sizes, including small groups of coordinated genes. The hit columns count term--program entries rather than independent pathways. Database-specific backgrounds and full zero-hit entries are retained in the source data.\n' if j==0 else '\nAll four Baron exclusions have ordinary hits but no jointly supported matched term. Two Kang exclusions also lack matched support. These cases remain in the denominator alongside supported cases, preserving the complete reference-fit family.\n')
     put('function-cases',s)
     cost=rows(data,'efficiency-matched-DSSC')
     put('cost',table(r'Matched full timing and memory. Cold: three fresh processes; conditional batch: five refits. Mean $\pm$ SD in seconds. RSS is cold sampled peak process-tree MiB. Original CPU allocation and native workloads are described in the text.','tab:cost',['Dataset / method','Cold s','Batch s','RSS MiB'],[[NAMES[r['dataset']]+' / '+r['method'],fmt(r['cold_mean_seconds'],3)+r' $\pm$ '+fmt(r['cold_sd_seconds'],3),fmt(r['conditional_query_mean_seconds'],3)+r' $\pm$ '+fmt(r['conditional_query_sd_seconds'],3),fmt(float(r['cold_peak_process_tree_RSS_bytes'])/2**20)] for r in cost]))
@@ -106,7 +106,8 @@ def write(data,folder,source):
             chunk=rr[start:start+11]
             body=[[esc(r['method']),fmt(r.get('cold_full_pipeline_seconds_median'),3),fmt(r.get('warm_query_seconds_median'),3),fmt(float(r['sampled_process_tree_peak_RSS_bytes'])/2**20) if r.get('sampled_process_tree_peak_RSS_bytes') else '--',esc(r['complete'])] for r in chunk]
             s+=table(NAMES[d]+' original resource ledger, methods '+str(start+1)+'--'+str(start+len(chunk))+'. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.','tab:ledger-'+d+str(start),['Recorded method','Cold s','Warm s','RSS MiB','Complete'],body)
-            s+='\nThe recorded cold stage includes the original pipeline work assigned to that method. Warm timings retain the original query stage and repetition counts. Encoder variants can share a cold feature extraction stage, and their full cost is preserved in the ledger rather than summed as independent runs. Full ranges, GPU memory fields and throughput are supplied in the numerical source data.\n'
+            notes={('kang',0):'The Kang ledger includes statistical solvers, pretrained encoders and recorded adaptations. An incomplete EPIC-variance entry has no successful-subset timing. The full archive retains its failure record and original repetition ranges.',('kang',11):'Additional Kang encoder routes have distinct cold setup costs. Views sharing one extraction stage retain that full pipeline cost in each row and are not summed as independent runs. GPU memory is retained where measured.',('baron',0):'The Baron ledger uses its original pancreatic donor workload. GPGA appears under the internal shared-count configuration name. These earlier median timings retain a different resource scope from the later matched mean-and-SD measurements.',('baron',11):'The remaining Baron routes include frozen and adapted encoders and both BLEND interfaces. Cold and warm stages keep their original charging boundaries. Repetition ranges, sampled memory and serial throughput are available in the ledger TSV.'}
+            s+='\n'+notes[(d,start)]+'\n'
     put('cost-original',s)
     # Primary application endpoints for every originally eligible method.
     primary=[]
@@ -125,20 +126,21 @@ def write(data,folder,source):
             stat=json.loads(r['spearman']) if r.get('spearman') else {};adj=json.loads(r['adjusted_spearman']) if r.get('adjusted_spearman') else {}
             body.append([esc(r['method']),str(r['n']),fmt(stat.get('r'),3),pval(stat.get('p')),fmt(adj.get('r'),3),str(r['eligible'])])
         s+=table(scope.replace('-',' ')+' primary panel: 1,000 genes. Correlations compare beta RNA contribution with HbA1c; adjustment uses age, BMI and sex. Eligibility and missing estimates are retained.','tab:'+scope,['Method','n',r'$\rho$','p',r'Adjusted $\rho$','Eligible'],body)
-        s+='\nThe phenotype is withheld from expression fitting. The full reference expands the represented types and can change the inferred contribution of the core types. Both reference scopes are retained on the same phenotyped donors, making this a reference-design sensitivity rather than a new cohort validation.\n'
+        s+=('\nThe six-type reference yields negative beta-RNA point associations for every listed method. GPGA and the count-model controls have similar strong associations, whereas native DSSC is weaker. The phenotype and adjustment covariates are excluded from expression fitting.\n' if scope=='pancreas-core' else '\nExpanding to fourteen types weakens the GPGA association and changes the ordering of several controls. These are the same 77 phenotyped donors as in the core analysis. The comparison therefore assesses reference design while holding the association cohort fixed.\n')
     rr=[r for r in primary if r['scope']=='blood-full' and r.get('endpoint') and r.get('OOF_flow_age')];body=[]
     for r in rr:
         stat=json.loads(r['OOF_flow_age']);con=json.loads(r['independent_flow_concordance']);body.append([esc(r['method']),r['endpoint'].replace('T cells CD8','CD8 T').replace('T cells','Total T').replace('NK cells','NK'),fmt(stat['r'],3),pval(stat.get('q_three_primary_endpoints')),fmt(con['r'],3)])
     for start in range(0,len(body),9):
         s+=table(r'Blood primary endpoints, part '+str(start//9+1)+'. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.','tab:blood-'+str(start),['Method','Endpoint','Age r','q','Concordance'],body[start:start+9])
-        s+='\nReadout fitting uses the training donors\' flow labels, with age excluded. Standardization is refitted within each fold. The three age tests form the prespecified correction family for each method. Direct RNA contributions and the supervised flow readout remain separate outputs.\n'
+        notes=['GPGA recovers the three prespecified age directions. Count-pooled and NNLS-multi show different strengths across endpoints, illustrating that aggregate error does not determine every phenotype association. These are Pearson correlations of held-out predictions.','EMixed-RNA and native DSSC have different age and concordance patterns across gates. The strict PCC alias is identical to its native PCC output here. All age tests use the same three-endpoint correction family within method.','Code-PCC and strict code-PCC reproduce paper-PCC estimates in this setting. They remain for implementation completeness and do not multiply independent biological evidence. Each subject contributes one held-out prediction.']
+        s+='\n'+notes[start//9]+'\n'
     for scope in ['core','full']:
         rr=json.loads((data/('applications-DSSC-pancreas-'+scope+'.json')).read_text());body=[]
         for r in rr:
             if r['n']==77 and r['method'] in ['GPGA','DSSC-paper-pcc']:
                 body.append([esc(r['method']),str(r['panel']),fmt(r.get('spearman',{}).get('r'),3),fmt(r.get('adjusted_spearman',{}).get('r'),3),str(r['eligible'])])
-        s+=table(r'Islet '+scope+' reference: full-cohort gene-panel sensitivity. All complete primary PCC panels are retained.','tab:clinical-panel-'+scope,['Method','Genes',r'$\rho$',r'Adjusted $\rho$','Eligible'],body)
-        s+='\nPanel size changes which RNA contributions are represented by the selected expression features. These comparisons retain the original cohort, endpoint and covariate adjustment; the full numerical archive also includes the smaller original cohort-size settings and alternate selectors.\n'
+        s+=table(r'Islet '+scope+' reference: full-cohort panel sensitivity. Eligible false marks a retained fixed-budget diagnostic rather than a qualified endpoint estimate.','tab:clinical-panel-'+scope,['Method','Genes',r'$\rho$',r'Adjusted $\rho$','Eligible'],body)
+        s+=('\nAcross the three core panels, GPGA retains a negative association before and after adjustment. DSSC has weaker point associations in the same scope. Panel changes retain the original cohort and phenotype definition.\n' if scope=='core' else '\nWith the full reference, DSSC has more negative point associations at the two larger panels. GPGA\'s 500-gene fixed-budget entry retains its failed qualification flag. The complete archive also includes the original smaller cohort settings and optional selectors.\n')
     put('clinical',s)
     boot=json.loads((data/'blood-refit-bootstrap.json').read_text());paired=json.loads((data/'islet-paired-correlations.json').read_text())
     body=[[esc(r['control']),fmt(r['MSE_difference_first_minus_second'],6),'['+fmt(r['interval'][0],6)+', '+fmt(r['interval'][1],6)+']'] for r in boot['comparisons']]
@@ -147,18 +149,20 @@ def write(data,folder,source):
     body=[[r['reference_scope'],esc(r['control']),fmt(r['rho_difference_GPGA_minus_control'],3),'['+fmt(r['interval'][0],3)+', '+fmt(r['interval'][1],3)+']'] for r in paired]
     for start in range(0,len(body),10):
         s+=table(r'Paired islet correlation differences, part '+str(start//10+1)+'. GPGA minus control on the same 77 phenotyped donors; 2,000 subject resamples.','tab:islet-paired-'+str(start),['Scope','Control',r'$\Delta\rho$',r'95\% interval'],body[start:start+10])
-        s+='\nA negative difference corresponds to a stronger negative beta-RNA association with HbA1c. Its interval quantifies the paired donor sampling variability of that association under fixed fitted contributions, not cell-number accuracy. The expanded reference can change the ordering, and both scopes remain visible.\n'
+        s+=('\nThe core-reference difference against DSSC is negative and its interval excludes zero. Differences against the count-model controls are small and include zero. Paired intervals use the same donors and outcome, conditional on fitted contributions.\n' if start==0 else '\nThe full-reference GPGA-minus-DSSC difference changes sign and its interval spans zero. The comparison retains this weaker result alongside the core result. Association strength is evaluated separately from cell-number accuracy.\n')
     put('clinical-paired',s)
 
-def panels(folder,meta):
+def panels(folder,meta,data):
     def fig(name,caption,label):return r'\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{'+name+r'.pdf}\caption{'+caption+r'}\label{'+label+r'}\end{figure}'+'\n'
     (folder/'state-donors.tex').write_text(fig('state-donors','Donor-specific absolute state-challenge error. Each point averages five original noise seeds for that donor and strength. Eight donors supply the independent replication; GPGA is teal and DSSC orange.','fig:state-donors')+'\nDonor curves expose heterogeneous state responses that are obscured by a mean curve. The same fixed type-level RNA truth applies at each strength. Every donor contributes five state levels and five noise seeds; changing expression therefore tests robustness of the estimator at a fixed mixture target.\n')
     s=''
     for d,scope,name in meta['reference_panels']:
         s+=fig(name,NAMES[d]+': absolute errors after reference-donor deletion under '+scope.replace('_',' ')+'. Bars start at zero and retain the original RNA-contribution target. DSSC uses its adopted initialization summary.','fig:'+name)
-        s+='\n'+('Holding queries fixed isolates the change in available reference donors on the original evaluation cohort. The deleted source identity is shown explicitly, so heterogeneity across reference removals remains visible. All methods keep the original preprocessing and target mapping under each refit.\n' if scope=='fixed_original_queries' else 'Removing the donor from the evaluated cohort changes the query population as well as its reference evidence. The resulting error is interpreted under that changing cohort. It complements the fixed-query view and is not averaged together with it.\n')
+        s+='\n'+('Holding the original '+('eight immune donors' if d=='kang' else 'four pancreatic donors')+' fixed isolates the change in reference evidence. Every deletion refits the method with its original preprocessing and RNA mapping. The omitted identities expose heterogeneity among available reference sources.\n' if scope=='fixed_original_queries' else 'This '+NAMES[d]+' design removes the omitted reference donor\'s queries as well. Its absolute error therefore describes a changed query population. It complements the fixed-query estimand and remains separate in the archive.\n')
+    s+=r'\FloatBarrier'+'\n'
     (folder/'reference-panels.tex').write_text(s)
-    s=''
+    s='';td=rows(data,'per-type-errors');main=rows(data,'main-results')
+    components=component_labels()
     types={'kang':'The six immune types include closely related T-cell and monocyte populations. Their source proportions and expression shifts differ, so a single macro error can conceal unequal type accuracy. The heatmap uses the original donor--condition weights and preserves the source type labels.',
     'baron':'The pancreatic task includes endocrine, ductal and activated-stellate populations. With four independent donors, a type-level error summarizes a small but clearly defined transfer test. Each donor is excluded completely from panel selection and reference construction.',
     'gse220605':'The physical mixtures span six cell lines with known nominal cell fractions. Yield calibration is fitted only on training compositions. Each scatter point retains its original composition and library role, and the error summary averages compositions before aggregating the dataset.',
@@ -166,8 +170,12 @@ def panels(folder,meta):
     for d in meta['diagnostic_datasets']:
         s+=r'\subsection{'+NAMES[d]+': type errors and predictions}\n'+types[d]+'\n'
         s+=fig('type-'+d,NAMES[d]+' absolute type-specific RMSE $\times100$. Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.','fig:type-'+d)
-        s+='\nThe color scale summarizes error magnitude, and printed values permit comparison without relying on color. These type-level values retain the same target mapping as the macro benchmark. Algorithm-specific failures and ineligible configurations are preserved in the numerical source data.\n'
+        own=[r for r in td if r['dataset']==d and r['method']=='shared_count4'];lo=min(own,key=lambda r:float(r['RMSE']));hi=max(own,key=lambda r:float(r['RMSE']))
+        typename=lambda r:esc(components.get((d,r['type']),r['type'].replace('_',' ')))
+        s+='\nGPGA\'s type-specific RMSE $\\times100$ ranges from '+fmt(lo['RMSE_x100'])+' for '+typename(lo)+' to '+fmt(hi['RMSE_x100'])+' for '+typename(hi)+'. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.\n'
         for part in [1,2]:
             s+=fig(f'scatter-{d}-{part}',NAMES[d]+' predicted-versus-true contributions, methods '+('1--6' if part==1 else '7--11')+'. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.','fig:scatter-'+d+str(part))
-            s+='\nThe scatter view exposes range compression, systematic offsets and outlying query--type predictions. Points display the original observations rather than resampled or smoothed values. The macro score remains governed by the original fold and composition weights, so point density alone does not set a method\'s table ranking.\n'
+            score=next(r['RMSE_x100'] for r in main if r['dataset']==d and r['method']=='GPGA')
+            s+=('\nThe first group compares GPGA, EMixed-RNA, both DWLS references, RNA-Sieve and BLEND default. GPGA\'s macro RMSE $\\times100$ is '+fmt(score)+'. Point density reflects the original query--type records, while the score retains composition and fold weights.\n' if part==1 else '\nThe second group adds BLEND EM-MAP, BayesPrism, DSSC and the frozen encoders on the same '+NAMES[d]+' targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.\n')
+        s+=r'\FloatBarrier'+'\n'
     (folder/'diagnostic-panels.tex').write_text(s)

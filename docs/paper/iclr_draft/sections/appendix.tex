@@ -150,12 +150,14 @@ We retain two deletion estimands. In the fixed-query design, one reference donor
 \input{sections/reference-panels}
 The complete donor-deletion table contains GPGA, EMixed-RNA, both BLEND solvers and DSSC, with the original source identities and cohort designs. DSSC's final initializations are separately retained in the data archive. An absolute bar is shown for every retained method--donor combination; no baseline subtraction is used. These analyses assess dependence on the available references while preserving the distinction between algorithm initialization, source removal and changes in query membership.
 
+\FloatBarrier
 \section{Per-Type Errors and Prediction Scatter}
 \label{app:diagnostics}
 The following figures expand the dataset-level averages. Type-level errors use the same original macro weights before taking square roots. Scatter points retain their original target units: panel RNA contributions for Kang and Baron, nominal RNA mass for CellBench and calibrated nominal cell-number fractions for GSE220605. The identity line is included in every panel. A single initialization-zero prediction set is used for DSSC diagnostics; its three-initialization main mean is reported separately.
 
 \input{sections/diagnostic-panels}
 
+\FloatBarrier
 \section{Computational Cost and Repeated Queries}
 \label{app:cost}
 The matched study alternates methods within one exclusive allocation using 12 CPUs, 48 GiB and single-threaded BLAS. It uses the first original fold in each dataset, chosen by the existing ordering. Three fresh processes measure full cold cost; one warmup precedes five conditional refits. Downloads, upstream dataset creation, scheduler waiting and controller integrity checks are outside timing. Reference program learning and all original query starts are included for GPGA. Native marker selection, certified paper-PCC search, R startup, the original query batch and calibration are included for DSSC.
@@ -175,6 +177,7 @@ The primary islet analysis uses the six-type reference and 1,000-gene panel, wit
 Blood uses 156 matched subjects and the original six outer folds. Six expression-derived contributions feed a ridge readout of strength 0.1 for eight measured flow fields. In each fold, standardization and fitting use training subjects only. The flow gates can overlap, so the eight outputs are not constrained to a single composition simplex. Age is withheld throughout training. The three primary age endpoints are corrected together within each method and setting. RNA-age, predicted-flow age, measured-flow age and predicted-versus-measured flow correlations are separately reported.
 
 \input{tables/clinical}
+ At the primary blood setting, the count-multi configuration qualifies 155 of 156 subjects and has no subset-based primary score. Its incomplete status is retained in the source data.
 The subject-bootstrap comparison uses 2,000 resamples. Copies of a resampled subject retain the same original outer fold. Standardization and readout coefficients are refitted for each blood resample, while the unsupervised RNA features and reference model remain fixed. The interval therefore includes readout refitting conditional on the observed cohort, original fold assignment and fixed expression-derived features. The paired islet bootstrap resamples the same 77 donors for both methods and computes the difference between their correlations with the same phenotype.
 
 \input{tables/clinical-paired}

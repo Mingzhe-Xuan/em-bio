@@ -1273,3 +1273,5 @@
 - 2026-12-13T20:44:45+08:00 Full manuscript implementation: complete English ICLR main text/mathematical appendix and equivalent NC organization; primary3datasets,allCellBenchappendix,current3DBfunctional evidence,nativeDSSCadverse results,training-only calibration and supervisedbloodreadout retained. Deterministic saved-data plot/table/build module ready for actualSlurm compilation.
 
 - 2026-12-13T20:54:49+08:00 Ready for immutable production: fullsource/evidence table format andartwork checks pass; user supplied explicitdestination-specific GitHub publication authorization afterautomaticreview block. Proceed Slurm build and all-page visual audit.
+
+- 2026-12-13T21:37:28+08:00 Firstcomplete mainPDFs reviewed:ICLR38pages,NC17pages. Maintext/figures/formulaslegible,nooverfull. Publicationpolish fixesheading/floatcontext, removesrepeatedappendixnotes, addsmissingchanging-cohortfiguresfromexistingdata, andeliminatesNCnearlyemptytailpage. Newlicensedfloat-controldependencybundledforself-containedbuild.

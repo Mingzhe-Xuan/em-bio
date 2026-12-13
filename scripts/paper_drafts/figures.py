@@ -14,6 +14,11 @@ COLORS=['#007f86','#c55e35','#6b65a8','#d49b36','#4073ac','#92999e','#9e5a85','#
 def rows(data,name):
     with (data/(name+'.tsv')).open() as f:return list(csv.DictReader(f,delimiter='\t'))
 
+def component_labels():
+    root=Path(__file__).resolve().parents[2]
+    files={'gse220605':'independent-cellmix-v1.json','cellbench':'cellbench-counts-pilot-v1.json'}
+    return {(d,str(i)):name for d,f in files.items() for i,name in enumerate(json.loads((root/'configs'/f).read_text())['component_order'])}
+
 def render(data,out,clinical):
     import matplotlib
     matplotlib.use('Agg')
@@ -64,23 +69,28 @@ def render(data,out,clinical):
     enr=rows(data,'enrichment_all');case=[r for r in enr if r['case_id']=='101|ctrl' and float(r['q_ORA'])<=.05 and float(r['q_expression_matched'])<=.05]
     case.sort(key=lambda r:max(float(r['q_ORA']),float(r['q_expression_matched'])))
     chosen=[];seen=set()
+    for program in range(4):
+        candidates=[r for r in case if int(r['program'])==program]
+        if candidates:
+            r=candidates[0];chosen.append(r);seen.add(r['term'])
     for r in case:
         if r['term'] not in seen: chosen.append(r);seen.add(r['term'])
-        if len(chosen)==5:break
+        if len(chosen)>=5:break
     fig=plt.figure(figsize=(5.5,4.1));gs=fig.add_gridspec(3,1,height_ratios=[1.0,1.35,.85],hspace=.85)
     a=fig.add_subplot(gs[0]);im=a.imshow(mat,aspect='auto',cmap='RdBu_r',vmin=-2,vmax=2)
     types=list(dict.fromkeys(t for t,d in columns));pos=[np.mean([i for i,(t,d) in enumerate(columns) if t==ty]) for ty in types]
     short={'CD14+ Monocytes':'CD14 mono','FCGR3A+ Monocytes':'FCGR3A mono'}
     a.set_xticks(pos,[short.get(t,t.replace(' cells','')) for t in types],fontsize=6.2);a.set_yticks(range(4),['P1','P2','P3','P4']);a.set_title('a  Within-type source patterns',loc='left')
     cb=fig.colorbar(im,ax=a,fraction=.035,pad=.02);cb.set_label('log₂ allocation / exposure',fontsize=6.3)
-    a=fig.add_subplot(gs[1]);vals=[-np.log10(max(float(r['q_expression_matched']),1e-12)) for r in chosen]
+    a=fig.add_subplot(gs[1]);bar_ax=a;vals=[-np.log10(max(float(r['q_expression_matched']),1e-12)) for r in chosen]
     a.barh(range(len(chosen)),vals,color=COLORS[0]);a.set_yticks(range(len(chosen)),[textwrap.fill(r['term'].split(' (')[0],37)+' [P'+str(int(r['program'])+1)+']' for r in chosen],fontsize=6.1);a.invert_yaxis();a.set_xlabel('−log₁₀ matched q (ordinary q ≤ .05)');a.set_title('b  Jointly supported terms in the example',loc='left')
     a=fig.add_subplot(gs[2]);rec=rows(data,'term-recurrence');terms=['cytoplasmic translation','innate immune response'];x=np.arange(2)
     for off,cond,color in [(-.18,'ctrl',COLORS[0]),(.18,'stim',COLORS[1])]:
-        v=[max([int(r['distinct_heldout_donors']) for r in rec if r['condition']==cond and r['term'].lower().startswith(t)]+[0]) for t in terms]
+        v=[int(next(r['distinct_heldout_donors'] for r in rec if r['dataset']=='kang' and r['condition']==cond and r['term'].lower().split(' (')[0]==t)) for t in terms]
         a.bar(x+off,v,.34,color=color,label=cond)
     a.set_xticks(x,['Cytoplasmic translation','Innate immune response']);a.set_ylim(0,8.8);a.set_yticks([0,4,8]);a.set_ylabel('Donors / 8');a.set_title('c  Recurrence across donor exclusions',loc='left');a.legend(frameon=False,ncol=2,loc='upper right')
-    fig.subplots_adjust(left=.43,right=.97,top=.94,bottom=.08);save(fig,'function')
+    fig.subplots_adjust(left=.1,right=.96,top=.94,bottom=.08)
+    pos=bar_ax.get_position();bar_ax.set_position([.43,pos.y0,.53,pos.height]);save(fig,'function')
     cost=rows(data,'efficiency-matched-DSSC');fig,ax=plt.subplots(1,2,figsize=(5.5,2.5))
     ds=['gse220605','baron','kang'];x=np.arange(3)
     for j,m in enumerate(['GPGA','DSSC']):
@@ -116,11 +126,12 @@ def render(data,out,clinical):
     fig.tight_layout(rect=[0,.07,1,1],pad=.4,w_pad=.6);save(fig,'applications')
     # Supplementary panels are split to keep every axis readable at text width.
     td=rows(data,'per-type-errors');sc=rows(data,'prediction-scatter');refs=rows(data,'reference-absolute-errors')
+    component_names=component_labels()
     diagnostic=[]
     for d in ['gse220605','baron','kang','cellbench']:
         rr=[r for r in td if r['dataset']==d];methods=list(dict.fromkeys(r['method'] for r in rr));types=list(dict.fromkeys(r['type'] for r in rr))
         mat=np.array([[float(next(r['RMSE_x100'] for r in rr if r['method']==m and r['type']==t)) for t in types] for m in methods])
-        fig,a=plt.subplots(figsize=(5.5,2.9));im=a.imshow(mat,aspect='auto',cmap='YlGnBu');a.set_yticks(range(len(methods)),[LABELS.get(m,m) for m in methods]);a.set_xticks(range(len(types)),[t.replace(' cells','').replace(' Monocytes',' mono') for t in types],rotation=20,ha='right');a.set_title(NAMES[d]+' — absolute type errors',loc='left');cb=fig.colorbar(im,ax=a,pad=.02);cb.set_label('RMSE ×100')
+        fig,a=plt.subplots(figsize=(5.5,2.9));im=a.imshow(mat,aspect='auto',cmap='YlGnBu');a.set_yticks(range(len(methods)),[LABELS.get(m,m) for m in methods]);a.set_xticks(range(len(types)),[component_names.get((d,t),t.replace(' cells','').replace(' Monocytes',' mono').replace('_',' ')) for t in types],rotation=20,ha='right');a.set_title(NAMES[d]+' — absolute type errors',loc='left');cb=fig.colorbar(im,ax=a,pad=.02);cb.set_label('RMSE ×100')
         for i in range(len(methods)):
             for j in range(len(types)):a.text(j,i,f'{mat[i,j]:.2f}',ha='center',va='center',fontsize=5.7,color='white' if mat[i,j]>.55*mat.max() else '#222222')
         fig.tight_layout(pad=.5);save(fig,'type-'+d)
@@ -133,17 +144,18 @@ def render(data,out,clinical):
         diagnostic.append(d)
     rp=[]
     for d in ['kang','baron']:
-        for scope in ['fixed_original_queries','changing_cohort']:
+        for scope in ['fixed_original_queries','whole_cohort_deletion']:
             rr=[r for r in refs if r['dataset']==d and r['scope']==scope]
             if not rr:continue
             methods=list(dict.fromkeys(r['method'] for r in rr));om=list(dict.fromkeys(r['omitted'] for r in rr));fig,a=plt.subplots(figsize=(5.5,2.25));x=np.arange(len(om));width=.8/len(methods)
-            for j,m in enumerate(methods):a.bar(x+(j-(len(methods)-1)/2)*width,[100*float(next(r['RMSE'] for r in rr if r['method']==m and r['omitted']==o)) for o in om],width,color=COLORS[j],label=LABELS.get(m,m))
+            method_colors={m:COLORS[j] for j,m in enumerate(sm)}
+            for j,m in enumerate(methods):a.bar(x+(j-(len(methods)-1)/2)*width,[100*float(next(r['RMSE'] for r in rr if r['method']==m and r['omitted']==o)) for o in om],width,color=method_colors.get(m,COLORS[j]),label=LABELS.get(m,m))
             a.set_xticks(x,om);a.set(xlabel='Omitted reference donor',ylabel='RMSE ×100',title=NAMES[d]+' — '+scope.replace('_',' '));a.set_ylim(bottom=0);a.legend(frameon=False,ncol=3,loc='upper center',bbox_to_anchor=(.5,-.28));fig.tight_layout(rect=[0,.09,1,1],pad=.4);name='reference-'+d+'-'+scope;save(fig,name);rp.append((d,scope,name))
     dc=json.loads((data/'state-donor-curves.json').read_text());fig,axes=plt.subplots(2,4,figsize=(5.5,2.8))
     for a,donor in zip(axes.flat,dict.fromkeys(r['donor'] for r in dc)):
         for m,col in [('shared_count4',COLORS[0]),('DSSC-paper-pcc',COLORS[1])]:
             rr=[r for r in dc if r['donor']==donor and r['method']==m];a.plot([r['strength'] for r in rr],[100*np.sqrt(r['MSE']) for r in rr],'-o',ms=2,color=col,label=LABELS[m])
         a.set_title('Donor '+donor,loc='left');a.set_xticks([0,.5,1]);a.set_ylim(bottom=0)
-    fig.supxlabel('State strength ρ',fontsize=8);fig.supylabel('RMSE ×100',fontsize=8);fig.legend(*axes.flat[0].get_legend_handles_labels(),loc='lower center',ncol=2,frameon=False);fig.tight_layout(rect=[.02,.08,1,1],pad=.5);save(fig,'state-donors')
+    fig.supxlabel('State strength ρ',fontsize=8,y=.07);fig.supylabel('RMSE ×100',fontsize=8);fig.legend(*axes.flat[0].get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.5,-.015),ncol=2,frameon=False);fig.tight_layout(rect=[.02,.16,1,1],pad=.5);save(fig,'state-donors')
     return {'diagnostic_datasets':diagnostic,'reference_panels':rp,'clinical_parent_sha256':hashlib.sha256((fit/'completed.json').read_bytes()).hexdigest(),
         'islet_scatter':[{'HbA1c':float(x),'beta_RNA':float(y)} for x,y in zip(hba[keep],beta[keep])]}
