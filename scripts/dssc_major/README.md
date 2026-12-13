@@ -29,6 +29,9 @@ Entry points:
   and the stricter stationarity flag are retained separately.
 - `paired.py`: join original GPGA and new DSSC predictions, replay macro MSE,
   preserve reused-library/donor clusters, and report type-level errors.
+- `state_summary.py`: add all eight DSSC donor cohorts to the original eight
+  methods, replay every old state curve/area, and report total error, excess
+  error and false composition drift over the full fixed state interval.
 - `efficiency.py`: under one 12-CPU allocation, run three cold fresh processes
   per method/dataset and five conditional refits after one warmup. The cold
   DSSC workflow uses exactly the 216-candidate paper grid (1080 native CV fits),

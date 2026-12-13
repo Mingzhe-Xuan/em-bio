@@ -9,9 +9,25 @@ import numpy as np
 
 from emfm.evaluation.dssc_major.workflow import full_search,extend_predictions,original_state_rows
 from emfm.evaluation.dssc_major.efficiency import gpga_geometry
+from emfm.evaluation.dssc_major.analysis import state_summary
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_state_areas_weight_donors_and_keep_drift_separate_from_accuracy(self):
+        rows=[]
+        for donor,scale in [('a',.1),('b',.2)]:
+            for rho in [0,.25,.5,.75,1]:
+                for noise in [11,23,37,53,71]:
+                    q=[.5+scale*rho,.5-scale*rho]
+                    rows.append(dict(donor=donor,method='new',strength=rho,noise_seed=noise,truth=[.5,.5],
+                        prediction=q,MSE=(scale*rho)**2,native_budget_output_valid=True,stationarity_qualified=False))
+        curves,areas,donors=state_summary(rows,['a','b'],['new'])
+        self.assertAlmostEqual(areas[0]['MSE_area'],.025*.34375)
+        self.assertAlmostEqual(areas[0]['L1_drift_area'],.15)
+        self.assertEqual(areas[0]['stationary_queries'],0)
+        self.assertEqual(len(donors),10)
+        with self.assertRaisesRegex(ValueError,'Every original'):state_summary(rows[:-1],['a','b'],['new'])
+
     def test_clinical_extension_preserves_14_type_axes_and_all_original_arrays(self):
         q=np.ones((3,14))/14
         original={'sample_ids':np.asarray(['a','b','c']),'type_names':np.asarray([str(i) for i in range(14)]),
