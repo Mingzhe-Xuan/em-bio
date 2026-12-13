@@ -8,6 +8,7 @@ def main():
     for name in ['roster','baseline-state','output']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--roster-sha256',required=True);p.add_argument('--baseline-sha256',required=True)
     p.add_argument('--recover-native-export',action='store_true')
+    p.add_argument('--only-mode',choices=['native-cohort','reference-auxiliary'])
     for name in ['rscript','r-library','storage-root']:p.add_argument('--'+name,type=Path)
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):p.error('Real metric replay requires Slurm snapshot')
@@ -18,6 +19,7 @@ def main():
     from emfm.evaluation.dssc_major.analysis import state_summary
     if digest(a.roster)!=a.roster_sha256:raise ValueError('Exact declared run roster required')
     plan=json.loads((Path(__file__).resolve().parents[2]/'configs/music2-baseline-v1.json').read_text())
+    if a.only_mode:plan={**plan,'state_modes':[a.only_mode]}
     protocol=json.loads((Path(__file__).resolve().parents[2]/'configs/deconvolution-state-mixture-v1.json').read_text())
     roster=json.loads(a.roster.read_text());attempts=[];main=[];state=[];parents=[]
     a.output.mkdir(parents=True,exist_ok=False)
@@ -28,6 +30,7 @@ def main():
             raise ValueError('Exact submitted source/identity required')
         parents.append({'job_id':meta['job_id'],'source_commit':meta['source_commit'],'manifest_sha256':digest(folder/'completed.json')})
         if item['kind']=='main':main.append(json.loads((folder/'summary.json').read_text()));continue
+        if meta['mode'] not in plan['state_modes']:raise ValueError('Roster must match the explicitly declared analysis scope')
         rows=json.loads((folder/'query-results.json').read_text())
         failure=json.loads((folder/'failure.json').read_text()) if (folder/'failure.json').exists() else None
         recovered=False
@@ -79,6 +82,7 @@ def main():
         'parents':parents,'roster_sha256':a.roster_sha256,'baseline_manifest_sha256':a.baseline_sha256,
         'independent_state_donors':8,'repeats_are_algorithm_randomness':True,'all_failures_retained':True,
         'native_export_recovery_enabled':a.recover_native_export,
+        'analysed_state_modes':plan['state_modes'],
         'exports_recovered_without_refit':sum(r['export_recovered_without_refit'] for r in attempts)})
 
 if __name__=='__main__':main()

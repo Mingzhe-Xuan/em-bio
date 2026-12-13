@@ -60,3 +60,9 @@ also checks the original producer seals, exact 25 original count vectors and
 whole-donor exclusion. Original failures and native convergence remain visible;
 new files use a separate collection directory. Missing native DE/timing/warning
 fields are reported as unavailable, rather than inferred from empty exports.
+
+`collect.py --only-mode reference-auxiliary` can summarize that complete
+prespecified setting before the diagnostic setting finishes. The submitted
+roster must contain every donor and seed in the selected mode; each seed still
+requires all 200 queries. Omitting this option retains the original two-mode
+analysis. This changes analysis scheduling, not data or inference.
