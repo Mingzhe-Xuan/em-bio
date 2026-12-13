@@ -1,14 +1,14 @@
 # Final editorial review
 
 The compiled article has 34 pages, five main figures and one main table
-(22 figures and 21 tables including appendices). Build: Slurm `4642`, source
-`4d03af72fc357587cc1eb74ec4fa5325a3706b15`.
+(22 figures and 21 tables including appendices). Build: Slurm `4643`, source
+`3f89b113efc01ad4c87a9bcd6f55f05e2f2a44ff`.
 
 | Requested change | Verified final placement |
 |---|---|
 | Dataset scope | Three benchmarks throughout text, protocol, comparisons and diagnostics; the excluded dataset and its citation are absent from the compiled article. |
 | Islet application | Section 5.1 and Appendix J.1 report GPGA associations and panel/reference sensitivity only. |
-| Ablation | Figure 3 contains Baron grouping and capacity side by side. Figure 7 contains the other benchmarks in Appendix D. All random bars use five-seed means and sample standard deviations, without seed dots. |
+| Ablation | Figure 3 contains Baron grouping and capacity side by side. Figure 6 contains the other benchmarks in Appendix D. All random bars use five-seed means and sample standard deviations, without seed dots. |
 | Perturbation | Appendix E contains the state construction, aggregate results, all variants and donor curves. |
 | Efficiency | Appendix I contains the full timing subsection, figure, measurement protocol and earlier resource ledger; Setups retains a short pointer. |
 | Appendix pointers | References display only the appendix number. All twelve PDF GoTo targets resolve to the corresponding headings. |
@@ -18,14 +18,15 @@ The compiled article has 34 pages, five main figures and one main table
 | Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |
 | Conclusion | Section 6 contains one paragraph summarizing the formulation and core results. |
 
-All 34 pages were visually checked. After adding Avg. and the top-two markers,
-page 6 was inspected again at its printed size; the remaining 33 page renders
-are byte-identical to the previously reviewed version. All 33 original scores
-and 11 means were independently checked with Decimal arithmetic before rounding.
-The four best/second-best ranking pairs and their rendered emphasis were verified.
-The table fits the text width, and its caption and one Results sentence explain
-the equal-dataset mean and ranking marks. All twelve appendix links retain their
-number-only display. Figures 1 and 2 retain their footer-label crops.
+All 34 pages were visually checked after moving the complete efficiency
+subsection and figure to Appendix I. Its narrative starts on page 29 and
+Figure 22 appears on page 30, followed by the detailed protocol and full timing
+table. The earlier resource ledger remains in the same appendix. Results keeps
+only a brief pointer to Appendix I; five figures remain in the main article.
+Timing values, the figure caption and the figure asset are unchanged. Figure
+numbers and all twelve appendix links resolve correctly. Table 1 retains Avg.
+and the four best/second-best pairs, with all 33 scores and 11 means verified.
+Figures 1 and 2 retain their footer-label crops.
 No clipped labels, overlapping elements, figure-only pages or large float gaps
 remain. Four pdfLaTeX passes and one BibTeX pass succeeded, with no overfull
 boxes, unresolved references/citations or missing glyphs.

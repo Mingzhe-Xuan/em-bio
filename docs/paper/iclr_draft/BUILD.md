@@ -1,8 +1,8 @@
 # Compiled ICLR revision
 
 - [Article](draft.pdf): 34 pages including references and appendices.
-- Six main figures and one main comparison table; 22 figures and 21 tables in total.
-- Build: Slurm 4642; source `4d03af72fc357587cc1eb74ec4fa5325a3706b15`.
+- Five main figures and one main comparison table; 22 figures and 21 tables in total.
+- Build: Slurm 4643; source `3f89b113efc01ad4c87a9bcd6f55f05e2f2a44ff`.
 - Four pdfLaTeX passes and one BibTeX pass succeeded. No overfull boxes,
   unresolved references/citations or missing glyphs. Twelve named appendix
   targets were verified against actual PDF GoTo actions and target headings.
