@@ -2,7 +2,11 @@
 
 2026-12-13 完成。此次补齐图表所需的实验与数据，并生成可编辑图稿。
 
-[图表预览](../../output/pdf/cspa-completion/review-gallery.pdf)、[完整索引与图注口径](../../output/pdf/cspa-completion/README.md)、[主结果表](../../output/pdf/cspa-completion/main-results.md)已经生成。误差均使用绝对 RMSE × 100；来源预测使用原始 NLL/RNA，状态积分和漂移使用原始 MSE 与 L1 单位。GSE220605、Baron、Kang 为主文基准，CellBench 集中放入附录。
+柱状图版更新：来源 NLL、分组消融、匹配效率和参考删除采用柱状或分组柱状图。NLL 与误差柱从零起画；随机组柱高为五个种子的中位数，同时显示全部种子和最小—最大范围；效率保留对数时间轴及原测量标准差。容量和状态趋势、富集矩阵及真值—预测散点保留原图形类型。
+
+本次只读重绘 4574 退出 0，源码 `06bb3b47d35548e89b6929e7f3a7b137fa9e7d60`；全部作图数据与 4573 父包逐文件字节一致，没有重评分或拟合。下列链接指向最新柱状图版；[原图版](../../output/pdf/cspa-completion/review-gallery.pdf)保留用于追溯。
+
+[图表预览](../../output/pdf/cspa-completion-bars/review-gallery.pdf)、[完整索引与图注口径](../../output/pdf/cspa-completion-bars/README.md)、[主结果表](../../output/pdf/cspa-completion-bars/main-results.md)已经生成。误差均使用绝对 RMSE × 100；来源预测使用原始 NLL/RNA，状态积分和漂移使用原始 MSE 与 L1 单位。GSE220605、Baron、Kang 为主文基准，CellBench 集中放入附录。
 
 ## 补齐内容
 
@@ -25,10 +29,10 @@
 
 主图包括程序学习/消融、实测状态、功能组织、匹配效率，真实应用复用原 GPGA 图并另附新增 DSSC 比较数据。每张图均有 PDF 与可编辑 SVG。参考删除、类型热图、四套散点图与 CellBench 学习/容量结果归入附录。
 
-- [数据集与协议附表](../../output/pdf/cspa-completion/appendix-dataset-protocol.md)列出类型数、评测单位、参考/查询划分与目标单位。
-- [临床主终点表](../../output/pdf/cspa-completion/data/application-primary-endpoints.tsv)同时保留 core/full 胰岛与血液结果；原始完整 JSON 和区间见结果包。
-- [完整绝对误差数据](../../output/pdf/cspa-completion/data/main-results.tsv)、[类型误差](../../output/pdf/cspa-completion/data/per-type-errors.tsv)、[散点数据](../../output/pdf/cspa-completion/data/prediction-scatter.tsv)可直接用于重排版。
-- [参考删除绝对误差](../../output/pdf/cspa-completion/data/reference-absolute-errors.tsv)与[三次初始化明细](../../output/pdf/cspa-completion/data/DSSC-reference-initializations.tsv)均已提供。
+- [数据集与协议附表](../../output/pdf/cspa-completion-bars/appendix-dataset-protocol.md)列出类型数、评测单位、参考/查询划分与目标单位。
+- [临床主终点表](../../output/pdf/cspa-completion-bars/data/application-primary-endpoints.tsv)同时保留 core/full 胰岛与血液结果；原始完整 JSON 和区间见结果包。
+- [完整绝对误差数据](../../output/pdf/cspa-completion-bars/data/main-results.tsv)、[类型误差](../../output/pdf/cspa-completion-bars/data/per-type-errors.tsv)、[散点数据](../../output/pdf/cspa-completion-bars/data/prediction-scatter.tsv)可直接用于重排版。
+- [参考删除绝对误差](../../output/pdf/cspa-completion-bars/data/reference-absolute-errors.tsv)与[三次初始化明细](../../output/pdf/cspa-completion-bars/data/DSSC-reference-initializations.tsv)均已提供。
 
 当前图稿保留不利结果：DSSC 在实测状态挑战中的积分误差与漂移低于 GPGA；CellBench 的学习结果及效率方向也完整保留。完整 14 类型胰岛中，两方法的相关性方向与核心类型范围不同，区间和完整终点均保留。另一个额外的原 RMSE 选参敏感性在完整 14 类型范围仍只有 500 基因面板完成，PCC 主分析三个面板均已完成。
 
