@@ -42,7 +42,7 @@ def main_comparison(records):
     for method in methods:
         cells=[]
         for column,value in enumerate(values[method]):
-            text=fmt(value)+r'\%'
+            text=fmt(value)
             if value==ranks[column][0]:text=r'\textbf{'+text+'}'
             elif len(ranks[column])>1 and value==ranks[column][1]:text=r'\underline{'+text+'}'
             cells.append(text)

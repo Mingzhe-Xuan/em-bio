@@ -41,8 +41,9 @@ unrounded RMSE values; each column marks the best estimate in bold and the
 second-best with an underline. The checker independently uses Decimal arithmetic
 for every displayed score/average and verifies the four frozen ranking pairs.
 
-The ICLR article expresses absolute composition RMSE as percentages, including
-each table entry, prose estimate and RMSE plot tick. `percentages.py` redraws the
+The ICLR article expresses absolute composition RMSE as percentages. Captions and
+axis labels state RMSE (%); table cells, ticks and heatmap annotations show plain
+numbers. Narrative estimates retain percent signs. `percentages.py` redraws the
 retained state, type-error and reference-deletion panels from the sealed archive;
 `revise_iclr.py` formats the two grouping/capacity figures the same way. The raw
 archive fields and numerical values are retained. MSE, drift, timing and

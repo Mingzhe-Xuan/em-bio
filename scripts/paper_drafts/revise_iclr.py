@@ -14,7 +14,7 @@ import sys
 import zipfile
 
 from figures import COLORS, NAMES
-from percentages import percent_axis, render_rmse
+from percentages import rmse_axis, render_rmse
 
 PARENT_MANIFEST_SHA = 'bf59c47d99de92d59c79ec7b0eea7e3d4843dedb090e75bc8c8ea499946c1ed6'
 DATASETS = ('gse220605', 'baron', 'kang')
@@ -141,7 +141,7 @@ def render(archive, out):
         ax.errorbar(3,center,yerr=sd,fmt='none',color='#343c47',capsize=3,lw=.8)
         ax.set_xticks(range(4),['Count','Common log','Type log','Random'],rotation=20,ha='right')
         ax.set(title=letter+'  '+NAMES[dataset]+' grouping',ylabel='RMSE (%)',ylim=(0,None))
-        percent_axis(ax.yaxis)
+        rmse_axis(ax.yaxis)
         ax.set_title(ax.get_title(),loc='left');ax.set_title('')
         assert len(ax.collections)==1  # The SD LineCollection, without scatter PathCollections.
         chart_audit[dataset] = {'random_points':points, 'random_mean':center, 'random_sample_SD':sd,
@@ -153,7 +153,7 @@ def render(archive, out):
         ax.set_xscale('log',base=2)
         ax.set_xticks([1,2,4,8,16],['1','2','4','8','16'])
         ax.set(xlabel='Programs M',ylabel='RMSE (%)',ylim=(0,1.12*max(float(r['RMSE_x100']) for r in records)))
-        percent_axis(ax.yaxis)
+        rmse_axis(ax.yaxis)
         ax.set_title(letter+'  '+NAMES[dataset]+' capacity',loc='left')
 
     fig,axes = plt.subplots(1,2,figsize=(5.5,2.25))

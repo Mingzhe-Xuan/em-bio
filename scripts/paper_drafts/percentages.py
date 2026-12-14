@@ -2,9 +2,12 @@
 import json
 
 
-def percent_axis(axis):
-    from matplotlib.ticker import PercentFormatter
-    axis.set_major_formatter(PercentFormatter(xmax=100))
+def rmse_axis(axis):
+    """Show numeric ticks; the axis label supplies the percentage unit."""
+    from matplotlib.ticker import ScalarFormatter
+    formatter=ScalarFormatter(useOffset=False)
+    formatter.set_scientific(False)
+    axis.set_major_formatter(formatter)
 
 
 def render_rmse(archive, out):
@@ -40,7 +43,7 @@ def render_rmse(archive, out):
                       color=COLORS[j],ls='--' if j>4 else '-',label=LABELS[method])
     for axis,title,label in zip(axes,['a  Absolute composition error','b  Prediction drift'],['RMSE (%)','L₁ distance']):
         axis.set(title=title,xlabel='State strength ρ',ylabel=label,ylim=(0,None),xticks=[0,.25,.5,.75,1])
-    percent_axis(axes[0].yaxis)
+    rmse_axis(axes[0].yaxis)
     fig.legend(*axes[0].get_legend_handles_labels(),loc='lower center',ncol=5,frameon=False,handlelength=1.4,columnspacing=.8)
     fig.tight_layout(rect=[0,.17,1,1],pad=.5,w_pad=1)
     save(fig,'state')
@@ -59,10 +62,10 @@ def render_rmse(archive, out):
         axis.set_title(NAMES[dataset]+' — absolute type errors',loc='left')
         colorbar=fig.colorbar(image,ax=axis,pad=.02)
         colorbar.set_label('RMSE (%)')
-        percent_axis(colorbar.ax.yaxis)
+        rmse_axis(colorbar.ax.yaxis)
         for i in range(len(names)):
             for j in range(len(types)):
-                axis.text(j,i,f'{matrix[i,j]:.2f}%',ha='center',va='center',fontsize=5.7,
+                axis.text(j,i,f'{matrix[i,j]:.2f}',ha='center',va='center',fontsize=5.7,
                           color='white' if matrix[i,j]>.55*matrix.max() else '#222222')
         fig.tight_layout(pad=.5)
         save(fig,'type-'+dataset)
@@ -84,7 +87,7 @@ def render_rmse(archive, out):
             axis.set_xticks(positions,omitted)
             axis.set(xlabel='Omitted reference donor',ylabel='RMSE (%)',
                      title=NAMES[dataset]+' — '+scope.replace('_',' '),ylim=(0,None))
-            percent_axis(axis.yaxis)
+            rmse_axis(axis.yaxis)
             axis.legend(frameon=False,ncol=3,loc='upper center',bbox_to_anchor=(.5,-.28))
             fig.tight_layout(rect=[0,.09,1,1],pad=.4)
             save(fig,'reference-'+dataset+'-'+scope)
@@ -97,7 +100,7 @@ def render_rmse(archive, out):
             axis.plot([r['strength'] for r in records],[100*np.sqrt(r['MSE']) for r in records],'-o',ms=2,color=color,label=LABELS[method])
         axis.set_title('Donor '+donor,loc='left')
         axis.set_xticks([0,.5,1]);axis.set_ylim(bottom=0)
-        percent_axis(axis.yaxis)
+        rmse_axis(axis.yaxis)
     fig.supxlabel('State strength ρ',fontsize=8,y=.07)
     fig.supylabel('RMSE (%)',fontsize=8)
     fig.legend(*axes.flat[0].get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.5,-.015),ncol=2,frameon=False)

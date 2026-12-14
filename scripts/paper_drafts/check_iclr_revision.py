@@ -27,7 +27,7 @@ def check_main_comparison(folder, records):
         assert len(cells)==4 and method not in displayed
         parsed=[]
         for cell in cells:
-            match=re.fullmatch(r'(?:(\\textbf|\\underline)\{(\d+\.\d{2})\\%\}|(\d+\.\d{2})\\%)',cell)
+            match=re.fullmatch(r'(?:(\\textbf|\\underline)\{(\d+\.\d{2})\}|(\d+\.\d{2}))',cell)
             assert match,(method,cell)
             parsed.append((match.group(2) or match.group(3),match.group(1)))
         displayed[method]=parsed
@@ -74,7 +74,7 @@ def check_sources(folder, figures_required=True):
     assert '-0.464' in islet and '-0.116' in islet
     table=(folder/'tables/main.tex').read_text()
     assert not re.search(r'\\pm|standard deviation|initialization|three final|random',table,re.I)
-    assert r'DSSC & 1.77\% & 3.78\% & 6.22\%' in table
+    assert 'DSSC & 1.77 & 3.78 & 6.22' in table
     assert not re.search(r'RMSE\s*(?:\$?\\times\s*100|[×x]\s*100)',sources)
     assert r'RMSE (\%)' in table
     for name in ['ablation','foundation']:
@@ -84,7 +84,7 @@ def check_sources(folder, figures_required=True):
             columns=range(2,5) if name=='ablation' and len(cells)==6 else range(1,len(cells))
             for column in columns:
                 if re.search(r'\d+\.\d{2}',cells[column]):
-                    assert re.fullmatch(r'\d+\.\d{2}\\%',cells[column]),(name,cells[column])
+                    assert re.fullmatch(r'\d+\.\d{2}',cells[column]),(name,cells[column])
     for filename in ['abstract','results','diagnostic-panels']:
         for line in (folder/f'sections/{filename}.tex').read_text().splitlines():
             is_error_prose=(filename=='abstract' or
@@ -198,7 +198,8 @@ def check_pdf(folder):
         with fitz.open(folder/'figure'/f'{name}.pdf') as figure:
             figure_text=''.join(page.get_text() for page in figure)
         assert 'RMSE (%)' in figure_text and not re.search(r'RMSE\s*[×x]\s*100',figure_text),name
-        assert re.search(r'\d+(?:\.\d+)?%',figure_text),name
+        assert not re.search(r'\d+(?:\.\d+)?\s*%',figure_text),name
+        assert figure_text.count('%')==figure_text.count('RMSE (%)'),name
     print('ICLR_PERCENTAGE_PROSE_TABLES_AND_11_FIGURES_PASS')
     # Inspect actual PDF GoTo annotations, not just TeX's successful reference pass.
     target_names=set()

@@ -31,3 +31,7 @@ unnecessary colons or dashes.
 
 Authors, affiliations, funding and final release accession identifiers require
 the authors' completion before submission. Results and references are populated.
+
+RMSE units appear as (%) in table captions and axis or colorbar labels. Table
+cells, ticks and heatmap values show plain numbers; prose estimates retain
+their percent signs.
