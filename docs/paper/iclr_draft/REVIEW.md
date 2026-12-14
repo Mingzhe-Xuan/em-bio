@@ -1,46 +1,27 @@
 # Final visual and numerical review
 
-Scientific evidence uses Slurm job 4807. The current presentation build is
-Slurm 4809, source `bdb368473ae85ca90da59e1db9e45185d4d00c02`.
-All 36 pages were inspected. The main comparison table and the updated
-clinical, protocol, state, reference, diagnostic and efficiency pages received
-additional full-size inspection.
+The appendix-only extension uses Slurm 4811, source
+`4bb63b31a9347be66949273ce8d7f677d868fd32`. All 37 pages were reviewed through contact sheets,
+with full-size checks of Table 12 and its neighboring pages.
 
-The main table follows the original small-font, five-column format, with plain
-numeric estimates and a standard caption. All six MuSiC-family estimates match
-the same primary inference run and original complete-fold aggregation. Dataset
-averages and best/second-best formatting are checked before rounding. The original
-33 baseline estimates are preserved. The tests also check that a fixed run is
-selected consistently rather than choosing the best seed separately by dataset.
+Table 12 reports GPGA minus each of the 12 main-table comparators in percentage
+points on Mixtures, Pancreas and PBMC. Each cell gives the point difference and
+the 2.5--97.5 percentile range from 2,000 shared cluster-weight resamples.
+Six physical compositions, four donors and eight donors are retained respectively,
+including composition-level technical libraries and paired PBMC conditions.
+The original macro weights are preserved within clusters. Reference fits,
+calibration and predictions are fixed throughout this sensitivity analysis.
 
-The paper uses MuSiC and MuSiC2 consistently in text, tables and figures. Clinical
-tables have one row per method and endpoint. Duplicate seed rows and repeated
-seed annotations were removed. Input construction and repeat provenance remain
-in the protocol; all original seed records remain in the supplementary data.
-Meaningful uncertainty analyses, timing repetitions and grouping controls retain
-their original definitions.
+All 39 main estimates replay from aligned saved predictions. MuSiC/MuSiC2 use
+the main table's seed 20261214 and DSSC its selected initialization 1.
+All 36 effects are retained, including ranges crossing zero. Shared draw
+matrices, primary prediction rows and sealed DSSC producer provenance are saved
+in the supplemental source-data archive.
 
-All citation/appendix links, units, table widths, figure legends and donor-axis
-limits pass. The author-edited abstract, introduction, related work, conclusion
-and entry structure are preserved, as are the three-dataset scope and all
-116 protected Nature/output artifacts. Estimators were not refitted.
+Only the appendix explanation and Table 12 change in the author TeX. Main
+pages 1--8 match the previous build in both extracted text and rendered pixels.
+Every existing source-data member and all 42 scientific figure files are preserved.
+Figure 4 and the declarations remain on page 8; references begin on page 9.
+All citation/appendix links, units, table widths, and compiler checks pass.
 
-The local submission PDF contains separate AI Use, Reproducibility and Ethics statements on page 8. The references begin on page 9. The reproducibility pointers to Appendices B and C resolve. The abstract and reproducibility statement share one unlinked repository placeholder; Appendix J closes the PDF. Figure 4 appears at the top of page 8, directly above the conclusion. The page 7?8 transition was visually checked.
-
-PDF SHA-256: `bc146bbbc29dc30255299f145d150d498459008845b04d27ea413343bfe0e0d8`.
-
-The preceding text-only revision removed the main islet comparison with
-MuSiC and MuSiC2 while retaining the GPGA association, panel sensitivity and
-dataset citation. The current naming revision preserves that section and the
-page-8 declarations.
-
-Dataset display names are unified as Mixtures, Pancreas and PBMC across the
-main text, appendix, tables, captions and three affected figures. Results setups
-identify the original studies and the data protocol retains all three GEO
-accessions. All 39 main estimates, 13 averages and ranking pairs are unchanged.
-Numeric labels in all three regenerated figures match their previous versions.
-The complete source-data ZIP and 37 other scientific assets are byte-identical.
-All 36 pages were reviewed through contact sheets, with detailed checks of the
-main table, dataset protocol, grouping/capacity and efficiency pages. Figure 4
-remains on page 8 and references begin on page 9. Archived comments, bibliography
-author names, internal data identifiers and Nature defaults are preserved.
+PDF SHA-256: `320f317446f9f22d4f0c10bbfd1a57b4383200d509a57dda55f7a340832fc4c4`.

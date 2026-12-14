@@ -1,11 +1,17 @@
 \begin{table}[!htb]\centering\small
-\caption{Paired main-task error sensitivity. $\Delta$RMSE is GPGA minus comparator in percentage points. The 2.5--97.5 percentiles describe 2,000 cluster-weight resamples conditional on saved predictions, reference fits and calibration. Clusters retain the original donor or physical-composition weights. MuSiC2 seed losses are averaged before resampling.}\label{tab:music-paired}
+\caption{Paired main-task error sensitivity for all baselines in \tabref{tab:main}. Each cell reports $\Delta$RMSE (GPGA minus comparator, in percentage points), followed by the 2.5--97.5 percentile range from 2,000 shared cluster-weight resamples. Negative differences favor GPGA.}\label{tab:music-paired}
 \begin{tabular}{lrrr}\toprule
-Dataset & Comparator & $\Delta$RMSE & Weight-sensitivity range\\\midrule
-PBMC & MuSiC & -0.791 & [-1.581, 0.117]\\
-Pancreas & MuSiC & -1.601 & [-2.342, -1.034]\\
-Mixtures & MuSiC & -5.198 & [-6.903, -3.392]\\
-PBMC & MuSiC2 & -1.058 & [-1.865, 0.026]\\
-Pancreas & MuSiC2 & -2.605 & [-3.625, -1.481]\\
-Mixtures & MuSiC2 & -5.974 & [-7.816, -3.995]\\
+Comparator & Mixtures & Pancreas & PBMC\\\midrule
+EMixed-RNA & \shortstack[r]{-0.382\\{[-0.513, -0.235]}} & \shortstack[r]{-0.804\\{[-0.961, -0.695]}} & \shortstack[r]{-2.437\\{[-3.898, -1.074]}}\\[3pt]
+DWLS pooled & \shortstack[r]{-2.287\\{[-3.184, -1.102]}} & \shortstack[r]{-1.521\\{[-2.088, -0.933]}} & \shortstack[r]{-0.918\\{[-1.655, -0.366]}}\\[3pt]
+DWLS mean CPM & \shortstack[r]{-2.271\\{[-3.141, -1.127]}} & \shortstack[r]{-1.685\\{[-2.300, -1.262]}} & \shortstack[r]{-1.310\\{[-2.874, -0.066]}}\\[3pt]
+RNA-Sieve & \shortstack[r]{-0.965\\{[-1.368, -0.390]}} & \shortstack[r]{-2.091\\{[-3.005, -0.995]}} & \shortstack[r]{0.157\\{[-0.794, 0.893]}}\\[3pt]
+BLEND default & \shortstack[r]{-4.169\\{[-5.791, -2.309]}} & \shortstack[r]{-0.456\\{[-0.597, -0.266]}} & \shortstack[r]{-3.585\\{[-7.814, 0.295]}}\\[3pt]
+BLEND EM-MAP & \shortstack[r]{-1.115\\{[-1.753, -0.543]}} & \shortstack[r]{-0.445\\{[-0.593, -0.222]}} & \shortstack[r]{-3.580\\{[-7.798, 0.298]}}\\[3pt]
+BayesPrism & \shortstack[r]{-0.117\\{[-0.671, 0.452]}} & \shortstack[r]{-2.641\\{[-3.895, -1.903]}} & \shortstack[r]{-1.770\\{[-2.514, -0.804]}}\\[3pt]
+MuSiC & \shortstack[r]{-5.198\\{[-6.928, -3.308]}} & \shortstack[r]{-1.601\\{[-2.342, -1.034]}} & \shortstack[r]{-0.791\\{[-1.590, 0.099]}}\\[3pt]
+MuSiC2 & \shortstack[r]{-5.973\\{[-7.861, -3.719]}} & \shortstack[r]{-1.657\\{[-2.260, -1.228]}} & \shortstack[r]{-1.039\\{[-1.830, -0.035]}}\\[3pt]
+State 600M frozen & \shortstack[r]{-1.181\\{[-1.716, -0.743]}} & \shortstack[r]{-12.783\\{[-18.586, -8.413]}} & \shortstack[r]{-11.202\\{[-14.228, -8.324]}}\\[3pt]
+Geneformer cancer frozen & \shortstack[r]{-1.238\\{[-1.476, -1.086]}} & \shortstack[r]{-9.426\\{[-12.749, -6.878]}} & \shortstack[r]{-7.100\\{[-8.285, -5.892]}}\\[3pt]
+DSSC & \shortstack[r]{-0.155\\{[-0.681, 0.478]}} & \shortstack[r]{-1.658\\{[-2.340, -1.105]}} & \shortstack[r]{-2.490\\{[-3.779, -1.395]}}\\[3pt]
 \bottomrule\end{tabular}\end{table}
