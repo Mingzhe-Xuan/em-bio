@@ -5,15 +5,16 @@ contained here. `draft.pdf` is the reviewed compiled article with appendices.
 The official ICLR 2027 single-column style is retained; this working version has
 no page cap. The user outline is `../intro.md` and is preserved.
 
-Build with `python compile.py --tex-bin PATH_TO_TEX_BIN`. Normal pdfLaTeX/BibTeX
-commands also work. The agent compiles through Slurm as required by AGENTS.md.
+From this directory, run `python compile.py` locally with pdfLaTeX and BibTeX
+on PATH (or pass `--tex-bin PATH_TO_TEX_BIN`). The script builds the bibliography
+and resolves citations before replacing `draft.pdf`.
 `figure/` contains generated schematics and evidence-based PDF/SVG plots;
 `tables/` contains editable evidence tables. `evidence-manifest.json` records the
 exact input package and all output hashes. No new estimator experiments are used.
 
 The current editorial version keeps Baron grouping/capacity in the main text,
 with additional datasets and measured-state analyses in named, linked appendix
-sections. Islet applications report GPGA's association and sensitivity; blood
+sections. Islet applications report GPGA's association, sensitivity and matched statistical comparisons; blood
 comparisons retain their original supervised-readout protocol. The ICLR-only
 producer and verification commands are documented in
 `../../../scripts/paper_drafts/README.md`; this workflow leaves the Nature draft
@@ -43,3 +44,11 @@ between SAVED MAIN PROGRAM SECTION markers; the active replacement and moved
 appendix content are marked separately for restoration.
 To restore the earlier layout, uncomment the saved section and comment out the
 ENRICHMENT-ONLY MAIN SECTION and MOVED PROGRAM DETAILS blocks.
+
+MuSiC and MuSiC2-T have the same comparison status as the other statistical
+baselines in the main table and the state, reference, diagnostic and clinical
+analyses. MuSiC2-T denotes the reference-control adapter documented in Appendix C.
+Its main-table SD comes from three inference seeds. Matched efficiency uses
+a single four-method allocation. The isolated producer is
+`../../../scripts/paper_drafts/music_revision/`; `music-integration.json`
+records the evidence and numerical checks.

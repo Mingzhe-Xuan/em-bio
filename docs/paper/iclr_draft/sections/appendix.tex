@@ -86,7 +86,7 @@ GSE220605 uses Jurkat, THP1, BT474, MCF7, T47D and hMSC. The 18 pure libraries s
 Technical references preserve the original actual source groups. A total per-gene pseudocount of 0.5 per type is divided across that type's actual groups, preserving the pooled reference. The source learner always uses unsmoothed counts. The array representation can pad a smaller type block with exact duplicate columns; the final readout aggregates equivalent coordinates. The ordered gene lists, source identities and smoothing allocations are part of the recorded input audit.
 
 \subsection{Metric Aggregation and Output Alignment}
-The exported scatter points and type errors reproduce the original scores. Across the 33 retained method--dataset entries, macro MSE is reconstructed with the original composition and fold weights before taking its square root. A row-weighted RMSE over all technical libraries would change this estimand. Type-specific RMSE and diagnostic scatter are useful complementary views, but the main table retains the original macro rule.
+The exported scatter points and type errors reproduce the original scores. Across the 39 retained method--dataset entries, macro MSE is reconstructed with the original composition and fold weights before taking its square root. A row-weighted RMSE over all technical libraries would change this estimand. Type-specific RMSE and diagnostic scatter are useful complementary views, but the main table retains the original macro rule. MuSiC2-T's main estimates average the three seed-level RMSE values; its diagnostic scatter and type errors use the first prespecified seed, 20261214.
 
 Methods that filter the original gene panel use their recorded retained-reference-mass mapping when returning expression-derived contributions to the original selected-panel target. Technical training calibration remains the same across the comparison. DSSC diagnostic type/scatter figures use final initialization zero. The original fold weights are retained when aggregating method errors.
 
@@ -99,6 +99,13 @@ The statistical comparisons use original author implementations or recorded adap
 DSSC jointly fits type profiles and sample contributions with reference, gene-similarity and sample-similarity penalties \citep{dssc}. The author core is pinned at commit \texttt{d34e1a2972c3911cc9860798fffca9b0e5be1788}. The retained datasets contain 26 original folds and three final initializations. The selector audit contains five criteria with 390 fold--selector--initialization records; identical selected parameters reuse a solver result and do not constitute independent optimizations. The primary paper-PCC criterion is based on source data, not held-out mixture truth.
 
 Biological singleton tasks add 32 source-derived auxiliary inputs so the native sample-similarity procedure receives its documented input form. Technical tasks retain their original full batch. The measured-state challenge supplies all 25 unlabeled queries from each donor together. Optional certified PCC search preserves the original parameter order and first maximum. An exact score of one certifies the upper bound; otherwise the complete grid is evaluated. The completed primary clinical panels reproduce the earlier exhaustive selections and predictions exactly where both exist.
+
+\subsection{MuSiC and MuSiC2 Input Construction}
+MuSiC models cross-donor expression variability using the actual donor--type reference cells \citep{music}. We use the author implementation at commit \texttt{f21fe67f5670d5e9fca0ad7550abaae3423eb59c}, including \texttt{music\_prop} and MuSiC2's \texttt{music2\_prop\_t\_statistics}. Biological reference construction preserves the measured cells and excludes the complete query donor before fitting. Native coefficients are mapped to selected-panel RNA contributions using the reference RNA yields. GSE220605 uses the actual measured pure-reference libraries, with equal RNA exposure for those technical units, followed by the common training-only nominal-fraction calibration.
+
+MuSiC2 iteratively identifies stable genes from control and case bulk cohorts \citep{music2}. For tasks with expression references and an unlabeled query cohort, MuSiC2-T supplies 32 fixed source-derived control mixtures. Small case cohorts receive 32 additional source-derived support mixtures. These inputs are generated exclusively from the reference data and provide the native cohort interface. They retain their auxiliary-input role throughout evaluation. The native gene-selection and deconvolution routines, default outer budget and stopping diagnostics are preserved. Seeds 20261214--20261216 repeat the stochastic procedure; sample SD quantifies inference variation on the same evaluation units. Phenotype labels enter only the designated downstream readout or association analysis.
+
+The state challenge also reports a separate known-condition MuSiC2-T analysis using the five measured control queries and twenty changed-state queries from each donor. The main state comparison uses source-derived controls. For the expanded fourteen-type islet reference, the donor-support check requires at least two measured reference groups per type; rare types supported by one donor are recorded at this input-support gate. Full panel, cohort-size, seed and stopping records accompany the source data.
 
 \subsection{What Enters and Leaves a Foundation Model}
 Geneformer's tokenizer starts with a single expression profile, maps genes to the checkpoint vocabulary, normalizes using the specified corpus statistics and orders the gene tokens by normalized expression. The transformer returns contextual token representations; pooled or selected-layer cell embeddings are then extracted \citep{geneformer}. Its original pretraining target is a masked-token objective. A composition vector is produced here by a separately trained readout, not directly by the tokenizer or encoder. Applying the same transformation to bulk profiles treats each bulk vector as an aggregate expression input. Its transfer quality depends on the checkpoint, tokenization and readout.
@@ -154,12 +161,15 @@ The first Kang control partition includes a five-gene program, making annotation
 We retain two deletion estimands. In the fixed-query design, one reference donor is removed while the original evaluation cohort remains fixed. In the changing-cohort design, the deleted donor's queries are also removed. Each method is refitted under the corresponding reference and cohort. Results are absolute errors on the original target scale. The two designs answer different questions because one changes reference evidence alone and the other changes both reference evidence and the evaluated population.
 
 \input{sections/reference-panels}
-The complete donor-deletion table contains GPGA, EMixed-RNA, both BLEND solvers and DSSC, with the original source identities and cohort designs. DSSC's final initializations are separately retained in the data archive. An absolute bar is shown for every retained method--donor combination; no baseline subtraction is used. These analyses assess dependence on the available references while preserving the distinction between algorithm initialization, source removal and changes in query membership.
+The complete donor-deletion table contains GPGA, EMixed-RNA, both BLEND solvers, DSSC, MuSiC and MuSiC2-T, with the original source identities and cohort designs. DSSC's final initializations and MuSiC2-T's inference seeds are separately retained in the data archive. An absolute bar is shown for every retained method--donor combination. These analyses assess dependence on the available references while preserving the distinction between algorithm initialization, source removal and changes in query membership.
+
+The paired main-task analysis in \tabref{tab:music-paired} reweights saved evaluation clusters while retaining their original composition and donor structure. Its percentile ranges describe sensitivity conditional on the fitted references, calibration and predictions.
+\input{tables/music-paired}
 
 \FloatBarrier
 \section{Per-Type Errors and Prediction Scatter}
 \label{app:diagnostics}
-The following figures expand the dataset-level averages. Type-level errors use the same original macro weights before taking square roots. Scatter points retain their original target units: panel RNA contributions for Kang and Baron and calibrated nominal cell-number fractions for GSE220605. The identity line is included in every panel. DSSC diagnostics use its saved initialization-zero prediction set.
+The following figures expand the dataset-level averages. Type-level errors use the same original macro weights before taking square roots. Scatter points retain their original target units: panel RNA contributions for Kang and Baron and calibrated nominal cell-number fractions for GSE220605. The identity line is included in every panel. DSSC diagnostics use its saved initialization-zero prediction set; MuSiC2-T uses the first prespecified inference seed. All other rows retain the main comparison's saved predictions.
 
 \input{sections/diagnostic-panels}
 
@@ -170,8 +180,12 @@ The following figures expand the dataset-level averages. Type-level errors use t
 \subsection{Timing Protocol and Complete Measurements}
 The matched study alternates methods within one exclusive allocation using 12 CPUs, 48 GiB and single-threaded BLAS. It uses the first original fold in each dataset, chosen by the existing ordering. Three fresh processes measure full cold cost; one warmup precedes five conditional refits. Downloads, upstream dataset creation, scheduler waiting and controller integrity checks are outside timing. Reference program learning and all original query starts are included for GPGA. Native marker selection, certified paper-PCC search, R startup, the original query batch and calibration are included for DSSC.
 
+MuSiC and MuSiC2-T include R startup, source statistics, native solves and RNA-yield mapping. MuSiC2-T also includes query-dependent stable-gene selection and the complete auxiliary-input workload. Cold measurements charge training calibration; conditional measurements reuse its fitted coefficients for all four methods. Each conditional repetition refits the entire native query batch.
+
 \input{tables/cost}
 The biological DSSC batches contain a singleton query plus 32 source-derived inputs. GPGA's original panels contain 734 Kang genes and 500 Baron genes in these folds; DSSC retains 162 and 259 markers. GSE220605 contains 18 original rows, with 36,552 GPGA genes and 598 DSSC markers. Conditional times refer to these entire batches. They are not normalized to a single row or forced to an identical gene panel.
+
+MuSiC2-T's complete native inputs contain 65 columns on Kang and Baron and 50 on GSE220605, including its source-derived controls and case-support inputs. The corresponding evaluated real query counts remain one, one and eighteen.
 
 The certified search makes 20 native CV fits per cold repetition in Kang, Baron and GSE220605. These are the realized fits under the upper-bound certificate; the original scientific grid search remains separately available. Process-tree RSS includes child processes and is reported as sampled peak memory.
 
@@ -186,21 +200,42 @@ The earlier all-method ledger is a separate measurement with its own resource co
 The primary islet analysis uses the six-type reference and 1,000-gene panel, with 89 fitted bulk samples and 77 donors having HbA1c. The remaining 12 samples are excluded only from phenotype association. Spearman correlation is the primary endpoint; Pearson correlation and rank-residual adjustment for age, BMI and sex are retained in the source data. Reference construction, gene selection and expression fitting use no phenotype labels. Table~\ref{tab:islet-gpga} reports GPGA across the completed gene panels and reference scopes on the same 77 phenotyped donors.
 
 \input{tables/islet}
+\input{tables/islet-comparison}
 Across the three core-reference panels, GPGA retains negative associations before and after adjustment. Expanding the reference to fourteen types weakens the association: at 1,000 genes, $\rho=-0.116$ ($p=0.315$), compared with $-0.464$ for the six-type reference. The full-reference 500-gene fixed-budget fit does not qualify and remains unavailable in the table. These analyses quantify the dependence of the inferred beta-cell RNA association on reference scope and panel choice.
 
-\subsection{Blood Endpoints and Readout-Refit Bootstrap}
+% BEGIN SAVED EARLIER J.2
+% \subsection{Blood Endpoints and Readout-Refit Bootstrap}
+% \label{app:blood}
+% Blood uses 156 matched subjects and the original six outer folds. Six expression-derived contributions feed a ridge readout of strength 0.1 for eight measured flow fields. In each fold, standardization and fitting use training subjects only. The flow gates can overlap, so the eight outputs are not constrained to a single composition simplex. Age is withheld throughout training. The three primary age endpoints are corrected together within each method and setting. RNA-age, predicted-flow age, measured-flow age and predicted-versus-measured flow correlations are separately reported.
+%
+% \input{tables/clinical}
+% At the primary blood setting, the count-multi configuration qualifies 155 of 156 subjects and has no subset-based primary score. Its incomplete status is retained in the source data.
+% The subject-bootstrap comparison uses 2,000 resamples. Copies of a resampled subject retain the same original outer fold. Standardization and readout coefficients are refitted for each blood resample, while the unsupervised RNA features and reference model remain fixed. The interval therefore includes readout refitting conditional on the observed cohort, original fold assignment and fixed expression-derived features.
+%
+% \input{tables/clinical-paired}
+% END SAVED EARLIER J.2
+\subsection{Blood Immunophenotypes and Age}
 \label{app:blood}
-Blood uses 156 matched subjects and the original six outer folds. Six expression-derived contributions feed a ridge readout of strength 0.1 for eight measured flow fields. In each fold, standardization and fitting use training subjects only. The flow gates can overlap, so the eight outputs are not constrained to a single composition simplex. Age is withheld throughout training. The three primary age endpoints are corrected together within each method and setting. RNA-age, predicted-flow age, measured-flow age and predicted-versus-measured flow correlations are separately reported.
+The blood cohort contains 156 matched RNA--flow donors aged 20--74 years \citep{morandini}. GPGA yields six RNA-source features. A ridge readout with strength 0.1 maps those features to eight measured flow fields using six original subject folds. The flow gates can overlap, so their predicted values need not sum to one. Each fold contains 130 training donors and 26 held-out donors. Standardization and readout fitting use the training donors only, so every reported prediction is out of fold. Age is used only in the subsequent association analysis. Within each method and setting, we correct the three prespecified age tests together.
+
+The three prespecified age directions are increasing NK and decreasing total T and CD8 T measurements. GPGA's predicted flow readouts follow these directions, with Pearson age correlations 0.240, $-0.318$ and $-0.227$. The corresponding measured-flow correlations are 0.307, $-0.222$ and $-0.242$. All three predicted associations meet the three-endpoint BH threshold ($q=0.0038$, 0.00015 and 0.0044). Predicted-versus-measured correlations are 0.459 for NK, 0.567 for total T and 0.240 for CD8 T (\figref{fig:applications}b,c).
+
+The readout is a separate supervised component. Direct RNA-age correlations are 0.094, $-0.289$ and $-0.034$ for the three endpoints, so the primary uncalibrated RNA result is clearest for total T. Mapping RNA features to the measured flow gates changes the target and uses training labels.
 
 \input{tables/clinical}
 At the primary blood setting, the count-multi configuration qualifies 155 of 156 subjects and has no subset-based primary score. Its incomplete status is retained in the source data.
-The subject-bootstrap comparison uses 2,000 resamples. Copies of a resampled subject retain the same original outer fold. Standardization and readout coefficients are refitted for each blood resample, while the unsupervised RNA features and reference model remain fixed. The interval therefore includes readout refitting conditional on the observed cohort, original fold assignment and fixed expression-derived features.
+
+Across all eight flow targets, the paired GPGA-minus-DSSC out-of-fold MSE difference is $-0.000963$. A 2,000-resample subject bootstrap refits standardization and the readout within each resample, giving a 95\% interval of $[-0.001903,-0.000404]$. Copies of a resampled subject retain the original fold. Each resample refits standardization and ridge coefficients with the deconvolution features held fixed. This evaluates the usefulness of the expression-derived features for a supervised phenotype task in the observed cohort.
+
+Under the same readout, GPGA's all-target RMSE is 0.05348, compared with 0.05726 for MuSiC and 0.05749--0.06016 for MuSiC2-T. The paired GPGA-minus-MuSiC MSE difference is $-0.000419$, with a readout-refit interval of $[-0.002554,-0.000004]$. \tabref{tab:blood-refit} reports the full comparison, including all three MuSiC2-T inference seeds.
 
 \input{tables/clinical-paired}
 
 \section{Reproducibility and Evidence Records}
 \label{app:repro}
 The production package uses the immutable \texttt{display-no-nll-v1} evidence assembled by Slurm job 4575 from source \texttt{dac288238f4740979372fa515337f8379ac1f60f}. The manuscript package selects the reported datasets and endpoints from the completed display parent, preserving their original numerical estimates and recording the parent hashes. The present manuscript build derives tables and figures from those saved results, with no estimator refitting. Exact artifact hashes, build source, Slurm job and generated-art provenance are written in the accompanying evidence manifest.
+
+MuSiC and MuSiC2-T results use the verified collection packaged by job 4798 from source \texttt{c9308fba142b53aac6106d8e990980c278d9b583}. Their native adapters and task protocols are in \path{src/emfm/evaluation/music_major/} and \path{scripts/music_major/}. The manuscript integration in \path{scripts/paper_drafts/music_revision/} extends the saved comparisons and preserves the original estimators and dataset weights.
 
 The estimator is implemented in \path{src/emfm/models/count_supported_programs/} and its evaluation interface in \path{src/emfm/evaluation/count_supported_programs/}. DSSC's input adapters and native solver/search audits are in \path{src/emfm/evaluation/dssc_major/}, with experiment orchestration in \path{scripts/dssc_major/}. Data replay and original metric exports are in \path{scripts/dssc_completion/}; manuscript-only production is in \path{scripts/paper_drafts/}. The repository is available at \url{https://github.com/Mingzhe-Xuan/em-bio}. Configurations and provenance identify the checkpoint/readout and original data roles for every reported method.
 

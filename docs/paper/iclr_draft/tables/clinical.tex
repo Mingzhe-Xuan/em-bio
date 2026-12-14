@@ -1,45 +1,52 @@
 \begin{table}[!htb]\centering\small
-\caption{Blood primary endpoints, part 1. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.}\label{tab:blood-0}
-\begin{tabular}{lrrrr}\toprule
-Method & Endpoint & Age r & q & Concordance\\\midrule
-GPGA & NK & 0.240 & 0.0038 & 0.459\\
-GPGA & Total T & -0.318 & 0.0002 & 0.567\\
-GPGA & CD8 T & -0.227 & 0.0044 & 0.240\\
-count-pooled & NK & 0.234 & 0.0049 & 0.402\\
-count-pooled & Total T & -0.325 & 0.0001 & 0.536\\
-count-pooled & CD8 T & -0.158 & 0.0486 & 0.278\\
-NNLS-multi & NK & 0.106 & 0.1866 & 0.137\\
-NNLS-multi & Total T & -0.306 & 0.0002 & 0.464\\
-NNLS-multi & CD8 T & -0.310 & 0.0002 & 0.166\\
+\caption{Blood NK primary endpoint on 156 held-out donors. Pearson $r$ and BH $q$ refer to the predicted-flow age association; concordance is the predicted-versus-measured flow correlation. MuSiC2-T inference seeds use the same donors and readout folds.}\label{tab:blood-0}
+\begin{tabular}{lrrr}\toprule
+Method & Age $r$ & $q$ & Concordance\\\midrule
+GPGA & 0.240 & 0.0038 & 0.459\\
+count-pooled & 0.234 & 0.0049 & 0.402\\
+NNLS-multi & 0.106 & 0.1866 & 0.137\\
+EMixed-RNA & 0.228 & 0.0063 & 0.403\\
+DSSC & 0.200 & 0.0185 & 0.440\\
+BLEND default & 0.227 & 0.0065 & 0.396\\
+BLEND EM-MAP & 0.223 & 0.0078 & 0.394\\
+MuSiC & 0.187 & 0.0191 & 0.348\\
+MuSiC2-T (s1) & 0.216 & 0.0068 & 0.319\\
+MuSiC2-T (s2) & 0.186 & 0.0203 & 0.306\\
+MuSiC2-T (s3) & 0.174 & 0.0302 & 0.246\\
 \bottomrule\end{tabular}\end{table}
 
-GPGA recovers the three prespecified age directions. Count-pooled and NNLS-multi show different strengths across endpoints, illustrating that aggregate error does not determine every phenotype association. These are Pearson correlations of held-out predictions.
 \begin{table}[!htb]\centering\small
-\caption{Blood primary endpoints, part 2. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.}\label{tab:blood-9}
-\begin{tabular}{lrrrr}\toprule
-Method & Endpoint & Age r & q & Concordance\\\midrule
-EMixed-RNA & NK & 0.228 & 0.0063 & 0.403\\
-EMixed-RNA & Total T & -0.330 & $7.80\times10^{-5}$ & 0.539\\
-EMixed-RNA & CD8 T & -0.154 & 0.0542 & 0.284\\
-DSSC-paper-pcc & NK & 0.200 & 0.0185 & 0.440\\
-DSSC-paper-pcc & Total T & -0.267 & 0.0022 & 0.154\\
-DSSC-paper-pcc & CD8 T & -0.047 & 0.5578 & 0.300\\
-DSSC-paper-pcc-strict & NK & 0.200 & 0.0185 & 0.440\\
-DSSC-paper-pcc-strict & Total T & -0.267 & 0.0022 & 0.154\\
-DSSC-paper-pcc-strict & CD8 T & -0.047 & 0.5578 & 0.300\\
+\caption{Blood total T primary endpoint on 156 held-out donors. Pearson $r$ and BH $q$ refer to the predicted-flow age association; concordance is the predicted-versus-measured flow correlation. MuSiC2-T inference seeds use the same donors and readout folds.}\label{tab:blood-9}
+\begin{tabular}{lrrr}\toprule
+Method & Age $r$ & $q$ & Concordance\\\midrule
+GPGA & -0.318 & 0.0002 & 0.567\\
+count-pooled & -0.325 & 0.0001 & 0.536\\
+NNLS-multi & -0.306 & 0.0002 & 0.464\\
+EMixed-RNA & -0.330 & 0.0001 & 0.539\\
+DSSC & -0.267 & 0.0022 & 0.154\\
+BLEND default & -0.324 & 0.0001 & 0.539\\
+BLEND EM-MAP & -0.322 & 0.0001 & 0.540\\
+MuSiC & -0.300 & 0.0004 & 0.476\\
+MuSiC2-T (s1) & -0.327 & 0.0001 & 0.492\\
+MuSiC2-T (s2) & -0.305 & 0.0003 & 0.462\\
+MuSiC2-T (s3) & -0.275 & 0.0015 & 0.427\\
 \bottomrule\end{tabular}\end{table}
 
-EMixed-RNA and native DSSC have different age and concordance patterns across gates. The strict PCC alias is identical to its native PCC output here. All age tests use the same three-endpoint correction family within method.
 \begin{table}[!htb]\centering\small
-\caption{Blood primary endpoints, part 3. All 156 donors receive held-out predictions. Pearson r and BH q refer to the predicted-flow age association; concordance is the Pearson predicted-versus-measured flow correlation.}\label{tab:blood-18}
-\begin{tabular}{lrrrr}\toprule
-Method & Endpoint & Age r & q & Concordance\\\midrule
-DSSC-code-pcc & NK & 0.200 & 0.0185 & 0.440\\
-DSSC-code-pcc & Total T & -0.267 & 0.0022 & 0.154\\
-DSSC-code-pcc & CD8 T & -0.047 & 0.5578 & 0.300\\
-DSSC-code-pcc-strict & NK & 0.200 & 0.0185 & 0.440\\
-DSSC-code-pcc-strict & Total T & -0.267 & 0.0022 & 0.154\\
-DSSC-code-pcc-strict & CD8 T & -0.047 & 0.5578 & 0.300\\
+\caption{Blood CD8 T primary endpoint on 156 held-out donors. Pearson $r$ and BH $q$ refer to the predicted-flow age association; concordance is the predicted-versus-measured flow correlation. MuSiC2-T inference seeds use the same donors and readout folds.}\label{tab:blood-18}
+\begin{tabular}{lrrr}\toprule
+Method & Age $r$ & $q$ & Concordance\\\midrule
+GPGA & -0.227 & 0.0044 & 0.240\\
+count-pooled & -0.158 & 0.0486 & 0.278\\
+NNLS-multi & -0.310 & 0.0002 & 0.166\\
+EMixed-RNA & -0.154 & 0.0542 & 0.284\\
+DSSC & -0.047 & 0.5578 & 0.300\\
+BLEND default & -0.212 & 0.0079 & 0.256\\
+BLEND EM-MAP & -0.209 & 0.0089 & 0.258\\
+MuSiC & -0.205 & 0.0151 & 0.248\\
+MuSiC2-T (s1) & -0.238 & 0.0041 & 0.264\\
+MuSiC2-T (s2) & -0.234 & 0.0049 & 0.222\\
+MuSiC2-T (s3) & -0.230 & 0.0058 & 0.213\\
 \bottomrule\end{tabular}\end{table}
 
-Code-PCC and strict code-PCC reproduce paper-PCC estimates in this setting. They remain for implementation completeness and do not multiply independent biological evidence. Each subject contributes one held-out prediction.
+DSSC summarizes the identical paper-PCC, code-PCC and corresponding strict-return aliases; every alias remains in the source data.

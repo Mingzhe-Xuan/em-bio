@@ -1,11 +1,17 @@
 \begin{table}[!htb]\centering\small
-\caption{Matched full timing and memory. Cold: three fresh processes; conditional batch: five refits. Mean $\pm$ SD in seconds. RSS is cold sampled peak process-tree MiB. Original CPU allocation and native workloads are described in the text.}\label{tab:cost}
+\caption{Matched full timing and memory from one exclusive CPU allocation. Cold: three fresh processes; conditional batch: five refits. Mean $\pm$ SD in seconds. RSS is cold sampled peak process-tree MiB. Native preprocessing, selection and output mapping follow \appref{app:cost}.}\label{tab:cost}
 \begin{tabular}{lrrr}\toprule
 Dataset / method & Cold s & Batch s & RSS MiB\\\midrule
-Kang / GPGA & 0.633 $\pm$ 0.029 & 0.144 $\pm$ 0.000 & 116.54\\
-Kang / DSSC & 6.662 $\pm$ 0.029 & 0.387 $\pm$ 0.003 & 257.82\\
-Baron / GPGA & 0.466 $\pm$ 0.000 & 0.033 $\pm$ 0.000 & 94.67\\
-Baron / DSSC & 11.037 $\pm$ 0.000 & 0.345 $\pm$ 0.001 & 211.00\\
-GSE220605 / GPGA & 24.364 $\pm$ 0.050 & 20.609 $\pm$ 0.073 & 156.32\\
-GSE220605 / DSSC & 24.448 $\pm$ 0.029 & 0.499 $\pm$ 0.004 & 226.36\\
+Kang / GPGA & 0.6328 $\pm$ 0.0290 & 0.1443 $\pm$ 0.0001 & 117.13\\
+Kang / DSSC & 6.6783 $\pm$ 0.0003 & 0.3829 $\pm$ 0.0054 & 357.55\\
+Kang / MuSiC & 8.9015 $\pm$ 0.0273 & 9.5530 $\pm$ 0.0834 & 925.43\\
+Kang / MuSiC2-T & 12.2429 $\pm$ 0.0852 & 13.0346 $\pm$ 0.1810 & 1021.24\\
+Baron / GPGA & 0.4656 $\pm$ 0.0003 & 0.0334 $\pm$ 0.0001 & 94.66\\
+Baron / DSSC & 11.0205 $\pm$ 0.0296 & 0.3417 $\pm$ 0.0041 & 211.93\\
+Baron / MuSiC & 6.4984 $\pm$ 0.0254 & 6.4771 $\pm$ 0.0408 & 801.16\\
+Baron / MuSiC2-T & 8.2155 $\pm$ 0.0759 & 8.2500 $\pm$ 0.0351 & 854.00\\
+GSE220605 / GPGA & 24.2997 $\pm$ 0.1760 & 20.7907 $\pm$ 0.0059 & 149.91\\
+GSE220605 / DSSC & 24.3982 $\pm$ 0.0296 & 0.4882 $\pm$ 0.0037 & 229.06\\
+GSE220605 / MuSiC & 124.9548 $\pm$ 0.6436 & 125.4293 $\pm$ 0.5979 & 1132.08\\
+GSE220605 / MuSiC2-T & 197.3887 $\pm$ 0.3058 & 197.0927 $\pm$ 0.9054 & 1182.18\\
 \bottomrule\end{tabular}\end{table}

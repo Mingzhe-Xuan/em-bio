@@ -1,15 +1,16 @@
 \begin{table}[!htb]\centering\small
-\caption{Paired blood readout-refit bootstrap. Difference is GPGA minus the control in out-of-fold MSE over eight flow targets; 2,000 subject resamples, RNA features fixed.}\label{tab:blood-paired}
+\caption{Blood paired GPGA-minus-comparator MSE differences across all eight flow targets. Intervals use 2,000 subject-bootstrap resamples with standardization and the ridge readout refitted in every resample. RNA features and original outer folds are fixed. MuSiC2-T seeds are reported separately.}\label{tab:blood-refit}
 \begin{tabular}{lrr}\toprule
-Control & $\Delta$MSE & 95\% interval\\\midrule
+Comparator & $\Delta$MSE & 95\% interval\\\midrule
 count-pooled & -0.000101 & [-0.000425, 0.000090]\\
 NNLS-multi & -0.000507 & [-0.000890, 0.000077]\\
 EMixed-RNA & -0.000087 & [-0.000357, 0.000123]\\
-DSSC-paper-pcc & -0.000963 & [-0.001903, -0.000404]\\
-DSSC-paper-pcc-strict & -0.000963 & [-0.001903, -0.000404]\\
-DSSC-code-pcc & -0.000963 & [-0.001903, -0.000404]\\
-DSSC-code-pcc-strict & -0.000963 & [-0.001903, -0.000404]\\
+DSSC & -0.000963 & [-0.001903, -0.000404]\\
+BLEND default & -0.000097 & [-0.000269, 0.000064]\\
+BLEND EM-MAP & -0.000097 & [-0.000269, 0.000064]\\
+MuSiC & -0.000419 & [-0.002554, -0.000004]\\
+MuSiC2-T (s1) & -0.000445 & [-0.003330, -0.000022]\\
+MuSiC2-T (s2) & -0.000635 & [-0.003348, -0.000048]\\
+MuSiC2-T (s3) & -0.000759 & [-0.003575, 0.000021]\\
 training-mean & -0.001487 & [-0.002090, -0.000511]\\
 \bottomrule\end{tabular}\end{table}
-
-Every resample retains each subject's original fold and refits standardization and ridge coefficients. Multiple DSSC PCC aliases can have identical predictions; they describe the same result rather than independent biological comparisons.

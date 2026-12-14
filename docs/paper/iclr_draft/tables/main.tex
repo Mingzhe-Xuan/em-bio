@@ -1,5 +1,5 @@
-\begin{table}[!htb]\centering\small
-\caption{Main benchmark comparison. Absolute RMSE (\%); smaller is better. Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. Bold and underline mark the best and second-best estimates in each column. GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions.}\label{tab:main}
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Main benchmark comparison. Absolute RMSE (\%); smaller is better. Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. Bold and underline mark the best and second-best estimates in each column. GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions. MuSiC2-T uses the reference-control adapter in \appref{app:fm}; its mean $\pm$ sample SD covers three inference seeds, with Avg. formed within each seed.}\label{tab:main}
 \begin{tabular}{lrrrr}\toprule
 Method & GSE220605 & Baron & Kang & Avg.\\\midrule
 GPGA & \textbf{1.62} & \textbf{2.12} & \underline{3.73} & \textbf{2.49}\\
@@ -10,6 +10,8 @@ RNA-Sieve & 2.58 & 4.21 & \textbf{3.57} & \underline{3.46}\\
 BLEND default & 5.79 & 2.58 & 7.31 & 5.23\\
 BLEND EM-MAP & 2.73 & \underline{2.57} & 7.31 & 4.20\\
 BayesPrism & \underline{1.73} & 4.76 & 5.50 & 4.00\\
+MuSiC & 6.81 & 3.72 & 4.52 & 5.02\\
+MuSiC2-T & 7.59 $\pm$ 0.04 & 4.68 $\pm$ 0.78 & 4.79 $\pm$ 0.07 & 5.69 $\pm$ 0.27\\
 State 600M frozen & 2.80 & 14.90 & 14.93 & 10.88\\
 Geneformer cancer frozen & 2.85 & 11.55 & 10.83 & 8.41\\
 DSSC & 1.77 & 3.78 & 6.22 & 3.92\\
