@@ -1,5 +1,7 @@
 # Current status
 
+ACTIVE 2026-12-14T11:47:54.127501+08:00 ICLR introduction logic: RMSE percentage unit completed/published50bf0d1. Rewrite exactly seven narrative paragraphs to answer P1 significance/P2 heterogeneity/P3 confounding/P4 program sharing/P5 count-supported learning/P6 conditional inference/P7 empirical findings. Preserve scientific evidence and percent notation; academic natural prose with no habitual defensive disclaimers.
+
 COMPLETE 2026-12-14T11:45:51.597473+08:00 ICLR percentage RMSE: percentage prose/table cells/11RMSEfigures adopted;Slurm4790/sourcefbf60f3 exit0,34pages/147artifactSHAs/31unchanged evidence members/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. PDF91881f97 copied to both delivery paths;Nature115files and independent work preserved. No ownedproxy started; reused existing healthy holder and closed ordinary connections.
 
 COMPLETE 2026-12-14T03:01:52.893273+08:00 ICLR efficiency appendix move: full timing subsection/figure relocated to Appendix I (textp29,Figure22p30); main has5figures with only shortAppendixI pointer. Timingnumbers/caption/asset unchanged. Slurm4643/source3f89b11 exit0;34pages/147artifactSHAs/12PDFlinks/all-pagevisualreview PASS; Avg33scores/11means/4rankpairs preserved. PDF/source/BUILD/REVIEW adopted, Nature114files unchanged. Sole taskproxy36336 and verifiedchildren closed;1080released; no ownjobs/transfers/connections remain.
@@ -15,6 +17,8 @@ COMPLETE 2026-12-14 ICLR-only nine-item editorial revision: final draft34pages, 
 COMPLETE Nature Communications article15pages plus standalone supplement23pages from the earlier full manuscript task, retained unchanged during the ICLR revision. Latest ICLR status and verification are recorded above; authorship/funding/declarations remain explicit author fields.
 
 # Current plan
+
+ICLR introduction logic plan: align the existing introduction and concept-figure placement with seven scientific questions; separate reference learning from the target sharing assumption and explain amplitude conditioning/RNA readout in plain academic prose. P7 summarizes demonstrated benefits and setting-dependent behavior. Record writing convention; check exactly7paragraphs, citations, model/data consistency and links. Reuse sealed percentage figure assets, compile throughSlurm, review changed pages and adopt validated PDF.
 
 ICLR percentage RMSE plan: COMPLETE. Article and appendix consistently use percentages; all values, Avg/ranks, prior editorial rules and non-RMSE units preserved. Slurm compile, source/data/PDF/visual checks and SFTP fullSHA adoption passed. No remaining rendering jobs/transfers/connections in this unit.
 
@@ -1218,3 +1222,7 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T11:42:49.544358+08:00 ICLR percentage RMSE BUILD/REVIEW: Slurm4790 sourcefbf60f3 exit0;34pages and12PDFappendixlinks,11RMSEplots checked by producer. All34pages reviewed through6contact sheets plus full page6/7/19/21/26 andBaronplot; no clipping/overlap/newfloatgaps. SFTP limited-prefetch transfer completing; fullartifactSHA/evidence member checks then adoption/finalpublication. Existing unrelated42680holder preserved.
 
 - 2026-12-14T11:45:51.597473+08:00 ICLR percentage RMSE COMPLETE: verified and adopted34page PDF after147artifactSHA and31identical evidence-member checks;all-page visual review and12links pass. First sequential SFTP attempt intentionally stopped afterslowpartialtransfer; bounded64-prefetch plus exactSHA local LF text cache completed, no proxyrestart or scientific change. Next requested unit is seven-paragraph introduction rewrite after publishing this completed RMSE unit.
+
+- 2026-12-14T11:47:54.127501+08:00 ICLR introduction logic START after completed RMSE unit: follow user P1–P7 map and positive fluent academic style, with empirical findings finalparagraph. No changes to experiments/results or unrelated manuscripts.
+
+- 2026-12-14T11:52:39.393359+08:00 ICLR introduction logic SOURCE COMPLETE: sevenparagraph and semantic/style/source checks passed; reference structure learning and target sharedamplitude clearly distinguished, P7 actualempirical findings. Next scoped publication then Slurm recompile using hash-pinned4790figureassets.

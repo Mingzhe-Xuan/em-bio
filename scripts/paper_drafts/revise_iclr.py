@@ -201,8 +201,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--parent',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--figure-parent',type=Path)
+    parser.add_argument('--figure-parent-sha')
     parser.add_argument('--tex-bin',type=Path,default=Path('/data/users/xmz/em-bio/environments/manuscript-offline-build/.TinyTeX/bin/x86_64-linux'))
     args=parser.parse_args()
+    assert bool(args.figure_parent)==bool(args.figure_parent_sha), 'Figure parent requires an exact manifest SHA'
     assert os.environ.get('SLURM_JOB_ID') and os.environ.get('EMFM_JOB_SOURCE_COMMIT'), 'Slurm source snapshot required'
     build_id=os.environ['SLURM_JOB_ID']
     step_id=os.environ.get('SLURM_STEP_ID','')
@@ -210,6 +213,15 @@ def main():
     assert sha(args.parent/'completed.json')==PARENT_MANIFEST_SHA
     parent=json.loads((args.parent/'completed.json').read_text())
     assert parent['complete'] and parent['job_id']=='4580'
+    figure_parent=args.figure_parent or args.parent
+    figure_manifest=parent
+    if args.figure_parent:
+        assert sha(figure_parent/'completed.json')==args.figure_parent_sha
+        figure_manifest=json.loads((figure_parent/'completed.json').read_text())
+        assert figure_manifest['complete']
+        figure_evidence=figure_parent/'iclr_draft/evidence-manifest.json'
+        assert sha(figure_evidence)==figure_manifest['artifacts']['iclr_draft/evidence-manifest.json']['sha256']
+        previous_figure_audit=json.loads(figure_evidence.read_text())['figure_audit']
     repository=Path(__file__).resolve().parents[2]
     source=repository/'docs/paper/iclr_draft'
     selection=json.loads((Path(__file__).parent/'iclr_revision_selection.json').read_text())
@@ -224,16 +236,19 @@ def main():
     percentage_figures={'state','state-donors',*[f'type-{d}' for d in DATASETS],
                         *[f'reference-{d}-{s}' for d in ['kang','baron'] for s in ['fixed_original_queries','whole_cohort_deletion']]}
     regenerate={'learning.pdf','learning-additional.pdf','function.pdf',*[name+'.pdf' for name in percentage_figures]}
-    for name in assets-regenerate:
+    for name in (assets if args.figure_parent else assets-regenerate):
         for extension in ([Path(name).suffix] if name.endswith('.png') else ['.pdf','.svg']):
             filename=str(Path(name).with_suffix(extension))
             key='iclr_draft/figure/'+filename
-            path=args.parent/key
-            assert sha(path)==parent['artifacts'][key]['sha256']
+            path=figure_parent/key
+            assert sha(path)==figure_manifest['artifacts'][key]['sha256']
             shutil.copy2(path,figures/filename)
     with zipfile.ZipFile(parent_archive) as archive:
-        chart_audit=render(archive,figures)
-        chart_audit['percentage_rmse_figures']=render_rmse(archive,figures)
+        if args.figure_parent:
+            chart_audit=previous_figure_audit
+        else:
+            chart_audit=render(archive,figures)
+            chart_audit['percentage_rmse_figures']=render_rmse(archive,figures)
         lineage,exported=export_data(archive,destination/'source-data.zip',selection)
     from tables import main_comparison
     (destination/'tables/main.tex').write_text(main_comparison(tsv(exported['main-results.tsv'])),encoding='utf-8')
@@ -243,6 +258,10 @@ def main():
               'scope':{'main_datasets':list(DATASETS),'islet_methods':['GPGA']},
               'main_display_selection':selection,'figure_audit':chart_audit,'data_lineage':lineage,
               'source_data':{name:{'size':len(raw),'sha256':hashlib.sha256(raw).hexdigest()} for name,raw in exported.items()}}
+    if args.figure_parent:
+        manifest['figure_parent']={'manifest_sha256':args.figure_parent_sha,
+                                  'build_job':figure_manifest['job_id'],
+                                  'source_commit':figure_manifest['source_commit']}
     (destination/'evidence-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     from check_iclr_revision import check_sources, check_data, check_pdf
     check_sources(destination)

@@ -47,3 +47,10 @@ retained state, type-error and reference-deletion panels from the sealed archive
 `revise_iclr.py` formats the two grouping/capacity figures the same way. The raw
 archive fields and numerical values are retained. MSE, drift, timing and
 correlation units are unchanged; the original Nature production path is separate.
+
+Text-only revisions can reuse verified figures with `--figure-parent BUILD_ROOT
+--figure-parent-sha COMPLETED_JSON_SHA256`. Both options are required together.
+The producer verifies the prior completion manifest, evidence manifest and every
+copied PDF/SVG/PNG against its recorded hash, retains the original numerical
+audit and records the figure provenance. It then compiles and reviews the new
+article through the normal Slurm workflow.

@@ -20,5 +20,14 @@ producer and verification commands are documented in
 and original experiment packages unchanged. `BUILD.md` identifies the compiled
 source and `REVIEW.md` records the final visual inspection.
 
+The introduction keeps seven narrative paragraphs: biological significance,
+reference heterogeneity, adaptation--composition confounding, program-level
+sharing, count-supported structure learning, conditional inference, and empirical
+findings. Each paragraph answers its scientific question and motivates the next.
+The writing presents the results through a continuous academic argument, with
+concrete experimental findings establishing benefits and scope. Avoid habitual
+defensive negations, repeated contrast formulas, excessive apposition and
+unnecessary colons or dashes.
+
 Authors, affiliations, funding and final release accession identifiers require
 the authors' completion before submission. Results and references are populated.
