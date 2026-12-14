@@ -36,3 +36,16 @@ No estimators were refitted. The Nature manuscript's 115 protected files retain
 their original hashes. [Build details](BUILD.md),
 [provenance](evidence-manifest.json) and [source data](source-data.zip) accompany
 the [article](draft.pdf).
+
+## Pending enrichment-layout build
+
+The editable source now keeps enrichment results in Results 4.4 and moves the
+original Figure 4 with allocation/recurrence prose to Appendix F. The old main
+section is preserved verbatim in LaTeX comments and restores exactly.
+
+Slurm 4802, source `534f443cdcd7cb7f77264351d62c72cca5935944`, is awaiting
+compilation verification. At the last successful check, the sole compute node
+was occupied by exclusive timing job 4787. Subsequent SSH interruption prevented
+further verification. The current PDF remains the validated build 4797.
+See the [handoff](../../agents/enrichment-main-handoff.md) for the exact job,
+output, source and safe resume procedure.

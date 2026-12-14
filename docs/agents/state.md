@@ -1,6 +1,6 @@
 # Current status
 
-ACTIVE 2026-12-14T13:21:50.660669+08:00 ICLR enrichment main: retain only enrichment results in Results4.4; move originalFigure4/sourceallocation/programsizes/functionalrecurrence prose toAppendixF. Preserve all scientific findings/assets and prior percentage/intro/ranking conventions.
+ACTIVE 2026-12-14T05:51:39.369990+00:00 ICLR enrichment main: SOURCE COMPLETE; originalmain functional section retainedverbatim ascomments, activeenrichment-only paragraph andAppendixFfigure/details ready. Sourcechecks/numericfacts/33scores11means4ranks/42cites12targets pass. PDFvalidation BLOCKED by exclusive48CPU timing4787 andintermittentSSHgatewayclosure;4802/source534f443 submitted, lastseenPENDING, noresubmission/cancellation/resourcechange. CurrentPDF4797 preserved. Own20168andalllocalSSHautoexited;remote1080releaseunverified. Resume via docs/agents/enrichment-main-handoff.md.
 
 COMPLETE 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels: RMSE(%) retained in captions/axis/colorbar titles; tablecells/ticks/heatmapannotations bare numeric, prosepercentages exact. Slurm4797/source1df3804 exit0;34pages/147artifactSHAs/31rawmemberSHAs/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. FinalPDF adoptedbothpaths;7paragraphintro/crops/Nature115files preserved. Exactown20940holder/children closed and1080released.
 
@@ -22,7 +22,7 @@ COMPLETE Nature Communications article15pages plus standalone supplement23pages 
 
 # Current plan
 
-ICLR enrichment main plan: edit existing results/appendix sections, content map/review notes and paper_drafts structural checker/build counts. Main4figures/22total/21tables, mainenrichment paragraph plus AppendixF link. Reuse SHA-pinned4797figureassets, compile viaSlurm and check fullPDF/layout/links/renumbering, numeric evidence and Nature protection; adopt both finalPDFs and closeexactownedproxy.
+ICLR enrichment main plan: source/reversible-comment archive COMPLETE. Preserve queued4802 andexclusive4787; aftermanagementroute returns, network-only1080diagnostic,latestpull andcheck4802beforeanynewjob. Fetch/seal-check/visual-review/renumber/PDFlink-check andadopt whencomplete; currentPDFunchangeduntilthen. All next-stepidentities in docs/agents/enrichment-main-handoff.md.
 
 ICLR RMSE unit labels plan: COMPLETE. Source/numeric/prose/unit/PDF/link/visual checks and fullSHA adoption pass; all11RMSEplots redrawn withnumeric ticks and labelunits. No pending jobs/transfers/owned connections; preserve independent work.
 
@@ -1250,3 +1250,9 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T13:24:03.745018+08:00 ICLR enrichment main PLAN UPDATE: user asks retaining old content as comments for possible restoration. Preserve entire originalmain functional section verbatim in a commented archive; mark active enrichment-only section and movedappendix block. Make TeX source checks ignore comments while retaining escapedpercent units; verify archive can reconstruct original exactly.
 
 - 2026-12-14T13:27:54.812642+08:00 ICLR enrichment main SOURCE COMPLETE: originalmain section retainedverbatim as comments and restoresexactly; active main onlyenrichment plusAppendixF pointer, fullfigure/sourceallocation/recurrence movedtoF with markedrevert blocks. Comment-aware TeX validation passes and main4/total22figures/21tables verified. Next publish exactsource andSlurmcompile with SHA-pinned4797assets.
+
+- 2026-12-14T05:38:48.553932+00:00 ICLR enrichment main QUEUED:4802 pendingPriority, firstfetch found no completionfile and preserved partial; no jobrerun/submission occurred. Lightweight capacity/expectedstart inspection next; retainoriginalqueuedjob identity andsource534f443 beforeadjustingresource scope.
+
+- 2026-12-14T05:44:51.084214+00:00 ICLR enrichment main BUILD BLOCKED: solecompute node42 has48/48CPUs allocated toexclusive matchedtiming4787 (OverSubscribe=NO); noalternatepartition. Do not borrow timingresources.4802/source534f443 remainsqueued; source/commentrestoration/numericchecks complete. Preserve lastvalidated4797PDF, recordpendingbuild and closeown20168proxy afterconsumer gates. ResumeSFTP/visual/adoption when4802finishes.
+
+- 2026-12-14T05:51:39.369990+00:00 ICLR enrichment main HANDOFF/BLOCKED: sourcecompleteandreviewable; queued4802 hasnoadoptedPDF yet. Native/Paramikomanagementrouteagainclosedbeforetime-limitupdate, soqueuedresourcesuntouched;noduplicatejob/borrow/cancellation. LocalCIMconfirmedzeroSSHprocesses, ownproxy20168autoexited;remote1080confirmationawaitsroute. CurrentPDF4797 andoldreviewpreserved withpendingnotes; durablehandoffcreated.
