@@ -10,6 +10,10 @@ training donors, preserving the original query and gene panel. `collect.py`
 validates source-specific receipts and producer seals, replays scores and applies
 the existing paired-unit and state-grid analyses. Failed settings retain their
 full denominators and have no successful-subset score.
+`package.py` creates a compact, sealed SFTP bundle with the completed evaluation
+and source-specific receipts. Packaging runs under Slurm and leaves all producer
+artifacts untouched. Transfer adopts only temporary downloads that pass full
+SHA-256 checks; generated evidence bundles stay outside Git.
 Every invocation requires an immutable Slurm snapshot. All paths are explicit CLI
 arguments; see `--help` for required author cache, R executable and task library.
 
