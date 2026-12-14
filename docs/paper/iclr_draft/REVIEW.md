@@ -1,33 +1,27 @@
 # Final visual and numerical review
 
-Reviewed build: Slurm 4806, source `2c3ea5db56d1313dad4329c4fde47237f77590aa`.
-The article has 37 pages. All pages were inspected in contact sheets; the main
-table, application, input budgets, measured-state curves, donor grid, reference
-sensitivity, type errors, prediction scatter, efficiency and clinical comparison
-pages received full-size inspection.
+Reviewed Slurm job 4807, source `7d78065dda9ef90696ec520b73e3a8cecbc555a9`.
+All 37 pages were inspected. The main comparison table and the updated
+clinical, protocol, state, reference, diagnostic and efficiency pages received
+additional full-size inspection.
 
-The main table uses 13 method rows with aligned numeric columns. MuSiC2-T's
-three-seed mean and SD are labeled in the caption. Units remain in captions,
-axis titles and colorbars; table cells and ticks remain plain numeric values.
-State curves, donor curves, both reference-deletion designs, type errors,
-prediction scatter and matched CPU measurements include MuSiC and MuSiC2-T.
-The donor grid has a shared range with headroom above every curve.
+The main table follows the original small-font, five-column format, with plain
+numeric estimates and a standard caption. All six MuSiC-family estimates match
+the same primary inference run and original complete-fold aggregation. Dataset
+averages and best/second-best formatting are checked before rounding. The original
+33 baseline estimates are preserved. The tests also check that a fixed run is
+selected consistently rather than choosing the best seed separately by dataset.
 
-The islet comparison retains the same 77 donors, six-type reference and
-1,000-gene panel. Blood comparisons retain 156 held-out donors, original readout
-folds and endpoint definitions. Seed-level inference and subject-bootstrap
-intervals are separately labeled. Identical DSSC aliases share a display row;
-all aliases remain in the data archive.
+The paper uses MuSiC and MuSiC2 consistently in text, tables and figures. Clinical
+tables have one row per method and endpoint. Duplicate seed rows and repeated
+seed annotations were removed. Input construction and repeat provenance remain
+in the protocol; all original seed records remain in the supplementary data.
+Meaningful uncertainty analyses, timing repetitions and grouping controls retain
+their original definitions.
 
-Checks passed for 39 scores, 13 unrounded means, seed SD, four ranking pairs,
-all original numerical records, saved-prediction diagnostic replay, citation
-keys and twelve live appendix destinations. The final donor-axis revision
-preserves the full source-data ZIP and the other fifteen updated plot pairs
-exactly. No estimator refitting was required.
+All citation/appendix links, units, table widths, figure legends and donor-axis
+limits pass. The author-edited abstract, introduction, related work, conclusion
+and entry structure are preserved, as are the three-dataset scope and all
+116 protected Nature/output artifacts. Estimators were not refitted.
 
-Author-edited abstract, conclusion, related work and entry structure were
-preserved. Introduction prose is preserved with two macro escapes repaired.
-The three-benchmark scope, islet main application, schematic crops and all
-116 protected Nature/output artifacts are retained.
-
-Both delivery PDFs have SHA-256 `51b2574cb8a2d3f5f0c651cc59ff240cd5cca82a345b95e9c4259ee7cf7f65d2`.
+PDF SHA-256: `ce7bef61f93d313d6304c230fc86e4e68b9b9f5c86b5e3205dbac39dd7683e8e`.
