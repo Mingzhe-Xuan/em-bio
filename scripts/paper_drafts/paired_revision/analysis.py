@@ -187,8 +187,8 @@ def table(results):
         cells = []
         for dataset in DATASETS:
             r = next(r for r in results if r['dataset'] == dataset and r['method'] == label)
-            cells.append(r'\shortstack[r]{' + f"{r['delta_RMSE'] * 100:.3f}" + r'\\' +
-                         f"[{r['range_low'] * 100:.3f}, {r['range_high'] * 100:.3f}]" + '}')
+            cells.append(r'\shortstack[r]{' + f"{r['delta_RMSE'] * 100:.3f}" + r'\\{' +
+                         f"[{r['range_low'] * 100:.3f}, {r['range_high'] * 100:.3f}]" + '}}')
         lines.append(label + ' & ' + ' & '.join(cells) + r'\\[3pt]')
     lines.append(r'\bottomrule\end{tabular}\end{table}')
     return '\n'.join(lines) + '\n'

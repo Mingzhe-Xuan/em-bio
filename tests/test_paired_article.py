@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'scripts/paper_drafts'))
-from paired_revision.analysis import paired_draws, evaluate
+from paired_revision.analysis import paired_draws, evaluate, table, DATASETS, METHODS
 
 
 def test_condition_and_technical_rows_remain_together_with_original_weights():
@@ -33,3 +33,15 @@ def test_incomplete_or_duplicate_observations_fail_before_reporting():
     row = {'dataset': 'baron', 'method': 'shared_count4', 'fold': 'd1', 'sample_id': 's1', 'type': 't1'}
     with pytest.raises(ValueError, match='Duplicate'):
         evaluate([row, row], {}, [])
+
+
+def test_interval_brackets_cannot_be_parsed_as_optional_line_spacing():
+    rows = [{'dataset': d, 'method': m, 'delta_RMSE': -.001,
+             'range_low': -.002, 'range_high': .001}
+            for d in DATASETS for m in list(METHODS.values())[1:]]
+    cells = table(rows).split(r'\shortstack[r]')[1:]
+    assert len(cells) == 36
+    for cell in cells:
+        content = cell.split(' & ')[0].split(r'\\[3pt]')[0]
+        assert r'\\[' not in content
+        assert r'\\{[-0.200, 0.100]}' in content
