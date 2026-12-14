@@ -163,7 +163,7 @@ We retain two deletion estimands. In the fixed-query design, one reference donor
 \input{sections/reference-panels}
 The complete donor-deletion table contains GPGA, EMixed-RNA, both BLEND solvers, DSSC, MuSiC and MuSiC2, with the original source identities and cohort designs. DSSC's final initializations and MuSiC2's inference seeds are separately retained in the data archive. An absolute bar is shown for every retained method--donor combination. These analyses assess dependence on the available references while preserving the distinction between algorithm initialization, source removal and changes in query membership.
 
-The paired main-task analysis in \tabref{tab:music-paired} reweights saved evaluation clusters while retaining their original composition and donor structure. Its percentile ranges describe sensitivity conditional on the fitted references, calibration and predictions.
+The paired main-task analysis in \tabref{tab:music-paired} covers every baseline in \tabref{tab:main}, using the same saved runs as the main comparison. Each dataset uses 2,000 shared cluster-weight resamples over six physical compositions in Mixtures, four donors in Pancreas and eight donors in PBMC. Technical libraries from the same composition and both PBMC conditions from the same donor are reweighted together, retaining the original macro weights within each cluster. The 2.5--97.5 percentile ranges describe sensitivity of the paired error differences conditional on the fitted references, calibration and predictions.
 \input{tables/music-paired}
 
 \FloatBarrier
