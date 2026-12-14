@@ -94,9 +94,12 @@ def main():
         if row['job_id'] not in parents:continue
         root=Path(row['output'])
         if row['kind']=='clinical-analysis':
+            all_settings=json.loads((root/'application-results.json').read_text())
+            all_paired=json.loads((root/'paired-flow-errors.json').read_text())
             applications.append({**{k:row[k] for k in ['method','case','seed']},
-                'primary':[r for r in json.loads((root/'application-results.json').read_text()) if r['primary']],
-                'paired_flow':[r for r in json.loads((root/'paired-flow-errors.json').read_text()) if r['primary']]})
+                'primary':[r for r in all_settings if r['primary']],
+                'paired_flow':[r for r in all_paired if r['primary']],
+                'all_settings':all_settings,'all_paired_flow':all_paired})
         if row['kind']=='efficiency':
             timing=json.loads((root/'timings.json').read_text());stages=timing['stages'];mode=row['mode']
             measured=[r for r in stages if r['stage'] in (['source_input_and_provider_initialization','cold_query','cold_query_calibration'] if mode=='cold' else ['warm_query_'+str(i) for i in range(1,6)]+['warm_query_'+str(i)+'_calibration' for i in range(1,6)])]

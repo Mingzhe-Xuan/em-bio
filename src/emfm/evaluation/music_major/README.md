@@ -24,6 +24,13 @@ query is duplicated as a biological replicate. Native known-condition cohorts
 remain available without this adaptation. Age, HbA1c, flow measurements and
 evaluation composition never enter inference.
 
+MuSiC's one-column matrix simplification is handled using an identical axis alias
+that is discarded after its independent per-query fit. This is a dimension-only
+compatibility workaround, not biological replication; it is not used to provide
+cohort support to MuSiC2. The raw legacy `author_stopped` sentinel for MuSiC means
+successful native return. The collector reports its outer stopping score as
+unavailable and retains the inner iteration diagnostics separately.
+
 Optional deterministic basis caching preserves the native calculations; it is
 tested against direct native calls. Additional marker/zero-count checks are
 required before extending this optimization to a new native code path.
