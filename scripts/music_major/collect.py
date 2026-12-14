@@ -13,7 +13,7 @@ def main():
     from emfm.evaluation.music2_baseline.study import digest,seal,write,validate_parent,find_original
     from emfm.evaluation.external_baselines.io import validated_bundle
     from emfm.evaluation.paired_analysis.io import canonical_folds,original_main,aligned_prediction
-    from emfm.evaluation.music_major.analysis import paired_seed_losses
+    from emfm.evaluation.music_major.analysis import paired_seed_losses,reference_effects
     from emfm.evaluation.dssc_major.analysis import state_summary
     from emfm.models.deconvolution_baselines import fraction_mse
     a.output.mkdir(parents=True,exist_ok=False);records=[];audit=[];parents={}
@@ -52,6 +52,11 @@ def main():
                         mse=float(fraction_mse(value,f['truth'],f['groups']))
                         if abs(mse-fold['MSE'])>1e-12:raise ValueError('Saved macro MSE must replay')
                         predictions[seed][key]=value
+                if method=='music':
+                    summary['strict_RMSE']=None
+                    summary['native_return_folds']=summary['author_stopped_folds']
+                    summary['author_stopped_folds']=None
+                    summary['stop_scope']='Native function return; no outer convergence flag. Inner diagnostics retained.'
                 seed_rows.append({'seed':seed,**summary})
             values=[r['budget_RMSE'] for r in seed_rows];strict=[r['strict_RMSE'] for r in seed_rows]
             tables.append({'dataset':dataset,'method':method,'seeds':seed_rows,'expected_folds':expected,
@@ -73,6 +78,8 @@ def main():
                         rows.extend({**v,'method':label} for v in json.loads((Path(r['output'])/'query-results.json').read_text()))
                 try:
                     curves,areas,donor_curves=state_summary(rows,donors,[label])
+                    if method=='music':
+                        for r in [*curves,*areas,*donor_curves]:r['native_return_queries']=r.pop('stationary_queries')
                     seed_rows.append({'seed':seed,'complete':True,'area':areas[0],'curves':curves,'donor_curves':donor_curves})
                 except ValueError as exc:seed_rows.append({'seed':seed,'complete':False,'error':str(exc),'available_rows':len(rows)})
             summary={'method':method,'design':design,'seeds':seed_rows}
@@ -82,7 +89,7 @@ def main():
                 summary[key+'_sd']=float(np.std(values,ddof=1)) if len(values)==len(seeds) and len(seeds)>1 else None
             states.append(summary)
     write(a.output/'state-results.json',states)
-    applications=[];efficiency=[];reference=[]
+    applications=[];efficiency=[];reference=[];clinical_uncertainty=[]
     for row in records:
         if row['job_id'] not in parents:continue
         root=Path(row['output'])
@@ -93,12 +100,39 @@ def main():
         if row['kind']=='efficiency':
             timing=json.loads((root/'timings.json').read_text());stages=timing['stages'];mode=row['mode']
             measured=[r for r in stages if r['stage'] in (['source_input_and_provider_initialization','cold_query','cold_query_calibration'] if mode=='cold' else ['warm_query_'+str(i) for i in range(1,6)]+['warm_query_'+str(i)+'_calibration' for i in range(1,6)])]
+            item=next(r for r in index if r['dataset']==row['dataset'])
+            with np.load(a.input/item['directory']/'evaluation.npz',allow_pickle=False) as z:truth=z['truth'];groups=z['groups']
+            labels=['cold_query'] if mode=='cold' else ['warm_query_'+str(i) for i in range(1,6)]
+            with np.load(root/'outputs.npz',allow_pickle=False) as z:
+                np.testing.assert_array_equal(z['sample_ids'],np.asarray(item['query_ids'][item['calibration_rows']:]))
+                errors=[float(np.sqrt(fraction_mse(z[label+'_prediction'],truth,groups))) for label in labels]
             efficiency.append({**{k:row[k] for k in ['method','dataset','mode','repeat']},'all_calls_finite':all(r['qualified'] for r in timing['calls']),
                 'seconds':float(sum(r['wall_seconds'] for r in measured)/(1 if mode=='cold' else 5)),
                 'sampled_process_tree_peak_RSS_MiB':max(r['sampled_process_tree_peak_RSS_bytes'] for r in stages)/2**20,
-                'fresh_R_startup_and_native_reference_estimation_charged':True})
+                'first_original_fold_RMSEs':errors,'query_rows_in_native_batch':len(item['query_ids']),
+                'evaluation_rows':item['evaluation_rows'],'fresh_R_startup_and_native_reference_estimation_charged':True})
+        if row['kind']=='clinical-robustness':
+            clinical_uncertainty.append({'method':row['method'],'seed':row['seed'],
+                'blood':json.loads((root/'blood-refit-bootstrap.json').read_text()),
+                'islet':json.loads((root/'islet-paired-correlations.json').read_text())})
         if row['kind']=='reference':reference.append({**row,'summary':json.loads((root/'summary.json').read_text())})
+    from emfm.evaluation.reference_uncertainty.collection import read_score_rows
+    refplan=json.loads(Path('configs/deconvolution-reference-uncertainty-strong-blend-v1.json').read_text())
+    effects=[]
+    for dataset in ['kang','baron']:
+        spec=refplan['parents']['reference-'+dataset];root=find_original(a.storage_root,spec['category'],spec['manifest_sha256'])
+        validate_parent(root,spec['manifest_sha256'])
+        anchor=[r for r in read_score_rows(root/'anchor-query-scores.tsv') if r['method']=='shared_count4']
+        deleted=[r for r in read_score_rows(root/'query-scores.tsv') if r['method']=='shared_count4']
+        donors=sorted({r['donor'] for r in anchor})
+        for method,seeds in [('music',[20261214]),('music2-t',[20261214,20261215,20261216])]:
+            selected=[next(r for r in records if r['kind']=='reference' and r['dataset']==dataset and r['method']==method and r['seed']==seed) for seed in seeds]
+            if not all(r['job_id'] in parents for r in selected):
+                effects.append({'dataset':dataset,'method':method,'complete':False,'error':'Missing completed reference producer'});continue
+            seed_rows=[json.loads((Path(r['output'])/'reference-results.json').read_text()) for r in selected]
+            effects.append({'dataset':dataset,'method':method,**reference_effects(anchor,deleted,seed_rows,donors,method)})
     write(a.output/'clinical-results.json',applications);write(a.output/'efficiency-results.json',efficiency);write(a.output/'reference-results.json',reference)
+    write(a.output/'clinical-uncertainty.json',clinical_uncertainty);write(a.output/'reference-effects.json',effects)
     seal(a.output,{'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],'kind':'collection',
         'producer_jobs':len(records),'successful_producer_jobs':len(parents),'all_original_tasks_preserved':True,'paper_updated':False})
 

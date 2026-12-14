@@ -50,6 +50,13 @@ MuSiC does not receive an artificial random-seed standard deviation. Reference
 probes use their own fixed seed. Original biological blocks determine paired
 uncertainty; overlapping folds are not independent biological replicates.
 
+MuSiC has no outer convergence flag corresponding to MuSiC2's outer stopping
+criterion. Its finite native return is reported as such; inner iteration-stop
+diagnostics are retained, and a MuSiC2-style strict outer-stop score is unavailable.
+Finite reference-deletion effects average stochastic losses, preserve both fixed
+original-query and whole-cohort estimands and reuse sealed GPGA refits. They are
+finite-cohort sensitivity ranges, not population confidence intervals.
+
 Clinical panels are exactly the archived 500/1000/2000-gene panels. Real original
 subjects and downstream readout rules are retained. A reference type represented
 in only one actual donor cannot acquire native variance support through invented

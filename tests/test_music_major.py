@@ -2,7 +2,7 @@ import unittest
 import numpy as np
 from scipy import sparse
 from emfm.evaluation.music_major.contracts import reference_view,probe_weights,case_probe_count,extend_arrays,complete_summary
-from emfm.evaluation.music_major.analysis import paired_seed_losses
+from emfm.evaluation.music_major.analysis import paired_seed_losses,reference_effects
 
 
 class MusicMajorContracts(unittest.TestCase):
@@ -53,6 +53,16 @@ class MusicMajorContracts(unittest.TestCase):
         for row in result:self.assertAlmostEqual(row['MSE_b'],.5)
     def test_missing_seed_fold_blocks_the_complete_analysis(self):
         with self.assertRaises(ValueError):paired_seed_losses({('kang','a'):{}},{},[{}])
+    def test_reference_ranges_require_all_contexts_and_keep_query_set_fixed(self):
+        donors=['a','b'];anchors=[{'donor':d,'condition':'ctrl','case_id':d,'truth':'fixed','method':'shared_count4',
+            'qualified':True,'MSE':.01} for d in donors]
+        deleted=[{**row,'omitted':next(d for d in donors if d!=row['donor'])} for row in anchors]
+        seed=[{'fold':r['case_id'],'omitted':r.get('omitted'),'budget_valid':True,'MSE':.04} for r in anchors+deleted]
+        result=reference_effects(anchors,deleted,[seed],donors,'music')
+        np.testing.assert_allclose(result['fixed_query_delta_RMSE_range'],[-.1,-.1])
+        seed[-1]['budget_valid']=False
+        self.assertIsNone(reference_effects(anchors,deleted,[seed],donors,'music')['fixed_query_delta_RMSE_range'])
+        with self.assertRaises(ValueError):reference_effects(anchors,deleted,[seed[:-1]],donors,'music')
 
 
 if __name__=='__main__':unittest.main()
