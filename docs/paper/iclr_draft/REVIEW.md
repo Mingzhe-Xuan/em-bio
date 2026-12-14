@@ -1,7 +1,8 @@
 # Final visual and numerical review
 
-Reviewed Slurm job 4807, source `7d78065dda9ef90696ec520b73e3a8cecbc555a9`.
-All 37 pages were inspected. The main comparison table and the updated
+Scientific evidence uses Slurm job 4807. The current text-only build is
+Slurm 4808, source `58cc345668ed34424f229f4a32b1faa303f4d847`.
+All 36 pages were inspected. The main comparison table and the updated
 clinical, protocol, state, reference, diagnostic and efficiency pages received
 additional full-size inspection.
 
@@ -24,4 +25,12 @@ limits pass. The author-edited abstract, introduction, related work, conclusion
 and entry structure are preserved, as are the three-dataset scope and all
 116 protected Nature/output artifacts. Estimators were not refitted.
 
-PDF SHA-256: `ce7bef61f93d313d6304c230fc86e4e68b9b9f5c86b5e3205dbac39dd7683e8e`.
+The local submission PDF contains separate AI Use, Reproducibility and Ethics statements on page 8. The references begin on page 9. The reproducibility pointers to Appendices B and C resolve. The abstract and reproducibility statement share one unlinked repository placeholder; Appendix J closes the PDF. Figure 4 appears at the top of page 8, directly above the conclusion. The page 7?8 transition was visually checked.
+
+PDF SHA-256: `82403e91dd2444a6f7c36166533d7a74e72de421a0462ba3ea82cd0cf8edd370`.
+
+The main islet comparison with MuSiC and MuSiC2 was removed as one paragraph.
+GPGA association, panel sensitivity and dataset citation remain. All other
+current author TeX sources and 43 scientific assets are unchanged. All 36 pages
+were reviewed, with full-size checks of pages 7 and 8. Figure 4 remains at the
+top of page 8, and the declarations remain on that page.
