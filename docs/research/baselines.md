@@ -250,7 +250,29 @@ pipeline already has biological results, while its native uncertainty pipeline
 has not been compared. Source pins and tiny synthetic checks support these
 scope decisions; no new benchmark accuracy is reported by this audit.
 
-## MuSiC / MuSiC2 native-input audit and measurements (2026-12-14)
+## MuSiC / MuSiC2 as major comparators (2026-12-14)
+
+MuSiC and MuSiC2 now follow the same major-baseline evidence requirements as
+DSSC and BLEND: all four original composition tasks, the state challenge,
+matched efficiency, paired errors and real downstream applications. The
+[full-task protocol](music-major-baseline-plan-v1.md) and
+[optional configuration](../../configs/music-major-v1.json) preserve the earlier
+implementation and all historical results. Additional whole-donor reference
+deletions and subject-level readout bootstraps are included. All 34 MuSiC folds
+and all three seeds of 34 MuSiC2-T folds now pass independent sealed score replay.
+The [result report](music-major-baseline-results-v1.md) includes every main score,
+algorithm SD and paired fixed-prediction sensitivity range. Longer application,
+reference and matched-efficiency runs remain in progress; their submission is
+not reported as completed benchmark evidence.
+
+Native single-cell references, measured-RNA-library adapters and MuSiC2
+reference-control adapters are separately named. Source-derived computational
+probes never count as independent biological samples. MuSiC's completed native
+return and MuSiC2's outer stopping flag have different meanings. The original
+native-input audit below remains the historical record, rather than a claim
+that technical-reference adaptation is universally impossible.
+
+### Earlier native-input audit and measurements
 
 The pinned author MuSiC kernel completed all original Kang16/Baron4 folds.
 Source-yield RNA conversion gives macro RMSE 0.045207/0.037222, compared with
