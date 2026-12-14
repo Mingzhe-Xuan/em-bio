@@ -1,8 +1,10 @@
 # Final visual and numerical review
 
-The appendix-only extension uses Slurm 4811, source
-`4bb63b31a9347be66949273ce8d7f677d868fd32`. All 37 pages were reviewed through contact sheets,
-with full-size checks of Table 12 and its neighboring pages.
+The current text-only build uses Slurm 4812, source
+`09b2bba7603ba0fb29f653341b87c300d2e5bd0d`. The paired analysis retains Slurm 4811.
+All 37 pages were reviewed through contact sheets, with full-size checks
+of the abstract and page-8 declarations. The anonymous repository URL
+appears once in each location and the PDF URI annotations match it exactly.
 
 Table 12 reports GPGA minus each of the 12 main-table comparators in percentage
 points on Mixtures, Pancreas and PBMC. Each cell gives the point difference and
@@ -18,10 +20,12 @@ All 36 effects are retained, including ranges crossing zero. Shared draw
 matrices, primary prediction rows and sealed DSSC producer provenance are saved
 in the supplemental source-data archive.
 
-Only the appendix explanation and Table 12 change in the author TeX. Main
-pages 1--8 match the previous build in both extracted text and rendered pixels.
-Every existing source-data member and all 42 scientific figure files are preserved.
+The current revision changes only the shared implementation-link macro in
+the author TeX. All other author TeX, the complete source-data archive and
+all 42 scientific figure files match the preceding build byte for byte.
+The earlier all-baseline extension changed only the appendix explanation
+and Table 12.
 Figure 4 and the declarations remain on page 8; references begin on page 9.
 All citation/appendix links, units, table widths, and compiler checks pass.
 
-PDF SHA-256: `320f317446f9f22d4f0c10bbfd1a57b4383200d509a57dda55f7a340832fc4c4`.
+PDF SHA-256: `b865386beaa81659a8a4923f96970123a0cac811fa4d2188a17f58cdf800cd1b`.
