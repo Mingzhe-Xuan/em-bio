@@ -1,6 +1,6 @@
 # Current status
 
-ACTIVE 2026-12-14T07:59:20.209148+00:00 ICLR enrichment main:4803 completedfullSHAchecks buttailpage retained; appendixonIyparagraphgap refinement inprogress. Preserveoriginalcommentsandallscientificfacts. CompilefinaluniqueSlurmoutput, inspectallpages thenreplacebothPDFs. Noexperimentcancellationorproxychanges.
+COMPLETE 2026-12-14T08:15:52.481714+00:00 ICLR enrichment main: Slurm4804/source19c3175 exit0,34pages/147artifactSHAs/42unchangedfigures31rawmembers/33scores11means4ranks42cites12livePDFlinks/all-pagevisualreviewPASS. BothPDFs replaced withSHA 6f4449ade029ee075feb7c6231c62a2f903d73fe705e935034b3370304e5f4c2. Main4.4 enrichmentonly;originalFigure4 nowAppendixF Figure8 p22,exactoriginalcommentsrestorable. Lateruncommittedintro preservedbyteexactandexcludedfromsource-pinnedPDF. Noexperimentcancellations;ordinaryconnectionsclosed,user1080listenerpreserved;Nature115hashesunchanged.
 
 COMPLETE 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels: RMSE(%) retained in captions/axis/colorbar titles; tablecells/ticks/heatmapannotations bare numeric, prosepercentages exact. Slurm4797/source1df3804 exit0;34pages/147artifactSHAs/31rawmemberSHAs/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. FinalPDF adoptedbothpaths;7paragraphintro/crops/Nature115files preserved. Exactown20940holder/children closed and1080released.
 
@@ -22,7 +22,7 @@ COMPLETE Nature Communications article15pages plus standalone supplement23pages 
 
 # Current plan
 
-ICLR enrichment main plan: finalappendixspacingcompile, fullSHA/source/numeric/comment/link checks, all-pagevisualinspection thenadoptbothPDFsandrecordcompletion. Preserveunrelatedwork/user1080session; ordinaryconnectionsonly.
+ICLR enrichment main plan: COMPLETE. Source-pinnedPDFadoptedbothpathsafterfullSHA/source/restoration/numeric/link/visualchecks. Laterlocalintroeditpreservedandrecordedoutsidecompiledsnapshot; no remainingjobs/transfers/ownedconnections.
 
 ICLR RMSE unit labels plan: COMPLETE. Source/numeric/prose/unit/PDF/link/visual checks and fullSHA adoption pass; all11RMSEplots redrawn withnumeric ticks and labelunits. No pending jobs/transfers/owned connections; preserve independent work.
 
@@ -1266,3 +1266,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T07:32:17.718321+00:00 ICLR enrichment main LAYOUT STAGE:4802 completedexit0/source534 andall148artifacts fetched. Source/restoration/numeric/42assets/31members/12PDFlinks pass;35pagecandidate hasa shortisolatedprovenance tailpage. Preserve4802candidate, reduceappendixfloatgaps bysmallskipamount only, originalinput/settings retainedascomments. Maintext/numbers/images unchanged; freshSlurmcompile inuniqueoutput thenreplacePDF.
 
 - 2026-12-14T07:59:20.209148+00:00 ICLR enrichment main LAYOUT STAGE:4803 exit0/full148SHA andsource/data/linkchecksPASS, but35pagecandidate stillhasprovenance tailpage. Reduceappendixparagraphgap byexisting smallskipamount; retainbothcandidatesandalloriginalcomments. UniqueSlurmcompile andall-pagevisualreview precedeadoption.
+
+- 2026-12-14T08:15:52.481714+00:00 COMPLETE 2026-12-14T08:15:52.481714+00:00 ICLR enrichment main: Slurm4804/source19c3175 exit0,34pages/147artifactSHAs/42unchangedfigures31rawmembers/33scores11means4ranks42cites12livePDFlinks/all-pagevisualreviewPASS. BothPDFs replaced withSHA 6f4449ade029ee075feb7c6231c62a2f903d73fe705e935034b3370304e5f4c2. Main4.4 enrichmentonly;originalFigure4 nowAppendixF Figure8 p22,exactoriginalcommentsrestorable. Lateruncommittedintro preservedbyteexactandexcludedfromsource-pinnedPDF. Noexperimentcancellations;ordinaryconnectionsclosed,user1080listenerpreserved;Nature115hashesunchanged.
