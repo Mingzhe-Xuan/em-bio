@@ -1226,3 +1226,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T11:47:54.127501+08:00 ICLR introduction logic START after completed RMSE unit: follow user P1–P7 map and positive fluent academic style, with empirical findings finalparagraph. No changes to experiments/results or unrelated manuscripts.
 
 - 2026-12-14T11:52:39.393359+08:00 ICLR introduction logic SOURCE COMPLETE: sevenparagraph and semantic/style/source checks passed; reference structure learning and target sharedamplitude clearly distinguished, P7 actualempirical findings. Next scoped publication then Slurm recompile using hash-pinned4790figureassets.
+
+- 2026-12-14T12:00:46.196534+08:00 ICLR introduction logic LAYOUT ADJUSTMENT: candidate4793 compiled35pages but left a short provenance fragment alone on finalpage; candidate retained and not adopted. Tightened redundant prose to530words across the same7paragraphs, preserving all scientific steps/claims/citations and user writingstyle. Source checks pass; next new immutable v2 Slurmcompile, reuse same healthy38988holder and4790assets.
