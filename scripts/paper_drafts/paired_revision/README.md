@@ -6,6 +6,20 @@ original query/type axes, targets, macro weights and evaluation clusters, replac
 DSSC's archived diagnostic initialization with the main table's saved initialization
 1, and replays all 39 main scores. MuSiC and MuSiC2 use seed 20261214.
 
+In `source-data.zip`, `paired-main-effects.json` and `paired-main-effects.tsv`
+contain the current Table 12 results. `paired-main-primary-predictions.tsv`
+and `paired-main-cluster-draws.npz` retain their inputs. The older
+`music-paired-effects.json` records the previous three-seed loss-average
+analysis; `music-main-results.json` retains the individual seed results.
+Those historical entries remain unchanged as provenance.
+
+Point differences use unrounded RMSE from the same saved predictions as Table 1.
+For example, Pancreas GPGA and MuSiC2 have RMSE 2.12098431 and 3.77816982 percent,
+giving a difference of -1.65718551 percentage points and a displayed range
+[-2.260, -1.228]. The older seed-loss average gave MuSiC2 RMSE 4.72560922 percent
+and the superseded difference -2.60462491. The build checks all 39 primary-run
+scores against the main export before formatting the 36 paired differences.
+
 For each dataset, all methods share the same 2,000 multinomial cluster draws.
 Original macro weights are multiplied by cluster multiplicities and normalized
 before taking square roots of weighted MSE. Mixtures has six physical-composition
