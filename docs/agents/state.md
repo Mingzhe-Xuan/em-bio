@@ -1,6 +1,6 @@
 # Current status
 
-ACTIVE 2026-12-14T05:51:39.369990+00:00 ICLR enrichment main: SOURCE COMPLETE; originalmain functional section retainedverbatim ascomments, activeenrichment-only paragraph andAppendixFfigure/details ready. Sourcechecks/numericfacts/33scores11means4ranks/42cites12targets pass. PDFvalidation BLOCKED by exclusive48CPU timing4787 andintermittentSSHgatewayclosure;4802/source534f443 submitted, lastseenPENDING, noresubmission/cancellation/resourcechange. CurrentPDF4797 preserved. Own20168andalllocalSSHautoexited;remote1080releaseunverified. Resume via docs/agents/enrichment-main-handoff.md.
+ACTIVE 2026-12-14T07:25:42.354139+00:00 ICLR enrichment main: useragainrequiresPDFreplacement; check4802first becausematchedtiming4787nowreportedcomplete insharedstate. Do notcancelterminaljobs orcreate duplicatecompile. Fetchexisting534f443build, allSHA/source/comment/numeric/PDF/visual checks, thenreplacebothPDFs andcloseordinaryconnections. Existinguser1080TTYlistenerpreserved.
 
 COMPLETE 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels: RMSE(%) retained in captions/axis/colorbar titles; tablecells/ticks/heatmapannotations bare numeric, prosepercentages exact. Slurm4797/source1df3804 exit0;34pages/147artifactSHAs/31rawmemberSHAs/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. FinalPDF adoptedbothpaths;7paragraphintro/crops/Nature115files preserved. Exactown20940holder/children closed and1080released.
 
@@ -22,7 +22,7 @@ COMPLETE Nature Communications article15pages plus standalone supplement23pages 
 
 # Current plan
 
-ICLR enrichment main plan: source/reversible-comment archive COMPLETE. Preserve queued4802 andexclusive4787; aftermanagementroute returns, network-only1080diagnostic,latestpull andcheck4802beforeanynewjob. Fetch/seal-check/visual-review/renumber/PDFlink-check andadopt whencomplete; currentPDFunchangeduntilthen. All next-stepidentities in docs/agents/enrichment-main-handoff.md.
+ICLR enrichment main plan: resumePDFreplacement now. Preserveexclusive timing4787 andotherjobs; check4802beforeanynewsubmit. Reuseexisting42figures/31rawmembers, verifycomments/4main22totalfigures/21tables/12links, visuallyinspectallpages thenadoptandupdatependingnotes. No dedicatednetworkproxyneededforpublishedbundle sync/SFTP.
 
 ICLR RMSE unit labels plan: COMPLETE. Source/numeric/prose/unit/PDF/link/visual checks and fullSHA adoption pass; all11RMSEplots redrawn withnumeric ticks and labelunits. No pending jobs/transfers/owned connections; preserve independent work.
 
@@ -1256,3 +1256,11 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T05:44:51.084214+00:00 ICLR enrichment main BUILD BLOCKED: solecompute node42 has48/48CPUs allocated toexclusive matchedtiming4787 (OverSubscribe=NO); noalternatepartition. Do not borrow timingresources.4802/source534f443 remainsqueued; source/commentrestoration/numericchecks complete. Preserve lastvalidated4797PDF, recordpendingbuild and closeown20168proxy afterconsumer gates. ResumeSFTP/visual/adoption when4802finishes.
 
 - 2026-12-14T05:51:39.369990+00:00 ICLR enrichment main HANDOFF/BLOCKED: sourcecompleteandreviewable; queued4802 hasnoadoptedPDF yet. Native/Paramikomanagementrouteagainclosedbeforetime-limitupdate, soqueuedresourcesuntouched;noduplicatejob/borrow/cancellation. LocalCIMconfirmedzeroSSHprocesses, ownproxy20168autoexited;remote1080confirmationawaitsroute. CurrentPDF4797 andoldreviewpreserved withpendingnotes; durablehandoffcreated.
+
+- 2026-12-14T06:08:34.115520+00:00 ICLR enrichment main RESUME PDF: explicituserreplacement request; source andcommentarchivealreadycomplete. Existing4802mustbechecked beforeanyreplacementjob. Managementsync usespublishedbundle andnoGuqqInternet; network-onlylistener check handlespreviousunverified1080release.
+
+- 2026-12-14T06:23:42.314333+00:00 ICLR enrichment main PRIORITY CHECKPOINT: PDF4802pending despite2minlimit. Actualexclusive4787block confirmed; readonlypreflight showsremainingrecoveryjobsnonexclusive. Asyncuserchoicepending; do notcancel4787until explicitauthorization. Next onapproval: reverify4787owner/name/state, cancelonly4787, wait4802receipt, fetch_bundle.py/review_checks.py/fullvisual/adopt.py. Ifuserwaits, monitor4802withoutanyscientificjob changes. No newPDFdelivered yet.
+
+- 2026-12-14T07:25:42.354139+00:00 ICLR enrichment main REPLACE NOW: explicituserrepeatedreplacement directive; scientifictimingreportedcomplete14:40 soexisting4802likelyavailable. Verifyactualreceiptfirst; no unconditionalcancellation. Originalcommentarchive/sourcekeptunchanged.
+
+- 2026-12-14T07:32:17.718321+00:00 ICLR enrichment main LAYOUT STAGE:4802 completedexit0/source534 andall148artifacts fetched. Source/restoration/numeric/42assets/31members/12PDFlinks pass;35pagecandidate hasa shortisolatedprovenance tailpage. Preserve4802candidate, reduceappendixfloatgaps bysmallskipamount only, originalinput/settings retainedascomments. Maintext/numbers/images unchanged; freshSlurmcompile inuniqueoutput thenreplacePDF.

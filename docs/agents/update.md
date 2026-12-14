@@ -1341,3 +1341,7 @@
 - 2026-12-14T13:27:54.812642+08:00 ICLR enrichment main source ready: functional-enrichment summary retained inResults4.4; sourceallocation/programsizes/recurrence and originaltwo-panel Figure4 placed inAppendixF. Entirepreviousmain section retained as LaTeXcomments with explicitrestore markers; no scientific findings/assets removed. Build counts/checker now honor activeTeXcomments.
 
 - 2026-12-14T05:51:39.369990+00:00 ICLR enrichment main source delivered: onlyenrichmentsummaryactiveinmain, originalFigure4/sourceallocation/programsizes/recurrence inAppendixF, entireoriginalmain section preservedascomments with exactrestorecheck. NewPDFvalidationawaitsSlurm4802 andmanagementroute; exclusive4787keptisolated, oldPDF4797unchanged. Pendingnotes anddurablehandoffrecordallidentities; no other work/results modified.
+
+- 2026-12-14T06:23:42.314333+00:00 ICLR enrichment main replacement resumed: networkcontrol recovered throughpublishedSFTPbundle/latestpull, no dedicatedproxyneeded.4802 compilewindow reducedto2min, butexclusive4787continuesoccupyingnode. Resourceprioritychoice requested; no cancelauthorization received. Cachefetchandvalidationhelpers ready, source/originalcomments unchanged, oldPDFretained.
+
+- 2026-12-14T07:32:17.718321+00:00 ICLR enrichment main PDFavailable: existing4802finishedwithoutanyexperimentcancellation. Allsource/data/link checks pass, originalFigure4 nowAppendixF Figure8. Shorttailpage foundin35pagecandidate; compactappendixfloatspacingwillremove excessblankspace whilepreservingtext andcommentbackups.

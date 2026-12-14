@@ -16,7 +16,17 @@
 \bibliographystyle{iclr2027_conference}
 \bibliography{references}
 \FloatBarrier
+% BEGIN SAVED APPENDIX FLOAT SETTINGS
+% \appendix
+% \suppressfloats[t]
+% \input{sections/appendix}
+% END SAVED APPENDIX FLOAT SETTINGS
 \appendix
 \suppressfloats[t]
+% BEGIN COMPACT APPENDIX FLOAT GAPS
+\addtolength{\textfloatsep}{-\smallskipamount}
+\addtolength{\floatsep}{-\smallskipamount}
+\addtolength{\intextsep}{-\smallskipamount}
+% END COMPACT APPENDIX FLOAT GAPS
 \input{sections/appendix}
 \end{document}
