@@ -25,6 +25,11 @@ remain available without this adaptation. Age, HbA1c, flow measurements and
 evaluation composition never enter inference.
 
 Optional deterministic basis caching preserves the native calculations; it is
-tested against direct native calls, including marker and zero-count queries.
+tested against direct native calls. Additional marker/zero-count checks are
+required before extending this optimization to a new native code path.
 It caches reference statistics only. Independent source matrices never share
 a cache. Full cold/warm accounting retains query-dependent fitting work.
+
+`analysis.py` averages seed-specific losses before the existing paired-unit
+sensitivity analysis. Predictions are not averaged into a more accurate ensemble.
+All original fold identities must be retained at every seed.

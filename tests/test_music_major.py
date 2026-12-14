@@ -2,6 +2,7 @@ import unittest
 import numpy as np
 from scipy import sparse
 from emfm.evaluation.music_major.contracts import reference_view,probe_weights,case_probe_count,extend_arrays,complete_summary
+from emfm.evaluation.music_major.analysis import paired_seed_losses
 
 
 class MusicMajorContracts(unittest.TestCase):
@@ -43,6 +44,15 @@ class MusicMajorContracts(unittest.TestCase):
         s=complete_summary(rows,3);self.assertAlmostEqual(s['budget_RMSE'],.1);self.assertIsNone(s['strict_RMSE'])
         rows[1]['budget_valid']=False;self.assertIsNone(complete_summary(rows,3)['budget_RMSE'])
         with self.assertRaises(ValueError):complete_summary(rows[:2],3)
+    def test_seed_losses_are_not_an_optimistic_prediction_ensemble(self):
+        truth=np.eye(2);keys=[(d,'fold') for d in ['kang','baron','cellbench','gse220605']]
+        canonical={key:{'truth':truth,'weights':[.5,.5],'clusters':['a','b']} for key in keys}
+        primary={key:{'prediction':truth,'qualified':True} for key in keys}
+        first={key:truth for key in keys};second={key:truth[::-1] for key in keys}
+        result=paired_seed_losses(canonical,primary,[first,second],repeats=0)
+        for row in result:self.assertAlmostEqual(row['MSE_b'],.5)
+    def test_missing_seed_fold_blocks_the_complete_analysis(self):
+        with self.assertRaises(ValueError):paired_seed_losses({('kang','a'):{}},{},[{}])
 
 
 if __name__=='__main__':unittest.main()

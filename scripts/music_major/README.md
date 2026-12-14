@@ -5,6 +5,11 @@ outputs preserve original predictions and include the original downstream plan,
 metadata and measured flow so that `scripts/downstream_applications/analyze.py`
 can apply the same endpoints and subject subsets. `efficiency.py` uses the existing
 formal cold/warm provider protocol on one complete original fold per dataset.
+`reference.py` replays every original biological anchor before deleting real
+training donors, preserving the original query and gene panel. `collect.py`
+validates source-specific receipts and producer seals, replays scores and applies
+the existing paired-unit and state-grid analyses. Failed settings retain their
+full denominators and have no successful-subset score.
 Every invocation requires an immutable Slurm snapshot. All paths are explicit CLI
 arguments; see `--help` for required author cache, R executable and task library.
 
