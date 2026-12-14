@@ -22,6 +22,8 @@ def main():
     parser.add_argument('--assets-sha256', required=True)
     parser.add_argument('--music', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--donor-layout-parent', type=Path)
+    parser.add_argument('--parent-manifest-sha256')
     parser.add_argument('--input', type=Path, default=Path('/data/users/xmz/em-bio/runs/external-baseline-inputs/original-four-benchmarks-v1'))
     a = parser.parse_args()
     assert os.environ.get('SLURM_JOB_ID') and os.environ.get('EMFM_JOB_SOURCE_COMMIT')
@@ -38,8 +40,26 @@ def main():
     replay = export(exported, collection, repository, a.input)
     from music_revision.figures import render
     changed = render(exported, collection, target / 'figure')
+    parent_manifest = None
+    if a.donor_layout_parent:
+        parent = a.donor_layout_parent
+        assert a.parent_manifest_sha256 and digest((parent/'completed.json').read_bytes()) == a.parent_manifest_sha256
+        parent_manifest = json.loads((parent/'completed.json').read_text())
+        assert parent_manifest['complete'] and parent_manifest['job_id'] == '4805'
+        for name, spec in parent_manifest['artifacts'].items():
+            raw = (parent/name).read_bytes()
+            assert len(raw) == spec['size'] and digest(raw) == spec['sha256'], name
+        with zipfile.ZipFile(parent/'article/source-data.zip') as z:
+            assert set(z.namelist()) == set(exported)
+            assert all(z.read(name) == raw for name,raw in exported.items())
+        for name in changed:
+            if name == 'state-donors': continue
+            for extension in ['pdf', 'svg']:
+                shutil.copyfile(parent/'article/figure'/(name+'.'+extension), target/'figure'/(name+'.'+extension))
     with zipfile.ZipFile(target / 'source-data.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         for name, raw in exported.items(): z.writestr(name, raw)
+    if a.donor_layout_parent:
+        shutil.copyfile(a.donor_layout_parent/'article/source-data.zip', target/'source-data.zip')
     validation = check(target, exported, original, collection)
     tex_bin = Path('/data/users/xmz/em-bio/environments/manuscript-offline-build/.TinyTeX/bin/x86_64-linux')
     subprocess.run([sys.executable, str(target / 'compile.py'), '--tex-bin', str(tex_bin)], check=True)
@@ -67,6 +87,9 @@ def main():
               'assets_sha256': a.assets_sha256, 'music_package_sha256': digest((a.music/'collection-results.tar.gz').read_bytes()),
               'legacy_source_manifest': manifest, 'validation': validation, 'pdf_audit': pdf_audit,
               'changed_figures': changed, 'diagnostic_replay': replay, 'estimator_refits': 0}
+    if parent_manifest:
+        report.update(layout_parent_job=parent_manifest['job_id'], layout_parent_manifest_sha256=a.parent_manifest_sha256,
+                      refreshed_figures=['state-donors'], other_figures_reused_exactly=True)
     (target / 'music-integration.json').write_text(json.dumps(report, indent=2) + '\n')
     evidence = {'source_commit': report['source_commit'], 'job_id': report['job_id'],
                 'inputs': {'assets_sha256': a.assets_sha256, 'music_package_sha256': report['music_package_sha256']},
@@ -79,10 +102,12 @@ def main():
     completed = {**{k: report[k] for k in ['job_id', 'source_commit']}, 'complete': True, 'artifacts': artifacts}
     (a.output / 'completed.json').write_text(json.dumps(completed, indent=2) + '\n')
     with tarfile.open(a.output / 'article-results.tar.gz', 'w:gz') as archive:
-        for name in [*artifacts, 'completed.json']: archive.add(a.output / name, arcname=name, recursive=False)
+        needed = [name for name,spec in artifacts.items() if not parent_manifest or parent_manifest['artifacts'].get(name) != spec]
+        for name in [*needed, 'completed.json']: archive.add(a.output / name, arcname=name, recursive=False)
     transfer = a.output / 'article-results.tar.gz'
     (a.output / 'transfer.json').write_text(json.dumps({'sha256': digest(transfer.read_bytes()), 'size': transfer.stat().st_size,
-                                                      'source_commit': report['source_commit'], 'job_id': report['job_id']}, indent=2))
+                                                      'source_commit': report['source_commit'], 'job_id': report['job_id'],
+                                                      'parent_job': parent_manifest['job_id'] if parent_manifest else None}, indent=2))
     print('MUSIC_ARTICLE_COMPLETE', report['job_id'], pdf_audit['pages'], digest((target/'draft.pdf').read_bytes()), flush=True)
 
 

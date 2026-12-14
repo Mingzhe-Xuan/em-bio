@@ -211,7 +211,7 @@ def write_tables(exported, legacy, collection, target):
     (target / 'tables/cost.tex').write_text(table(caption, 'tab:cost', ['Dataset / method', 'Cold s', 'Batch s', 'RSS MiB'], rows, size='footnotesize'), encoding='utf-8')
     path = target / 'tables/state-areas.tex'
     text = path.read_text()
-    text = '\n'.join(line for line in text.splitlines() if not line.startswith('MuSiC')) + '\n'
+    text = '\n'.join(line for line in text.splitlines() if line.strip() and not line.startswith('MuSiC')) + '\n'
     extra = []
     for record in collection['state-results']:
         areas = [s['area'] for s in record['seeds']]
