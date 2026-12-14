@@ -1345,3 +1345,5 @@
 - 2026-12-14T06:23:42.314333+00:00 ICLR enrichment main replacement resumed: networkcontrol recovered throughpublishedSFTPbundle/latestpull, no dedicatedproxyneeded.4802 compilewindow reducedto2min, butexclusive4787continuesoccupyingnode. Resourceprioritychoice requested; no cancelauthorization received. Cachefetchandvalidationhelpers ready, source/originalcomments unchanged, oldPDFretained.
 
 - 2026-12-14T07:32:17.718321+00:00 ICLR enrichment main PDFavailable: existing4802finishedwithoutanyexperimentcancellation. Allsource/data/link checks pass, originalFigure4 nowAppendixF Figure8. Shorttailpage foundin35pagecandidate; compactappendixfloatspacingwillremove excessblankspace whilepreservingtext andcommentbackups.
+
+- 2026-12-14T07:59:20.209148+00:00 ICLR enrichment main:4803 compiledsuccessfully andall148artifactSHAs verified. Remainingtailpage diagnosed; appendixonIyparagraphgap adjustment retainsofficialfont/mainlayout andallsavedscientificcontent.
