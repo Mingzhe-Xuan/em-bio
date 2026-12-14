@@ -3,7 +3,7 @@ from unittest.mock import patch
 import numpy as np
 from scipy import sparse
 from emfm.evaluation.music_major.contracts import reference_view,probe_weights,case_probe_count,extend_arrays,complete_summary,native_R_seed
-from emfm.evaluation.music_major.analysis import paired_seed_losses,reference_effects
+from emfm.evaluation.music_major.analysis import paired_seed_losses,reference_effects,common_warm_boundary
 
 
 class MusicMajorContracts(unittest.TestCase):
@@ -78,6 +78,15 @@ class MusicMajorContracts(unittest.TestCase):
             p.infer([[1,2]],None,sparse.eye(2),[0,1],88,{'dataset':'kang','source_groups':['d1','d2'],
                 'query_ids':['q'],'components':['a','b'],'original_case_audit':{'donor':'q'}})
             self.assertEqual(native.call_args.kwargs['seed'],20261214)
+    def test_query_timing_boundary_is_invariant_to_extra_calibration_stages(self):
+        summary=[{'dataset':'kang','method':'music','cold_mean_seconds':99.}]
+        stages=[{'stage':'warm_query_'+str(i),'wall_seconds':float(i),'complete':True} for i in range(1,6)]
+        stages+=[{'stage':'warm_query_'+str(i)+'_calibration','wall_seconds':100.,'complete':True} for i in range(1,6)]
+        workers=[{'dataset':'kang','method':'music','mode':'warm','complete':True,'detail':{'stages':stages}}]
+        answer=common_warm_boundary(summary,workers)[0]
+        self.assertEqual(answer['warm_mean_seconds'],3.);self.assertEqual(answer['cold_mean_seconds'],99.)
+        stages.pop(0)
+        self.assertIsNone(common_warm_boundary(summary,workers)[0]['warm_mean_seconds'])
 
 
 if __name__=='__main__':unittest.main()

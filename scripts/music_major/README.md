@@ -19,6 +19,10 @@ DSSC, MuSiC and MuSiC2 pipelines alternate within one exclusive allocation,
 three fresh-process cold runs and five fresh fixed-input fits per method and
 dataset. Cold startup includes Python; native R startup remains charged. The
 earlier standalone MuSiC-family timing jobs remain separate diagnostics.
+The optional `package.py --normalize-warm-boundary` reports the recorded native
+query stage for every method, excluding calibration training from all warm
+latencies. Cold startup continues to include calibration. Original stage records,
+predictions and raw summaries are retained unchanged.
 Every invocation requires an immutable Slurm snapshot. All paths are explicit CLI
 arguments; see `--help` for required author cache, R executable and task library.
 

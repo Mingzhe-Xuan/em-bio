@@ -8,7 +8,8 @@ def main():
     p.add_argument('--input',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--input-job',required=True);p.add_argument('--input-source',required=True)
     p.add_argument('--extra',type=Path);p.add_argument('--extra-job');p.add_argument('--extra-source')
-    p.add_argument('--include-clinical-provenance',action='store_true');a=p.parse_args()
+    p.add_argument('--include-clinical-provenance',action='store_true')
+    p.add_argument('--normalize-warm-boundary',action='store_true');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):p.error('Slurm packaging required')
     from emfm.evaluation.music2_baseline.study import validate_parent,digest,seal,write
     manifest=validate_parent(a.input,digest(a.input/'completed.json'))
@@ -27,6 +28,12 @@ def main():
         if r['source_commit']!=row['source_commit']:raise ValueError('Every original source-specific receipt required')
         receipts[row['job_id']]={'raw_utf8':path.read_text(),'sha256':digest(path)}
     a.output.mkdir(parents=True,exist_ok=False);write(a.output/'receipts.json',receipts)
+    normalized=None
+    if a.normalize_warm_boundary:
+        if extra is None:raise ValueError('Source-pinned primary matched timing required for common boundary')
+        from emfm.evaluation.music_major.analysis import common_warm_boundary
+        normalized=common_warm_boundary(json.loads((a.extra/'summary.json').read_text()),json.loads((a.extra/'measurements.json').read_text()))
+        write(a.output/'matched-efficiency-normalized.json',normalized)
     archive=a.output/'collection-results.tar.gz'
     clinical=[]
     if a.include_clinical_provenance:
@@ -40,6 +47,7 @@ def main():
             if '/' in name or Path(name).is_absolute():raise ValueError('Compact root-level evaluation artifacts only')
             tar.add(a.input/name,arcname='collection/'+name,recursive=False)
         tar.add(a.output/'receipts.json',arcname='receipts.json',recursive=False)
+        if normalized is not None:tar.add(a.output/'matched-efficiency-normalized.json',arcname='matched-efficiency-normalized.json',recursive=False)
         if extra is not None:
             for name in ['completed.json','summary.json','measurements.json','preflight.json']:
                 tar.add(a.extra/name,arcname='matched-efficiency/'+name,recursive=False)
@@ -50,7 +58,7 @@ def main():
         'kind':'transfer','collection_job':a.input_job,'collection_source':a.input_source,
         'collection_manifest_sha256':digest(a.input/'completed.json'),'receipt_count':len(receipts),
         'matched_manifest_sha256':digest(a.extra/'completed.json') if extra is not None else None,
-        'clinical_provenance_producers':len(clinical)})
+        'clinical_provenance_producers':len(clinical),'common_warm_query_boundary':normalized is not None})
     print('SMALL_EVIDENCE_BUNDLE_COMPLETE',archive.stat().st_size,flush=True)
 
 

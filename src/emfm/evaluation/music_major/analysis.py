@@ -55,3 +55,25 @@ def reference_effects(anchors,deletions,seed_rows,donors,method):
         'fixed_query_delta_RMSE_range':complete_range([r['delta_RMSE'] for r in fixed],len(donors)),
         'whole_cohort_delta_RMSE_range':complete_range([r['delta_RMSE'] for r in cohort],len(donors)),
         'seeds_are_not_biological_replicates':True,'population_CI':False}
+
+
+def common_warm_boundary(summary,measurements):
+    """Use query stages for every method; calibration training stays in cold."""
+    result=[]
+    for row in summary:
+        selected=[r for r in measurements if r['dataset']==row['dataset'] and r['method']==row['method'] and r['mode']=='warm']
+        if len(selected)!=1:raise ValueError('One original five-solve worker per method/dataset required')
+        worker=selected[0];stages=worker.get('detail',{}).get('stages',[]);times=[]
+        for i in range(1,6):
+            matches=[s for s in stages if s['stage']=='warm_query_'+str(i)]
+            if len(matches)>1:raise ValueError('No duplicate or substituted query-stage timing')
+            if len(matches)==1 and worker['complete'] and matches[0]['complete']:
+                value=float(matches[0]['wall_seconds'])
+                if not np.isfinite(value) or value<0:raise ValueError('Finite nonnegative native query timing required')
+                times.append(value)
+        result.append({**row,'warm_successes':len(times),
+            'warm_mean_seconds':float(np.mean(times)) if len(times)==5 else None,
+            'warm_sd_seconds':float(np.std(times,ddof=1)) if len(times)==5 else None,
+            'warm_boundary':'Native query stage only for every method; calibration training included in cold',
+            'raw_measurements_and_predictions_changed':False})
+    return result
