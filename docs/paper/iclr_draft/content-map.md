@@ -8,7 +8,8 @@
 | Baron ablation | sections/results.tex | learning.pdf, two panels side by side |
 | Additional ablations | Appendix D | learning-additional.pdf; five-seed mean and sample SD |
 | Measured-state challenge | Appendix E; sections/state-results.tex | state.pdf; state-donors.pdf; complete area table |
-| Program organization | sections/results.tex | function.pdf, allocation and recurrence panels |
+| Functional enrichment | sections/results.tex | main enrichment summary; Appendix F gives procedures and complete results |
+| Reference allocation and recurrence | Appendix F | function.pdf and corresponding prose; original main section retained as comments |
 | Matched timing | Appendix I; sections/efficiency.tex | efficiency.pdf; full timing tables and earlier resource ledger |
 | GPGA islet application | sections/applications.tex; Appendix J.1 | applications.pdf; tables/islet.tex |
 | Blood application | sections/applications.tex; Appendix J.2 | applications.pdf; blood tables and paired bootstrap |

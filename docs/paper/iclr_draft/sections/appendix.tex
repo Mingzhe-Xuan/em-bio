@@ -134,6 +134,18 @@ The analysis covers 16 Kang donor--condition exclusions and four Baron exclusion
 
 The accompanying data retain every tested term, including zero-hit and nonsignificant entries, annotation coverage and matched results. The case summaries below report program size and supported terms without turning repeated donor exclusions into independent discoveries. The presence of an enriched pathway describes a gene group's composition; no pathway annotation is used as a training label. Program numbers refer to the local fitted partition and are not aligned across donors.
 
+% BEGIN MOVED PROGRAM DETAILS
+\subsection{Source Allocation and Functional Recurrence}
+We next ask what the learned groups contain. The first Kang control case has program sizes 245, 78, 406 and 5 genes. The source-allocation view in \figref{fig:function} shows how each group varies among reference sources within types. These patterns are the quantities used during reference learning; their functional annotations are obtained after fitting.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{function.pdf}
+\caption{\textbf{Reference programs and functional organization.} (a) Learned source-allocation patterns for the first Kang control reference case; probabilities are centered relative to source exposure within each type. (b) Recurrence of selected terms across eight control and eight stimulated donor-exclusion cases. The analysis uses the joint three-database correction family of 86,900 tests. Program identifiers are local to each reference fit.}\label{fig:function}
+\end{figure}
+
+Several functions recur across donor exclusions. Cytoplasmic translation appears in eight of eight Kang control cases and six of eight stimulated cases; innate immune response appears in four and two, respectively. These recurrences describe themes across fits. Because a new partition is learned for each reference, a numbered program is interpreted within its own fit. The annotations connect the statistical allocation structure with coordinated biological functions, while the matched analysis accounts for the expression and detection properties that can influence which genes enter a group.
+\subsection{Complete Reference-Case Summaries}
+% END MOVED PROGRAM DETAILS
 \input{tables/function-cases}
 The first Kang control partition includes a five-gene program, making annotation coverage and background especially relevant. Translation and innate-response terms recur across multiple exclusions with different frequencies between conditions. Four Baron exclusions retain ordinary hits but no jointly significant matched hit. Reporting both ordinary and matched counts preserves this distinction, as well as cases where a biological annotation is less specific than its raw enrichment might suggest. The full term table is supplied as supplementary data rather than an unreadable many-thousand-row printed table.
 

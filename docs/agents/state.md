@@ -1,5 +1,7 @@
 # Current status
 
+ACTIVE 2026-12-14T13:21:50.660669+08:00 ICLR enrichment main: retain only enrichment results in Results4.4; move originalFigure4/sourceallocation/programsizes/functionalrecurrence prose toAppendixF. Preserve all scientific findings/assets and prior percentage/intro/ranking conventions.
+
 COMPLETE 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels: RMSE(%) retained in captions/axis/colorbar titles; tablecells/ticks/heatmapannotations bare numeric, prosepercentages exact. Slurm4797/source1df3804 exit0;34pages/147artifactSHAs/31rawmemberSHAs/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. FinalPDF adoptedbothpaths;7paragraphintro/crops/Nature115files preserved. Exactown20940holder/children closed and1080released.
 
 COMPLETE 2026-12-14T12:09:59.870924+08:00 ICLR introduction logic: sevenparagraphs follow user P1–P7 questions;Empirical findings finalparagraph, natural academic writing convention recorded. Slurm4795/sourceb1807fb exit0;34pages/all-pagevisualreview/147artifactSHAs/42identicalfigureassets/31identicalevidencemembers/12PDFlinks PASS. Percentunits and33scores11means4ranks preserved. Rejected35page4793candidate retained; finalcompact530wordintro adopted. Own38988holder/verifiedchildren closed and1080released;Nature115files/independent work preserved.
@@ -19,6 +21,8 @@ COMPLETE 2026-12-14 ICLR-only nine-item editorial revision: final draft34pages, 
 COMPLETE Nature Communications article15pages plus standalone supplement23pages from the earlier full manuscript task, retained unchanged during the ICLR revision. Latest ICLR status and verification are recorded above; authorship/funding/declarations remain explicit author fields.
 
 # Current plan
+
+ICLR enrichment main plan: edit existing results/appendix sections, content map/review notes and paper_drafts structural checker/build counts. Main4figures/22total/21tables, mainenrichment paragraph plus AppendixF link. Reuse SHA-pinned4797figureassets, compile viaSlurm and check fullPDF/layout/links/renumbering, numeric evidence and Nature protection; adopt both finalPDFs and closeexactownedproxy.
 
 ICLR RMSE unit labels plan: COMPLETE. Source/numeric/prose/unit/PDF/link/visual checks and fullSHA adoption pass; all11RMSEplots redrawn withnumeric ticks and labelunits. No pending jobs/transfers/owned connections; preserve independent work.
 
@@ -1240,3 +1244,9 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T12:14:34.784175+08:00 ICLR RMSE unit labels SOURCE COMPLETE: unit-only presentation implemented and numeric/prose/source checks passed. Next scoped source publication, onehealthyproxy/latestpull and immutableSlurmrender/compile, then fullSHA/visual adoption.
 
 - 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels COMPLETE: unit once in plot/table labels, numeric display withoutsuffix, prosepercentages retainedexactly. Slurm4797 sealedsource1df3804 accepted afterallsource/data/SHA/visual/PDFlink checks; bothdeliveryPDFs adopted and ownproxyretired.
+
+- 2026-12-14T13:21:50.660669+08:00 ICLR enrichment main START: user asks enrichment only in main, otherFigure4-related content inappendix. Move fullsourceallocation/recurrencefigure with corresponding prose intoAppendixF; no result or experiment removal.
+
+- 2026-12-14T13:24:03.745018+08:00 ICLR enrichment main PLAN UPDATE: user asks retaining old content as comments for possible restoration. Preserve entire originalmain functional section verbatim in a commented archive; mark active enrichment-only section and movedappendix block. Make TeX source checks ignore comments while retaining escapedpercent units; verify archive can reconstruct original exactly.
+
+- 2026-12-14T13:27:54.812642+08:00 ICLR enrichment main SOURCE COMPLETE: originalmain section retainedverbatim as comments and restoresexactly; active main onlyenrichment plusAppendixF pointer, fullfigure/sourceallocation/recurrence movedtoF with markedrevert blocks. Comment-aware TeX validation passes and main4/total22figures/21tables verified. Next publish exactsource andSlurmcompile with SHA-pinned4797assets.

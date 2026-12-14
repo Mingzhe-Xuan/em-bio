@@ -55,3 +55,9 @@ The producer verifies the prior completion manifest, evidence manifest and every
 copied PDF/SVG/PNG against its recorded hash, retains the original numerical
 audit and records the figure provenance. It then compiles and reviews the new
 article through the normal Slurm workflow.
+
+The main functional subsection reports enrichment results; Appendix F contains
+the source-allocation/recurrence figure and supporting prose. The former main
+section is preserved as comments. Source validation ignores TeX comments while
+preserving escaped percent signs, so archived figures and labels remain outside
+the compiled figure counts and references.

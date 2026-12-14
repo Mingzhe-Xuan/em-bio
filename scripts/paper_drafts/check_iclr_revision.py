@@ -11,8 +11,13 @@ import zipfile
 from decimal import Decimal
 
 
+def read_tex(path):
+    text=path.read_text(encoding='utf-8')
+    return re.sub(r'(?<!\\)((?:\\\\)*)%[^\n]*',r'\1',text)
+
+
 def expand(folder, filename='draft.tex'):
-    text=(folder/filename).read_text(encoding='utf-8')
+    text=read_tex(folder/filename)
     return re.sub(r'\\input\{([^}]+)\}',lambda match:expand(folder,match[1]+'.tex'),text)
 
 
@@ -50,22 +55,22 @@ def check_main_comparison(folder, records):
 def check_sources(folder, figures_required=True):
     text=expand(folder)
     main,appendix=text.split(r'\appendix',1)
-    sources='\n'.join(f.read_text(encoding='utf-8') for f in folder.rglob('*.tex') if 'build' not in f.parts)
+    sources='\n'.join(read_tex(f) for f in folder.rglob('*.tex') if 'build' not in f.parts)
     bib=(folder/'references.bib').read_text(encoding='utf-8')
     assert 'cellbench' not in (sources+bib).lower()
     assert '\\section{Evaluation Design}' not in text
     assert main.index('\\section{Results and Analysis}') < main.index('\\subsection{Setups}')
     assert '\\subsection{Evaluation Overview}' in appendix
     assert '\\label{eq:metric}' in appendix and '\\label{eq:metric}' not in main
-    results=(folder/'sections/results.tex').read_text()
-    ablation=results.split('\\subsection{The Partition',1)[1].split('\\subsection{Programs',1)[0]
+    results=read_tex(folder/'sections/results.tex')
+    ablation=results.split('\\subsection{The Partition',1)[1].split('\\subsection{Functional Enrichment',1)[0]
     assert 'Baron' in ablation and not re.search(r'GSE220605|Kang',ablation)
     assert 'sample standard deviation' in ablation and 'median' not in ablation
     assert '\\label{fig:state}' not in main and '\\label{fig:state}' in appendix
     assert '\\label{fig:efficiency}' not in main and appendix.count('\\label{fig:efficiency}')==1
     assert '\\subsection{Computation Depends on the Query Workload}' not in main
     assert '\\subsection{Computation Depends on the Query Workload}' in appendix
-    assert main.count('\\begin{figure}')==5 and text.count('\\begin{figure}')==22
+    assert main.count('\\begin{figure}')==4 and text.count('\\begin{figure}')==22
     assert '\\appref{app:cost}' in main
     assert '\\includegraphics[width=\\linewidth]{learning-additional.pdf}' in appendix
     islet=(folder/'sections/applications.tex').read_text().split('\\subsection{Islet',1)[1].split('\\subsection{Blood',1)[0]
@@ -96,8 +101,12 @@ def check_sources(folder, figures_required=True):
         with zipfile.ZipFile(folder/'source-data.zip') as archive:
             records=list(csv.DictReader(io.StringIO(archive.read('main-results.tsv').decode()),delimiter='\t'))
         check_main_comparison(folder,records)
-    functional=results.split('\\subsection{Programs',1)[1]
-    assert '(b) Recurrence' in functional and '(c)' not in functional
+    functional=results.split('\\subsection{Functional Enrichment',1)[1]
+    assert '\\label{fig:function}' not in main and '\\label{fig:function}' in appendix
+    assert '(b) Recurrence' in appendix and 'source-allocation view' not in functional
+    assert 'Cytoplasmic translation appears' not in functional and 'Cytoplasmic translation appears' in appendix
+    assert 'program sizes 245, 78, 406 and 5 genes' in appendix
+    assert '\\appref{app:function}' in functional
     assert 'Fourteen cases' in functional and 'four Baron cases' in functional
     conclusion=(folder/'sections/discussion.tex').read_text().strip()
     assert conclusion.startswith('\\section{Conclusion}\n')

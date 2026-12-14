@@ -264,14 +264,15 @@ def main():
                                   'source_commit':figure_manifest['source_commit']}
     (destination/'evidence-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     from check_iclr_revision import check_sources, check_data, check_pdf
-    check_sources(destination)
+    source_audit=check_sources(destination)
     check_data(destination,parent_archive)
     subprocess.run([sys.executable,str(destination/'compile.py'),'--tex-bin',str(args.tex_bin)],check=True)
     audit=check_pdf(destination)
     (destination/'BUILD.md').write_text(
         '# Compiled ICLR revision\n\n'
         f'- [Article](draft.pdf): {audit["pages"]} pages including references and appendices.\n'
-        '- Five main figures and one main comparison table; 22 figures and 21 tables in total.\n'
+        f'- {source_audit["main_figures"]} main figures and one main comparison table; '
+        f'{source_audit["total_figures"]} figures and {source_audit["total_tables"]} tables in total.\n'
         f'- Build: Slurm {build_id}; source `{os.environ["EMFM_JOB_SOURCE_COMMIT"]}`.\n'
         '- Four pdfLaTeX passes and one BibTeX pass succeeded. No overfull boxes,\n'
         '  unresolved references/citations or missing glyphs. Twelve named appendix\n'

@@ -22,13 +22,20 @@ On Baron, GPGA's count-based partition reaches 2.12\%, compared with 2.50\% for 
 
 The capacity curve improves from 2.54\% with one program to 2.30\% with two and 2.12\% with four (\figref{fig:learning}b). Eight and sixteen programs give 2.30\% and 2.20\%, respectively. Four programs therefore give the lowest tested Baron error. Additional programs increase flexibility while removing more program-total information, so their benefit depends on the type contrasts retained within each group. We use four programs as the common main setting. \appref{app:grouping} reports the remaining benchmarks and their capacity-dependent behavior.
 
-\subsection{Programs Organize Reference Variation and Function}
-\begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{function.pdf}
-\caption{\textbf{Reference programs and functional organization.} (a) Learned source-allocation patterns for the first Kang control reference case; probabilities are centered relative to source exposure within each type. (b) Recurrence of selected terms across eight control and eight stimulated donor-exclusion cases. The analysis uses the joint three-database correction family of 86,900 tests. Program identifiers are local to each reference fit. Full annotation procedures and case summaries appear in \appref{app:function}.}\label{fig:function}
-\end{figure}
-We next ask what the learned groups contain. The first Kang control case has program sizes 245, 78, 406 and 5 genes. The source-allocation view in \figref{fig:function} shows how each group varies among reference sources within types. These patterns are the quantities used during reference learning; their functional annotations are obtained after fitting.
+% BEGIN SAVED MAIN PROGRAM SECTION
+% \subsection{Programs Organize Reference Variation and Function}
+% \begin{figure}[t]
+% \centering\includegraphics[width=\linewidth]{function.pdf}
+% \caption{\textbf{Reference programs and functional organization.} (a) Learned source-allocation patterns for the first Kang control reference case; probabilities are centered relative to source exposure within each type. (b) Recurrence of selected terms across eight control and eight stimulated donor-exclusion cases. The analysis uses the joint three-database correction family of 86,900 tests. Program identifiers are local to each reference fit. Full annotation procedures and case summaries appear in \appref{app:function}.}\label{fig:function}
+% \end{figure}
+% We next ask what the learned groups contain. The first Kang control case has program sizes 245, 78, 406 and 5 genes. The source-allocation view in \figref{fig:function} shows how each group varies among reference sources within types. These patterns are the quantities used during reference learning; their functional annotations are obtained after fitting.
+%
+% Across the 20 biological reference cases, at least one term is supported by ordinary enrichment in every case. Fourteen cases retain a term meeting both ordinary and expression/detection-matched permutation criteria at $q\leq0.05$. The four Baron cases have no jointly supported matched term. The complete family comprises GO Biological Process, Reactome and KEGG with 86,900 tests, using each selected panel as its background and correcting across the declared family \citep{go,reactome,kegg,bh}.
+%
+% Several functions recur across donor exclusions. Cytoplasmic translation appears in eight of eight Kang control cases and six of eight stimulated cases; innate immune response appears in four and two, respectively. These recurrences describe themes across fits. Because a new partition is learned for each reference, a numbered program is interpreted within its own fit. The annotations connect the statistical allocation structure with coordinated biological functions, while the matched analysis accounts for the expression and detection properties that can influence which genes enter a group.
+% END SAVED MAIN PROGRAM SECTION
 
-Across the 20 biological reference cases, at least one term is supported by ordinary enrichment in every case. Fourteen cases retain a term meeting both ordinary and expression/detection-matched permutation criteria at $q\leq0.05$. The four Baron cases have no jointly supported matched term. The complete family comprises GO Biological Process, Reactome and KEGG with 86,900 tests, using each selected panel as its background and correcting across the declared family \citep{go,reactome,kegg,bh}.
-
-Several functions recur across donor exclusions. Cytoplasmic translation appears in eight of eight Kang control cases and six of eight stimulated cases; innate immune response appears in four and two, respectively. These recurrences describe themes across fits. Because a new partition is learned for each reference, a numbered program is interpreted within its own fit. The annotations connect the statistical allocation structure with coordinated biological functions, while the matched analysis accounts for the expression and detection properties that can influence which genes enter a group.
+% BEGIN ENRICHMENT-ONLY MAIN SECTION
+\subsection{Functional Enrichment of Learned Programs}
+Across the 20 biological reference cases, at least one term is supported by ordinary enrichment in every case. Fourteen cases retain a term meeting both ordinary and expression/detection-matched permutation criteria at $q\leq0.05$. The four Baron cases have no jointly supported matched term. The complete family comprises GO Biological Process, Reactome and KEGG with 86,900 tests, using each selected panel as its background and correcting across the declared family \citep{go,reactome,kegg,bh}. Annotation procedures, source-allocation patterns and functional recurrence are reported in \appref{app:function}.
+% END ENRICHMENT-ONLY MAIN SECTION

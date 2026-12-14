@@ -35,3 +35,11 @@ the authors' completion before submission. Results and references are populated.
 RMSE units appear as (%) in table captions and axis or colorbar labels. Table
 cells, ticks and heatmap values show plain numbers; prose estimates retain
 their percent signs.
+
+Results 4.4 retains the functional-enrichment summary. Source allocation,
+program sizes, functional recurrence and the original two-panel figure appear
+in Appendix F. The previous main section is retained verbatim as LaTeX comments
+between SAVED MAIN PROGRAM SECTION markers; the active replacement and moved
+appendix content are marked separately for restoration.
+To restore the earlier layout, uncomment the saved section and comment out the
+ENRICHMENT-ONLY MAIN SECTION and MOVED PROGRAM DETAILS blocks.

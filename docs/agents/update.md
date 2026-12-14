@@ -1337,3 +1337,5 @@
 - 2026-12-14T12:14:34.784175+08:00 ICLR RMSE unit labels source complete: table cells,ticks,heatmap annotations now bare numeric values while captions/axis/colorbar titles keepRMSE(%). Paragraphpercentages preserved exactly. Alloriginalscores/Avg/ranks/rawdata and7paragraphintro unchanged; source acceptance passes. Compile/redraw underSlurm next.
 
 - 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels complete: captions andaxis/colorbar titles retainRMSE(%), tables/ticks/heatmapvalues show plainnumbers, prose keepspercentage marks. Originalnumbers/Avg/ranks/evidence andsevenparagraphintro unchanged. Slurm4797 source1df3804, fullSHA/data/PDFlinks/visual acceptance pass; finalPDF adoptedbothpaths andexactownedproxyclosed. Independentwork/Nature untouched.
+
+- 2026-12-14T13:27:54.812642+08:00 ICLR enrichment main source ready: functional-enrichment summary retained inResults4.4; sourceallocation/programsizes/recurrence and originaltwo-panel Figure4 placed inAppendixF. Entirepreviousmain section retained as LaTeXcomments with explicitrestore markers; no scientific findings/assets removed. Build counts/checker now honor activeTeXcomments.
