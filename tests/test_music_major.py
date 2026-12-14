@@ -2,11 +2,17 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 from scipy import sparse
-from emfm.evaluation.music_major.contracts import reference_view,probe_weights,case_probe_count,extend_arrays,complete_summary
+from emfm.evaluation.music_major.contracts import reference_view,probe_weights,case_probe_count,extend_arrays,complete_summary,native_R_seed
 from emfm.evaluation.music_major.analysis import paired_seed_losses,reference_effects
 
 
 class MusicMajorContracts(unittest.TestCase):
+    def test_native_seed_mapping_precedes_R_integer_conversion(self):
+        for seed in [0,20261214,20261215,20261216,2**31-1,2**31,2**32-1]:
+            self.assertEqual(native_R_seed(seed),seed%2147483647)
+        self.assertEqual(native_R_seed(20261214+2147483647),20261214)
+        for seed in [True,-1,2**32,20261214.,'20261214']:
+            with self.assertRaises(ValueError):native_R_seed(seed)
     def test_RNA_units_are_depth_invariant_without_mutating_measurements(self):
         x=sparse.csr_matrix([[1,2],[3,1],[4,2],[2,5]],dtype=float);old=x.toarray().copy()
         args=([0,0,1,1],['a','b','a','b'],2,'RNA-library')

@@ -40,3 +40,10 @@ a cache. Full cold/warm accounting retains query-dependent fitting work.
 `analysis.py` averages seed-specific losses before the existing paired-unit
 sensitivity analysis. Predictions are not averaged into a more accurate ensemble.
 All original fold identities must be retained at every seed.
+
+Inference requests retain the original uint32 seed and its explicit modulo
+mapping to R's integer seed range. Mapping precedes integer conversion, avoiding
+overflow before `set.seed`; configured primary seeds are unchanged. Earlier
+standalone timing failures caused by overflow remain diagnostic records. Primary
+matched timing replays the original configured seed, as specified before those
+diagnostics ran.

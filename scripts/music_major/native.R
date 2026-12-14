@@ -58,7 +58,7 @@ fit_music<-function(bulk){
   list(value=extract(fit$Est.prop.weighted,wanted),stopped=TRUE,fit=fit,function_name="music_prop")
 }
 fit_music2<-function(controls,cases){
-  set.seed(as.integer(request$seed)%%.Machine$integer.max)
+  set.seed(as.integer(request$native_seed))
   fun<-if(request$mode=="music2-t")env$music2_prop_t_statistics else env$music2_prop
   fit<-fun(bulk.control.mtx=controls,bulk.case.mtx=cases,sc.sce=sce,clusters="ctype",samples="reference_group",select.ct=cts)
   list(value=extract(fit$Est.prop,c(colnames(controls),colnames(cases))),stopped=isTRUE(fit$convergence),fit=fit,
@@ -97,4 +97,4 @@ write_json(list(author_stopped=as.list(stopped),mode=request$mode,unit=request$u
   calls=details,seconds=unname(proc.time()[3]-started),basis_cache_hits=hits,basis_cache_misses=misses,
   inner_native_stop_histogram=as.list(table(inner_status)),warnings=warnings,
   matrix_exprs_compatibility=request$mode=="music2-t",reference_probes_are_independent_biological_samples=FALSE,
-  R_version=R.version.string,nnls_version=as.character(packageVersion("nnls"))),file.path(folder,"status.json"),auto_unbox=TRUE,pretty=TRUE,null="null",na="null")
+  native_seed=request$native_seed,R_version=R.version.string,nnls_version=as.character(packageVersion("nnls"))),file.path(folder,"status.json"),auto_unbox=TRUE,pretty=TRUE,null="null",na="null")

@@ -3,6 +3,12 @@ import numpy as np
 from scipy import sparse
 
 
+def native_R_seed(seed):
+    if isinstance(seed,(bool,np.bool_)) or not isinstance(seed,(int,np.integer)) or not 0<=seed<2**32:
+        raise ValueError('One exact nonnegative uint32 inference seed required')
+    return int(seed)%2147483647
+
+
 def reference_view(source,types,groups,k,unit,excluded=None):
     x=sparse.csr_matrix(source,dtype=float,copy=True);t=np.asarray(types,int);g=np.asarray(groups,str)
     if (x.ndim!=2 or t.shape!=(x.shape[0],) or g.shape!=t.shape or set(t)!=set(range(k))

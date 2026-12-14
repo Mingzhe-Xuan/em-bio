@@ -51,8 +51,12 @@ def main():
             np.testing.assert_allclose(answers[mode+'-cache-False'][0],answers[mode+'-cache-True'][0],atol=1e-12,rtol=0)
         lib=infer(source,types,groups,query,ids,2,mode='music',unit='RNA-library',output=a.output/'RNA-library',**shared)
         if not lib[1].all():raise ValueError('Actual-library working adapter failed')
+        large=infer(source,types,groups,query,ids,2,mode='music2-t',seed=20261214+2147483647,
+            output=a.output/'uint32-seed',**shared)
+        if not large[1].all():raise ValueError('uint32 seed conversion failed before native fitting')
+        np.testing.assert_allclose(large[0],answers['music2-t-cache-True'][0],atol=1e-12,rtol=0)
         write(a.output/'summary.json',{'native_functions_finite':True,'cache_direct_equivalence_atol':1e-12,
-            'RNA_library_finite':True,'author_files_unchanged_verified':True})
+            'RNA_library_finite':True,'uint32_seed_equivalent_to_normalized_seed':True,'author_files_unchanged_verified':True})
         seal(a.output,config);return
     spec=json.loads((code/'configs/deconvolution-state-mixture-v1.json').read_text())['parents']['input-bundle']
     index,_=validated_bundle(a.input,Path('logs/job-'+spec['job_id']+'-status.json'),spec['source'],spec['manifest_sha256'])

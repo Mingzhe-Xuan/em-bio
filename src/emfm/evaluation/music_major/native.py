@@ -6,7 +6,7 @@ from scipy.io import mmwrite
 from threadpoolctl import threadpool_limits
 from emfm.evaluation.music2_baseline.native import verify_author
 from emfm.evaluation.music2_baseline.contracts import source_rna_readout
-from .contracts import reference_view,probe_weights
+from .contracts import reference_view,probe_weights,native_R_seed
 
 
 def infer(source,types,groups,queries,ids,k,*,author,rscript,r_library,output,mode='music',
@@ -36,7 +36,8 @@ def infer(source,types,groups,queries,ids,k,*,author,rscript,r_library,output,mo
     np.savetxt(out/'control-weights.tsv',weights,delimiter='\t')
     np.savetxt(out/'case-weights.tsv',case_weights,delimiter='\t')
     (out/'roles.tsv').write_text('\n'.join([] if roles is None else roles)+'\n')
-    request={'mode':mode,'unit':unit,'seed':int(seed),'k':k,'design':design,'probes':n,
+    request={'mode':mode,'unit':unit,'seed':int(seed),'native_seed':native_R_seed(seed),
+        'native_seed_mapping':'uint32 modulo R integer maximum, before integer conversion','k':k,'design':design,'probes':n,
         'case_probe_policy':case_probe_policy,'balance_library':bool(balance_library),'cache_basis':bool(cache_basis),
         'allow_dropped_types':bool(allow_dropped_types),'query_count':len(ids),'control_seed':int(control_seed),
         'query_ids':ids,'source_provenance':provenance,'excluded_donor':excluded,
