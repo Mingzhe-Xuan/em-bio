@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import numpy as np
 from scipy import sparse
 from emfm.evaluation.music_major.contracts import reference_view,probe_weights,case_probe_count,extend_arrays,complete_summary
@@ -63,6 +64,14 @@ class MusicMajorContracts(unittest.TestCase):
         seed[-1]['budget_valid']=False
         self.assertIsNone(reference_effects(anchors,deleted,[seed],donors,'music')['fixed_query_delta_RMSE_range'])
         with self.assertRaises(ValueError):reference_effects(anchors,deleted,[seed[:-1]],donors,'music')
+    def test_efficiency_uses_original_configured_seed_for_exact_prediction_replay(self):
+        from emfm.evaluation.music_major.provider import Provider
+        q=np.asarray([[.2,.8]])
+        with patch('emfm.evaluation.music_major.provider.infer',return_value=(q,np.ones(1,bool),np.ones(1,bool),{})) as native:
+            p=Provider('music2-t',author='author',rscript='R',r_library='lib',output='scratch',seed=20261214)
+            p.infer([[1,2]],None,sparse.eye(2),[0,1],88,{'dataset':'kang','source_groups':['d1','d2'],
+                'query_ids':['q'],'components':['a','b'],'original_case_audit':{'donor':'q'}})
+            self.assertEqual(native.call_args.kwargs['seed'],20261214)
 
 
 if __name__=='__main__':unittest.main()

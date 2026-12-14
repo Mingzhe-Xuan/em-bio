@@ -14,6 +14,11 @@ full denominators and have no successful-subset score.
 and source-specific receipts. Packaging runs under Slurm and leaves all producer
 artifacts untouched. Transfer adopts only temporary downloads that pass full
 SHA-256 checks; generated evidence bundles stay outside Git.
+`matched_efficiency.py` is the primary efficiency confirmation: all four GPGA,
+DSSC, MuSiC and MuSiC2 pipelines alternate within one exclusive allocation,
+three fresh-process cold runs and five fresh fixed-input fits per method and
+dataset. Cold startup includes Python; native R startup remains charged. The
+earlier standalone MuSiC-family timing jobs remain separate diagnostics.
 Every invocation requires an immutable Slurm snapshot. All paths are explicit CLI
 arguments; see `--help` for required author cache, R executable and task library.
 

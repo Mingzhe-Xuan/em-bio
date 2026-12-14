@@ -16,7 +16,7 @@ class Provider:
         self.calls+=1;start=perf_counter();dataset=metadata['dataset']
         q,valid,stopped,detail=infer(source,types,metadata['source_groups'],queries,metadata['query_ids'],len(metadata['components']),
             author=self.author,rscript=self.rscript,r_library=self.r_library,output=self.output/('fresh-call-'+str(self.calls)),
-            mode=self.method,seed=seed,unit='single-cell' if dataset in ['kang','baron'] else 'RNA-library',
+            mode=self.method,seed=self.seed,unit='single-cell' if dataset in ['kang','baron'] else 'RNA-library',
             excluded=metadata['original_case_audit'].get('donor') if dataset in ['kang','baron'] else None)
         detail['author_stopped_count']=int(stopped.sum());detail['finite_count']=int(valid.sum())
         detail['fresh_R_process_and_reference_statistics_charged']=True

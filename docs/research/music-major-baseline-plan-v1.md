@@ -68,6 +68,10 @@ for methods that do not learn gene programs.
 Efficiency measures charge native reference estimation, R startup, cohort inputs
 and fresh prediction calls. Source-statistic caching is declared; answer caching
 is prohibited. Resources and cold/warm repetition protocols match the existing
-major-baseline protocol. See [configuration](../../configs/music-major-v1.json),
+major-baseline protocol. Primary confirmation alternates GPGA, DSSC, MuSiC and
+MuSiC2 in one exclusive allocation; all cold runs include fresh Python startup,
+and all predictions must replay the original first fold and configured seed.
+Standalone timing jobs remain diagnostics rather than replacing this matched
+confirmation. See [configuration](../../configs/music-major-v1.json),
 [implementation](../../src/emfm/evaluation/music_major/README.md) and
 [runner](../../scripts/music_major/README.md).
