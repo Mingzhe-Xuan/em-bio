@@ -64,3 +64,4 @@ __pycache__/
 /docs/paper/nature_draft/figure/*.svg
 /docs/paper/nature_draft/source-data.zip
 /docs/paper/nature_draft/evidence-manifest.json
+/docs/paper/iclr_draft/music-integration.json
