@@ -1,6 +1,6 @@
 # Current status
 
-ACTIVE 2026-12-14T11:47:54.127501+08:00 ICLR introduction logic: RMSE percentage unit completed/published50bf0d1. Rewrite exactly seven narrative paragraphs to answer P1 significance/P2 heterogeneity/P3 confounding/P4 program sharing/P5 count-supported learning/P6 conditional inference/P7 empirical findings. Preserve scientific evidence and percent notation; academic natural prose with no habitual defensive disclaimers.
+COMPLETE 2026-12-14T12:09:59.870924+08:00 ICLR introduction logic: sevenparagraphs follow user P1–P7 questions;Empirical findings finalparagraph, natural academic writing convention recorded. Slurm4795/sourceb1807fb exit0;34pages/all-pagevisualreview/147artifactSHAs/42identicalfigureassets/31identicalevidencemembers/12PDFlinks PASS. Percentunits and33scores11means4ranks preserved. Rejected35page4793candidate retained; finalcompact530wordintro adopted. Own38988holder/verifiedchildren closed and1080released;Nature115files/independent work preserved.
 
 COMPLETE 2026-12-14T11:45:51.597473+08:00 ICLR percentage RMSE: percentage prose/table cells/11RMSEfigures adopted;Slurm4790/sourcefbf60f3 exit0,34pages/147artifactSHAs/31unchanged evidence members/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. PDF91881f97 copied to both delivery paths;Nature115files and independent work preserved. No ownedproxy started; reused existing healthy holder and closed ordinary connections.
 
@@ -18,7 +18,7 @@ COMPLETE Nature Communications article15pages plus standalone supplement23pages 
 
 # Current plan
 
-ICLR introduction logic plan: align the existing introduction and concept-figure placement with seven scientific questions; separate reference learning from the target sharing assumption and explain amplitude conditioning/RNA readout in plain academic prose. P7 summarizes demonstrated benefits and setting-dependent behavior. Record writing convention; check exactly7paragraphs, citations, model/data consistency and links. Reuse sealed percentage figure assets, compile throughSlurm, review changed pages and adopt validated PDF.
+ICLR introduction logic plan: COMPLETE. RMSE percentage unit finished first, then scientific-question introduction rewrite with seven paragraphs and empirical findings; source/citation/model/style and full PDF/layout checks passed. FinalPDF/source/review adopted, no pending jobs/transfers/owned connections. Preserve unrelated work and original experiment packages.
 
 ICLR percentage RMSE plan: COMPLETE. Article and appendix consistently use percentages; all values, Avg/ranks, prior editorial rules and non-RMSE units preserved. Slurm compile, source/data/PDF/visual checks and SFTP fullSHA adoption passed. No remaining rendering jobs/transfers/connections in this unit.
 
@@ -1228,3 +1228,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T11:52:39.393359+08:00 ICLR introduction logic SOURCE COMPLETE: sevenparagraph and semantic/style/source checks passed; reference structure learning and target sharedamplitude clearly distinguished, P7 actualempirical findings. Next scoped publication then Slurm recompile using hash-pinned4790figureassets.
 
 - 2026-12-14T12:00:46.196534+08:00 ICLR introduction logic LAYOUT ADJUSTMENT: candidate4793 compiled35pages but left a short provenance fragment alone on finalpage; candidate retained and not adopted. Tightened redundant prose to530words across the same7paragraphs, preserving all scientific steps/claims/citations and user writingstyle. Source checks pass; next new immutable v2 Slurmcompile, reuse same healthy38988holder and4790assets.
+
+- 2026-12-14T12:09:59.870924+08:00 ICLR introduction logic COMPLETE: final4795sourceb1807fb compact530wordsevenparagraphs,34pages;allSHA/evidence/figures/source/percent/Avg/rank/links/visual checks pass. Prior4793candidate failed final-page layout, retained separately; tighterwording restored complete compactpagination without scientific/content loss. FinalPDF adoptedbothpaths;exact38988closure/1080release proved.

@@ -1,11 +1,12 @@
 # Final editorial review
 
 The compiled article has 34 pages, five main figures and one main table
-(22 figures and 21 tables including appendices). Build: Slurm `4790`, source
-`fbf60f3aa9c325a378bd987958b0c96e5d36f69a`.
+(22 figures and 21 tables including appendices). Build: Slurm `4795`, source
+`b1807fb9bd31487c064df8e6ad81f23d205cf074`.
 
 | Requested change | Verified final placement |
 |---|---|
+| Introduction | Seven narrative paragraphs answer significance, reference heterogeneity, confounding, program sharing, count-supported structure learning, conditional inference and empirical findings. Figure 1 and its caption/crop are preserved. |
 | Dataset scope | Three benchmarks throughout text, protocol, comparisons and diagnostics; the excluded dataset and its citation are absent from the compiled article. |
 | Islet application | Section 5.1 and Appendix J.1 report GPGA associations and panel/reference sensitivity only. |
 | Ablation | Figure 3 contains Baron grouping and capacity side by side. Figure 6 contains the other benchmarks in Appendix D. All random bars use five-seed means and sample standard deviations, without seed dots. |
@@ -19,14 +20,14 @@ The compiled article has 34 pages, five main figures and one main table
 | Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |
 | Conclusion | Section 6 contains one paragraph summarizing the formulation and core results. |
 
-All 34 pages were visually checked after applying percentage RMSE
-notation. Table 1 retains all 33 original scores, 11 averages calculated before
-rounding, and the four best/second-best pairs. Percentage symbols fit the main
-table, appendix tables, heatmap cells and all RMSE axes. Eleven RMSE figures
-were redrawn from unchanged saved values. MSE, drift, correlation and timing
-units retain their original meaning. The timing and application figure assets,
-concept/workflow PNGs, figure crops and all twelve appendix links are preserved.
-All 31 exported evidence members retain their original SHA-256 values.
+All 34 pages were visually checked after rewriting the introduction.
+The seven paragraphs follow the scientific questions and connect each modeling
+choice to the problem it addresses. Empirical findings summarize the observed
+benefits and performance across settings. Wording follows the recorded academic
+writing convention. All 42 figure assets are byte-identical to the reviewed
+percentage RMSE build 4790; the concept caption/crop and all experimental sections
+are preserved. The 31 raw evidence members, 33 main scores, 11 means and four
+ranking pairs remain unchanged. All twelve appendix links resolve correctly.
 No clipped labels, overlapping elements, figure-only pages or large float gaps
 remain. Four pdfLaTeX passes and one BibTeX pass succeeded, with no overfull
 boxes, unresolved references/citations or missing glyphs.

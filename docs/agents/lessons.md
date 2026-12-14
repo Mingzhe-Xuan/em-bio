@@ -135,3 +135,5 @@
 - 2026-12-14T01:30:10.661627+08:00 ICLR revision spare-resource preflight must inspect scontrol show step, not only job NumCPUs and a single-thread batch process. Other non-batch steps can already consume all available memory/CPU; never cancel unknown steps. A client observation timeout does not terminate a pending srun. Inspect its exact PID/argv and Slurm TDB state before retiring only the owned unstarted request; use --exact and a batch-only allocation.
 
 - 2026-12-14T11:52:39.393359+08:00 ICLR introduction logic writing convention: 用户要求以通畅逻辑展示工作成果，语言学术、流畅、自然；避免随意否定观点和不必要限制，不使用“不能说明”“不意味着”“不是而是”等防御习惯，不滥用同一句式、同位语、冒号或破折号。七段分别回答科学问题；收益与适用范围通过具体实证自然呈现。
+
+- 2026-12-14T12:10:00.513453+08:00 ICLR introduction logic tooling: complex Python -c strings containing nested regex/quotes are parsed again by PowerShell and can fail before any command runs. Keep multi-statement verification in UTF-8 helper files and call the file directly; verify command exit before dependent finalization/publication. Two read-only command-construction errors were corrected this way; no manuscript/data changes resulted.
