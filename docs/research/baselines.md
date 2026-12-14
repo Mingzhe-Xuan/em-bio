@@ -261,9 +261,17 @@ implementation and all historical results. Additional whole-donor reference
 deletions and subject-level readout bootstraps are included. All 34 MuSiC folds
 and all three seeds of 34 MuSiC2-T folds now pass independent sealed score replay.
 The [result report](music-major-baseline-results-v1.md) includes every main score,
-algorithm SD and paired fixed-prediction sensitivity range. Longer application,
-reference and matched-efficiency runs remain in progress; their submission is
-not reported as completed benchmark evidence.
+algorithm SD and paired fixed-prediction sensitivity range. All state, clinical
+and actual-reference-deletion attempts and their complete-grid analyses have
+finished. Blood uncertainty refits the supervised readout in 2,000 paired subject
+resamples; islet analyses retain both reference scopes and all three gene panels
+and nested subject sizes. Primary matched timing alternates GPGA, DSSC, MuSiC
+and MuSiC2 in one exclusive allocation, with three fresh-process cold starts,
+five new fixed-input solves and exact original-prediction replay. These comparisons
+retain opposing task rankings and all stopping and input-support limitations.
+The final matched timing numbers and full native panel ledger await transfer
+after a Vlab management-route interruption; their submission or last running
+state is not reported as completed efficiency evidence.
 
 Native single-cell references, measured-RNA-library adapters and MuSiC2
 reference-control adapters are separately named. Source-derived computational
