@@ -11,7 +11,8 @@ import zipfile
 
 DATASETS = ('gse220605', 'baron', 'kang')
 NAMES = {'gse220605': 'GSE220605', 'baron': 'Baron', 'kang': 'Kang'}
-LABELS = {'music': 'MuSiC', 'music2-t': 'MuSiC2-T'}
+LABELS = {'music': 'MuSiC', 'music2-t': 'MuSiC2'}
+PRIMARY_SEED = 20261214
 PACKAGE_SHA = 'a4b4e9e2734abdbc9a5ee41dfe90499bf4fc3eab698def262f493edd5618f087'
 
 
@@ -95,10 +96,10 @@ def main_export(exported, collection, target):
         for dataset in DATASETS:
             record = next(x for x in collection['main-results'] if x['dataset'] == dataset and x['method'] == method)
             assert all(x['finite_folds'] == record['expected_folds'] for x in record['seeds'])
+            run = next(x for x in record['seeds'] if x['seed'] == PRIMARY_SEED)
             new.append({'dataset': dataset, 'method': LABELS[method],
-                        'RMSE': record['budget_RMSE_mean'], 'RMSE_x100': 100 * record['budget_RMSE_mean'],
-                        'initialization_SD': record['budget_RMSE_sd'] or '',
-                        'scope': 'native return' if method == 'music' else 'three inference seeds; reference-control adapter'})
+                        'RMSE': run['budget_RMSE'], 'RMSE_x100': 100 * run['budget_RMSE'],
+                        'initialization_SD': '', 'scope': 'primary inference seed 20261214; original multi-fold aggregation'})
     fields = list(old[0]); exported['main-results.tsv'] = encode_tsv(old + new, fields)
     order = list(dict.fromkeys(x['method'] for x in old))
     order[order.index('BayesPrism') + 1:order.index('BayesPrism') + 1] = list(LABELS.values())
@@ -108,22 +109,15 @@ def main_export(exported, collection, target):
     ranks = [sorted(order, key=lambda m: scores[m][i])[:2] for i in range(4)]
     rows = []
     for method in order:
-        errors = [None] * 4
-        if method == 'MuSiC2-T':
-            recs = [next(x for x in collection['main-results'] if x['dataset'] == d and x['method'] == 'music2-t') for d in DATASETS]
-            seeds = [x['seed'] for x in recs[0]['seeds']]
-            means = [statistics.mean(next(v['budget_RMSE'] for v in r['seeds'] if v['seed'] == s) for r in recs) for s in seeds]
-            errors = [100 * r['budget_RMSE_sd'] for r in recs] + [100 * sd(means)]
         cells = []
         for i, value in enumerate(scores[method]):
-            value = number(value, errors[i])
+            value = number(value)
             if method == ranks[i][0]: value = '\\textbf{' + value + '}'
             if method == ranks[i][1]: value = '\\underline{' + value + '}'
             cells.append(value)
         rows.append([method] + cells)
-    caption = (r'Main benchmark comparison. Absolute RMSE (\%); smaller is better. Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. Bold and underline mark the best and second-best estimates in each column. GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions. MuSiC2-T uses the reference-control adapter in \appref{app:fm}; its mean $\pm$ sample SD covers three inference seeds, with Avg. formed within each seed.')
-    rendered = table(caption, 'tab:main', ['Method', 'GSE220605', 'Baron', 'Kang', 'Avg.'], rows, size='footnotesize')
-    rendered = rendered.replace(r'\centering\footnotesize', r'\centering\footnotesize\setlength{\tabcolsep}{4pt}')
+    caption = (r'Main benchmark comparison. Absolute RMSE (\%); smaller is better. Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. Bold and underline mark the best and second-best estimates in each column. GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions.')
+    rendered = table(caption, 'tab:main', ['Method', 'GSE220605', 'Baron', 'Kang', 'Avg.'], rows)
     (target / 'tables/main.tex').write_text(rendered, encoding='utf-8')
 
 
@@ -151,22 +145,22 @@ def clinical_exports(exported, legacy, collection, target):
             assert len(selected) == 1
             destination.append({**selected[0], 'control': label})
     for record in collection['clinical-results']:
+        if record['method'] == 'music2-t' and record['seed'] != PRIMARY_SEED: continue
         label = LABELS[record['method']]
-        if record['method'] == 'music2-t': label += f" (s{record['seed'] - 20261213})"
         destination = blood if record['case'] == 'blood-full' else (islet if record['case'] == 'pancreas-core' else None)
         if destination is not None:
             selected = [x for x in primary(record['primary']) if x['method'].lower().startswith('music')]
             destination.extend([{**x, 'method': label} for x in selected])
     for record in collection['clinical-uncertainty']:
+        if record['method'] == 'music2-t' and record['seed'] != PRIMARY_SEED: continue
         label = LABELS[record['method']]
-        if record['method'] == 'music2-t': label += f" (s{record['seed'] - 20261213})"
         for destination, source in [(islet_pairs, record['islet']), (blood_pairs, record['blood']['comparisons'])]:
             chosen = [x for x in source if x['control'].lower().startswith('music') and x.get('reference_scope', 'core') == 'core']
             assert len(chosen) == 1
             destination.append({**chosen[0], 'control': label})
     aliases = {'DSSC-paper-pcc': 'DSSC'}
     keep = ['GPGA', 'count-pooled', 'NNLS-multi', 'EMixed-RNA', 'DSSC-paper-pcc', 'BLEND default', 'BLEND EM-MAP',
-            'MuSiC', 'MuSiC2-T (s1)', 'MuSiC2-T (s2)', 'MuSiC2-T (s3)']
+            'MuSiC', 'MuSiC2']
     # Islet table presents all available main-table statistical methods on the same endpoint.
     rows = []
     for name in [x for x in keep if x not in ['count-pooled', 'NNLS-multi']]:
@@ -176,8 +170,8 @@ def clinical_exports(exported, legacy, collection, target):
         delta = '--' if pair is None else f"{pair['rho_difference_GPGA_minus_control']:.3f}"
         interval = '--' if pair is None else '[{:.3f}, {:.3f}]'.format(*pair['interval'])
         rows.append([aliases.get(name, name), rho, adj, delta, interval])
-    caption = (r'Islet primary-setting comparison on the same 77 phenotyped donors, six-type reference and 1,000-gene panel. Adjusted $\rho$ uses age, BMI and sex. $\Delta\rho$ is GPGA minus comparator; intervals are paired 95\% subject-bootstrap intervals from 2,000 resamples. MuSiC2-T seeds s1--s3 are 20261214--20261216 and describe repeated inference on the same donors. All rows estimate selected-panel RNA contributions.')
-    (target / 'tables/islet-comparison.tex').write_text(table(caption, 'tab:islet-comparison', ['Method', r'$\rho$', r'Adjusted $\rho$', r'$\Delta\rho$', r'95\% interval'], rows, size='footnotesize'), encoding='utf-8')
+    caption = (r'Islet primary-setting comparison on the same 77 phenotyped donors, six-type reference and 1,000-gene panel. Adjusted $\rho$ uses age, BMI and sex. $\Delta\rho$ is GPGA minus comparator; intervals are paired 95\% subject-bootstrap intervals from 2,000 resamples. All rows estimate selected-panel RNA contributions.')
+    (target / 'tables/islet-comparison.tex').write_text(table(caption, 'tab:islet-comparison', ['Method', r'$\rho$', r'Adjusted $\rho$', r'$\Delta\rho$', r'95\% interval'], rows), encoding='utf-8')
     output = []
     for i, (endpoint, short) in enumerate([('NK cells', 'NK'), ('T cells', 'total T'), ('T cells CD8', 'CD8 T')]):
         rows = []
@@ -186,16 +180,15 @@ def clinical_exports(exported, legacy, collection, target):
             age = r['OOF_flow_age']
             rows.append([aliases.get(name, name), f"{age['r']:.3f}", f"{age['q_three_primary_endpoints']:.4f}",
                          f"{r['independent_flow_concordance']['r']:.3f}"])
-        caption = (f'Blood {short} primary endpoint on 156 held-out donors. Pearson $r$ and BH $q$ refer to the predicted-flow age association; concordance is the predicted-versus-measured flow correlation. MuSiC2-T inference seeds use the same donors and readout folds.')
+        caption = (f'Blood {short} primary endpoint on 156 held-out donors. Pearson $r$ and BH $q$ refer to the predicted-flow age association; concordance is the predicted-versus-measured flow correlation.')
         output.append(table(caption, 'tab:blood-' + str(i * 9), ['Method', 'Age $r$', '$q$', 'Concordance'], rows))
-    output.append('DSSC summarizes the identical paper-PCC, code-PCC and corresponding strict-return aliases; every alias remains in the source data.\n')
     (target / 'tables/clinical.tex').write_text('\n'.join(output), encoding='utf-8')
     rows = []
     for name in keep[1:] + ['training-mean']:
         r = next(x for x in blood_pairs if x['control'] == name)
         rows.append([aliases.get(name, name), f"{r['MSE_difference_first_minus_second']:.6f}",
                      '[{:.6f}, {:.6f}]'.format(*r['interval'])])
-    caption = (r'Blood paired GPGA-minus-comparator MSE differences across all eight flow targets. Intervals use 2,000 subject-bootstrap resamples with standardization and the ridge readout refitted in every resample. RNA features and original outer folds are fixed. MuSiC2-T seeds are reported separately.')
+    caption = (r'Blood paired GPGA-minus-comparator MSE differences across all eight flow targets. Intervals use 2,000 subject-bootstrap resamples with standardization and the ridge readout refitted in every resample. RNA features and original outer folds are fixed.')
     (target / 'tables/clinical-paired.tex').write_text(table(caption, 'tab:blood-refit', ['Comparator', r'$\Delta$MSE', r'95\% interval'], rows), encoding='utf-8')
     return {'islet': islet, 'blood': blood, 'islet_paired': islet_pairs, 'blood_paired': blood_pairs}
 
@@ -219,7 +212,7 @@ def write_tables(exported, legacy, collection, target):
         extra.append([name, number(statistics.mean(x['MSE_area'] for x in areas), sd([x['MSE_area'] for x in areas]), 6),
                       number(statistics.mean(x['L1_drift_area'] for x in areas), sd([x['L1_drift_area'] for x in areas]), 6), '200/200'])
     text = text.replace('Qualified', 'Finite').replace(r'\bottomrule', '\n'.join(' & '.join(x) + r'\\' for x in extra) + '\n\\bottomrule')
-    caption = ('Complete measured-state summary. Areas are trapezoid integrals over strength $[0,1]$. MSE and $L_1$ distances are unscaled absolute quantities. All rows retain eight donors and 200 queries. MuSiC2-T reports mean $\\pm$ sample SD over three inference seeds. The known-condition row uses measured control/case labels; the other MuSiC2-T row uses source-derived controls.')
+    caption = ('Complete measured-state summary. Areas are trapezoid integrals over strength $[0,1]$. MSE and $L_1$ distances are unscaled absolute quantities. All rows retain eight donors and 200 queries. MuSiC2 reports mean $\\pm$ sample SD over three inference seeds. The known-condition row uses measured control/case labels; the other MuSiC2 row uses source-derived controls.')
     text = re.sub(r'\\caption\{.*?\}\\label', lambda _: '\\caption{' + caption + '}\\label', text, count=1)
     text = text.replace(r'\centering\small', r'\centering\footnotesize\setlength{\tabcolsep}{4pt}')
     path.write_text(text, encoding='utf-8')
@@ -228,7 +221,7 @@ def write_tables(exported, legacy, collection, target):
         assert r['complete'] and r['stochastic_losses_averaged_not_predictions']
         interval = [100 * x for x in r['sensitivity']['delta_RMSE_quantiles']]
         rows.append([NAMES[r['dataset']], LABELS[r['method']], f"{100*r['delta_RMSE']:.3f}", '[{:.3f}, {:.3f}]'.format(*interval)])
-    caption = (r'Paired main-task error sensitivity. $\Delta$RMSE is GPGA minus comparator in percentage points. The 2.5--97.5 percentiles describe 2,000 cluster-weight resamples conditional on saved predictions, reference fits and calibration. Clusters retain the original donor or physical-composition weights. MuSiC2-T seed losses are averaged before resampling.')
+    caption = (r'Paired main-task error sensitivity. $\Delta$RMSE is GPGA minus comparator in percentage points. The 2.5--97.5 percentiles describe 2,000 cluster-weight resamples conditional on saved predictions, reference fits and calibration. Clusters retain the original donor or physical-composition weights. MuSiC2 seed losses are averaged before resampling.')
     (target / 'tables/music-paired.tex').write_text(table(caption, 'tab:music-paired', ['Dataset', 'Comparator', r'$\Delta$RMSE', 'Weight-sensitivity range'], rows), encoding='utf-8')
     for name, value in collection.items():
         if name == 'producer-audit':

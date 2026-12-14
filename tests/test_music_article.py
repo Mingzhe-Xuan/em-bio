@@ -1,4 +1,4 @@
-"""Tests for inference uncertainty and publication input separation."""
+"""Tests for fixed-run selection and publication input separation."""
 import importlib.util
 from pathlib import Path
 import statistics
@@ -11,7 +11,7 @@ from music_revision.data import main_export, encode_tsv, retain
 
 
 class ArticleEvidenceTest(unittest.TestCase):
-    def test_dataset_average_sd_preserves_seed_pairing(self):
+    def test_primary_run_is_fixed_across_datasets_without_best_seed_selection(self):
         datasets = ['gse220605', 'baron', 'kang']
         old = [{'dataset': d, 'method': m, 'RMSE': .01*(i+1), 'RMSE_x100': i+1,
                 'initialization_SD': '', 'scope': 'frozen'}
@@ -19,19 +19,19 @@ class ArticleEvidenceTest(unittest.TestCase):
         collection = []
         for method in ['music', 'music2-t']:
             for i, d in enumerate(datasets):
-                values = [[.08, .09, .10], [.10, .09, .08], [.09, .09, .09]][i] if method == 'music2-t' else [.08]
+                values = [[.08, .02, .03], [.10, .03, .02], [.09, .01, .015]][i] if method == 'music2-t' else [.08]
                 collection.append({'dataset': d, 'method': method, 'expected_folds': 1,
-                                   'seeds': [{'seed': j, 'finite_folds': 1, 'budget_RMSE': v} for j,v in enumerate(values)],
+                                   'seeds': [{'seed': 20261214+j, 'finite_folds': 1, 'budget_RMSE': v} for j,v in enumerate(values)],
                                    'budget_RMSE_mean': statistics.mean(values),
                                    'budget_RMSE_sd': statistics.stdev(values) if len(values)>1 else None})
         exported = {'main-results.tsv': encode_tsv(old, list(old[0]))}
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); (root/'tables').mkdir()
             main_export(exported, {'main-results': collection}, root)
-            line = next(x for x in (root/'tables/main.tex').read_text().splitlines() if x.startswith('MuSiC2-T &'))
-            # Opposite per-dataset fluctuations cancel within each seed's mean.
-            self.assertTrue(line.endswith(r'9.00 $\pm$ 0.00\\'))
-            self.assertIn(r'9.00 $\pm$ 1.00', line)
+            rendered=(root/'tables/main.tex').read_text()
+            line = next(x for x in rendered.splitlines() if x.startswith('MuSiC2 &'))
+            self.assertEqual(line,r'MuSiC2 & 8.00 & 10.00 & 9.00 & 9.00\\')
+            self.assertNotIn(r'\pm',rendered)
 
     def test_paper_scope_preserves_nested_seed_records(self):
         value = [{'dataset': 'cellbench', 'seeds': [1, 2, 3]},

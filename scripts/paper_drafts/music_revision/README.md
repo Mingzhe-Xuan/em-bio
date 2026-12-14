@@ -5,8 +5,9 @@ the sealed MuSiC major-baseline collection (package job 4798). It leaves the
 earlier manuscript producers and all estimators unchanged.
 
 - `data.py` verifies the evidence inputs, exports the three-dataset paper scope,
-  and formats tables. Seed SDs describe repeated inference, with dataset averages
-  formed within each seed before computing their SD.
+  and formats tables. Main and clinical comparisons use prespecified seed
+  20261214, retaining the original complete fold aggregation. Additional seed
+  records remain in the supplementary data.
 - `diagnostics.py` exports saved first-seed predictions and original weighted
   type errors under Slurm, without refitting estimators.
 - `figures.py` renders the extended comparisons from those exports.

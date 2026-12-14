@@ -23,6 +23,7 @@ def main():
     parser.add_argument('--music', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--donor-layout-parent', type=Path)
+    parser.add_argument('--comparison-parent', type=Path)
     parser.add_argument('--parent-manifest-sha256')
     parser.add_argument('--input', type=Path, default=Path('/data/users/xmz/em-bio/runs/external-baseline-inputs/original-four-benchmarks-v1'))
     a = parser.parse_args()
@@ -56,6 +57,15 @@ def main():
             if name == 'state-donors': continue
             for extension in ['pdf', 'svg']:
                 shutil.copyfile(parent/'article/figure'/(name+'.'+extension), target/'figure'/(name+'.'+extension))
+    if a.comparison_parent:
+        assert not a.donor_layout_parent
+        parent = a.comparison_parent
+        assert a.parent_manifest_sha256 and digest((parent/'completed.json').read_bytes()) == a.parent_manifest_sha256
+        parent_manifest = json.loads((parent/'completed.json').read_text())
+        assert parent_manifest['complete']
+        for name,spec in parent_manifest['artifacts'].items():
+            raw = (parent/name).read_bytes()
+            assert len(raw) == spec['size'] and digest(raw) == spec['sha256'], name
     with zipfile.ZipFile(target / 'source-data.zip', 'w', zipfile.ZIP_DEFLATED) as z:
         for name, raw in exported.items(): z.writestr(name, raw)
     if a.donor_layout_parent:
@@ -87,9 +97,12 @@ def main():
               'assets_sha256': a.assets_sha256, 'music_package_sha256': digest((a.music/'collection-results.tar.gz').read_bytes()),
               'legacy_source_manifest': manifest, 'validation': validation, 'pdf_audit': pdf_audit,
               'changed_figures': changed, 'diagnostic_replay': replay, 'estimator_refits': 0}
-    if parent_manifest:
+    if a.donor_layout_parent:
         report.update(layout_parent_job=parent_manifest['job_id'], layout_parent_manifest_sha256=a.parent_manifest_sha256,
                       refreshed_figures=['state-donors'], other_figures_reused_exactly=True)
+    if a.comparison_parent:
+        report.update(comparison_parent_job=parent_manifest['job_id'], comparison_parent_manifest_sha256=a.parent_manifest_sha256,
+                      main_inference_seed=20261214, clinical_inference_seed=20261214)
     (target / 'music-integration.json').write_text(json.dumps(report, indent=2) + '\n')
     evidence = {'source_commit': report['source_commit'], 'job_id': report['job_id'],
                 'inputs': {'assets_sha256': a.assets_sha256, 'music_package_sha256': report['music_package_sha256']},

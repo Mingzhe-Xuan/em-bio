@@ -45,10 +45,8 @@ appendix content are marked separately for restoration.
 To restore the earlier layout, uncomment the saved section and comment out the
 ENRICHMENT-ONLY MAIN SECTION and MOVED PROGRAM DETAILS blocks.
 
-MuSiC and MuSiC2-T have the same comparison status as the other statistical
-baselines in the main table and the state, reference, diagnostic and clinical
-analyses. MuSiC2-T denotes the reference-control adapter documented in Appendix C.
-Its main-table SD comes from three inference seeds. Matched efficiency uses
-a single four-method allocation. The isolated producer is
-`../../../scripts/paper_drafts/music_revision/`; `music-integration.json`
+MuSiC and MuSiC2 appear alongside the other statistical baselines throughout
+the comparisons. The main table and clinical tables use the same prespecified
+run, with input construction documented in Appendix C. The isolated producer
+is `../../../scripts/paper_drafts/music_revision/`; `music-integration.json`
 records the evidence and numerical checks.
