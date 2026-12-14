@@ -1,6 +1,6 @@
 # Current status
 
-ACTIVE 2026-12-14T11:29:40.215166+08:00 ICLR percentage RMSE: replace displayed RMSE x100 with percentage notation in article, appendix, tables and RMSE figure axes/ticks; preserve all metric values, Avg/ranks, prior editorial requirements and unrelated work.
+COMPLETE 2026-12-14T11:45:51.597473+08:00 ICLR percentage RMSE: percentage prose/table cells/11RMSEfigures adopted;Slurm4790/sourcefbf60f3 exit0,34pages/147artifactSHAs/31unchanged evidence members/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. PDF91881f97 copied to both delivery paths;Nature115files and independent work preserved. No ownedproxy started; reused existing healthy holder and closed ordinary connections.
 
 COMPLETE 2026-12-14T03:01:52.893273+08:00 ICLR efficiency appendix move: full timing subsection/figure relocated to Appendix I (textp29,Figure22p30); main has5figures with only shortAppendixI pointer. Timingnumbers/caption/asset unchanged. Slurm4643/source3f89b11 exit0;34pages/147artifactSHAs/12PDFlinks/all-pagevisualreview PASS; Avg33scores/11means/4rankpairs preserved. PDF/source/BUILD/REVIEW adopted, Nature114files unchanged. Sole taskproxy36336 and verifiedchildren closed;1080released; no ownjobs/transfers/connections remain.
 
@@ -16,7 +16,7 @@ COMPLETE Nature Communications article15pages plus standalone supplement23pages 
 
 # Current plan
 
-ICLR percentage RMSE plan: edit existing manuscript sections/tables and scripts/paper_drafts presentation helpers/checker; retain raw evidence fields/values. Redraw only RMSE-bearing figures and compile via Slurm from published immutable source, independently verify percentages/unchanged values/layout/links, adopt verified artifacts. Preserve Nature and independent MuSiC work; reuse a healthy proxy and retire only a task-owned holder if one is required.
+ICLR percentage RMSE plan: COMPLETE. Article and appendix consistently use percentages; all values, Avg/ranks, prior editorial rules and non-RMSE units preserved. Slurm compile, source/data/PDF/visual checks and SFTP fullSHA adoption passed. No remaining rendering jobs/transfers/connections in this unit.
 
 ICLR efficiency appendix plan: COMPLETE. Structural, numerical, PDF-link and all-page layout checks pass; complete appendix timing records retained and figures renumbered. Final34page PDF delivered; ownedproxy retired with exactPID/time/consumer gates and1080release proof. Preserve unrelated work.
 
@@ -1214,3 +1214,7 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T11:29:40.215166+08:00 ICLR percentage RMSE START: presentation-only request; implement within existing paper_drafts module, source/data numeric checks first, Slurm render/compile and final visual review next.
 
 - 2026-12-14T11:33:26.084583+08:00 ICLR percentage RMSE SOURCE COMPLETE: 29TeX numeric-token checks and unchanged evidence SHA pass; sources, units, Avg/ranks/links/crops and protected Nature verified. Next publish scoped source and Slurm render/compile; do not touch independent MuSiC work or its holder.
+
+- 2026-12-14T11:42:49.544358+08:00 ICLR percentage RMSE BUILD/REVIEW: Slurm4790 sourcefbf60f3 exit0;34pages and12PDFappendixlinks,11RMSEplots checked by producer. All34pages reviewed through6contact sheets plus full page6/7/19/21/26 andBaronplot; no clipping/overlap/newfloatgaps. SFTP limited-prefetch transfer completing; fullartifactSHA/evidence member checks then adoption/finalpublication. Existing unrelated42680holder preserved.
+
+- 2026-12-14T11:45:51.597473+08:00 ICLR percentage RMSE COMPLETE: verified and adopted34page PDF after147artifactSHA and31identical evidence-member checks;all-page visual review and12links pass. First sequential SFTP attempt intentionally stopped afterslowpartialtransfer; bounded64-prefetch plus exactSHA local LF text cache completed, no proxyrestart or scientific change. Next requested unit is seven-paragraph introduction rewrite after publishing this completed RMSE unit.
