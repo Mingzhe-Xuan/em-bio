@@ -1,6 +1,6 @@
 # Current status
 
-ACTIVE 2026-12-14T12:12:10.417933+08:00 ICLR RMSE unit labels: retain RMSE(%) in captions/axis labels, show bare numeric table cells/ticks/heatmap annotations; retain percentage signs in narrative estimates. Preserve sevenparagraph introduction, scores/Avg/ranks and all prior editorial requirements.
+COMPLETE 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels: RMSE(%) retained in captions/axis/colorbar titles; tablecells/ticks/heatmapannotations bare numeric, prosepercentages exact. Slurm4797/source1df3804 exit0;34pages/147artifactSHAs/31rawmemberSHAs/33scores11means4ranks/12PDFlinks/all-pagevisualreview PASS. FinalPDF adoptedbothpaths;7paragraphintro/crops/Nature115files preserved. Exactown20940holder/children closed and1080released.
 
 COMPLETE 2026-12-14T12:09:59.870924+08:00 ICLR introduction logic: sevenparagraphs follow user P1–P7 questions;Empirical findings finalparagraph, natural academic writing convention recorded. Slurm4795/sourceb1807fb exit0;34pages/all-pagevisualreview/147artifactSHAs/42identicalfigureassets/31identicalevidencemembers/12PDFlinks PASS. Percentunits and33scores11means4ranks preserved. Rejected35page4793candidate retained; finalcompact530wordintro adopted. Own38988holder/verifiedchildren closed and1080released;Nature115files/independent work preserved.
 
@@ -20,7 +20,7 @@ COMPLETE Nature Communications article15pages plus standalone supplement23pages 
 
 # Current plan
 
-ICLR RMSE unit labels plan: update tables.py, percentages.py, revise_iclr.py and checker in existing paper_drafts module; strip suffixes only in three RMSE table bodies. Check paragraph-percent retention, numeric equality and absent duplicated chart units. Slurm redraw11RMSEplots/compile, review layout, SHA-check SFTP artifacts and adopt both deliveryPDFs. Protect Nature and independent work; exact ownedproxy cleanup.
+ICLR RMSE unit labels plan: COMPLETE. Source/numeric/prose/unit/PDF/link/visual checks and fullSHA adoption pass; all11RMSEplots redrawn withnumeric ticks and labelunits. No pending jobs/transfers/owned connections; preserve independent work.
 
 ICLR introduction logic plan: COMPLETE. RMSE percentage unit finished first, then scientific-question introduction rewrite with seven paragraphs and empirical findings; source/citation/model/style and full PDF/layout checks passed. FinalPDF/source/review adopted, no pending jobs/transfers/owned connections. Preserve unrelated work and original experiment packages.
 
@@ -1238,3 +1238,5 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T12:12:10.417933+08:00 ICLR RMSE unit labels START: user specifies unit once in table/axis labels and percent suffix in prose. Presentation only; no metric or experiment changes.
 
 - 2026-12-14T12:14:34.784175+08:00 ICLR RMSE unit labels SOURCE COMPLETE: unit-only presentation implemented and numeric/prose/source checks passed. Next scoped source publication, onehealthyproxy/latestpull and immutableSlurmrender/compile, then fullSHA/visual adoption.
+
+- 2026-12-14T12:28:12.648512+08:00 ICLR RMSE unit labels COMPLETE: unit once in plot/table labels, numeric display withoutsuffix, prosepercentages retainedexactly. Slurm4797 sealedsource1df3804 accepted afterallsource/data/SHA/visual/PDFlink checks; bothdeliveryPDFs adopted and ownproxyretired.

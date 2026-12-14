@@ -2,7 +2,7 @@
 
 - [Article](draft.pdf): 34 pages including references and appendices.
 - Five main figures and one main comparison table; 22 figures and 21 tables in total.
-- Build: Slurm 4795; source `b1807fb9bd31487c064df8e6ad81f23d205cf074`.
+- Build: Slurm 4797; source `1df380488f163cd960a095249f7b413f7b364d45`.
 - Four pdfLaTeX passes and one BibTeX pass succeeded. No overfull boxes,
   unresolved references/citations or missing glyphs. Twelve named appendix
   targets were verified against actual PDF GoTo actions and target headings.

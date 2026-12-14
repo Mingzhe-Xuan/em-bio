@@ -1,8 +1,8 @@
 # Final editorial review
 
 The compiled article has 34 pages, five main figures and one main table
-(22 figures and 21 tables including appendices). Build: Slurm `4795`, source
-`b1807fb9bd31487c064df8e6ad81f23d205cf074`.
+(22 figures and 21 tables including appendices). Build: Slurm `4797`, source
+`1df380488f163cd960a095249f7b413f7b364d45`.
 
 | Requested change | Verified final placement |
 |---|---|
@@ -13,21 +13,20 @@ The compiled article has 34 pages, five main figures and one main table
 | Perturbation | Appendix E contains the state construction, aggregate results, all variants and donor curves. |
 | Efficiency | Appendix I contains the full timing subsection, figure, measurement protocol and earlier resource ledger; Setups retains a short pointer. |
 | Appendix pointers | References display only the appendix number. All twelve PDF GoTo targets resolve to the corresponding headings. |
-| RMSE notation | Absolute composition RMSE is expressed as a percentage in the abstract, prose, all RMSE table entries and eleven RMSE figures, including ticks and heatmap annotations. Scientific values and raw source-data fields remain unchanged. |
+| RMSE notation | Captions and axis/colorbar labels state RMSE (%). Table cells, ticks and heatmap annotations show plain numbers. Narrative estimates retain percent signs. |
 | Main comparison summary | Avg. is the unweighted mean of the three unrounded dataset errors. Every numeric column marks the best value in bold and the second-best with an underline. |
 | Main DSSC row | Dataset point estimates retain the original complete-fold aggregation; no standard deviations or additional caption note. |
 | Functional figure | Figure 4 retains source allocation and term recurrence. The example-term panel is removed; the functional conclusions remain in Section 4.4. |
 | Evaluation organization | Section 4.1 gives brief setups; Appendix B contains the detailed protocols and metrics. |
 | Conclusion | Section 6 contains one paragraph summarizing the formulation and core results. |
 
-All 34 pages were visually checked after rewriting the introduction.
-The seven paragraphs follow the scientific questions and connect each modeling
-choice to the problem it addresses. Empirical findings summarize the observed
-benefits and performance across settings. Wording follows the recorded academic
-writing convention. All 42 figure assets are byte-identical to the reviewed
-percentage RMSE build 4790; the concept caption/crop and all experimental sections
-are preserved. The 31 raw evidence members, 33 main scores, 11 means and four
-ranking pairs remain unchanged. All twelve appendix links resolve correctly.
+All 34 pages were visually checked after simplifying RMSE unit labels.
+RMSE tables and all eleven RMSE figures show percentage units once in captions
+or axis/colorbar labels. Numeric entries, ticks and heatmap cells have no percent
+suffix; prose retains the original percentage estimates. All narrative sections,
+including the seven-paragraph introduction, are unchanged. The original 33 main
+scores, 11 unrounded averages, four ranking pairs and 31 raw evidence members
+are preserved. All twelve appendix links and both schematic crops remain valid.
 No clipped labels, overlapping elements, figure-only pages or large float gaps
 remain. Four pdfLaTeX passes and one BibTeX pass succeeded, with no overfull
 boxes, unresolved references/citations or missing glyphs.
