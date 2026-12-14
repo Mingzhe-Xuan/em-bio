@@ -6,13 +6,21 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--input-job',required=True);p.add_argument('--input-source',required=True);a=p.parse_args()
+    p.add_argument('--input-job',required=True);p.add_argument('--input-source',required=True)
+    p.add_argument('--extra',type=Path);p.add_argument('--extra-job');p.add_argument('--extra-source');a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):p.error('Slurm packaging required')
     from emfm.evaluation.music2_baseline.study import validate_parent,digest,seal,write
     manifest=validate_parent(a.input,digest(a.input/'completed.json'))
     if manifest['job_id']!=a.input_job or manifest['source_commit']!=a.input_source or manifest['kind']!='collection':
         raise ValueError('Exact submitted collection producer required')
+    extra=None
+    if any(v is not None for v in [a.extra,a.extra_job,a.extra_source]):
+        if not all(v is not None for v in [a.extra,a.extra_job,a.extra_source]):raise ValueError('Exact extra producer tuple required')
+        extra=validate_parent(a.extra,digest(a.extra/'completed.json'))
+        if extra['job_id']!=a.extra_job or extra['source_commit']!=a.extra_source or extra['kind']!='matched-efficiency':
+            raise ValueError('Exact matched-efficiency producer required')
     audit=json.loads((a.input/'producer-audit.json').read_text());receipts={}
+    if extra is not None:audit.append({'job_id':a.extra_job,'source_commit':a.extra_source})
     for row in audit+[{'job_id':a.input_job,'source_commit':a.input_source}]:
         path=Path('logs/job-'+row['job_id']+'-status.json');r=json.loads(path.read_text())
         if r['source_commit']!=row['source_commit']:raise ValueError('Every original source-specific receipt required')
@@ -24,9 +32,13 @@ def main():
             if '/' in name or Path(name).is_absolute():raise ValueError('Compact root-level evaluation artifacts only')
             tar.add(a.input/name,arcname='collection/'+name,recursive=False)
         tar.add(a.output/'receipts.json',arcname='receipts.json',recursive=False)
+        if extra is not None:
+            for name in ['completed.json','summary.json','measurements.json','preflight.json']:
+                tar.add(a.extra/name,arcname='matched-efficiency/'+name,recursive=False)
     seal(a.output,{'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],
         'kind':'transfer','collection_job':a.input_job,'collection_source':a.input_source,
-        'collection_manifest_sha256':digest(a.input/'completed.json'),'receipt_count':len(receipts)})
+        'collection_manifest_sha256':digest(a.input/'completed.json'),'receipt_count':len(receipts),
+        'matched_manifest_sha256':digest(a.extra/'completed.json') if extra is not None else None})
     print('SMALL_EVIDENCE_BUNDLE_COMPLETE',archive.stat().st_size,flush=True)
 
 
