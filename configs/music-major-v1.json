@@ -1,0 +1,23 @@
+{
+  "version": "music-major-v1",
+  "author_manifest": "configs/music2-baseline-v1.json",
+  "primary_methods": ["music", "music2-t"],
+  "inference_seeds": [20261214, 20261215, 20261216],
+  "deterministic_seed": 20261214,
+  "source_probe_seed": 20261214,
+  "source_probe_count": 32,
+  "case_probe_policy": "structural",
+  "balance_bulk_library_sizes": true,
+  "RNA_reference_exposure": 1000000,
+  "basis_cache": true,
+  "allow_dropped_types": false,
+  "main_fold_counts": {"kang": 16, "baron": 4, "cellbench": 8, "gse220605": 6},
+  "native_state_modes": ["native-cohort", "reference-auxiliary"],
+  "state_query_count_controls": ["individual", "cohort"],
+  "clinical_panels": [500, 1000, 2000],
+  "clinical_scopes": ["blood-full", "pancreas-core", "pancreas-full"],
+  "efficiency": {"cold_repeats": 3, "warm_repeats": 5, "cpus": 12, "memory_GiB": 48, "BLAS_threads": 1},
+  "native_defaults_modified": false,
+  "T_statistics_matrix_accessor_compatibility": "Upstream issue #121; matrix identity, ExpressionSet delegated to Biobase",
+  "paper_updated_automatically": false
+}
