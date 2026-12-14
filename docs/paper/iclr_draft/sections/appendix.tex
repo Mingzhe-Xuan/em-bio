@@ -111,7 +111,7 @@ The additional State runs include 100M and 600M frozen checkpoints and finite Lo
 \section{Additional Grouping and Capacity Analyses}
 \label{app:grouping}
 \begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{learning-additional.pdf}
-\caption{\textbf{Grouping and capacity on GSE220605 and Kang.} (a,b) Absolute RMSE $\times100$ for the three learned partitions and size-matched random partitions at four programs. Random bars show five-seed means with one sample standard deviation. (c,d) Count-model capacity curves. The estimator and target definitions match the main Baron ablation.}\label{fig:learning-additional}\end{figure}
+\caption{\textbf{Grouping and capacity on GSE220605 and Kang.} (a,b) Absolute RMSE (\%) for the three learned partitions and size-matched random partitions at four programs. Random bars show five-seed means with one sample standard deviation. (c,d) Count-model capacity curves. The estimator and target definitions match the main Baron ablation.}\label{fig:learning-additional}\end{figure}
 \input{tables/ablation}
 The grouping table lists every completed common-log, type-specific-log and count-model setting, plus the mean, sample standard deviation and number of qualified random settings at each capacity. A random seed changes a partition while keeping the biological data fixed. Its standard deviation therefore quantifies partition sensitivity under the same evaluation units. Capacity is kept separate from query optimization starts and from source donor exclusion.
 

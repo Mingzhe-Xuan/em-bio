@@ -42,12 +42,12 @@ def main_comparison(records):
     for method in methods:
         cells=[]
         for column,value in enumerate(values[method]):
-            text=fmt(value)
+            text=fmt(value)+r'\%'
             if value==ranks[column][0]:text=r'\textbf{'+text+'}'
             elif len(ranks[column])>1 and value==ranks[column][1]:text=r'\underline{'+text+'}'
             cells.append(text)
         body.append([esc(method),*cells])
-    caption=(r'Main benchmark comparison. Absolute RMSE $\times100$; smaller is better. '
+    caption=(r'Main benchmark comparison. Absolute RMSE (\%); smaller is better. '
              r'Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. '
              r'Bold and underline mark the best and second-best estimates in each column. '
              r'GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions.')

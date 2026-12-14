@@ -14,6 +14,7 @@ import sys
 import zipfile
 
 from figures import COLORS, NAMES
+from percentages import percent_axis, render_rmse
 
 PARENT_MANIFEST_SHA = 'bf59c47d99de92d59c79ec7b0eea7e3d4843dedb090e75bc8c8ea499946c1ed6'
 DATASETS = ('gse220605', 'baron', 'kang')
@@ -139,7 +140,8 @@ def render(archive, out):
         ax.bar(range(4),values,color=[COLORS[0],'#96afb6','#c4ac8e','#a6a9b1'],width=.65)
         ax.errorbar(3,center,yerr=sd,fmt='none',color='#343c47',capsize=3,lw=.8)
         ax.set_xticks(range(4),['Count','Common log','Type log','Random'],rotation=20,ha='right')
-        ax.set(title=letter+'  '+NAMES[dataset]+' grouping',ylabel='RMSE ×100',ylim=(0,None))
+        ax.set(title=letter+'  '+NAMES[dataset]+' grouping',ylabel='RMSE (%)',ylim=(0,None))
+        percent_axis(ax.yaxis)
         ax.set_title(ax.get_title(),loc='left');ax.set_title('')
         assert len(ax.collections)==1  # The SD LineCollection, without scatter PathCollections.
         chart_audit[dataset] = {'random_points':points, 'random_mean':center, 'random_sample_SD':sd,
@@ -150,7 +152,8 @@ def render(archive, out):
         ax.plot([int(r['M']) for r in records],[float(r['RMSE_x100']) for r in records],'-o',color=COLORS[0],ms=3.5,lw=1.2)
         ax.set_xscale('log',base=2)
         ax.set_xticks([1,2,4,8,16],['1','2','4','8','16'])
-        ax.set(xlabel='Programs M',ylabel='RMSE ×100',ylim=(0,1.12*max(float(r['RMSE_x100']) for r in records)))
+        ax.set(xlabel='Programs M',ylabel='RMSE (%)',ylim=(0,1.12*max(float(r['RMSE_x100']) for r in records)))
+        percent_axis(ax.yaxis)
         ax.set_title(letter+'  '+NAMES[dataset]+' capacity',loc='left')
 
     fig,axes = plt.subplots(1,2,figsize=(5.5,2.25))
@@ -218,7 +221,9 @@ def main():
     figures=destination/'figure';figures.mkdir(exist_ok=True)
     all_tex='\n'.join(f.read_text(encoding='utf-8') for f in destination.rglob('*.tex'))
     assets=set(re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}',all_tex))
-    regenerate={'learning.pdf','learning-additional.pdf','function.pdf'}
+    percentage_figures={'state','state-donors',*[f'type-{d}' for d in DATASETS],
+                        *[f'reference-{d}-{s}' for d in ['kang','baron'] for s in ['fixed_original_queries','whole_cohort_deletion']]}
+    regenerate={'learning.pdf','learning-additional.pdf','function.pdf',*[name+'.pdf' for name in percentage_figures]}
     for name in assets-regenerate:
         for extension in ([Path(name).suffix] if name.endswith('.png') else ['.pdf','.svg']):
             filename=str(Path(name).with_suffix(extension))
@@ -228,6 +233,7 @@ def main():
             shutil.copy2(path,figures/filename)
     with zipfile.ZipFile(parent_archive) as archive:
         chart_audit=render(archive,figures)
+        chart_audit['percentage_rmse_figures']=render_rmse(archive,figures)
         lineage,exported=export_data(archive,destination/'source-data.zip',selection)
     from tables import main_comparison
     (destination/'tables/main.tex').write_text(main_comparison(tsv(exported['main-results.tsv'])),encoding='utf-8')

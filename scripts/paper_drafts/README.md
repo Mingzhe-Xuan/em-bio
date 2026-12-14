@@ -40,3 +40,10 @@ The ICLR revision derives Table 1 with `tables.main_comparison` from the retaine
 unrounded RMSE values; each column marks the best estimate in bold and the
 second-best with an underline. The checker independently uses Decimal arithmetic
 for every displayed score/average and verifies the four frozen ranking pairs.
+
+The ICLR article expresses absolute composition RMSE as percentages, including
+each table entry, prose estimate and RMSE plot tick. `percentages.py` redraws the
+retained state, type-error and reference-deletion panels from the sealed archive;
+`revise_iclr.py` formats the two grouping/capacity figures the same way. The raw
+archive fields and numerical values are retained. MSE, drift, timing and
+correlation units are unchanged; the original Nature production path is separate.

@@ -2,7 +2,7 @@
 \label{app:state-results}
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{state.pdf}
-\caption{\textbf{Measured-state mixtures at fixed RNA truth.} Expression moves between measured control and stimulated profiles over five strengths. (a) Absolute RMSE $\times100$. (b) $L_1$ distance between each prediction and its same-seed strength-zero prediction. Curves average the original five seeds within each of eight donors. Native DSSC sees a joint 25-query donor batch; the other displayed methods retain their original query scopes. Donor-specific curves appear in \figref{fig:state-donors}; selector variants are listed in \tabref{tab:state-areas}.}\label{fig:state}
+\caption{\textbf{Measured-state mixtures at fixed RNA truth.} Expression moves between measured control and stimulated profiles over five strengths. (a) Absolute RMSE (\%). (b) $L_1$ distance between each prediction and its same-seed strength-zero prediction. Curves average the original five seeds within each of eight donors. Native DSSC sees a joint 25-query donor batch; the other displayed methods retain their original query scopes. Donor-specific curves appear in \figref{fig:state-donors}; selector variants are listed in \tabref{tab:state-areas}.}\label{fig:state}
 \end{figure}
 The main Kang benchmark transfers across donors within condition. To examine expression mismatch directly, the state challenge changes expression between measured control and stimulated endpoints while holding type-level RNA contributions fixed. A method that follows the true mixture should remain accurate as expression changes. Prediction drift measures how strongly its inferred mixture moves with state.
 

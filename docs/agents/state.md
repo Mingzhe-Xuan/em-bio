@@ -1,5 +1,7 @@
 # Current status
 
+ACTIVE 2026-12-14T11:29:40.215166+08:00 ICLR percentage RMSE: replace displayed RMSE x100 with percentage notation in article, appendix, tables and RMSE figure axes/ticks; preserve all metric values, Avg/ranks, prior editorial requirements and unrelated work.
+
 COMPLETE 2026-12-14T03:01:52.893273+08:00 ICLR efficiency appendix move: full timing subsection/figure relocated to Appendix I (textp29,Figure22p30); main has5figures with only shortAppendixI pointer. Timingnumbers/caption/asset unchanged. Slurm4643/source3f89b11 exit0;34pages/147artifactSHAs/12PDFlinks/all-pagevisualreview PASS; Avg33scores/11means/4rankpairs preserved. PDF/source/BUILD/REVIEW adopted, Nature114files unchanged. Sole taskproxy36336 and verifiedchildren closed;1080released; no ownjobs/transfers/connections remain.
 
 COMPLETE 2026-12-14T02:38:27.794861+08:00 ICLR main-table average: Table1 now has Avg. from three unrounded dataset errors; all four columns mark first bold and second underlined. Original33scores/11Decimalmeans/4rankpairs verified; GPGA2.49 andRNA-Sieve3.46. Caption and one Results sentence added. Slurm4642/source4d03af7 exit0;34pages/146artifactSHAs/12PDFlinks; page6 reinspected and other33renders identical. FinalPDF/source/build/review adopted; Nature114files preserved.
@@ -13,6 +15,8 @@ COMPLETE 2026-12-14 ICLR-only nine-item editorial revision: final draft34pages, 
 COMPLETE Nature Communications article15pages plus standalone supplement23pages from the earlier full manuscript task, retained unchanged during the ICLR revision. Latest ICLR status and verification are recorded above; authorship/funding/declarations remain explicit author fields.
 
 # Current plan
+
+ICLR percentage RMSE plan: edit existing manuscript sections/tables and scripts/paper_drafts presentation helpers/checker; retain raw evidence fields/values. Redraw only RMSE-bearing figures and compile via Slurm from published immutable source, independently verify percentages/unchanged values/layout/links, adopt verified artifacts. Preserve Nature and independent MuSiC work; reuse a healthy proxy and retire only a task-owned holder if one is required.
 
 ICLR efficiency appendix plan: COMPLETE. Structural, numerical, PDF-link and all-page layout checks pass; complete appendix timing records retained and figures renumbered. Final34page PDF delivered; ownedproxy retired with exactPID/time/consumer gates and1080release proof. Preserve unrelated work.
 
@@ -1206,3 +1210,7 @@ COMPLETE and ready for delivery. All3PDFs and editable source/figures/tables/dat
 - 2026-12-14T02:41:31.982566+08:00 ICLR efficiency appendix move started: user asks moving both subsection and image to appendix. Next preserve the full block and place it alongside the existing computational-cost records.
 
 - 2026-12-14T03:01:52.893273+08:00 ICLR efficiency appendix COMPLETE: timing subsection and image moved to AppendixI, narrativep29/Figure22p30, mainfigcount5 and onlySetups pointer. Slurm4643/source3f89b11 terminal0,34pages,147fullSHAartifactchecks,12actualPDFlinks and completevisualreview pass; all timingvalues/caption/figureasset unchanged. SourceAvg table33scores/11means/4ranks andNature114hashes preserved. FinalPDF SHAd8dcb5a36c549602cccd1f584ab3a533115a1856629d8fb1f1b10612a05ac825. Dedicatedown36336holder/verifiedchildren closed afterno-consumer/source/jobchecks;1080released, ordinaryclientsclosed.
+
+- 2026-12-14T11:29:40.215166+08:00 ICLR percentage RMSE START: presentation-only request; implement within existing paper_drafts module, source/data numeric checks first, Slurm render/compile and final visual review next.
+
+- 2026-12-14T11:33:26.084583+08:00 ICLR percentage RMSE SOURCE COMPLETE: 29TeX numeric-token checks and unchanged evidence SHA pass; sources, units, Avg/ranks/links/crops and protected Nature verified. Next publish scoped source and Slurm render/compile; do not touch independent MuSiC work or its holder.

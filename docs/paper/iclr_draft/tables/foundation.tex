@@ -1,16 +1,16 @@
 \begin{table}[!htb]\centering\small
-\caption{Complete pretrained-encoder readouts. Absolute RMSE $\times100$. Each row identifies the checkpoint and readout used across all datasets. LoRA and pseudomixture training use reference-derived labels.}\label{tab:foundation}
+\caption{Complete pretrained-encoder readouts. Absolute RMSE (\%). Each row identifies the checkpoint and readout used across all datasets. LoRA and pseudomixture training use reference-derived labels.}\label{tab:foundation}
 \begin{tabular}{lrrr}\toprule
 Checkpoint / readout & GSE220605 & Baron & Kang\\\midrule
-State 600M, frozen & 2.80 & 14.90 & 14.93\\
-State 100M, frozen & 3.17 & 12.50 & 13.20\\
-State 600M, LoRA & 2.75 & 16.59 & 17.11\\
-State 100M, LoRA & 3.28 & 14.35 & 14.62\\
-Geneformer V1, selected frozen & 13.49 & 20.16 & 12.32\\
-Geneformer V1, concat frozen & 13.49 & 20.67 & 12.60\\
-Geneformer V1, selected pseudomixture & 10.15 & 13.95 & 10.97\\
-Geneformer V1, concat pseudomixture & 9.09 & 11.19 & 10.85\\
-Geneformer cancer 104M, frozen & 2.85 & 11.55 & 10.83\\
-Geneformer cancer 104M, concat frozen & 2.76 & 11.19 & 10.37\\
-Geneformer cancer 104M, pseudomixture & 3.94 & 7.99 & 7.91\\
+State 600M, frozen & 2.80\% & 14.90\% & 14.93\%\\
+State 100M, frozen & 3.17\% & 12.50\% & 13.20\%\\
+State 600M, LoRA & 2.75\% & 16.59\% & 17.11\%\\
+State 100M, LoRA & 3.28\% & 14.35\% & 14.62\%\\
+Geneformer V1, selected frozen & 13.49\% & 20.16\% & 12.32\%\\
+Geneformer V1, concat frozen & 13.49\% & 20.67\% & 12.60\%\\
+Geneformer V1, selected pseudomixture & 10.15\% & 13.95\% & 10.97\%\\
+Geneformer V1, concat pseudomixture & 9.09\% & 11.19\% & 10.85\%\\
+Geneformer cancer 104M, frozen & 2.85\% & 11.55\% & 10.83\%\\
+Geneformer cancer 104M, concat frozen & 2.76\% & 11.19\% & 10.37\%\\
+Geneformer cancer 104M, pseudomixture & 3.94\% & 7.99\% & 7.91\%\\
 \bottomrule\end{tabular}\end{table}
