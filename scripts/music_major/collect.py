@@ -6,6 +6,7 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--roster',type=Path,action='append',required=True)
+    p.add_argument('--only-main',action='store_true',help='Independent main-task replay while longer application jobs continue')
     for name in ['input','storage-root','output']:p.add_argument('--'+name,type=Path,required=True)
     a=p.parse_args()
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):p.error('Slurm evaluation required')
@@ -18,6 +19,7 @@ def main():
     from emfm.models.deconvolution_baselines import fraction_mse
     a.output.mkdir(parents=True,exist_ok=False);records=[];audit=[];parents={}
     for path in a.roster:records.extend(json.loads(path.read_text()))
+    if a.only_main:records=[r for r in records if r['kind']=='main']
     if len({r['job_id'] for r in records})!=len(records):raise ValueError('Unique producer jobs required')
     for row in records:
         root=Path(row['output']);receipt=json.loads(Path('logs/job-'+row['job_id']+'-status.json').read_text())
@@ -65,6 +67,11 @@ def main():
                 'strict_RMSE_mean':float(np.mean(strict)) if all(v is not None for v in strict) else None})
         paired.extend({'method':method,**row} for row in paired_seed_losses(canonical,primary,[predictions[s] for s in seeds]))
     write(a.output/'main-results.json',tables);write(a.output/'paired-effects.json',paired)
+    if a.only_main:
+        seal(a.output,{'job_id':os.environ['SLURM_JOB_ID'],'source_commit':os.environ['EMFM_JOB_SOURCE_COMMIT'],
+            'kind':'collection-main','producer_jobs':len(records),'successful_producer_jobs':len(parents),
+            'original_folds':34,'paper_updated':False})
+        return
     states=[]
     for method,seeds,designs in [('music',[20261214],['cohort']),('music2-t',[20261214,20261215,20261216],['cohort','native-conditions'])]:
         for design in designs:

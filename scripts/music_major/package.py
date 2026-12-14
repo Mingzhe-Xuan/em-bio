@@ -11,7 +11,7 @@ def main():
     if not os.environ.get('SLURM_JOB_ID') or not os.environ.get('EMFM_JOB_SOURCE_COMMIT'):p.error('Slurm packaging required')
     from emfm.evaluation.music2_baseline.study import validate_parent,digest,seal,write
     manifest=validate_parent(a.input,digest(a.input/'completed.json'))
-    if manifest['job_id']!=a.input_job or manifest['source_commit']!=a.input_source or manifest['kind']!='collection':
+    if manifest['job_id']!=a.input_job or manifest['source_commit']!=a.input_source or manifest['kind'] not in ['collection','collection-main']:
         raise ValueError('Exact submitted collection producer required')
     extra=None
     if any(v is not None for v in [a.extra,a.extra_job,a.extra_source]):
