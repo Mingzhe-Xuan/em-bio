@@ -51,7 +51,8 @@ def fitted_partition_model(counts, labels, plan):
     return {'profiles':profiles, 'weights':weights, 'responsibilities':responsibility, 'labels':labels}, model.exposures
 
 
-def fit_case(counts, reference, method, parts, plan, *, raw_joint, allow_fractional_counts=False):
+def fit_case(counts, reference, method, parts, plan, *, raw_joint, allow_fractional_counts=False,
+             safe_trial_evaluation=False):
     aliases = plan.get('program_method_partitions', {})
     legacy = {'shared_count_random4': 'count_random', 'shared_count4': 'count',
               'shared_common4': 'common', 'shared_type4': 'type'}
@@ -61,7 +62,8 @@ def fit_case(counts, reference, method, parts, plan, *, raw_joint, allow_fractio
     if key not in parts:
         return {'converged':False, 'status':'source_partition_ineligible', 'program_partition':key}
     fit = old_fit_case(counts, reference, 'shared_type4', {'type':parts[key]}, plan,
-                       raw_joint=raw_joint, allow_fractional_counts=allow_fractional_counts)
+                       raw_joint=raw_joint, allow_fractional_counts=allow_fractional_counts,
+                       safe_trial_evaluation=safe_trial_evaluation)
     return {**fit, 'program_partition':key, 'bulk_estimator_unchanged':True,
             'source_count_programs_used':key in ('count','count_random')}
 

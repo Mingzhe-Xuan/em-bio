@@ -53,14 +53,38 @@ class ProgramProfile:
             'ambient_boundary_and_global_identification_not_certified':True}
 
 
-def fit_program_profile(prepared,starts,*,max_iterations=2000,score_tolerance=1e-6):
+def evaluate_slsqp_trial(prepared, weights):
+    """Extend the conditional likelihood to positive-mass trial coordinates."""
+    w = np.asarray(weights, dtype=float)
+    total = float(w.sum())
+    if (not np.isfinite(w).all() or not np.isfinite(total) or total <= 0
+            or np.min(w) < -1e-10):
+        return prepared.evaluate(w)
+    if abs(total - 1) <= 1e-8 and np.all(w >= 0):
+        return prepared.evaluate(w)
+    # The conditional likelihood is invariant to common rescaling. SLSQP
+    # can evaluate before restoring equality, or report roundoff at a bound.
+    clipped = np.maximum(w, 0)
+    mass = float(clipped.sum())
+    normalized = clipped / mass
+    answer = prepared.evaluate(normalized)
+    gradient = answer['gradient']
+    return {**answer, 'gradient': (gradient - gradient @ normalized) / mass}
+
+
+def fit_program_profile(prepared,starts,*,max_iterations=2000,score_tolerance=1e-6,
+                        safe_trial_evaluation=False):
     started=perf_counter();trials=[];candidates=[]
     if not starts:raise ValueError('Explicit frozen initializations required')
+    def evaluate_trial(w):
+        if safe_trial_evaluation:
+            return evaluate_slsqp_trial(prepared, w)
+        return prepared.evaluate(w)
     for index,start in enumerate(starts):
         initial=np.asarray(start,float);initial_answer=prepared.evaluate(initial);history=[];before=perf_counter()
         def objective(w):
-            answer=prepared.evaluate(w);return answer['objective'],answer['gradient']
-        def callback(w):history.append(prepared.evaluate(w)['objective'])
+            answer=evaluate_trial(w);return answer['objective'],answer['gradient']
+        def callback(w):history.append(evaluate_trial(w)['objective'])
         result=minimize(objective,initial,jac=True,method='SLSQP',bounds=[(0.,1.)]*prepared.components,
             constraints=[{'type':'eq','fun':lambda w:float(w.sum()-1),'jac':lambda w:np.ones(prepared.components)}],
             callback=callback,options={'ftol':1e-14,'maxiter':max_iterations})

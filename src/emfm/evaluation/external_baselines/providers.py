@@ -21,8 +21,11 @@ def source_cpm(source,types,k):
 
 
 class Provider:
-    def __init__(self,method,source_cache,archive_cache,rscript,seed=20261208):
+    def __init__(self,method,source_cache,archive_cache,rscript,seed=20261208,*,epic_maxit=None):
         self.method,self.source_cache,self.archive_cache,self.rscript,self.seed=method,source_cache,archive_cache,rscript,seed
+        if epic_maxit is not None and (method!='epic-variance' or type(epic_maxit) is not int or epic_maxit<1):
+            raise ValueError('An explicit positive iteration budget is supported for EPIC variance recovery')
+        self.epic_maxit=epic_maxit
         self.source_record={}
         from .advanced import METHODS
         from .frozen import METHODS as FROZEN_METHODS
@@ -72,6 +75,7 @@ class Provider:
                 np.savetxt(folder/'queries.tsv',x/x.sum(axis=1,keepdims=True)*1e6,delimiter='\t')
                 if variability is not None:np.savetxt(folder/'variability.tsv',variability,delimiter='\t')
                 command=[str(self.rscript),'--vanilla',str(Path(__file__).resolve().parents[4]/'scripts/external_baselines/author_core.R'),self.method,str(self.author_root),str(folder)]
+                if self.epic_maxit is not None:command.append(str(self.epic_maxit))
                 r=subprocess.run(command,capture_output=True,text=True,timeout=7200,env={**os.environ,'LC_ALL':'C'})
                 if r.returncode:raise RuntimeError('Original EPIC failed: '+r.stderr[-2000:])
                 q=np.loadtxt(folder/'output.tsv',ndmin=2,delimiter='\t')
@@ -79,6 +83,9 @@ class Provider:
                 details={'author':self.source_record,'convergence_codes':codes.tolist(),'R_stderr':r.stderr[-2000:],
                          'withOtherCells':False,'readout':'mRNAProportions, no assumed default cell size',
                          'variability':'Source-only CPM median absolute deviation' if variability is not None else 'Author-supported equal weights'}
+                if self.epic_maxit is not None:
+                    details['optimizer_maxit']=self.epic_maxit
+                    details['optimizer_messages']=(folder/'messages.tsv').read_text().splitlines()
         elif self.method=='count-pooled-squarem':
             fits=[fit_count_mixture(row,profile,solver='squarem',max_iter=2000,tol=1e-10) for row in x]
             q=np.stack([f['weights'] for f in fits]);eligible=np.array([f['converged'] for f in fits])

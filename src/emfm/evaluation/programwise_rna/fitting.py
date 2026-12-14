@@ -27,7 +27,8 @@ def prepare_programs(reference,plan,identity,*,common_reference=None,actual_temp
     return parts,audits
 
 
-def fit_program_case(counts,reference,method,parts,plan,*,raw_joint=None,allow_fractional_counts=False):
+def fit_program_case(counts,reference,method,parts,plan,*,raw_joint=None,allow_fractional_counts=False,
+                     safe_trial_evaluation=False):
     key='common' if 'common' in method else 'random' if 'random' in method else 'type'
     if key not in parts:return {'converged':False,'status':'source_partition_failed','partition':key}
     settings=ProgramFitSettings(**plan['fit_settings'])
@@ -35,7 +36,7 @@ def fit_program_case(counts,reference,method,parts,plan,*,raw_joint=None,allow_f
         if raw_joint is None:raise ValueError('Paid strict raw seed required for matched shared-amplitude control')
         start=np.maximum(np.asarray(raw_joint).reshape(-1),plan['seed_floor']);start/=start.sum()
         starts=[np.full(len(start),1/len(start)),start,np.random.default_rng(plan['seed']).dirichlet(np.ones(len(start)))]
-        fit=fit_program_profile(ProgramProfile(counts,reference,parts[key],allow_fractional_counts=allow_fractional_counts),starts,max_iterations=settings.max_iterations,score_tolerance=settings.score_tolerance)
+        fit=fit_program_profile(ProgramProfile(counts,reference,parts[key],allow_fractional_counts=allow_fractional_counts),starts,max_iterations=settings.max_iterations,score_tolerance=settings.score_tolerance,safe_trial_evaluation=safe_trial_evaluation)
     else:
         solver='squarem' if method.endswith('squarem') else 'em' if method.endswith('_em') else 'direct'
         fit=fit_programwise(ProgramwiseRNA(counts,reference,parts[key],allow_fractional_counts=allow_fractional_counts),solver=solver,settings=settings,**plan['program_em_settings'])

@@ -1,0 +1,75 @@
+{
+  "audit": {
+    "directory": "/data/users/xmz/em-bio/runs/downstream-applications/discovery-v1",
+    "job_id": "4059",
+    "source": "9d22331b2228c6e5c22bea179b0b555c0fc4d42d",
+    "manifest_sha256": "4e49ad0df31841ec2d09e4fb239dc5c5a8e0c7166a0524da7bb8c49105d37ca5"
+  },
+  "blood": {
+    "directory": "/data/users/xmz/em-bio/runs/downstream-applications/blood-full-fit-v1",
+    "job_id": "4060",
+    "source": "70134e8719e0f5bb5a84575bbec436b374a9407b",
+    "manifest_sha256": "5c88b1d7d5b8a4af98cd266032e7323345b84b6fff93bd6100f2ec9fc93508a3"
+  },
+  "pancreas": {
+    "directory": "/data/users/xmz/em-bio/runs/downstream-applications/pancreas-full-fit-v2",
+    "job_id": "4065",
+    "source": "f5a427d16bec508ceab79a2faa18b5775415f79c",
+    "manifest_sha256": "a982a9a278e09b6f54ca18426844567971d88965cd49491074d6d1ed7e218326"
+  },
+  "blood_analysis": {
+    "directory": "/data/users/xmz/em-bio/runs/downstream-applications/blood-full-analysis-v1",
+    "job_id": "4063",
+    "source": "f5a427d16bec508ceab79a2faa18b5775415f79c",
+    "manifest_sha256": "d6c7a5275c3bae7e49a3c9852fe6bab41faf9d5ef6ad9c6312b4b7d8168276fd"
+  },
+  "pancreas_analysis": {
+    "directory": "/data/users/xmz/em-bio/runs/downstream-applications/pancreas-full-analysis-v2",
+    "job_id": "4066",
+    "source": "f5a427d16bec508ceab79a2faa18b5775415f79c",
+    "manifest_sha256": "d932fc1d25bc728f6032a9ec3e63015208c0062311838bdd8afdfef433d3c8b4"
+  },
+  "efficiency": {
+    "directory": "/data/users/xmz/em-bio/runs/deconvolution-efficiency/appendix-efficiency-main20-original-refit-formal-v4",
+    "job_id": "3984",
+    "source": "6316a710d5111e65cf0515c098920cd1da495390",
+    "manifest_sha256": "7f7ae763475cdbd366f805e85a0c6ef19004423b9b2bdcd1b50f19ebe8ba5f61"
+  },
+  "efficiency_input": {
+    "directory": "/data/users/xmz/em-bio/runs/external-baseline-inputs/original-four-benchmarks-v1",
+    "status": "/home/xmz/projects/em-bio/logs/job-3688-status.json",
+    "source": "9d42714cedd98f7ebd862b65f7f505d0c7feb223",
+    "manifest_sha256": "7c5b6d7699ce46b4f656c1417fa009d2bc99fcdfea24f1731069299b7a5783b8",
+    "status_sha256": "b6b13cdd3e39dda93820597ae867204e779aca5922edbeb0bba26fb4eac1cb7e"
+  },
+  "clinical_repairs": {
+    "blood": {
+      "panel": 1000,
+      "method": "count-multi",
+      "failures": 1,
+      "map_budgets": [
+        50000,
+        250000
+      ]
+    },
+    "pancreas": {
+      "panel": 500,
+      "method": "GPGA",
+      "failures": 2
+    }
+  },
+  "epic": {
+    "native_parent": {
+      "directory": "/data/users/xmz/em-bio/runs/external-baseline-runs/epic-variance-all-v1",
+      "status": "/home/xmz/projects/em-bio/logs/job-3694-status.json",
+      "source": "ea2cbcc3a6aa9d55a87c574dbf4871f2fabc4baa",
+      "manifest_sha256": "77ac024dc554b5fd08d109d459d6c5b37524c8513f083a08e4527e5d60bb000c",
+      "status_sha256": "b77bcacf87e415641cd6709b4849b0b7ea6441ef6fe9e0967f211edf257ef564"
+    },
+    "fold": "101|ctrl",
+    "iteration_budgets": [
+      5000,
+      20000
+    ]
+  }
+}
