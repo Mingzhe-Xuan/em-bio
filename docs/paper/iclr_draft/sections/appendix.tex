@@ -230,13 +230,3 @@ Across all eight flow targets, the paired GPGA-minus-DSSC out-of-fold MSE differ
 Under the same readout, GPGA's all-target RMSE is 0.05348, compared with 0.05726 for MuSiC and 0.05749 for MuSiC2. The paired GPGA-minus-MuSiC MSE difference is $-0.000419$, with a readout-refit interval of $[-0.002554,-0.000004]$. \tabref{tab:blood-refit} reports the full paired comparison.
 
 \input{tables/clinical-paired}
-
-\section{Reproducibility and Evidence Records}
-\label{app:repro}
-The production package uses the immutable \texttt{display-no-nll-v1} evidence assembled by Slurm job 4575 from source \texttt{dac288238f4740979372fa515337f8379ac1f60f}. The manuscript package selects the reported datasets and endpoints from the completed display parent, preserving their original numerical estimates and recording the parent hashes. The present manuscript build derives tables and figures from those saved results, with no estimator refitting. Exact artifact hashes, build source, Slurm job and generated-art provenance are written in the accompanying evidence manifest.
-
-MuSiC and MuSiC2 results use the verified collection packaged by job 4798 from source \texttt{c9308fba142b53aac6106d8e990980c278d9b583}. Their native adapters and task protocols are in \path{src/emfm/evaluation/music_major/} and \path{scripts/music_major/}. The manuscript integration in \path{scripts/paper_drafts/music_revision/} extends the saved comparisons and preserves the original estimators and dataset weights.
-
-The estimator is implemented in \path{src/emfm/models/count_supported_programs/} and its evaluation interface in \path{src/emfm/evaluation/count_supported_programs/}. DSSC's input adapters and native solver/search audits are in \path{src/emfm/evaluation/dssc_major/}, with experiment orchestration in \path{scripts/dssc_major/}. Data replay and original metric exports are in \path{scripts/dssc_completion/}; manuscript-only production is in \path{scripts/paper_drafts/}. The repository is available at \url{https://github.com/Mingzhe-Xuan/em-bio}. Configurations and provenance identify the checkpoint/readout and original data roles for every reported method.
-
-Supplementary data include the full main and type-level errors, the retained prediction records, capacity and random-seed results, all measured-state donor curves, 86,900 functional tests and coverage records, reference-deletion results, native DSSC selector/initialization summaries, timing measurements and cohort endpoints. The article's compact tables and figures point to these complete records through their captions and local evidence index. Final long-term data accession, authorship, funding and contribution statements should be supplied by the authors before submission.

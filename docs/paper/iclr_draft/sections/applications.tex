@@ -7,6 +7,8 @@
 \label{sec:applications}
 We asked whether the beta-cell RNA contribution inferred from bulk islet expression is associated with glycemic status in human donors.
 
+% Keep Figure 4 at the top of the following page, after the islet results.
+\suppressfloats[t]
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{applications.pdf}
 \caption{\textbf{Applications to metabolic and immune phenotypes.} (a) Beta-cell RNA contribution versus HbA1c in 77 phenotyped islet donors, using the six-type reference and 1,000-gene panel. Each point is one donor. (b) Pearson age correlations for measured flow and GPGA's subject-held-out flow predictions in 156 blood donors. (c) Pearson correlations between predicted and measured flow for the three prespecified endpoints. Bars summarize correlations; intervals use 2,000 subject-bootstrap resamples of the fixed held-out predictions. The blood readout uses training-donor flow labels, with age excluded from training.}\label{fig:applications}
@@ -16,8 +18,6 @@ We asked whether the beta-cell RNA contribution inferred from bulk islet express
 The islet analysis uses 89 Fadista bulk samples and 1,097 reference cells from six healthy Segerstolpe donors \citep{fadista,music}. Glycated hemoglobin (HbA1c) is available for 77 bulk donors and measures glycemic status over the preceding months. Reference construction, program learning and query fitting use expression only. The primary reference covers acinar, alpha, beta, delta, ductal and gamma cells, and the primary panel contains 1,000 genes.
 
 GPGA's beta-cell RNA contribution is negatively associated with HbA1c (Spearman $\rho=-0.464$, $p=2.17\times10^{-5}$; \figref{fig:applications}a). Rank-residual adjustment for age, BMI and sex gives $\rho=-0.404$ ($p=3.54\times10^{-4}$).
-
-With the same reference, panel and phenotyped donors, MuSiC and MuSiC2 give $\rho=-0.273$ and $\rho=-0.180$, respectively. The paired GPGA-minus-MuSiC correlation difference is $-0.191$, with a 95\% subject-bootstrap interval of $[-0.368,-0.004]$. \appref{app:islet} presents the available statistical-method comparisons and paired association intervals.
 
 The association remains negative across the 500-, 1,000- and 2,000-gene panels of the six-type reference, with Spearman correlations of $-0.456$, $-0.464$ and $-0.408$, respectively. These results connect expression-derived beta-cell RNA contributions to glycemic status without using phenotype labels during fitting. \appref{app:islet} reports GPGA's panel and reference-scope sensitivity, including the weaker association with the expanded reference. The endpoint concerns a type's RNA contribution on the selected panel; the RNA-yield relationship in Equation~\eqref{eq:target} governs its relationship to cell abundance.
 

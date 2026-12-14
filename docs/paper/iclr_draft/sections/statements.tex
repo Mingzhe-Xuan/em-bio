@@ -1,4 +1,15 @@
-\section*{Reproducibility and Responsible Use}
-All numerical results in this draft come from completed, source-pinned experiments. The accompanying source includes the estimator, baseline adapters, protocol configurations and deterministic figure/table production. \appref{app:repro} identifies the evidence package, code entry points and input records. The experiments reuse public or previously acquired research datasets under their original access conditions. Applications are retrospective cohort analyses and use the stated training labels. They provide methodological and biological evidence for research use.
+% BEGIN SAVED COMBINED STATEMENT
+% \section*{Reproducibility and Responsible Use}
+% All numerical results in this draft come from completed, source-pinned experiments. The accompanying source includes the estimator, baseline adapters, protocol configurations and deterministic figure/table production. The experiments reuse public or previously acquired research datasets under their original access conditions. Applications are retrospective cohort analyses and use the stated training labels. They provide methodological and biological evidence for research use.
+%
+% The two conceptual diagrams were generated with an image-generation tool and checked against the mathematical model. Empirical figures are plotted from recorded numerical data. AI assistance was used for manuscript organization, language and production; the authors should verify and finalize scientific claims, attribution and disclosure before submission. Author identity and funding fields are intentionally reserved for the authors.
+% END SAVED COMBINED STATEMENT
 
-The two conceptual diagrams were generated with an image-generation tool and checked against the mathematical model. Empirical figures are plotted from recorded numerical data. AI assistance was used for manuscript organization, language and production; the authors should verify and finalize scientific claims, attribution and disclosure before submission. Author identity and funding fields are intentionally reserved for the authors.
+\subsection*{AI Use Statement}
+We used OpenAI Codex to help polish language and check for typos. The authors are responsible for all scientific content, including experimental results, claims and attribution.
+
+\subsection*{Reproducibility Statement}
+\appref{app:data} specifies the datasets, held-out splits and metrics. \appref{app:fm} describes baseline settings and selection budgets. The repository at \implementationrepo{} contains the estimator code, baseline configurations and evaluation scripts.
+
+\subsection*{Ethics Statement}
+We reanalyzed existing data, including human islet expression and glycemic measurements (GSE50244) and paired blood RNA and flow cytometry measurements (GSE193142). This retrospective study involved no new recruitment or intervention. Clinical use of the inferred RNA contributions would require prospective validation.
