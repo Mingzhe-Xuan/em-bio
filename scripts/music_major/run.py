@@ -127,7 +127,10 @@ def main():
             np.savez_compressed(a.output/('panel-'+str(panel)+'-predictions.npz'),**arrays)
             rows.append(entry);write(a.output/'fit-summary.json',rows);print('MUSIC_MAJOR_CLINICAL',case,scope,entry,flush=True)
         write(a.output/'metadata.json',oldmeta)
-        config.update(case=case,reference_scope=scope)
+        config.update(case=case,reference_scope=scope,plan=parent['plan'],phenotypes_used_for_model_fitting=False)
+        if case=='blood':
+            import shutil
+            shutil.copyfile(a.parent/'independent-flow.npz',a.output/'independent-flow.npz')
     else:
         if a.parent is None or not a.parent_sha256 or not a.donor:p.error('Frozen original state parent required')
         parent=validate_parent(a.parent,a.parent_sha256)

@@ -1,5 +1,13 @@
 # Full MuSiC / MuSiC2 comparison
 
+`run.py --kind toy|main|state|clinical` runs the original frozen tasks. Clinical
+outputs preserve original predictions and include the original downstream plan,
+metadata and measured flow so that `scripts/downstream_applications/analyze.py`
+can apply the same endpoints and subject subsets. `efficiency.py` uses the existing
+formal cold/warm provider protocol on one complete original fold per dataset.
+Every invocation requires an immutable Slurm snapshot. All paths are explicit CLI
+arguments; see `--help` for required author cache, R executable and task library.
+
 `native.R` is the unit-aware source-pinned R entry point used by the Python
 [adapter](../../src/emfm/evaluation/music_major/README.md). All real fitting,
 evaluation and preprocessing run only in immutable Slurm snapshots.
