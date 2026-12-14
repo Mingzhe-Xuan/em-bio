@@ -1,33 +1,33 @@
-\subsection{GSE220605: type errors and predictions}
+\subsection{Mixtures: type errors and predictions}
 The physical mixtures span six cell lines with known nominal cell fractions. Yield calibration is fitted only on training compositions. Each scatter point retains its original composition and library role, and the error summary averages compositions before aggregating the dataset.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{type-gse220605.pdf}\caption{GSE220605 absolute type-specific RMSE (\%). Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.}\label{fig:type-gse220605}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{type-gse220605.pdf}\caption{Mixtures absolute type-specific RMSE (\%). Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.}\label{fig:type-gse220605}\end{figure}
 
 \figref{fig:type-gse220605} shows GPGA's type-specific RMSE ranging from 0.27\% for hMSC to 2.37\% for MCF7. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-gse220605-1.pdf}\caption{GSE220605 predicted-versus-true contributions, methods 1--6. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-gse2206051}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-gse220605-1.pdf}\caption{Mixtures predicted-versus-true contributions, methods 1--6. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-gse2206051}\end{figure}
 
 \figref{fig:scatter-gse2206051} compares GPGA, EMixed-RNA, both DWLS references, RNA-Sieve and BLEND default. GPGA's macro RMSE is 1.62\%. Point density reflects the original query--type records, while the score retains composition and fold weights.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-gse220605-2.pdf}\caption{GSE220605 predicted-versus-true contributions, methods 7--13. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-gse2206052}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-gse220605-2.pdf}\caption{Mixtures predicted-versus-true contributions, methods 7--13. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-gse2206052}\end{figure}
 
-\figref{fig:scatter-gse2206052} adds BLEND EM-MAP, BayesPrism, DSSC, the frozen encoders, MuSiC and MuSiC2 on the same GSE220605 targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.
-\subsection{Baron: type errors and predictions}
+\figref{fig:scatter-gse2206052} adds BLEND EM-MAP, BayesPrism, DSSC, the frozen encoders, MuSiC and MuSiC2 on the same Mixtures targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.
+\subsection{Pancreas: type errors and predictions}
 The pancreatic task includes endocrine, ductal and activated-stellate populations. With four independent donors, a type-level error summarizes a small but clearly defined transfer test. Each donor is excluded completely from panel selection and reference construction.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{type-baron.pdf}\caption{Baron absolute type-specific RMSE (\%). Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.}\label{fig:type-baron}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{type-baron.pdf}\caption{Pancreas absolute type-specific RMSE (\%). Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.}\label{fig:type-baron}\end{figure}
 
 \figref{fig:type-baron} shows GPGA's type-specific RMSE ranging from 0.29\% for gamma to 2.94\% for beta. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-baron-1.pdf}\caption{Baron predicted-versus-true contributions, methods 1--6. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-baron1}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-baron-1.pdf}\caption{Pancreas predicted-versus-true contributions, methods 1--6. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-baron1}\end{figure}
 
 \figref{fig:scatter-baron1} compares GPGA, EMixed-RNA, both DWLS references, RNA-Sieve and BLEND default. GPGA's macro RMSE is 2.12\%. Point density reflects the original query--type records, while the score retains composition and fold weights.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-baron-2.pdf}\caption{Baron predicted-versus-true contributions, methods 7--13. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-baron2}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-baron-2.pdf}\caption{Pancreas predicted-versus-true contributions, methods 7--13. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-baron2}\end{figure}
 
-\figref{fig:scatter-baron2} adds BLEND EM-MAP, BayesPrism, DSSC, the frozen encoders, MuSiC and MuSiC2 on the same Baron targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.
-\subsection{Kang: type errors and predictions}
+\figref{fig:scatter-baron2} adds BLEND EM-MAP, BayesPrism, DSSC, the frozen encoders, MuSiC and MuSiC2 on the same Pancreas targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.
+\subsection{PBMC: type errors and predictions}
 The six immune types include closely related T-cell and monocyte populations. Their source proportions and expression shifts differ, so a single macro error can conceal unequal type accuracy. The heatmap uses the original donor--condition weights and preserves the source type labels.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{type-kang.pdf}\caption{Kang absolute type-specific RMSE (\%). Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.}\label{fig:type-kang}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{type-kang.pdf}\caption{PBMC absolute type-specific RMSE (\%). Each row is a method and each column an original type. DSSC diagnostics use final initialization zero.}\label{fig:type-kang}\end{figure}
 
 \figref{fig:type-kang} shows GPGA's type-specific RMSE ranging from 1.45\% for NK cells to 5.04\% for CD14+ Monocytes. These differences complement the macro score. The color range is local to this dataset; cross-dataset comparisons use the absolute numeric values and original target definitions.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-kang-1.pdf}\caption{Kang predicted-versus-true contributions, methods 1--6. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-kang1}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-kang-1.pdf}\caption{PBMC predicted-versus-true contributions, methods 1--6. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-kang1}\end{figure}
 
 \figref{fig:scatter-kang1} compares GPGA, EMixed-RNA, both DWLS references, RNA-Sieve and BLEND default. GPGA's macro RMSE is 3.73\%. Point density reflects the original query--type records, while the score retains composition and fold weights.
-\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-kang-2.pdf}\caption{Kang predicted-versus-true contributions, methods 7--13. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-kang2}\end{figure}
+\begin{figure}[!htb]\centering\includegraphics[width=\linewidth]{scatter-kang-2.pdf}\caption{PBMC predicted-versus-true contributions, methods 7--13. Each point is one recorded query--type value. Dotted lines show equality; both axes use absolute fractions.}\label{fig:scatter-kang2}\end{figure}
 
-\figref{fig:scatter-kang2} adds BLEND EM-MAP, BayesPrism, DSSC, the frozen encoders, MuSiC and MuSiC2 on the same Kang targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.
+\figref{fig:scatter-kang2} adds BLEND EM-MAP, BayesPrism, DSSC, the frozen encoders, MuSiC and MuSiC2 on the same PBMC targets. The diagonal supplies a common calibration reference. DSSC uses initialization zero here; the encoder rows retain their specified frozen readouts.

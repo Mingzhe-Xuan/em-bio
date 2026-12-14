@@ -5,7 +5,7 @@ import statistics
 from .data import DATASETS, LABELS as MUSIC_LABELS, NAMES, retain, tsv, encode_tsv
 
 
-def render(exported, collection, output):
+def render(exported, collection, output, *, efficiency_only=False):
     assert os.environ.get('SLURM_JOB_ID') and os.environ.get('EMFM_JOB_SOURCE_COMMIT')
     import matplotlib
     matplotlib.use('Agg')
@@ -42,6 +42,8 @@ def render(exported, collection, output):
     handles, names = axes[0].get_legend_handles_labels()
     fig.legend(handles, names, loc='lower center', ncol=4, frameon=False, bbox_to_anchor=(.5, -.015))
     fig.tight_layout(pad=.6, w_pad=1.2, rect=(0, .13, 1, 1)); save(fig, 'efficiency')
+    if efficiency_only:
+        return changed
 
     state = json.loads(exported['state-curves.json']); donor = json.loads(exported['state-donor-curves.json'])
     for record in collection['state-results']:

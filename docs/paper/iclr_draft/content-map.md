@@ -5,7 +5,7 @@
 | Mechanism and model | sections/introduction.tex; sections/method.tex | concept.png; workflow.png; equations |
 | Brief Results setups | sections/results.tex | detailed protocols in Appendix B |
 | Three-dataset comparison | tables/main.tex | original absolute RMSE, 13 methods; single-run multi-fold estimates |
-| Baron ablation | sections/results.tex | learning.pdf, two panels side by side |
+| Pancreas ablation | sections/results.tex | learning.pdf, two panels side by side |
 | Additional ablations | Appendix D | learning-additional.pdf; five-seed mean and sample SD |
 | Measured-state challenge | Appendix E; sections/state-results.tex | state.pdf; state-donors.pdf; complete area table |
 | Functional enrichment | sections/results.tex | main enrichment summary; Appendix F gives procedures and complete results |

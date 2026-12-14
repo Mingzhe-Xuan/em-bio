@@ -2,7 +2,7 @@
 \caption{Datasets, independent units and original evaluation roles. Composition labels used for technical training calibration remain outside the held-out composition.}\label{tab:protocol}
 \begin{tabularx}{\linewidth}{lp{.17\linewidth}X}\toprule
 Dataset & Types / units & Reference and query roles\\\midrule
-GSE220605 & 6 / 6 recipes & 18 pure libraries; hold out all 3 libraries of one recipe; train-only yield calibration on the other 15 mixture libraries. Nominal cell fractions.\\
-Baron & 6 / 4 donors & Whole-query-donor exclusion; 500 training-selected genes. Observed panel-RNA contributions.\\
-Kang & 6 / 8 donors & 16 donor--condition pools; whole-donor exclusion in both conditions; condition-matched references. Observed panel-RNA contributions.\\
+Mixtures & 6 / 6 recipes & GSE220605; 18 pure libraries; hold out all 3 libraries of one recipe; train-only yield calibration on the other 15 mixture libraries. Nominal cell fractions.\\
+Pancreas & 6 / 4 donors & GSE84133; whole-query-donor exclusion; 500 training-selected genes. Observed panel-RNA contributions.\\
+PBMC & 6 / 8 donors & GSE96583; 16 donor--condition pools; whole-donor exclusion in both conditions; condition-matched references. Observed panel-RNA contributions.\\
 \bottomrule\end{tabularx}\end{table}

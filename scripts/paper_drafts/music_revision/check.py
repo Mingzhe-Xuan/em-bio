@@ -5,7 +5,7 @@ import io
 import re
 import statistics
 import zipfile
-from .data import DATASETS, tsv, LABELS, PRIMARY_SEED
+from .data import DATASETS, tsv, LABELS, PRIMARY_SEED, NAMES
 
 
 def check(folder, exported, original, collection):
@@ -20,6 +20,7 @@ def check(folder, exported, original, collection):
     assert len(re.findall(r'^MuSiC(?:2)? &', table, re.M)) == 2
     assert r'\pm' not in table and 'seed' not in table and 'adapter' not in table
     assert r'\centering\small' in table
+    assert 'Method & ' + ' & '.join(NAMES[d] for d in DATASETS) + ' & Avg.' in table
     for method,label in LABELS.items():
         for dataset in DATASETS:
             record=next(r for r in collection['main-results'] if r['method']==method and r['dataset']==dataset)

@@ -10,7 +10,7 @@ import tarfile
 import zipfile
 
 DATASETS = ('gse220605', 'baron', 'kang')
-NAMES = {'gse220605': 'GSE220605', 'baron': 'Baron', 'kang': 'Kang'}
+NAMES = {'gse220605': 'Mixtures', 'baron': 'Pancreas', 'kang': 'PBMC'}
 LABELS = {'music': 'MuSiC', 'music2-t': 'MuSiC2'}
 PRIMARY_SEED = 20261214
 PACKAGE_SHA = 'a4b4e9e2734abdbc9a5ee41dfe90499bf4fc3eab698def262f493edd5618f087'
@@ -116,8 +116,8 @@ def main_export(exported, collection, target):
             if method == ranks[i][1]: value = '\\underline{' + value + '}'
             cells.append(value)
         rows.append([method] + cells)
-    caption = (r'Main benchmark comparison. Absolute RMSE (\%); smaller is better. Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. Bold and underline mark the best and second-best estimates in each column. GSE220605 uses calibrated nominal cell fractions; Baron and Kang use selected-panel RNA contributions.')
-    rendered = table(caption, 'tab:main', ['Method', 'GSE220605', 'Baron', 'Kang', 'Avg.'], rows)
+    caption = (r'Main benchmark comparison. Absolute RMSE (\%); smaller is better. Avg. is the unweighted arithmetic mean of the three dataset errors, computed before rounding. Bold and underline mark the best and second-best estimates in each column. Mixtures uses calibrated nominal cell fractions; Pancreas and PBMC use selected-panel RNA contributions.')
+    rendered = table(caption, 'tab:main', ['Method', *[NAMES[d] for d in DATASETS], 'Avg.'], rows)
     (target / 'tables/main.tex').write_text(rendered, encoding='utf-8')
 
 

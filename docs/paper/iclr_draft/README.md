@@ -12,7 +12,7 @@ and resolves citations before replacing `draft.pdf`.
 `tables/` contains editable evidence tables. `evidence-manifest.json` records the
 exact input package and all output hashes. No new estimator experiments are used.
 
-The current editorial version keeps Baron grouping/capacity in the main text,
+The current editorial version keeps Pancreas grouping/capacity in the main text,
 with additional datasets and measured-state analyses in named, linked appendix
 sections. Islet applications report GPGA's association, sensitivity and matched statistical comparisons; blood
 comparisons retain their original supervised-readout protocol. The ICLR-only

@@ -1,5 +1,5 @@
 \begin{table}[!htb]\centering\small
-\caption{Kang original resource ledger, methods 1--11. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-kang0}
+\caption{PBMC original resource ledger, methods 1--11. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-kang0}
 \begin{tabular}{lrrrr}\toprule
 Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
 epic & 0.968 & 0.391 & 224.56 & True\\
@@ -15,9 +15,9 @@ blade-source-panel-rna & 178.039 & 120.118 & 6570.84 & True\\
 geneformer-cancer104m|pseudo & 210.680 & 1.965 & 2239.81 & True\\
 \bottomrule\end{tabular}\end{table}
 
-The Kang ledger includes statistical solvers, pretrained encoders and recorded adaptations. An incomplete EPIC-variance entry has no successful-subset timing. The full archive retains its failure record and original repetition ranges.
+The PBMC ledger includes statistical solvers, pretrained encoders and recorded adaptations. An incomplete EPIC-variance entry has no successful-subset timing. The full archive retains its failure record and original repetition ranges.
 \begin{table}[!htb]\centering\small
-\caption{Kang original resource ledger, methods 12--22. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-kang11}
+\caption{PBMC original resource ledger, methods 12--22. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-kang11}
 \begin{tabular}{lrrrr}\toprule
 Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
 state600m|frozen & 17.105 & 0.465 & 6719.70 & True\\
@@ -33,9 +33,9 @@ bayesprism-full-rna & 76.296 & 72.976 & 1929.63 & True\\
 blend-emmap-full-rna & 28.551 & 22.709 & 887.76 & True\\
 \bottomrule\end{tabular}\end{table}
 
-Additional Kang encoder routes have distinct cold setup costs. Views sharing one extraction stage retain that full pipeline cost in each row and are not summed as independent runs. GPU memory is retained where measured.
+Additional PBMC encoder routes have distinct cold setup costs. Views sharing one extraction stage retain that full pipeline cost in each row and are not summed as independent runs. GPU memory is retained where measured.
 \begin{table}[!htb]\centering\small
-\caption{Baron original resource ledger, methods 1--11. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-baron0}
+\caption{Pancreas original resource ledger, methods 1--11. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-baron0}
 \begin{tabular}{lrrrr}\toprule
 Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
 blade-source-panel-rna & 197.523 & 138.892 & 6353.96 & True\\
@@ -51,9 +51,9 @@ geneformer-v1|pseudo & 173.942 & 1.955 & 2115.42 & True\\
 shared\_count4 & 0.466 & 0.033 & 95.14 & True\\
 \bottomrule\end{tabular}\end{table}
 
-The Baron ledger uses its original pancreatic donor workload. GPGA appears under the internal shared-count configuration name. These earlier median timings retain a different resource scope from the later matched mean-and-SD measurements.
+The Pancreas ledger uses its original pancreatic donor workload. GPGA appears under the internal shared-count configuration name. These earlier median timings retain a different resource scope from the later matched mean-and-SD measurements.
 \begin{table}[!htb]\centering\small
-\caption{Baron original resource ledger, methods 12--22. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-baron11}
+\caption{Pancreas original resource ledger, methods 12--22. Medians in seconds; sampled process-tree RSS in MiB. This is the earlier resource configuration, separate from the matched GPGA/DSSC study.}\label{tab:ledger-baron11}
 \begin{tabular}{lrrrr}\toprule
 Recorded method & Cold s & Warm s & RSS MiB & Complete\\\midrule
 state100m|lora & 67.051 & 0.372 & 4715.89 & True\\
@@ -69,4 +69,4 @@ bayesprism-full-rna & 69.810 & 68.196 & 1630.82 & True\\
 blend-emmap-full-rna & 9.397 & 3.557 & 865.39 & True\\
 \bottomrule\end{tabular}\end{table}
 
-The remaining Baron routes include frozen and adapted encoders and both BLEND interfaces. Cold and warm stages keep their original charging boundaries. Repetition ranges, sampled memory and serial throughput are available in the ledger TSV.
+The remaining Pancreas routes include frozen and adapted encoders and both BLEND interfaces. Cold and warm stages keep their original charging boundaries. Repetition ranges, sampled memory and serial throughput are available in the ledger TSV.

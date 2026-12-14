@@ -110,7 +110,8 @@ def export_data(archive, destination, selection):
     return lineage, exported
 
 
-def render(archive, out):
+def render(archive, out, *, names=None, learning_only=False):
+    names = NAMES if names is None else names
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -140,7 +141,7 @@ def render(archive, out):
         ax.bar(range(4),values,color=[COLORS[0],'#96afb6','#c4ac8e','#a6a9b1'],width=.65)
         ax.errorbar(3,center,yerr=sd,fmt='none',color='#343c47',capsize=3,lw=.8)
         ax.set_xticks(range(4),['Count','Common log','Type log','Random'],rotation=20,ha='right')
-        ax.set(title=letter+'  '+NAMES[dataset]+' grouping',ylabel='RMSE (%)',ylim=(0,None))
+        ax.set(title=letter+'  '+names[dataset]+' grouping',ylabel='RMSE (%)',ylim=(0,None))
         rmse_axis(ax.yaxis)
         ax.set_title(ax.get_title(),loc='left');ax.set_title('')
         assert len(ax.collections)==1  # The SD LineCollection, without scatter PathCollections.
@@ -154,7 +155,7 @@ def render(archive, out):
         ax.set_xticks([1,2,4,8,16],['1','2','4','8','16'])
         ax.set(xlabel='Programs M',ylabel='RMSE (%)',ylim=(0,1.12*max(float(r['RMSE_x100']) for r in records)))
         rmse_axis(ax.yaxis)
-        ax.set_title(letter+'  '+NAMES[dataset]+' capacity',loc='left')
+        ax.set_title(letter+'  '+names[dataset]+' capacity',loc='left')
 
     fig,axes = plt.subplots(1,2,figsize=(5.5,2.25))
     grouping_axis(axes[0],'baron','a');capacity_axis(axes[1],'baron','b')
@@ -164,6 +165,8 @@ def render(archive, out):
         grouping_axis(axes[0,j],dataset,chr(97+j))
         capacity_axis(axes[1,j],dataset,chr(99+j))
     fig.tight_layout(pad=.7,h_pad=1.0,w_pad=1.6);save(fig,'learning-additional')
+    if learning_only:
+        return chart_audit
 
     source = tsv(archive.read('source_response.tsv'))
     records = [r for r in source if r['case_id']=='101|ctrl']

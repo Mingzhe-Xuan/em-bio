@@ -17,3 +17,9 @@ parent using their exact sizes and SHA-256 values.
 Run `scripts/paper_drafts/text_revision/build.py` through
 `scripts/external_baselines/slurm_snapshot.sh`. The article can also be compiled
 directly from its directory using `python compile.py` and pdfLaTeX/BibTeX.
+
+`--rename-datasets` applies the ICLR display names Mixtures, Pancreas and PBMC
+when redrawing the two grouping/capacity figures and matched efficiency figure.
+The source-data archive and all other figures remain byte-identical to the
+verified parent. Historical figure naming defaults and the Nature producer are
+unchanged. Both PDF and editable SVG versions are exported.
