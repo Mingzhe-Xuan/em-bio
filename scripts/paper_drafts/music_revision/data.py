@@ -177,7 +177,7 @@ def clinical_exports(exported, legacy, collection, target):
         interval = '--' if pair is None else '[{:.3f}, {:.3f}]'.format(*pair['interval'])
         rows.append([aliases.get(name, name), rho, adj, delta, interval])
     caption = (r'Islet primary-setting comparison on the same 77 phenotyped donors, six-type reference and 1,000-gene panel. Adjusted $\rho$ uses age, BMI and sex. $\Delta\rho$ is GPGA minus comparator; intervals are paired 95\% subject-bootstrap intervals from 2,000 resamples. MuSiC2-T seeds s1--s3 are 20261214--20261216 and describe repeated inference on the same donors. All rows estimate selected-panel RNA contributions.')
-    (target / 'tables/islet-comparison.tex').write_text(table(caption, 'tab:islet-comparison', ['Method', r'$\rho$', r'Adjusted $\rho$', r'$\Delta\rho$', r'95\% interval'], rows), encoding='utf-8')
+    (target / 'tables/islet-comparison.tex').write_text(table(caption, 'tab:islet-comparison', ['Method', r'$\rho$', r'Adjusted $\rho$', r'$\Delta\rho$', r'95\% interval'], rows, size='footnotesize'), encoding='utf-8')
     output = []
     for i, (endpoint, short) in enumerate([('NK cells', 'NK'), ('T cells', 'total T'), ('T cells CD8', 'CD8 T')]):
         rows = []
@@ -208,19 +208,20 @@ def write_tables(exported, legacy, collection, target):
              number(r['cold_mean_seconds'], r['cold_sd_seconds'], 4),
              number(r['warm_mean_seconds'], r['warm_sd_seconds'], 4), f"{r['cold_peak_RSS_MiB']:.2f}"] for r in timing]
     caption = (r'Matched full timing and memory from one exclusive CPU allocation. Cold: three fresh processes; conditional batch: five refits. Mean $\pm$ SD in seconds. RSS is cold sampled peak process-tree MiB. Native preprocessing, selection and output mapping follow \appref{app:cost}.')
-    (target / 'tables/cost.tex').write_text(table(caption, 'tab:cost', ['Dataset / method', 'Cold s', 'Batch s', 'RSS MiB'], rows), encoding='utf-8')
+    (target / 'tables/cost.tex').write_text(table(caption, 'tab:cost', ['Dataset / method', 'Cold s', 'Batch s', 'RSS MiB'], rows, size='footnotesize'), encoding='utf-8')
     path = target / 'tables/state-areas.tex'
     text = path.read_text()
     text = '\n'.join(line for line in text.splitlines() if not line.startswith('MuSiC')) + '\n'
     extra = []
     for record in collection['state-results']:
         areas = [s['area'] for s in record['seeds']]
-        name = LABELS[record['method']] + (' known conditions' if record['design'] == 'native-conditions' else '')
+        name = LABELS[record['method']] + (' (known)' if record['design'] == 'native-conditions' else '')
         extra.append([name, number(statistics.mean(x['MSE_area'] for x in areas), sd([x['MSE_area'] for x in areas]), 6),
                       number(statistics.mean(x['L1_drift_area'] for x in areas), sd([x['L1_drift_area'] for x in areas]), 6), '200/200'])
     text = text.replace('Qualified', 'Finite').replace(r'\bottomrule', '\n'.join(' & '.join(x) + r'\\' for x in extra) + '\n\\bottomrule')
     caption = ('Complete measured-state summary. Areas are trapezoid integrals over strength $[0,1]$. MSE and $L_1$ distances are unscaled absolute quantities. All rows retain eight donors and 200 queries. MuSiC2-T reports mean $\\pm$ sample SD over three inference seeds. The known-condition row uses measured control/case labels; the other MuSiC2-T row uses source-derived controls.')
     text = re.sub(r'\\caption\{.*?\}\\label', lambda _: '\\caption{' + caption + '}\\label', text, count=1)
+    text = text.replace(r'\centering\small', r'\centering\footnotesize\setlength{\tabcolsep}{4pt}')
     path.write_text(text, encoding='utf-8')
     rows = []
     for r in retain(collection['paired-effects']):

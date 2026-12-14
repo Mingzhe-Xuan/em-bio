@@ -68,6 +68,12 @@ def main():
               'legacy_source_manifest': manifest, 'validation': validation, 'pdf_audit': pdf_audit,
               'changed_figures': changed, 'diagnostic_replay': replay, 'estimator_refits': 0}
     (target / 'music-integration.json').write_text(json.dumps(report, indent=2) + '\n')
+    evidence = {'source_commit': report['source_commit'], 'job_id': report['job_id'],
+                'inputs': {'assets_sha256': a.assets_sha256, 'music_package_sha256': report['music_package_sha256']},
+                'numerical_validation': validation, 'pdf_audit': pdf_audit,
+                'artifacts': {str(p.relative_to(target)): {'size': p.stat().st_size, 'sha256': digest(p.read_bytes())}
+                              for p in target.rglob('*') if p.is_file() and 'build' not in p.relative_to(target).parts}}
+    (target / 'evidence-manifest.json').write_text(json.dumps(evidence, indent=2) + '\n')
     artifacts = {str(p.relative_to(a.output)): {'size': p.stat().st_size, 'sha256': digest(p.read_bytes())}
                  for p in a.output.rglob('*') if p.is_file() and 'build' not in p.relative_to(a.output).parts}
     completed = {**{k: report[k] for k in ['job_id', 'source_commit']}, 'complete': True, 'artifacts': artifacts}

@@ -1,4 +1,4 @@
-\begin{table}[!htb]\centering\small
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Complete measured-state summary. Areas are trapezoid integrals over strength $[0,1]$. MSE and $L_1$ distances are unscaled absolute quantities. All rows retain eight donors and 200 queries. MuSiC2-T reports mean $\pm$ sample SD over three inference seeds. The known-condition row uses measured control/case labels; the other MuSiC2-T row uses source-derived controls.}\label{tab:state-areas}
 \begin{tabular}{lrrr}\toprule
 Method & MSE area & $L_1$ area & Finite\\\midrule
@@ -15,5 +15,5 @@ DSSC-code-pcc & 0.012971 & 0.392767 & 200/200\\
 DSSC-paper-rmse & 0.082138 & 1.212265 & 200/200\\
 MuSiC & 0.005144 & 0.239106 & 200/200\\
 MuSiC2-T & 0.005957 $\pm$ 0.000654 & 0.265694 $\pm$ 0.010527 & 200/200\\
-MuSiC2-T known conditions & 0.008416 $\pm$ 0.003036 & 0.298508 $\pm$ 0.033544 & 200/200\\
+MuSiC2-T (known) & 0.008416 $\pm$ 0.003036 & 0.298508 $\pm$ 0.033544 & 200/200\\
 \bottomrule\end{tabular}\end{table}
