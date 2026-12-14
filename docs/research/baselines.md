@@ -269,9 +269,10 @@ and nested subject sizes. Primary matched timing alternates GPGA, DSSC, MuSiC
 and MuSiC2 in one exclusive allocation, with three fresh-process cold starts,
 five new fixed-input solves and exact original-prediction replay. These comparisons
 retain opposing task rankings and all stopping and input-support limitations.
-The final matched timing numbers and full native panel ledger await transfer
-after a Vlab management-route interruption; their submission or last running
-state is not reported as completed efficiency evidence.
+All 64 matched worker blocks and 16 method-by-dataset groups now pass complete
+three-cold/five-query repetition and original-prediction replay. Final timing,
+RSS, the 12 native panel ledgers and all 27 panel-by-subject-size settings have
+been adopted with full artifact hashes and source-specific receipts.
 
 Native single-cell references, measured-RNA-library adapters and MuSiC2
 reference-control adapters are separately named. Source-derived computational
