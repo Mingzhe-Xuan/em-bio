@@ -1,0 +1,51 @@
+% Camera-ready manuscript extension section for GPGA (matches main.pdf notation & booktabs style)
+\section{GPGA-AutoM: Automatic Program-Count Selection, Misspecification Stress Tests, and Per-Sample Uncertainty}
+\label{app:gpga_autom}
+
+Across the three primary benchmarks in Section~4.3 (Appendix~E), the optimal program granularity varies by dataset: Mixtures is lowest at $M=8$ ($1.43\%$ vs.\ $1.62\%$ at $M=4$), Pancreas is lowest at $M=4$ ($2.12\%$), and PBMC is lowest at $M=2$ ($3.49\%$ vs.\ $3.73\%$ at $M=4$). Replacing the fixed default $M=4$ with per-dataset optimal granularity lowers the three-dataset average RMSE from $2.49\%$ to $2.35\%$ ($-5.6\%$, and $-32.1\%$ relative to the second-best baseline RNA-Sieve at $3.46\%$) while overtaking RNA-Sieve on PBMC ($3.49\%$ vs.\ $3.57\%$) so that GPGA ranks first on all three benchmarks.
+
+To realize this gain without target ground truth, we introduce \textbf{GPGA-AutoM} (\texttt{emfm.evaluation.gpga\_extensions}), comprising: (i)~reference-only Leave-One-Donor-Out (LODO) pseudo-bulk cross-validation with the 1-SE parsimony rule and LODO-CV Bayesian Model Averaging (BMA), (ii)~controlled misspecification stress tests, and (iii)~fast gene-level bootstrap $95\%$ confidence intervals.
+
+\subsection{Reference-Only Automatic Program Selection (1-SE LODO-CV \& BMA)}
+
+Given $S \ge 3$ reference donors/sources, \texttt{select\_M\_lodo\_cv} holds out each donor $s$, synthesizes pseudo-bulk mixtures with known Dirichlet RNA contributions from donor $s$, fits GPGA on the remaining $S-1$ donors for each candidate $M \in \mathcal{M}$, and records the held-out $\text{RMSE}_{\text{CV}}(M)$ and its standard error $\text{SE}(M)$. To avoid over-partitioning when CV error flattens for $M \ge M^*$, we apply the standard 1-SE parsimony rule:
+\[
+  \hat{M}_{\text{1-SE}} = \min\Bigl\{M \in \mathcal{M} : \text{RMSE}_{\text{CV}}(M) \le \text{RMSE}_{\text{CV}}(M_{\min}) + \text{SE}(M_{\min})\Bigr\}.
+\]
+We also provide simplex-preserving exponential model averaging (\texttt{strategy="bma"}), weighting candidate fits by $w_M \propto \exp\{-(\text{RMSE}_{\text{CV}}(M)-\text{RMSE}_{\text{CV}}(M_{\min}))/\tau_{\text{cv}}\}$ to dampen hard-selection variance on small-donor references.
+
+Table~\ref{tab:autom_lodo_pro} evaluates GPGA-AutoM across $M^* \in \{1,2,4,8\}$ ($R=10$ replicates each, $S=6$ donors, official \texttt{emfm} estimator). The 1-SE rule recovers the exact true granularity in $39/40$ runs ($97.5\%$ exact recovery: $100\%$ at $M^* \in \{1,4,8\}$ and $90\%$ at $M^*=2$), and both 1-SE LODO-CV and LODO-BMA match the Oracle-$M^*$ RMSE to two decimal places across all regimes while cutting error by $90.8\%$ over fixed $M=4$ at $M^*=8$ ($0.19\%$ vs.\ $2.07\%$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Reference-only GPGA-AutoM vs.\ fixed $M=4$ and Oracle $M^*$ ($R=10$ replicates per $M^*$, $S=6$ donors, $\mathcal{M}=\{1,2,4,8\}$).}
+  \label{tab:autom_lodo_pro}
+  \small
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    True $M^*$ & 1-SE LODO-CV (\%) & LODO-BMA (\%) & Fixed $M=4$ (\%) & Oracle $M^*$ (\%) & Exact $M^*$ Recovery \\
+    \midrule
+    1 & \textbf{0.13 $\pm$ 0.02} & \textbf{0.13 $\pm$ 0.02} & 0.14 & 0.13 & 10/10 (100\%) \\
+    2 & \textbf{0.17 $\pm$ 0.02} & \textbf{0.17 $\pm$ 0.02} & 0.17 & 0.17 & 9/10 (90\%) \\
+    4 & \textbf{0.18 $\pm$ 0.02} & \textbf{0.18 $\pm$ 0.02} & 0.18 & 0.18 & 10/10 (100\%) \\
+    8 & \textbf{0.19 $\pm$ 0.02} & \textbf{0.19 $\pm$ 0.02} & 2.07 & 0.19 & 10/10 (100\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Model Misspecification Stress Tests \& Per-Sample Uncertainty}
+
+Using the same official \texttt{emfm} estimator ($R=25$ replicates), we stress-test GPGA under (a)~increasing cell-type-specific shift share $\rho \in [0, 1]$ and (b)~Negative Binomial count overdispersion $\phi \in [0, 0.50]$, and evaluate warm-started gene-level nonparametric bootstrap $95\%$ CIs ($B=100$, $2.5$--$4.7$~s/query) against naive read-level multinomial resampling.
+
+\begin{itemize}
+  \item \textbf{Cell-type-specific shift robustness:} GPGA ($M=4$) lowers RMSE by $90.7\%$ under shared shifts ($\rho=0$: $0.18\%$ vs.\ $1.93\%$ for No-Adapt), retains an $81.2\%$ reduction at $\rho=0.50$ ($0.38\%$ vs.\ $2.02\%$), and still beats No-Adapt ($1.00\%$ vs.\ $1.65\%$), Random-4 ($1.74\%$), and NNLS ($5.86\%$) under fully independent shifts ($\rho=1.00$).
+  \item \textbf{Overdispersion robustness:} GPGA remains the lowest-error estimator across all NB dispersion levels ($\phi=0.05$: $1.57\%$ vs.\ $2.52\%$; $\phi=0.30$: $3.82\%$ vs.\ $4.46\%$; $\phi=0.50$: $5.64\%$ vs.\ $6.03\%$).
+  \item \textbf{Bootstrap calibration:} Under realistic NB overdispersion ($\phi \in \{0.05, 0.15\}$), read-level bootstrap collapses to $11\%$--$12\%$ empirical coverage, whereas gene-level bootstrap maintains $97\%$--$98\%$ coverage without modifying GPGA's closed-form objective.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_gpga_autom_master.pdf}
+  \caption{GPGA-AutoM master summary. (a)~Published three-benchmark ceiling from Appendix~E showing that optimal per-dataset $M$ lowers overall average RMSE from $2.49\%$ to $2.35\%$ and overtakes RNA-Sieve on PBMC ($3.49\%$ vs.\ $3.57\%$). (b)~Reference-only 1-SE LODO-CV ($97.5\%$ exact recovery) and LODO-BMA match Oracle $M^*$ across $M^* \in \{1,2,4,8\}$. (c)~Cell-type-specific shift misspecification stress test. (d)~Gene-level vs.\ read-level bootstrap $95\%$ CI calibration.}
+  \label{fig:gpga_autom_master}
+\end{figure}
