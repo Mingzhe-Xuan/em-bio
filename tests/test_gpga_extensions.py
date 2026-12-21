@@ -78,6 +78,9 @@ class GPGAExtensionsTest(unittest.TestCase):
         self.assertLessEqual(cv["best_M"], cv["best_M_min"])
         self.assertAlmostEqual(sum(cv["bma_weights"].values()), 1.0, places=6)
         self.assertLess(cv["cv_rmse_by_M"][4], cv["cv_rmse_by_M"][1])
+        self.assertTrue(cv["use_paired_se"])
+        self.assertIn("paired_se_by_M", cv)
+        self.assertAlmostEqual(cv["paired_se_by_M"][cv["best_M_min"]], 0.0, places=12)
 
         # Ragged multi-source panel with min(S_k) == 3 works cleanly
         ragged = [source[0], source[1][:, :3], source[2]]
@@ -104,6 +107,35 @@ class GPGAExtensionsTest(unittest.TestCase):
             self.assertEqual(out["weights"].shape, (1, 3))
             self.assertAlmostEqual(float(out["weights"][0].sum()), 1.0, places=6)
             self.assertTrue(np.all(out["weights"] >= 0.0))
+
+
+    def test_fit_panel_auto_M_small_sample_guard(self):
+        source, query, _ = _make_toy_panel(seed=66, S=3, M_true=4)
+        out_guard = fit_panel_auto_M(
+            source,
+            query,
+            identity="unit_guard_default",
+            candidates=(1, 2, 4),
+            strategy="parsimony",
+            min_donors_for_cv=4,
+            fallback_M=4,
+        )
+        self.assertTrue(out_guard["small_sample_fallback"])
+        self.assertEqual(out_guard["selected_M"], 4)
+        self.assertAlmostEqual(float(out_guard["weights"][0].sum()), 1.0, places=6)
+
+        out_force = fit_panel_auto_M(
+            source,
+            query,
+            identity="unit_guard_override",
+            candidates=(1, 2, 4),
+            strategy="parsimony",
+            min_donors_for_cv=3,
+            n_pseudo_per_donor=2,
+            seed=66,
+        )
+        self.assertFalse(out_force["small_sample_fallback"])
+        self.assertIn(out_force["selected_M"], (1, 2, 4))
 
     def test_gpga_bootstrap_ci_gene_and_read_modes(self):
         source, query, _ = _make_toy_panel(seed=33)
