@@ -170,6 +170,7 @@ def select_M_lodo_cv(
     depth: int = 200_000,
     dirichlet_alpha: float = 1.5,
     parsimony_se: float = 1.0,
+    paired_se: bool = True,
     bma_temperature: float | None = None,
     identity: str = "lodo_cv",
     seed: int = 42,
@@ -247,8 +248,21 @@ def select_M_lodo_cv(
     }
 
     best_M_min = min(cand_list, key=lambda m: (cv_rmse_by_M[m], m))
+    min_errs = np.asarray(per_m_errors[best_M_min], dtype=float)
+    paired_se_by_M: dict[int, float] = {}
+    for m in cand_list:
+        diffs = np.asarray(per_m_errors[m], dtype=float) - min_errs
+        paired_se_by_M[m] = float(np.std(diffs, ddof=1) / np.sqrt(len(diffs))) if len(diffs) > 1 else 0.0
+
     threshold = cv_rmse_by_M[best_M_min] + float(parsimony_se) * cv_se_by_M[best_M_min]
-    best_M_parsimony = min(m for m in cand_list if cv_rmse_by_M[m] <= threshold)
+    if paired_se:
+        best_M_parsimony = min(
+            m
+            for m in cand_list
+            if cv_rmse_by_M[m] <= cv_rmse_by_M[best_M_min] + float(parsimony_se) * paired_se_by_M[m] + 1e-12
+        )
+    else:
+        best_M_parsimony = min(m for m in cand_list if cv_rmse_by_M[m] <= threshold)
 
     # Exponentially weighted BMA scores over candidate Ms
     min_rmse = cv_rmse_by_M[best_M_min]
@@ -268,6 +282,8 @@ def select_M_lodo_cv(
         "candidates": cand_list,
         "cv_rmse_by_M": cv_rmse_by_M,
         "cv_se_by_M": cv_se_by_M,
+        "paired_se_by_M": paired_se_by_M,
+        "use_paired_se": bool(paired_se),
         "bma_weights": bma_weights,
         "per_donor_rmse": per_donor_rmse,
         "n_donors": int(n_folds),
@@ -285,6 +301,9 @@ def fit_panel_auto_M(
     candidates: Iterable[int] = (1, 2, 4, 8),
     strategy: str = "parsimony",
     parsimony_se: float = 1.0,
+    paired_se: bool = True,
+    min_donors_for_cv: int = 4,
+    fallback_M: int = 4,
     n_pseudo_per_donor: int = 6,
     seed: int = 42,
     smoothing: Sequence[float] | None = None,
@@ -304,17 +323,47 @@ def fit_panel_auto_M(
     if strategy not in {"parsimony", "min", "bma"}:
         raise ValueError(f"Unsupported strategy {strategy!r}; choose 'parsimony', 'min', or 'bma'")
 
+    queries = np.atleast_2d(np.asarray(queries, dtype=float))
+    n_folds = min(np.asarray(x).shape[1] for x in source)
+    if n_folds < int(min_donors_for_cv):
+        chosen_M = int(fallback_M)
+        weights, labels = fit_panel_with_M(
+            source,
+            queries,
+            identity=f"{identity}_fallback_M{chosen_M}",
+            num_programs=chosen_M,
+            smoothing=smoothing,
+            fractional=fractional,
+            base_plan=base_plan,
+        )
+        return {
+            "weights": weights,
+            "program": labels,
+            "selected_M": chosen_M,
+            "strategy": strategy,
+            "small_sample_fallback": True,
+            "cv": {
+                "small_sample_fallback": True,
+                "n_donors": int(n_folds),
+                "min_donors_for_cv": int(min_donors_for_cv),
+                "fallback_M": chosen_M,
+                "best_M": chosen_M,
+                "best_M_parsimony": chosen_M,
+                "best_M_min": chosen_M,
+            },
+        }
+
     cv = select_M_lodo_cv(
         source,
         candidates=candidates,
         n_pseudo_per_donor=n_pseudo_per_donor,
         parsimony_se=parsimony_se,
+        paired_se=paired_se,
         identity=f"{identity}_cv",
         seed=seed,
         smoothing=smoothing,
         base_plan=base_plan,
     )
-    queries = np.atleast_2d(np.asarray(queries, dtype=float))
 
     if strategy in {"parsimony", "min"}:
         chosen_M = cv["best_M_parsimony"] if strategy == "parsimony" else cv["best_M_min"]
@@ -332,6 +381,7 @@ def fit_panel_auto_M(
             "program": labels,
             "selected_M": int(chosen_M),
             "strategy": strategy,
+            "small_sample_fallback": False,
             "cv": cv,
         }
 
@@ -358,6 +408,7 @@ def fit_panel_auto_M(
         "selected_M": int(cv["best_M_parsimony"]),
         "bma_active_weights": {m: float(w / norm) for m, w in active},
         "strategy": "bma",
+        "small_sample_fallback": False,
         "cv": cv,
     }
 

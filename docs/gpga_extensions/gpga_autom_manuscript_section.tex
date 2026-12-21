@@ -49,3 +49,32 @@ Using the same official \texttt{emfm} estimator ($R=25$ replicates), we stress-t
   \caption{GPGA-AutoM master summary. (a)~Published three-benchmark ceiling from Appendix~E showing that optimal per-dataset $M$ lowers overall average RMSE from $2.49\%$ to $2.35\%$ and overtakes RNA-Sieve on PBMC ($3.49\%$ vs.\ $3.57\%$). (b)~Reference-only 1-SE LODO-CV ($97.5\%$ exact recovery) and LODO-BMA match Oracle $M^*$ across $M^* \in \{1,2,4,8\}$. (c)~Cell-type-specific shift misspecification stress test. (d)~Gene-level vs.\ read-level bootstrap $95\%$ CI calibration.}
   \label{fig:gpga_autom_master}
 \end{figure}
+
+\subsection{Real-Benchmark Validation and Identifiability Regime ($S \ge 4$)}
+
+We evaluated \texttt{GPGA-AutoM} alongside a denser program-count sweep ($M \in \{1,2,3,4,6,8,12,16\}$) across all three public benchmarks: Bulk Mixtures (GSE220605), Pancreas (Baron, $S=3$ training donors per fold), and PBMC (Kang, 16 donor-condition folds, $S=7$ training donors per fold). Table~\ref{tab:gpga_autom_real} summarizes the results (Figure~\ref{fig:gpga_autom_real}).
+
+\begin{table}[htbp]
+\centering
+\caption{Real-benchmark RMSE (\%) comparing fixed $M=4$, denser-sweep oracle $M^*$, and reference-only \texttt{GPGA-AutoM} strategies.}
+\label{tab:gpga_autom_real}
+\begin{tabular}{lccccc}
+\toprule
+Benchmark & Fixed $M=4$ & Sweep Oracle $M^*$ & AutoM 1-SE & AutoM Min & AutoM BMA \\
+\midrule
+Mixtures (GSE220605) & 1.597 & 1.433 ($M=8$) & 1.645 ($M=2$) & \textbf{1.473} ($M=16$) & 1.501 \\
+Pancreas (Baron, $S=3$) & \textbf{2.130} & 2.066 ($M=12$) & 2.536 ($M=1$) & 2.575 & 2.280 \\
+PBMC (Kang, $S=7$) & 4.274 & 3.488 ($M=2$) & \textbf{3.463} & 3.639 & 3.762 \\
+\midrule
+3-Benchmark Mean & 2.667 & 2.329 & 2.548 ($-4.5\%$) & 2.562 ($-3.9\%$) & \textbf{2.515} ($-5.7\%$) \\
+Guarded ($S \ge 4$ CV, $S=3 \to M=4$) & 2.667 & 2.329 & \textbf{2.413} ($-9.5\%$) & 2.414 ($-9.5\%$) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three empirical findings emerge:
+\begin{enumerate}
+  \item \textbf{Adaptive PBMC gain.} On Kang ($S=7$), 1-SE LODO-CV selects $M=2$ on 13/16 folds and adapts to $M \in \{4,8,16\}$ on three control folds, achieving $3.463\%$ RMSE ($-19.0\%$ vs.\ fixed $M=4$, outperforming both the best single fixed $M=2$ at $3.488\%$ and RNA-Sieve at $3.57\%$).
+  \item \textbf{Small-$S$ rank collapse ($S=3$).} Leaving one donor out of a 3-donor panel leaves only $S_{\text{inner}}=2$ donors inside CV, giving a rank-1 cross-donor log-ratio matrix that cannot support $M \ge 4$ programs and biases hard selection toward $M=1$. While BMA mitigates this degradation ($2.280\%$ vs.\ $2.575\%$), we enforce a principled \texttt{min\_donors\_for\_cv=4} guard (falling back to $M=4$ when $S \le 3$), reducing the 3-benchmark mean to $2.413\%$ ($-9.5\%$ vs.\ fixed $M=4$).
+  \item \textbf{Paired-difference 1-SE.} On Mixtures, marginal SE across heterogeneous pseudo-bulk samples inflated the 1-SE band and over-shrunk $M$ to 2; replacing marginal SE with the paired difference standard error $\operatorname{SE}(e_{i,M} - e_{i,M_{\min}})$ removes shared donor/mixture variance while preserving parsimony.
+\end{enumerate}

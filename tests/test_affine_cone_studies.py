@@ -23,8 +23,8 @@ def native_tiny():
     _,r=example();source=r.reshape(4,4).T*1000000
     pooled=np.column_stack([(source[:2].sum(axis=0)+.5)/2000002,(source[2:].sum(axis=0)+.5)/2000002])
     mixtures=np.array([[.5,.5],[.5,.5],[.7,.3],[.2,.8]])
-    x=np.row_stack([source,np.rint((pooled@mixtures.T).T*20000020)])
-    labels=np.row_stack([np.repeat(np.eye(2),2,axis=0),mixtures]);ids=np.array(['r0','r1','r2','r3','c0','c1','q0','q1'])
+    x=np.vstack([source,np.rint((pooled@mixtures.T).T*20000020)])
+    labels=np.vstack([np.repeat(np.eye(2),2,axis=0),mixtures]);ids=np.array(['r0','r1','r2','r3','c0','c1','q0','q1'])
     task={'fold':'original_tiny','source':'tiny','counts':sparse.csr_matrix(x),'labels':labels,'pure':np.array([0,0,1,1,-1,-1,-1,-1]),
         'groups':np.array(['pure']*4+['balanced']*2+['query0','query1']),'ids':ids,'genes':np.array(['a','b','c','d']),
         'reference':np.arange(4),'calibration':np.array([4,5]),'evaluation':np.array([6,7])}
@@ -69,7 +69,7 @@ class AffineConeStudyTests(unittest.TestCase):
                 design=z['geometry0_design'];slices=z['geometry0_type_slices']
             for row in records:
                 if row['method']!='affine_cone':continue
-                fit=row['fit'];b=np.array(fit['span_coordinates']);eta=np.row_stack([design[:,a:c]@b[a:c] for a,c in slices])
+                fit=row['fit'];b=np.array(fit['span_coordinates']);eta=np.vstack([design[:,a:c]@b[a:c] for a,c in slices])
                 self.assertGreaterEqual(eta.min(),0);np.testing.assert_allclose(eta.sum(axis=1),fit['weights'],atol=1e-12)
                 cert=fit['final_linear_certificate'];sp=cert['dual_cone_multipliers_sparse'];dual=np.zeros(sp['length']);dual[sp['indices']]=sp['values']
                 self.assertTrue(np.all(dual>=0));self.assertNotIn('type_contributions',fit)
